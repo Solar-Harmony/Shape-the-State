@@ -13,19 +13,19 @@ MonoBehaviour:
   m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::ShapeTheState.Config.GameConfigInstaller
   Configs:
-  - rid: 3782067627820843008
-  - rid: 3782067628254429253
+  - rid: 3782067628254429444
   references:
     version: 2
     RefIds:
-    - rid: 3782067627820843008
-      type: {class: TestService/Config, ns: ShapeTheState.Config, asm: Assembly-CSharp}
+    - rid: 3782067628254429444
+      type: {class: Tutorial/Speakers, ns: BoleteHell.Utils.Advisor, asm: UI}
       data:
-        Test: sdfsdfsd4647864354965
-    - rid: 3782067628254429253
-      type: {class: TestService2/Config, ns: ShapeTheState.Config, asm: Assembly-CSharp}
-      data:
-        Faggotness: 39.3
-        Bruh: 34
-        Stupitidy: 23
-        IQ: 67
+        MainAdvisor:
+          Name: Yanvois of Sabrebrough
+          Avatar: {fileID: 2800000, guid: 3d5fc4d0ecdedf14bb6d1b56bb8e2efa, type: 3}
+        TechAdvisor:
+          Name: Chigger
+          Avatar: {fileID: 10300, guid: 0000000000000000f000000000000000, type: 0}
+        BaseAdvisor:
+          Name: Idfk
+          Avatar: {fileID: 10300, guid: 0000000000000000f000000000000000, type: 0}
