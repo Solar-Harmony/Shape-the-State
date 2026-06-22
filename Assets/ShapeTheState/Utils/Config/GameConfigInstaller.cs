@@ -6,7 +6,7 @@ using Zenject;
 
 namespace SolarHarmony.Config
 {
-    [CreateAssetMenu(fileName = "GameSettings", menuName = "ShapeTheState/Game Settings")]
+    [CreateAssetMenu(fileName = "GameConfig", menuName = "Solar Harmony/Game Config")]
     public class GameConfigInstaller : ScriptableObjectInstaller<GameConfigInstaller>
     {
         [SerializeReference]

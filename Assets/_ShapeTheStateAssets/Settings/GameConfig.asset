@@ -10,14 +10,22 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cd5d2c59cce6472a8a5fdcb0184d8682, type: 3}
-  m_Name: GameSettings
+  m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::ShapeTheState.Config.GameConfigInstaller
   Configs:
   - rid: 3782067627820843008
+  - rid: 3782067628254429253
   references:
     version: 2
     RefIds:
     - rid: 3782067627820843008
       type: {class: TestService/Config, ns: ShapeTheState.Config, asm: Assembly-CSharp}
       data:
-        Test: 56.3
+        Test: sdfsdfsd4647864354965
+    - rid: 3782067628254429253
+      type: {class: TestService2/Config, ns: ShapeTheState.Config, asm: Assembly-CSharp}
+      data:
+        Faggotness: 39.3
+        Bruh: 34
+        Stupitidy: 23
+        IQ: 67

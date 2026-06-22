@@ -8,26 +8,6 @@ namespace SolarHarmony.Config
     [CustomEditor(typeof(GameConfigInstaller))]
     public class GameConfigInstallerEditor : UnityEditor.Editor
     {
-        [MenuItem("Solar Harmony/Game Config")]
-        public static void OpenGameSettings()
-        {
-            var guids = AssetDatabase.FindAssets("t:GameConfigInstaller");
-            if (guids.Length > 0)
-            {
-                var path = AssetDatabase.GUIDToAssetPath(guids[0]);
-                var asset = AssetDatabase.LoadAssetAtPath<GameConfigInstaller>(path);
-                if (asset != null)
-                {
-                    Selection.activeObject = asset;
-                    EditorGUIUtility.PingObject(asset);
-                }
-            }
-            else
-            {
-                UnityEngine.Debug.LogWarning("No GameConfigInstaller asset found in the project.");
-            }
-        }
-
         private TextField _searchField;
         private VisualElement _contentContainer;
         private readonly List<ConfigUIElement> _configElements = new();
