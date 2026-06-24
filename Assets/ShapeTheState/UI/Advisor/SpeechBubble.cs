@@ -33,7 +33,7 @@ namespace BoleteHell.Utils.Advisor
 
             if (!wasActive)
             {
-                _main.AddToClassList("show");
+                _main.RemoveFromClassList("hidden");
                 // Wait for animation
                 await Task.Delay(500);
             }
@@ -43,7 +43,7 @@ namespace BoleteHell.Utils.Advisor
 
         public void Hide()
         {
-            _main?.RemoveFromClassList("show");
+            _main?.AddToClassList("hidden");
             _isActive = false;
         }
 
@@ -82,6 +82,8 @@ namespace BoleteHell.Utils.Advisor
             
             _speakerLabel = _root.Q<Label>("speaker");
             _messageLabel = _root.Q<Label>("message");
+
+            _main.AddToClassList("hidden");
         }
 
         private void Start()

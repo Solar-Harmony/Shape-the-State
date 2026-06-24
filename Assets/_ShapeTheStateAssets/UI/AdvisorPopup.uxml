@@ -1,9 +1,9 @@
 <engine:UXML xmlns:engine="UnityEngine.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/_ShapeTheStateAssets/UI/AdvisorPopup.uss?fileID=7433441132597879392&amp;guid=775916a342ec4c95926a91b8ce8623c9&amp;type=3#AdvisorPopup"/>
-    <engine:VisualElement name="main" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/_ShapeTheStateAssets/Sprites/Speakers/AISlop.png?fileID=2800000&amp;guid=5a12ae0591446484b9d555603693c383&amp;type=3#AISlop&quot;); -unity-background-scale-mode: scale-and-crop; background-size: 105% 100%; overflow: visible; visibility: visible; padding-left: 25px; padding-right: 25px; -unity-slice-type: sliced; -unity-slice-left: 0; -unity-slice-right: 0; -unity-slice-top: 0; -unity-slice-bottom: 0;">
-        <engine:VisualElement name="scrollView" style="flex-grow: 1;">
-            <engine:Label text="Speaker Name" name="speaker" style="flex-grow: 0; margin-top: 8px; margin-right: 8px; margin-bottom: 0; margin-left: 8px; font-size: 29px; white-space: normal; text-overflow: clip; flex-shrink: 1; flex-basis: auto; border-top-right-radius: 8px; border-bottom-right-radius: 8px; -unity-text-align: upper-left; -unity-font-style: bold; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"/>
-            <engine:Label text="I don&apos;t know you, and I don&apos;t care to know you!" name="message" style="flex-grow: 1; margin-top: 8px; margin-right: 8px; margin-bottom: 8px; margin-left: 8px; font-size: 24px; white-space: normal; text-overflow: clip; flex-shrink: 1; flex-basis: auto; border-top-right-radius: 8px; border-bottom-right-radius: 8px; -unity-text-align: upper-left; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"/>
+    <engine:VisualElement name="main" class="main hidden">
+        <engine:VisualElement name="scrollView" class="scrollView">
+            <engine:Label text="Speaker Name" name="speaker" class="speaker"/>
+            <engine:Label text="I don&apos;t know you, and I don&apos;t care to know you!" name="message" class="message"/>
         </engine:VisualElement>
     </engine:VisualElement>
 </engine:UXML>

@@ -14,12 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Events.DialogueSequenceSO
   Lines:
   - SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
-    Prompt: 'Hello. I have a message for you:'
+    Prompt: Greetings milord. I have news from the territories. The Chiggers are
+      threatening to foment a rebellion.
   - SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
-    Prompt: Fuck you. Kill yourself.
-  - SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
-    Prompt: You're welcome.
-  Choices: []
+    Prompt: I believe we must strike first if we are to survive. Do you agree?
+  Choices:
+  - Prompt: Yes
+    SideEffects: []
+  - Prompt: No
+    SideEffects: []
   references:
     version: 2
     RefIds: []

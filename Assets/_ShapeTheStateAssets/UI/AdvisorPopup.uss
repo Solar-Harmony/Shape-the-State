@@ -21,7 +21,63 @@
     padding-right: 16px;
     padding-bottom: 16px;
     padding-left: 16px;
+    flex-grow: 1;
 }
 
 #main {
+    transition-property: all;
+    transition-duration: 0.5s;
+    transition-timing-function: ease-in;
+    flex-grow: 1;
+    background-image: url("project://database/Assets/_ShapeTheStateAssets/Sprites/Speakers/AISlop.png?fileID=2800000&guid=5a12ae0591446484b9d555603693c383&type=3#AISlop");
+    -unity-background-scale-mode: scale-and-crop;
+    background-size: 105% 100%;
+    padding-left: 25px;
+    padding-right: 25px;
+}
+
+.hidden {
+    scale: 0.5 0.5;
+    opacity: 0;
+}
+
+#speaker {
+    flex-grow: 0;
+    margin-top: 8px;
+    margin-right: 8px;
+    margin-bottom: 0;
+    margin-left: 8px;
+    font-size: 29px;
+    white-space: normal;
+    text-overflow: clip;
+    flex-shrink: 1;
+    flex-basis: auto;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    -unity-text-align: upper-left;
+    -unity-font-style: bold;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+}
+
+#message {
+    flex-grow: 1;
+    margin-top: 8px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    font-size: 24px;
+    white-space: normal;
+    text-overflow: clip;
+    flex-shrink: 1;
+    flex-basis: auto;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    -unity-text-align: upper-left;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
 }

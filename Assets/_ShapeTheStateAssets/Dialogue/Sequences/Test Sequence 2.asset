@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Events.DialogueSequenceSO
   Lines:
   - SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
-    Prompt: Super my G
+    Prompt: Well-met, sire. I bring news from the eastern lands.
   - SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
-    Prompt: Lolololololol
+    Prompt: They say that syndicates of crime are threatening the farmers. We ought
+      to take swift action to eliminate this scourge.
   - SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
-    Prompt: Rip bozo.
+    Prompt: Would you rather reinforce the guard, or train the militia better?
   Choices: []
   references:
     version: 2
