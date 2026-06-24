@@ -1,3 +1,4 @@
+using System.Threading;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -19,11 +20,12 @@ namespace BoleteHell.Utils.Advisor
         private Label _speakerLabel; 
         private Label _messageLabel; 
         private bool _isActive = false;
-        private bool _skipRequested = false;
+
+        private CancellationToken _cancellationToken;
 
         [Inject] private SpeechBubbleVM _viewModel;
 
-        public async UniTask ShowMessageAsync(string speakerName, string message)
+        public async UniTask ShowMessageAsync(string speakerName, string message, CancellationToken skipAnimationToken)
         {
             Init();
 
@@ -32,9 +34,7 @@ namespace BoleteHell.Utils.Advisor
 
             _speakerLabel.text = speakerName;
             _messageLabel.text = "";
-
-            _skipRequested = false;
-
+            
             if (!wasActive)
             {
                 _main.RemoveFromClassList("hidden");
@@ -42,12 +42,7 @@ namespace BoleteHell.Utils.Advisor
                 await UniTask.Delay(250);
             }
 
-            await TypewriteAsync(message, _messageLabel);
-        }
-
-        public void SkipTypewriting()
-        {
-            _skipRequested = true;
+            await TypewriteAsync(message, _messageLabel, skipAnimationToken);
         }
 
         public void Hide()
@@ -56,14 +51,15 @@ namespace BoleteHell.Utils.Advisor
             _isActive = false;
         }
 
-        private async UniTask TypewriteAsync(string message, Label messageLabel)
+        private async UniTask TypewriteAsync(string message, Label messageLabel, CancellationToken skipAnimationToken)
         {
             for (int i = 0; i < message.Length; i++)
             {
-                if (_skipRequested) break;
+                if (skipAnimationToken.IsCancellationRequested)
+                    break;
                 
-                string visible = message.Substring(0, i + 1);
-                string hidden = message.Substring(i + 1);
+                string visible = message[..(i + 1)];
+                string hidden = message[(i + 1)..];
                 messageLabel.text = $"{visible}<color=#00000000>{hidden}</color>";
 
                 float charDelay = message[i] switch
@@ -74,7 +70,8 @@ namespace BoleteHell.Utils.Advisor
                     _ => 0.02f
                 };
 
-                await UniTask.Delay((int)(charDelay * _typewriteDelayMult * 1000));
+                int delayMs = (int)(charDelay * _typewriteDelayMult * 1000);
+                await UniTask.Delay(delayMs, cancellationToken: skipAnimationToken).SuppressCancellationThrow();
             }
             
             messageLabel.text = message;

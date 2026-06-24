@@ -10,43 +10,29 @@ namespace ShapeTheState.Gameplay.Input
     public class DialogueInputController : IInitializable, IDisposable
     {
         [Inject] private InputRouter _input;
-        private UniTaskCompletionSource _confirmTcs;
+        private Channel<AsyncUnit> _channel;
         
         public void Initialize()
         {
             _input.Actions.Player.Acknowledge.performed += OnConfirmDialogue;
+            _channel = Channel.CreateSingleConsumerUnbounded<AsyncUnit>();
         }
         
-        public async UniTask WaitForConfirmAsync(CancellationToken cancellationToken = default)        {
-            CancelPendingConfirm();
-            
-            await UniTask.NextFrame(cancellationToken);
-            
-            if (cancellationToken.IsCancellationRequested) 
-                return;
+        public async UniTask WaitForConfirmAsync(CancellationToken cancellationToken = default)       
+        {
+            while (_channel.Reader.TryRead(out _)) {}
+            await _channel.Reader.ReadAsync(cancellationToken);
+        }
 
-            _confirmTcs = new UniTaskCompletionSource();
-            await _confirmTcs.Task.AttachExternalCancellation(cancellationToken);
+        public async UniTask WaitAndCancelAsync(CancellationTokenSource cts)
+        {
+            await WaitForConfirmAsync(cts.Token).SuppressCancellationThrow();
+            cts.Cancel();
         }
         
         private void OnConfirmDialogue(InputAction.CallbackContext ctx)
         {
-            if (_confirmTcs != null)
-            {
-                var temp = _confirmTcs;
-                _confirmTcs = null; 
-                temp.TrySetResult();
-            }
-        }
-        
-        private void CancelPendingConfirm()
-        {
-            if (_confirmTcs != null)
-            {
-                var temp = _confirmTcs;
-                _confirmTcs = null;
-                temp.TrySetCanceled();
-            }
+            _channel.Writer.TryWrite(AsyncUnit.Default);
         }
 
         public void Dispose()
