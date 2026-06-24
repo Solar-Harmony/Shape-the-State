@@ -151,8 +151,8 @@ Transform:
   m_GameObject: {fileID: 7149333711942474533}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.29, y: 4.79, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -5.58, y: 6.14, z: 0}
+  m_LocalScale: {x: 1.7172, y: 1.7172, z: 1.7172}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4581187654898572685}
@@ -171,7 +171,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: UI::BoleteHell.Utils.Advisor.TutorialPopup
   _ui: {fileID: 4127857271610711071}
   _typewriteDelayMult: 1
-  _alignment: 0
 --- !u!114 &4127857271610711071
 MonoBehaviour:
   m_ObjectHideFlags: 0
