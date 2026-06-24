@@ -4,33 +4,26 @@ namespace ShapeTheState.Gameplay.Input
 {
     public class InputRouter : MonoBehaviour
     {
-        private InputSystem_Actions _actions;
-
-        public Vector2 MoveAxis => _actions.Player.Move.ReadValue<Vector2>();
-        public Vector2 LookAxis => _actions.Player.Look.ReadValue<Vector2>();
-        public bool JumpPressed => _actions.Player.Jump.triggered;
-        public bool AttackPressed => _actions.Player.Attack.triggered;
-        public bool CrouchPressed => _actions.Player.Crouch.triggered;
-        public bool SprintHeld => _actions.Player.Sprint.IsPressed();
+        public InputSystem_Actions Actions { get; private set; }
         
         private void Awake()
         {
-            _actions = new InputSystem_Actions();
+            Actions = new InputSystem_Actions();
         }
         
         private void OnEnable()
         {
-            _actions.Enable();
+            Actions.Enable();
         }
         
         private void OnDisable()
         {
-            _actions.Disable();
+            Actions.Disable();
         }
 
         private void OnDestroy()
         {
-            _actions.Dispose();
+            Actions.Dispose();
         }
     }
 }

@@ -1,7 +1,0 @@
-.thingy {
-    z-index: -1;
-}
-
-#main {
-    z-index: 100;
-}

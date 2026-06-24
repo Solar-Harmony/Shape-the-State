@@ -8,6 +8,7 @@ namespace ShapeTheState
         public override void InstallBindings()
         {
             GameplayInstaller.Install(Container);
+            UIInstaller.Install(Container);
         }
     }
 }
