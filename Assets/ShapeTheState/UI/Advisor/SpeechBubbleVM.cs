@@ -14,12 +14,14 @@ namespace BoleteHell.Utils.Advisor
         {
             _dialogueService.OnShowMessageRequested += HandleShowMessage;
             _dialogueService.OnHideRequested += HandleHide;
+            _dialogueService.OnSkipRequested += HandleSkip;
         }
 
         public void Dispose()
         {
             _dialogueService.OnShowMessageRequested -= HandleShowMessage;
             _dialogueService.OnHideRequested -= HandleHide;
+            _dialogueService.OnSkipRequested -= HandleSkip;
         }
 
         private async Task HandleShowMessage(string speakerName, string message)
@@ -30,6 +32,11 @@ namespace BoleteHell.Utils.Advisor
         private void HandleHide()
         {
             _speechBubble.Hide();
+        }
+
+        private void HandleSkip()
+        {
+            _speechBubble.SkipTypewriting();
         }
     }
 }

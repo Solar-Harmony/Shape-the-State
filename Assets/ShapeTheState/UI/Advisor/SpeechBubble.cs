@@ -18,6 +18,8 @@ namespace BoleteHell.Utils.Advisor
         private Label _speakerLabel; 
         private Label _messageLabel; 
         private bool _isActive = false;
+        private bool _isTyping = false;
+        private bool _skipRequested = false;
 
         [Inject] private SpeechBubbleVM _viewModel;
 
@@ -31,6 +33,8 @@ namespace BoleteHell.Utils.Advisor
             _speakerLabel.text = speakerName;
             _messageLabel.text = "";
 
+            _skipRequested = false;
+
             if (!wasActive)
             {
                 _main.RemoveFromClassList("hidden");
@@ -38,19 +42,29 @@ namespace BoleteHell.Utils.Advisor
                 await Task.Delay(500);
             }
 
+            _isTyping = true;
             await TypewriteAsync(message, _messageLabel);
+            _isTyping = false;
+        }
+
+        public void SkipTypewriting()
+        {
+            _skipRequested = true;
         }
 
         public void Hide()
         {
             _main?.AddToClassList("hidden");
             _isActive = false;
+            _isTyping = false;
         }
 
         private async Task TypewriteAsync(string message, Label messageLabel)
         {
             for (int i = 0; i < message.Length; i++)
             {
+                if (_skipRequested) break;
+                
                 string visible = message.Substring(0, i + 1);
                 string hidden = message.Substring(i + 1);
                 messageLabel.text = $"{visible}<color=#00000000>{hidden}</color>";

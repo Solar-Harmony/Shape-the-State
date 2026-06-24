@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 using UnityEngine.InputSystem;
 using Zenject;
@@ -16,15 +16,29 @@ namespace ShapeTheState.Gameplay.Input
         }
         
         // Wait for the player to confirm.
-        public Task WaitForAcknowledgementAsync()
+        public async Task WaitForAcknowledgementAsync()
         {
+            CancelPendingAcknowledgement();
+            
+            // Wait a frame to clear any input system buffers/double-fires
+            await Task.Yield();
+            
             _acknowledgeTcs = new TaskCompletionSource<bool>();
-            return _acknowledgeTcs.Task;
+            await _acknowledgeTcs.Task;
+        }
+
+        public void CancelPendingAcknowledgement()
+        {
+            if (_acknowledgeTcs != null)
+            {
+                _acknowledgeTcs.TrySetCanceled();
+                _acknowledgeTcs = null;
+            }
         }
 
         private void OnAcknowledgeDialogue(InputAction.CallbackContext ctx)
         {
-            if (_acknowledgeTcs != null)
+            if (_acknowledgeTcs != null && !_acknowledgeTcs.Task.IsCompleted)
             {
                 _acknowledgeTcs.TrySetResult(true);
                 _acknowledgeTcs = null;
