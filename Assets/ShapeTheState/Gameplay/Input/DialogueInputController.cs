@@ -1,5 +1,7 @@
 using System;
+using System.Threading;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using UnityEngine.InputSystem;
 using Zenject;
 
@@ -8,46 +10,48 @@ namespace ShapeTheState.Gameplay.Input
     public class DialogueInputController : IInitializable, IDisposable
     {
         [Inject] private InputRouter _input;
-        private TaskCompletionSource<bool> _acknowledgeTcs;
+        private UniTaskCompletionSource _confirmTcs;
         
         public void Initialize()
         {
-            _input.Actions.Player.Acknowledge.performed += OnAcknowledgeDialogue;
+            _input.Actions.Player.Acknowledge.performed += OnConfirmDialogue;
         }
         
-        // Wait for the player to confirm.
-        public async Task WaitForAcknowledgementAsync()
-        {
-            CancelPendingAcknowledgement();
+        public async UniTask WaitForConfirmAsync(CancellationToken cancellationToken = default)        {
+            CancelPendingConfirm();
             
-            // Wait a frame to clear any input system buffers/double-fires
-            await Task.Yield();
+            await UniTask.NextFrame(cancellationToken);
             
-            _acknowledgeTcs = new TaskCompletionSource<bool>();
-            await _acknowledgeTcs.Task;
-        }
+            if (cancellationToken.IsCancellationRequested) 
+                return;
 
-        public void CancelPendingAcknowledgement()
+            _confirmTcs = new UniTaskCompletionSource();
+            await _confirmTcs.Task.AttachExternalCancellation(cancellationToken);
+        }
+        
+        private void OnConfirmDialogue(InputAction.CallbackContext ctx)
         {
-            if (_acknowledgeTcs != null)
+            if (_confirmTcs != null)
             {
-                _acknowledgeTcs.TrySetCanceled();
-                _acknowledgeTcs = null;
+                var temp = _confirmTcs;
+                _confirmTcs = null; 
+                temp.TrySetResult();
             }
         }
-
-        private void OnAcknowledgeDialogue(InputAction.CallbackContext ctx)
+        
+        private void CancelPendingConfirm()
         {
-            if (_acknowledgeTcs != null && !_acknowledgeTcs.Task.IsCompleted)
+            if (_confirmTcs != null)
             {
-                _acknowledgeTcs.TrySetResult(true);
-                _acknowledgeTcs = null;
+                var temp = _confirmTcs;
+                _confirmTcs = null;
+                temp.TrySetCanceled();
             }
         }
 
         public void Dispose()
         {
-            _input.Actions.Player.Acknowledge.performed -= OnAcknowledgeDialogue;
+            _input.Actions.Player.Acknowledge.performed -= OnConfirmDialogue;
         }
     }
 }

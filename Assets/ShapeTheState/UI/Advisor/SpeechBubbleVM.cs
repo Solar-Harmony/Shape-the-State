@@ -1,5 +1,5 @@
 using System;
-using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Events;
 using Zenject;
 
@@ -24,7 +24,7 @@ namespace BoleteHell.Utils.Advisor
             _dialogueService.OnSkipRequested -= HandleSkip;
         }
 
-        private async Task HandleShowMessage(string speakerName, string message)
+        private async UniTask HandleShowMessage(string speakerName, string message)
         {
             await _speechBubble.ShowMessageAsync(speakerName, message);
         }

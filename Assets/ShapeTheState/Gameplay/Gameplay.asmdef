@@ -9,7 +9,8 @@
     "GUID:bb2b36e553b3dcb4f83b3babae58fa1a",
     "GUID:6055be8ebefd69e48b49212b09b47b2f",
     "GUID:327f7d78662257b4fb3f02e3673e9168",
-    "GUID:56b18d6775f1452e867bbd51985a54ac"
+    "GUID:56b18d6775f1452e867bbd51985a54ac",
+    "UniTask"
   ],
   "autoReferenced": true
 }

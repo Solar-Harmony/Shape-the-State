@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Zenject;
@@ -18,12 +19,11 @@ namespace BoleteHell.Utils.Advisor
         private Label _speakerLabel; 
         private Label _messageLabel; 
         private bool _isActive = false;
-        private bool _isTyping = false;
         private bool _skipRequested = false;
 
         [Inject] private SpeechBubbleVM _viewModel;
 
-        public async Task ShowMessageAsync(string speakerName, string message)
+        public async UniTask ShowMessageAsync(string speakerName, string message)
         {
             Init();
 
@@ -39,12 +39,10 @@ namespace BoleteHell.Utils.Advisor
             {
                 _main.RemoveFromClassList("hidden");
                 // Wait for animation
-                await Task.Delay(500);
+                await UniTask.Delay(250);
             }
 
-            _isTyping = true;
             await TypewriteAsync(message, _messageLabel);
-            _isTyping = false;
         }
 
         public void SkipTypewriting()
@@ -56,10 +54,9 @@ namespace BoleteHell.Utils.Advisor
         {
             _main?.AddToClassList("hidden");
             _isActive = false;
-            _isTyping = false;
         }
 
-        private async Task TypewriteAsync(string message, Label messageLabel)
+        private async UniTask TypewriteAsync(string message, Label messageLabel)
         {
             for (int i = 0; i < message.Length; i++)
             {
@@ -77,7 +74,7 @@ namespace BoleteHell.Utils.Advisor
                     _ => 0.02f
                 };
 
-                await Task.Delay((int)(charDelay * _typewriteDelayMult * 1000));
+                await UniTask.Delay((int)(charDelay * _typewriteDelayMult * 1000));
             }
             
             messageLabel.text = message;

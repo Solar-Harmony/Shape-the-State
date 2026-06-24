@@ -37,7 +37,7 @@ namespace ShapeTheState.Gameplay.Events
                 if (_config.DialoguePool is { Length: > 0 })
                 {
                     var randomSequence = _config.DialoguePool[UnityEngine.Random.Range(0, _config.DialoguePool.Length)];
-                    await _dialogues.RunDialogue(randomSequence);
+                    await _dialogues.RunDialogueAsync(randomSequence);
                 }
 
                 // Wait between events
