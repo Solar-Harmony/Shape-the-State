@@ -23,20 +23,14 @@ namespace ShapeTheState.Gameplay.Kingdom
             _root = _ui.rootVisualElement;
             _aspects = _root.Q<VisualElement>("aspects");
 
-            if (_aspectsService.Aspects.Count == 0)
-            {
-                _aspectsService.OnAspectsLoaded += PopulateAspects;
-            }
-            else
-            {
-                PopulateAspects();
-            }
+            PopulateAspects().Forget();
             
             _aspectsService.OnAspectChanged += UpdateAspect;
         }
 
-        private void PopulateAspects()
+        private async UniTaskVoid PopulateAspects()
         {
+            await _aspectsService.AspectsLoaded.Task;
             foreach (var aspect in _aspectsService.Aspects.Keys)
             {
                 TemplateContainer widget = _aspectItemWidget.Instantiate();

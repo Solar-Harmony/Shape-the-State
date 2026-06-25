@@ -1,8 +1,10 @@
 using System;
 using System.Linq;
+using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Gameplay.Dialogue;
+using ShapeTheState.Gameplay.Kingdom;
 using SolarHarmony.Config;
 using UnityEngine;
 using Zenject;
@@ -15,12 +17,16 @@ namespace ShapeTheState.Gameplay.Events
         [Inject] private SpeakerMovement _speakerMovement;
         [Inject] private Config _config;
         [Inject] private DialogueConditionService _conditionService;
+        [Inject] private KingdomAspectsService _aspectsService;
+
 
         private bool _isRunning;
 
         [Serializable, GameConfig]
         public class Config
         {
+            [BoxGroup("Debug")]
+            public bool DoSpeakerAnimation = true;
             public DialogueSequenceSO[] DialoguePool;
         }
         
@@ -34,6 +40,8 @@ namespace ShapeTheState.Gameplay.Events
 
         public async UniTaskVoid EventLoop()
         {
+            await _aspectsService.AspectsLoaded.Task;
+            
             while (_isRunning)
             {
                 if (_config.DialoguePool.Length == 0)
@@ -41,8 +49,9 @@ namespace ShapeTheState.Gameplay.Events
                     Debug.LogError("Dialogue sequence pool is empty, no dialogue will run!");
                     break;
                 }
-
-                await _speakerMovement.WalkOnScreen();
+                
+                if (_config.DoSpeakerAnimation)
+                    await _speakerMovement.WalkOnScreen();
                 
                 var validSequences = _config.DialoguePool
                     .Where(s => _conditionService.Evaluate(s.Conditions))
@@ -57,7 +66,9 @@ namespace ShapeTheState.Gameplay.Events
 
                 var randomSequence = validSequences[UnityEngine.Random.Range(0, validSequences.Length)];
                 await _dialogues.RunDialogueAsync(randomSequence);
-                await _speakerMovement.WalkOffScreen();
+                
+                if (_config.DoSpeakerAnimation)
+                    await _speakerMovement.WalkOffScreen();
                 
                 await UniTask.Delay(Delay);
             }

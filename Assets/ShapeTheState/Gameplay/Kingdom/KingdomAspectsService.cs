@@ -10,7 +10,7 @@ namespace ShapeTheState.Gameplay.Kingdom
     {
         public Dictionary<KingdomAspectSO, KingdomAspect> Aspects { get; private set; } = new();
 
-        public event Action OnAspectsLoaded;
+        public UniTaskCompletionSource AspectsLoaded { get; private set; } = new();
         public event Action<KingdomAspectSO, int> OnAspectChanged;
 
         public void Initialize()
@@ -34,7 +34,8 @@ namespace ShapeTheState.Gameplay.Kingdom
             {
                 Aspects.Add(aspect, new KingdomAspect(aspect));
             }
-            OnAspectsLoaded?.Invoke();
+            
+            AspectsLoaded.TrySetResult();
         }
     }
 }
