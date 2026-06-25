@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
@@ -30,9 +31,13 @@ namespace ShapeTheState.Gameplay.Events
             public DialogueSequenceSO[] DialoguePool;
         }
         
+#if UNITY_EDITOR
+        public static List<DialogueSequenceSO> DebugOverrideSequences = new();
+#endif
+
         public void Initialize()
         {
-            _isRunning = true;
+            _isRunning = true; 
             EventLoop().Forget();
         }
 
@@ -56,6 +61,13 @@ namespace ShapeTheState.Gameplay.Events
                 var validSequences = _config.DialoguePool
                     .Where(s => _conditionService.Evaluate(s.Conditions))
                     .ToArray();
+
+#if UNITY_EDITOR
+                if (DebugOverrideSequences.Count > 0)
+                {
+                    validSequences = DebugOverrideSequences.ToArray();
+                }
+#endif
 
                 if (validSequences.Length == 0)
                 {

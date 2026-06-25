@@ -71,8 +71,20 @@ namespace ShapeTheState.Editor
 
             foreach (var seq in sequences)
             {
-                var row = new VisualElement { style = { flexDirection = FlexDirection.Row, paddingBottom = 5, paddingTop = 5, paddingLeft = 5, borderBottomWidth = 1, borderBottomColor = new Color(0.2f, 0.2f, 0.2f) } };
+                var row = new VisualElement { style = { flexDirection = FlexDirection.Row, paddingBottom = 5, paddingTop = 5, paddingLeft = 5, borderBottomWidth = 1, borderBottomColor = new Color(0.2f, 0.2f, 0.2f), alignItems = Align.Center } };
                 
+                var toggle = new Toggle("Force");
+#if UNITY_EDITOR
+                toggle.value = EventController.DebugOverrideSequences.Contains(seq);
+                toggle.RegisterValueChangedCallback(evt => {
+                    if (evt.newValue)
+                        EventController.DebugOverrideSequences.Add(seq);
+                    else
+                        EventController.DebugOverrideSequences.Remove(seq);
+                });
+#endif
+                row.Add(toggle);
+
                 var linkBtn = new Button(() => {
                     Selection.activeObject = seq;
                     EditorGUIUtility.PingObject(seq);
