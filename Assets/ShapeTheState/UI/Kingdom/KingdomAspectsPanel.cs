@@ -50,10 +50,10 @@ namespace ShapeTheState.Gameplay.Kingdom
 
         private void UpdateAspect(KingdomAspectSO aspect, int newValue)
         {
-            VisualElement parent = _aspects.Q<VisualElement>(GetAspectKey(aspect));
+            VisualElement parent = _aspects.Q<VisualElement>(null, GetAspectKey(aspect));
             parent.Q<Label>("value").text = newValue.ToString();
         }
 
-        private static string GetAspectKey(KingdomAspectSO aspect) => $".aspect-{aspect.Name}";
+        private static string GetAspectKey(KingdomAspectSO aspect) => $"aspect-{aspect.Name}";
     }
 }

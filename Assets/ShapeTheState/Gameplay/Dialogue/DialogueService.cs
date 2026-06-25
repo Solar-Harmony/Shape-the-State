@@ -4,6 +4,7 @@ using System.Threading;
 using BoleteHell.Utils.Advisor;
 using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Input;
+using ShapeTheState.Gameplay.Kingdom;
 using UnityEngine;
 using Zenject;
 
@@ -12,6 +13,7 @@ namespace ShapeTheState.Gameplay.Events
     public class DialogueService
     {
         [Inject] private DialogueInputController _dialogueInput;
+        [Inject] private SideEffectsService _sideEffects;
 
         public delegate UniTask SpeakDialogueDelegate(MessageInfo info, CancellationToken skipAnimationToken);
         public event SpeakDialogueDelegate OnShowMessageRequested;
@@ -38,7 +40,7 @@ namespace ShapeTheState.Gameplay.Events
 
                     foreach (var sideEffect in choice.SideEffects)
                     {
-                        sideEffect.Invoke();
+                        _sideEffects.Execute(sideEffect);
                     }
                 }
             }

@@ -21,12 +21,42 @@ MonoBehaviour:
     Choices: []
   - Prompt: Would you rather reinforce the guard, or train the militia better?
     Choices:
-    - Prompt: Reduce the guard
-      SideEffects: []
+    - Prompt: Send guards
+      SideEffects:
+      - rid: 3782067678447141323
+      - rid: 3782067678447141324
     - Prompt: Train the peasants
-      SideEffects: []
+      SideEffects:
+      - rid: 3782067678447141325
+      - rid: 3782067678447141326
     - Prompt: Execute him
-      SideEffects: []
+      SideEffects:
+      - rid: 3782067678447141327
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 3782067678447141323
+      type: {class: ChangeKingdomState, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
+        Delta: -25
+    - rid: 3782067678447141324
+      type: {class: ChangeKingdomState, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+        Delta: 5
+    - rid: 3782067678447141325
+      type: {class: ChangeKingdomState, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Delta: -50
+    - rid: 3782067678447141326
+      type: {class: ChangeKingdomState, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+        Delta: 5
+    - rid: 3782067678447141327
+      type: {class: ChangeKingdomState, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+        Delta: -15

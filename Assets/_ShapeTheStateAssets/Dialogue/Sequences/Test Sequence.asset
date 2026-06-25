@@ -20,9 +20,21 @@ MonoBehaviour:
   - Prompt: I believe we must strike first if we are to survive. Do you agree?
     Choices:
     - Prompt: Y
-      SideEffects: []
+      SideEffects:
+      - rid: 3782067678447141328
     - Prompt: N
-      SideEffects: []
+      SideEffects:
+      - rid: 3782067678447141329
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 3782067678447141328
+      type: {class: ChangeKingdomState, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
+        Delta: -10
+    - rid: 3782067678447141329
+      type: {class: ChangeKingdomState, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Delta: 10

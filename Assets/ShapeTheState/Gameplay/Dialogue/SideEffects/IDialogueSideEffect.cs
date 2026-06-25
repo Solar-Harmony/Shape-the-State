@@ -1,10 +1,10 @@
 ﻿using System;
+using ShapeTheState.Gameplay.Kingdom;
 using UnityEngine.Events;
 
 namespace ShapeTheState.Gameplay.Events
 {
-    [Serializable]
-    public class DialogueSideEffect : UnityEvent
+    public interface IDialogueSideEffect
     {
         
     }

@@ -12,6 +12,6 @@ namespace ShapeTheState.Gameplay.Events
         public bool IsValidPrompt => !string.IsNullOrWhiteSpace(Prompt);
         
         [SerializeReference]
-        public DialogueSideEffect[] SideEffects;
+        public IDialogueSideEffect[] SideEffects;
     }
 }
