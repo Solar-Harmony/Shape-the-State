@@ -1,11 +1,13 @@
 using ShapeTheState.Gameplay.Events;
 using ShapeTheState.Gameplay.Input;
+using ShapeTheState.Gameplay.Kingdom;
 using Zenject;
 
 namespace ShapeTheState.Gameplay
 {
     public class GameplayInstaller : Installer<GameplayInstaller>
     {
+        // ReSharper disable Unity.PerformanceAnalysis
         public override void InstallBindings()
         {
             Container.BindInitializableExecutionOrder<EventController>(100);
@@ -13,6 +15,7 @@ namespace ShapeTheState.Gameplay
             Container.BindInterfacesAndSelfTo<DialogueService>().AsSingle();
             Container.BindInterfacesAndSelfTo<DialogueInputController>().AsSingle();
             Container.BindInterfacesAndSelfTo<InputRouter>().FromNewComponentOnRoot().AsSingle();
+            Container.BindInterfacesAndSelfTo<KingdomAspectsService>().AsSingle().NonLazy();
         }
     }
 }

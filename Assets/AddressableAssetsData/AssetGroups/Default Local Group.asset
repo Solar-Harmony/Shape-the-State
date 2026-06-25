@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Default Local Group
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Default Local Group
+  m_GUID: 07f7b1fe26736f5408b9bd96500e2ecd
+  m_SerializeEntries:
+  - m_GUID: 1d543c107c4e8714f8f37edda72f807a
+    m_Address: Assets/_ShapeTheStateAssets/Kingdom/Aspects/Population.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - KingdomAspect
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 64cac51af363f7143aa3d90cebef469e
+    m_Address: Assets/_ShapeTheStateAssets/Kingdom/Aspects/Happiness.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - KingdomAspect
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f79ee41e809139e4a9520e66399f38d9
+    m_Address: Assets/_ShapeTheStateAssets/Kingdom/Aspects/Gold.asset
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - KingdomAspect
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 33470eebfd440034982f6ab4071faa52, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 7dc1ca72ed102734e891ee4d7c991da2, type: 2}
+    - {fileID: 11400000, guid: 4b0f98b52d6ec0a49a4ebfad4bcaa882, type: 2}
