@@ -12,15 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
   m_Name: Test Sequence 2
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Events.DialogueSequenceSO
+  SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
   Lines:
-  - SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
-    Prompt: Well-met, sire. I bring news from the eastern lands.
-  - SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
-    Prompt: They say that syndicates of crime are threatening the farmers. We ought
+  - Prompt: Well-met, sire. I bring news from the eastern lands.
+    Choices: []
+  - Prompt: They say that syndicates of crime are threatening the farmers. We ought
       to take swift action to eliminate this scourge.
-  - SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
-    Prompt: Would you rather reinforce the guard, or train the militia better?
-  Choices: []
+    Choices: []
+  - Prompt: Would you rather reinforce the guard, or train the militia better?
+    Choices:
+    - Prompt: Reduce the guard
+      SideEffects: []
+    - Prompt: Train the peasants
+      SideEffects: []
+    - Prompt: Execute him
+      SideEffects: []
   references:
     version: 2
     RefIds: []

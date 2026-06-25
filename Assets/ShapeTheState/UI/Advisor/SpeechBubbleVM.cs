@@ -23,9 +23,9 @@ namespace BoleteHell.Utils.Advisor
             _dialogueService.OnHideRequested -= HandleHide;
         }
 
-        private async UniTask HandleShowMessage(string speakerName, string message, CancellationToken skipAnimationToken)
+        private async UniTask HandleShowMessage(MessageInfo info, CancellationToken skipAnimationToken)
         {
-            await _speechBubble.ShowMessageAsync(speakerName, message, skipAnimationToken);
+            await _speechBubble.ShowMessageAsync(info, skipAnimationToken);
         }
 
         private void HandleHide()

@@ -1,3 +1,4 @@
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
@@ -17,32 +18,75 @@ namespace BoleteHell.Utils.Advisor
         
         private VisualElement _root;
         private VisualElement _main;
+        private VisualElement _choices;
         private Label _speakerLabel; 
-        private Label _messageLabel; 
+        private Label _messageLabel;
         private bool _isActive = false;
 
         private CancellationToken _cancellationToken;
 
         [Inject] private SpeechBubbleVM _viewModel;
+        
+        private void Start()
+        {
+            Init();
+        }
+        
+        private void Init()
+        {
+            Debug.Assert(_ui);
+            
+            if (_root != null)
+                return;
 
-        public async UniTask ShowMessageAsync(string speakerName, string message, CancellationToken skipAnimationToken)
+            _root = _ui.rootVisualElement;
+            _main = _root.Q<VisualElement>("main");
+            _choices = _root.Q<VisualElement>("choices");
+            Debug.Assert(_main != null);
+            Debug.Assert(_choices != null);
+            
+            _speakerLabel = _root.Q<Label>("speaker");
+            _messageLabel = _root.Q<Label>("message");
+
+            _main.AddToClassList("hidden");
+        }
+
+        public async UniTask ShowMessageAsync(MessageInfo info, CancellationToken skipAnimationToken)
         {
             Init();
 
             bool wasActive = _isActive;
             _isActive = true;
 
-            _speakerLabel.text = speakerName;
+            _speakerLabel.text = info.SpeakerName;
             _messageLabel.text = "";
+
+            const int maxChoices = 3;
+            Debug.Assert(info.Choices.Length <= maxChoices, $"Only {maxChoices} choices supported by UI");
+            for (int i = 0; i < maxChoices; i++)
+            {
+                VisualElement elem = _choices.Q(i.ToString());
+                Label label = (Label)elem[0];
+
+                if (i < info.Choices.Length)
+                {
+                    elem.style.display = new StyleEnum<DisplayStyle>(DisplayStyle.Flex);
+                    label.text = info.Choices[i];
+                }
+                else
+                {
+                    elem.style.display = new StyleEnum<DisplayStyle>(DisplayStyle.None);
+                }
+            }
             
             if (!wasActive)
             {
                 _main.RemoveFromClassList("hidden");
                 // Wait for animation
-                await UniTask.Delay(250);
+                await UniTask.Delay(250, cancellationToken: skipAnimationToken).SuppressCancellationThrow();
             }
 
-            await TypewriteAsync(message, _messageLabel, skipAnimationToken);
+            await TypewriteAsync(info.Message, _messageLabel, skipAnimationToken);
         }
 
         public void Hide()
@@ -75,28 +119,6 @@ namespace BoleteHell.Utils.Advisor
             }
             
             messageLabel.text = message;
-        }
-
-        private void Init()
-        {
-            Debug.Assert(_ui);
-            
-            if (_root != null)
-                return;
-
-            _root = _ui.rootVisualElement;
-            _main = _root.Q<VisualElement>("main");
-            Debug.Assert(_main != null);
-            
-            _speakerLabel = _root.Q<Label>("speaker");
-            _messageLabel = _root.Q<Label>("message");
-
-            _main.AddToClassList("hidden");
-        }
-
-        private void Start()
-        {
-            Init();
         }
     }
 }

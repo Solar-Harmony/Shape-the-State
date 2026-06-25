@@ -16,18 +16,9 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "ChooseOutcomeA",
+                    "name": "MakeChoice",
                     "type": "Button",
                     "id": "2a3e6144-4eb6-45b8-b672-8ac8c7317a4c",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "ChooseOutcomeB",
-                    "type": "Button",
-                    "id": "49f6718d-cb90-4953-a07e-3189bc023bb3",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -41,7 +32,7 @@
                     "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "Acknowledge",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -52,7 +43,7 @@
                     "path": "<Keyboard>/enter",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard&Mouse",
                     "action": "Acknowledge",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -63,7 +54,7 @@
                     "path": "<Touchscreen>/primaryTouch/tap",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Touch",
                     "action": "Acknowledge",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -73,42 +64,53 @@
                     "id": "1b48250c-b330-472b-bd53-cfdf95b69917",
                     "path": "<Keyboard>/1",
                     "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "ChooseOutcomeA",
+                    "processors": "Index",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "MakeChoice",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
                     "id": "4620260a-7fbd-4b7f-afe0-63d7f98eea2a",
-                    "path": "<Keyboard>/y",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "ChooseOutcomeA",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "2f84895f-a6a4-4f74-acbe-5af4b77acae1",
                     "path": "<Keyboard>/2",
                     "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "ChooseOutcomeB",
+                    "processors": "Index(IndexValue=1)",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "MakeChoice",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "5e0fc883-ade0-4551-b7e6-5113d1f846e3",
+                    "id": "80a0109d-9af8-44ce-b3d9-a6b71e2a3490",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "Index(IndexValue=2)",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "MakeChoice",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "63f0126f-877a-4952-aa6e-c1d90f3a3ef7",
+                    "path": "<Keyboard>/y",
+                    "interactions": "",
+                    "processors": "Index",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "MakeChoice",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f0d9bdae-05e8-411a-a77d-ad9c9f085ea9",
                     "path": "<Keyboard>/n",
                     "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "ChooseOutcomeB",
+                    "processors": "Index(IndexValue=1)",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "MakeChoice",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

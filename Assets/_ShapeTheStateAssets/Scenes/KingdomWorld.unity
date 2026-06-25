@@ -1733,11 +1733,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4127857271610711071, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_WorldSpaceWidth
-      value: 639.3
+      value: 671.9
       objectReference: {fileID: 0}
     - target: {fileID: 4127857271610711071, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_WorldSpaceHeight
-      value: 231.7
+      value: 264.1
       objectReference: {fileID: 0}
     - target: {fileID: 4581187654898572685, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_LocalScale.x
@@ -1794,6 +1794,14 @@ PrefabInstance:
     - target: {fileID: 6255002855574180632, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_Name
       value: Speaker
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595087940536230077, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5.73
+      objectReference: {fileID: 0}
+    - target: {fileID: 7595087940536230077, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.3
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7568428285803947769, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}

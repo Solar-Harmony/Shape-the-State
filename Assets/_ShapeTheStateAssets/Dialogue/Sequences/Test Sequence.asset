@@ -12,17 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
   m_Name: Test Sequence
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Events.DialogueSequenceSO
+  SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
   Lines:
-  - SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
-    Prompt: Greetings milord. I have news from the territories. The Chiggers are
+  - Prompt: Greetings milord. I have news from the territories. The Chiggers are
       threatening to foment a rebellion.
-  - SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
-    Prompt: I believe we must strike first if we are to survive. Do you agree?
-  Choices:
-  - Prompt: Yes
-    SideEffects: []
-  - Prompt: No
-    SideEffects: []
+    Choices: []
+  - Prompt: I believe we must strike first if we are to survive. Do you agree?
+    Choices:
+    - Prompt: Y
+      SideEffects: []
+    - Prompt: N
+      SideEffects: []
   references:
     version: 2
     RefIds: []

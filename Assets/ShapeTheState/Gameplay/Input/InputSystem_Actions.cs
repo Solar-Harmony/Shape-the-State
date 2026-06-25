@@ -102,18 +102,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""ChooseOutcomeA"",
+                    ""name"": ""MakeChoice"",
                     ""type"": ""Button"",
                     ""id"": ""2a3e6144-4eb6-45b8-b672-8ac8c7317a4c"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""ChooseOutcomeB"",
-                    ""type"": ""Button"",
-                    ""id"": ""49f6718d-cb90-4953-a07e-3189bc023bb3"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -127,7 +118,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""path"": ""<Keyboard>/space"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Keyboard&Mouse"",
                     ""action"": ""Acknowledge"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -138,7 +129,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""path"": ""<Keyboard>/enter"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Keyboard&Mouse"",
                     ""action"": ""Acknowledge"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -149,7 +140,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""path"": ""<Touchscreen>/primaryTouch/tap"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Touch"",
                     ""action"": ""Acknowledge"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -159,42 +150,53 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""id"": ""1b48250c-b330-472b-bd53-cfdf95b69917"",
                     ""path"": ""<Keyboard>/1"",
                     ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""ChooseOutcomeA"",
+                    ""processors"": ""Index"",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""MakeChoice"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
                     ""id"": ""4620260a-7fbd-4b7f-afe0-63d7f98eea2a"",
-                    ""path"": ""<Keyboard>/y"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""ChooseOutcomeA"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""2f84895f-a6a4-4f74-acbe-5af4b77acae1"",
                     ""path"": ""<Keyboard>/2"",
                     ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""ChooseOutcomeB"",
+                    ""processors"": ""Index(IndexValue=1)"",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""MakeChoice"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
-                    ""id"": ""5e0fc883-ade0-4551-b7e6-5113d1f846e3"",
+                    ""id"": ""80a0109d-9af8-44ce-b3d9-a6b71e2a3490"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": ""Index(IndexValue=2)"",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""MakeChoice"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""63f0126f-877a-4952-aa6e-c1d90f3a3ef7"",
+                    ""path"": ""<Keyboard>/y"",
+                    ""interactions"": """",
+                    ""processors"": ""Index"",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""MakeChoice"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f0d9bdae-05e8-411a-a77d-ad9c9f085ea9"",
                     ""path"": ""<Keyboard>/n"",
                     ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""ChooseOutcomeB"",
+                    ""processors"": ""Index(IndexValue=1)"",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""MakeChoice"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -783,8 +785,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         // Player
         m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
         m_Player_Acknowledge = m_Player.FindAction("Acknowledge", throwIfNotFound: true);
-        m_Player_ChooseOutcomeA = m_Player.FindAction("ChooseOutcomeA", throwIfNotFound: true);
-        m_Player_ChooseOutcomeB = m_Player.FindAction("ChooseOutcomeB", throwIfNotFound: true);
+        m_Player_MakeChoice = m_Player.FindAction("MakeChoice", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -879,8 +880,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Player;
     private List<IPlayerActions> m_PlayerActionsCallbackInterfaces = new List<IPlayerActions>();
     private readonly InputAction m_Player_Acknowledge;
-    private readonly InputAction m_Player_ChooseOutcomeA;
-    private readonly InputAction m_Player_ChooseOutcomeB;
+    private readonly InputAction m_Player_MakeChoice;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -897,13 +897,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Acknowledge => m_Wrapper.m_Player_Acknowledge;
         /// <summary>
-        /// Provides access to the underlying input action "Player/ChooseOutcomeA".
+        /// Provides access to the underlying input action "Player/MakeChoice".
         /// </summary>
-        public InputAction @ChooseOutcomeA => m_Wrapper.m_Player_ChooseOutcomeA;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/ChooseOutcomeB".
-        /// </summary>
-        public InputAction @ChooseOutcomeB => m_Wrapper.m_Player_ChooseOutcomeB;
+        public InputAction @MakeChoice => m_Wrapper.m_Player_MakeChoice;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -933,12 +929,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Acknowledge.started += instance.OnAcknowledge;
             @Acknowledge.performed += instance.OnAcknowledge;
             @Acknowledge.canceled += instance.OnAcknowledge;
-            @ChooseOutcomeA.started += instance.OnChooseOutcomeA;
-            @ChooseOutcomeA.performed += instance.OnChooseOutcomeA;
-            @ChooseOutcomeA.canceled += instance.OnChooseOutcomeA;
-            @ChooseOutcomeB.started += instance.OnChooseOutcomeB;
-            @ChooseOutcomeB.performed += instance.OnChooseOutcomeB;
-            @ChooseOutcomeB.canceled += instance.OnChooseOutcomeB;
+            @MakeChoice.started += instance.OnMakeChoice;
+            @MakeChoice.performed += instance.OnMakeChoice;
+            @MakeChoice.canceled += instance.OnMakeChoice;
         }
 
         /// <summary>
@@ -953,12 +946,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Acknowledge.started -= instance.OnAcknowledge;
             @Acknowledge.performed -= instance.OnAcknowledge;
             @Acknowledge.canceled -= instance.OnAcknowledge;
-            @ChooseOutcomeA.started -= instance.OnChooseOutcomeA;
-            @ChooseOutcomeA.performed -= instance.OnChooseOutcomeA;
-            @ChooseOutcomeA.canceled -= instance.OnChooseOutcomeA;
-            @ChooseOutcomeB.started -= instance.OnChooseOutcomeB;
-            @ChooseOutcomeB.performed -= instance.OnChooseOutcomeB;
-            @ChooseOutcomeB.canceled -= instance.OnChooseOutcomeB;
+            @MakeChoice.started -= instance.OnMakeChoice;
+            @MakeChoice.performed -= instance.OnMakeChoice;
+            @MakeChoice.canceled -= instance.OnMakeChoice;
         }
 
         /// <summary>
@@ -1267,19 +1257,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnAcknowledge(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "ChooseOutcomeA" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "MakeChoice" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnChooseOutcomeA(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "ChooseOutcomeB" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnChooseOutcomeB(InputAction.CallbackContext context);
+        void OnMakeChoice(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

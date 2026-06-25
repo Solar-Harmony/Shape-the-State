@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using SolarHarmony.Config;
 using UnityEngine;
 using Zenject;
@@ -22,26 +23,19 @@ namespace ShapeTheState.Gameplay.Events
         public void Initialize()
         {
             _isRunning = true;
-            _ = EventLoop();
+            EventLoop().Forget();
         }
 
-        public async Task EventLoop()
+        public async UniTaskVoid EventLoop()
         {
             while (_isRunning)
             {
-                if (_config.DialoguePool.Length == 0)
-                {
-                    Debug.LogWarning("The dialogue sequence pool is empty, no dialogue will run!");
-                }
+                Debug.Assert(_config.DialoguePool.Length > 0, "The dialogue sequence pool is empty, no dialogue will run!");
                 
-                if (_config.DialoguePool is { Length: > 0 })
-                {
-                    var randomSequence = _config.DialoguePool[UnityEngine.Random.Range(0, _config.DialoguePool.Length)];
-                    await _dialogues.RunDialogueAsync(randomSequence);
-                }
+                var randomSequence = _config.DialoguePool[UnityEngine.Random.Range(0, _config.DialoguePool.Length)];
+                await _dialogues.RunDialogueAsync(randomSequence);
 
-                // Wait between events
-                await Task.Delay(2000);
+                await UniTask.Delay(750);
             }
         }
     }

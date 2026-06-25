@@ -11,12 +11,12 @@ namespace ShapeTheState.Gameplay.Events
     [CreateAssetMenu(menuName = "Shape the State/Dialogue/Sequence")]
     public class DialogueSequenceSO : ScriptableObject
     {
+        [Required]
+        public SpeakerSO SpeakerSO;
+        
         [ValidateInput(nameof(HasLines), "You must provide lines")]
         [ListElementName("Prompt")]
         public DialogueLine[] Lines;
         public bool HasLines => Lines.Length > 0;
-        
-        [ListElementName("Prompt")]
-        public DialogueChoice[] Choices;
     }
 }
