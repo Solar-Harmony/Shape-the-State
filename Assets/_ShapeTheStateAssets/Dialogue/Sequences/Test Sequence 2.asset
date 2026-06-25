@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Test Sequence 2
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Events.DialogueSequenceSO
   SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
+  Conditions: []
   Lines:
   - Prompt: Well-met, sire. I bring news from the eastern lands.
     Choices: []

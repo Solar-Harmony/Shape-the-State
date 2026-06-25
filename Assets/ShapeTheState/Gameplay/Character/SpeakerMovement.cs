@@ -54,7 +54,7 @@ namespace ShapeTheState.Gameplay.Character
                 Quaternion newRotation = Quaternion.Euler(0f, 0f, rotationZ);
                 
                 transform.SetPositionAndRotation(newPosition, newRotation);
-                await UniTask.Yield(PlayerLoopTiming.Update);
+                await UniTask.Yield(PlayerLoopTiming.Update, this.GetCancellationTokenOnDestroy());
             }
             
             transform.position = end;

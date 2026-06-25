@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Test Sequence
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Events.DialogueSequenceSO
   SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
+  Conditions:
+  - rid: 3782067692097503305
   Lines:
   - Prompt: Greetings milord. I have news from the territories. The Chiggers are
       threatening to foment a rebellion.
@@ -38,3 +40,9 @@ MonoBehaviour:
       data:
         Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
         Delta: 10
+    - rid: 3782067692097503305
+      type: {class: AspectCondition, ns: ShapeTheState.Gameplay.Dialogue, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        ComparisonOperator: 0
+        Value: 500

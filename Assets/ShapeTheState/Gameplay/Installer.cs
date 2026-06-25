@@ -1,5 +1,5 @@
-using System;
 using ShapeTheState.Gameplay.Character;
+using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Events;
 using ShapeTheState.Gameplay.Input;
 using ShapeTheState.Gameplay.Kingdom;
@@ -21,6 +21,7 @@ namespace ShapeTheState.Gameplay
             Container.BindInterfacesAndSelfTo<DialogueService>().AsSingle();
             Container.BindInterfacesAndSelfTo<DialogueInputController>().AsSingle();
             Container.BindInterfacesAndSelfTo<SideEffectsService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<DialogueConditionService>().AsSingle();
             Container.BindInterfacesAndSelfTo<InputRouter>().FromNewComponentOnRoot().AsSingle();
             Container.BindInterfacesAndSelfTo<KingdomAspectsService>().AsSingle().NonLazy();
         }
