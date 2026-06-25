@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Cysharp.Threading.Tasks;
+using UnityEngine;
 using UnityEngine.UIElements;
 using Zenject;
 
@@ -52,6 +53,14 @@ namespace ShapeTheState.Gameplay.Kingdom
         {
             VisualElement parent = _aspects.Q<VisualElement>(null, GetAspectKey(aspect));
             parent.Q<Label>("value").text = newValue.ToString();
+            AnimateAspect(parent.Q<VisualElement>("root")).Forget();
+        }
+
+        private static async UniTaskVoid AnimateAspect(VisualElement elem)
+        {
+            elem.style.scale = new StyleScale(new Vector2(1.5f, 1.5f));
+            await UniTask.Delay(200);
+            elem.style.scale = Vector2.one;
         }
 
         private static string GetAspectKey(KingdomAspectSO aspect) => $"aspect-{aspect.Name}";
