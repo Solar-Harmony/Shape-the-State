@@ -1,7 +1,10 @@
+using System;
+using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Gameplay.Events;
 using ShapeTheState.Gameplay.Input;
 using ShapeTheState.Gameplay.Kingdom;
 using Zenject;
+using Object = UnityEngine.Object;
 
 namespace ShapeTheState.Gameplay
 {
@@ -10,6 +13,9 @@ namespace ShapeTheState.Gameplay
         // ReSharper disable Unity.PerformanceAnalysis
         public override void InstallBindings()
         {
+            var speakerMovement = Object.FindFirstObjectByType<SpeakerMovement>();
+            Container.BindInstance(speakerMovement).AsSingle().NonLazy();
+            
             Container.BindInitializableExecutionOrder<EventController>(100);
             Container.BindInterfacesAndSelfTo<EventController>().AsSingle().NonLazy();
             Container.BindInterfacesAndSelfTo<DialogueService>().AsSingle();

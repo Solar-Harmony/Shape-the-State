@@ -3,6 +3,7 @@ using System.Linq;
 using System.Threading;
 using BoleteHell.Utils.Advisor;
 using Cysharp.Threading.Tasks;
+using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Gameplay.Input;
 using ShapeTheState.Gameplay.Kingdom;
 using UnityEngine;
