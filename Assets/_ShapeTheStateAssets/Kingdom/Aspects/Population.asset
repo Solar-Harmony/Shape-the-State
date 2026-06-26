@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6c2ba2e1fbb425985193fcea5f7c56b, type: 3}
   m_Name: Population
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Kingdom.KingdomAspectSO
-  Icon: {fileID: 2800000, guid: 3d5fc4d0ecdedf14bb6d1b56bb8e2efa, type: 3}
+  Icon: {fileID: 6192944022281365145, guid: 5430e4a492df8b94a960e5ca04e7a13d, type: 3}
   StartingValue: 420

@@ -1,4 +1,5 @@
-﻿using ArtificeToolkit.Attributes;
+﻿using System.Collections.Generic;
+using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.Dialogue;
 using UnityEngine;
 
@@ -16,7 +17,7 @@ namespace ShapeTheState.Gameplay.Events
         public SpeakerSO SpeakerSO;
         
         [SerializeReference, ForceArtifice]
-        public IDialogueCondition[] Conditions;
+        public List<IDialogueCondition> Conditions = new();
         
         [ValidateInput(nameof(HasLines), "You must provide lines")]
         [ListElementName("Prompt")]

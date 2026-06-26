@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using ShapeTheState.Gameplay.Kingdom;
 using Zenject;
@@ -9,7 +10,7 @@ namespace ShapeTheState.Gameplay.Dialogue
     {
         [Inject] private KingdomAspectsService _aspectsService;
 
-        public bool Evaluate(IDialogueCondition[] conditions)
+        public bool Evaluate(List<IDialogueCondition> conditions)
         {
             return conditions.All(Evaluate);
         }
