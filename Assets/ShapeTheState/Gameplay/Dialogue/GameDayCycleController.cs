@@ -5,11 +5,10 @@ using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Gameplay.Dialogue;
+using ShapeTheState.Gameplay.Input;
 using ShapeTheState.Gameplay.Kingdom;
 using SolarHarmony.Config;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
-using UnityEngine.Serialization;
 using Zenject;
 
 namespace ShapeTheState.Gameplay.Events
@@ -21,8 +20,15 @@ namespace ShapeTheState.Gameplay.Events
         [Inject] private Config _config;
         [Inject] private DialogueConditionService _conditionService;
         [Inject] private KingdomAspectsService _aspectsService;
+        [Inject] private SideEffectsService _sideEffects;
+        [Inject] private DialogueInputController _dialogueInput;
         
         private bool _isRunning;
+        private readonly List<IDialogueSideEffect> _dailyEffects = new();
+        private const int PeoplePerDay = 3;
+        private int _day = 1;
+        public event Action<int, IReadOnlyList<IDialogueSideEffect>> OnDayOver;
+        public event Action OnHideDayRundown;
 
         [Serializable, GameConfig]
         public class Config
@@ -38,6 +44,7 @@ namespace ShapeTheState.Gameplay.Events
 
         public void Initialize()
         {
+            _sideEffects.OnSideEffectExecuted += effect => _dailyEffects.Add(effect);
             if (_config.DialoguePool.Length == 0)
             {
                 Debug.LogError("Dialogue sequence pool is empty, no dialogue will run!");
@@ -47,11 +54,6 @@ namespace ShapeTheState.Gameplay.Events
             _isRunning = true; 
             EventLoop().Forget();
         }
-
-        private const int Delay = 750;
-        private const int PeoplePerDay = 3;
-
-        private int _day = 1;
 
         public async UniTaskVoid EventLoop()
         {
@@ -63,6 +65,13 @@ namespace ShapeTheState.Gameplay.Events
                 {
                     await ExecDialogueSequence();
                 }
+                
+                OnDayOver?.Invoke(_day, _dailyEffects);
+                await _dialogueInput.WaitForConfirmAsync();
+                OnHideDayRundown?.Invoke();
+                
+                _dailyEffects.Clear();
+                _day++;
             }
         }
 
@@ -85,7 +94,6 @@ namespace ShapeTheState.Gameplay.Events
             if (validSequences.Length == 0)
             {
                 Debug.LogWarning("No dialogue sequence is available in the current conditions.");
-                await UniTask.Delay(Delay);
                 return;
             }
 
@@ -94,8 +102,6 @@ namespace ShapeTheState.Gameplay.Events
                 
             if (_config.DoSpeakerAnimation)
                 await _speakerMovement.WalkOffScreen();
-                
-            await UniTask.Delay(Delay);
         }
     }
 }

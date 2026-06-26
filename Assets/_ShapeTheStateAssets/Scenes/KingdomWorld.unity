@@ -1670,6 +1670,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1931375917}
   - component: {fileID: 1931375916}
+  - component: {fileID: 1931375918}
   m_Layer: 0
   m_Name: Popup
   m_TagString: Untagged
@@ -1715,6 +1716,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1931375918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1931375915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 778d74d6432cf664b8c275390d3ba94b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.Kingdom.MajorEventPopup
+  _ui: {fileID: 1931375916}
+  _aspectItemWidget: {fileID: 9197481963319205126, guid: 75418c22b4bef7d4e90ae6ec685ac33f, type: 3}
 --- !u!1 &1981782855
 GameObject:
   m_ObjectHideFlags: 0

@@ -20,7 +20,7 @@ MonoBehaviour:
     - rid: 3782067698325520540
       type: {class: GameDayCycleController/Config, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
       data:
-        DoSpeakerAnimation: 0
+        DoSpeakerAnimation: 1
         DialoguePool:
         - {fileID: 11400000, guid: d9198a18740d7944a869f073209248d0, type: 2}
         - {fileID: 11400000, guid: 7c6f7a23c54553f49aef74d852bcff30, type: 2}
