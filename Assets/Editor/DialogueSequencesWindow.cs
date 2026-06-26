@@ -75,12 +75,12 @@ namespace ShapeTheState.Editor
                 
                 var toggle = new Toggle("Force");
 #if UNITY_EDITOR
-                toggle.value = EventController.DebugOverrideSequences.Contains(seq);
+                toggle.value = GameDayCycleController.DebugOverrideSequences.Contains(seq);
                 toggle.RegisterValueChangedCallback(evt => {
                     if (evt.newValue)
-                        EventController.DebugOverrideSequences.Add(seq);
+                        GameDayCycleController.DebugOverrideSequences.Add(seq);
                     else
-                        EventController.DebugOverrideSequences.Remove(seq);
+                        GameDayCycleController.DebugOverrideSequences.Remove(seq);
                 });
 #endif
                 row.Add(toggle);

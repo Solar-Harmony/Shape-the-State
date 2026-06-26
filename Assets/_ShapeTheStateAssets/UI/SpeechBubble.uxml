@@ -1,5 +1,5 @@
 <engine:UXML xmlns:engine="UnityEngine.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/_ShapeTheStateAssets/UI/AdvisorPopup.uss?fileID=7433441132597879392&amp;guid=775916a342ec4c95926a91b8ce8623c9&amp;type=3#AdvisorPopup"/>
+    <Style src="project://database/Assets/_ShapeTheStateAssets/UI/SpeechBubble.uss?fileID=7433441132597879392&amp;guid=775916a342ec4c95926a91b8ce8623c9&amp;type=3#SpeechBubble"/>
     <engine:VisualElement name="main" class="main">
         <engine:VisualElement name="scrollView" class="scrollView">
             <engine:Label text="Speaker Name" name="speaker" class="speaker"/>

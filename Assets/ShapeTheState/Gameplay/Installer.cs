@@ -16,8 +16,8 @@ namespace ShapeTheState.Gameplay
             var speakerMovement = Object.FindFirstObjectByType<SpeakerMovement>();
             Container.BindInstance(speakerMovement).AsSingle().NonLazy();
             
-            Container.BindInitializableExecutionOrder<EventController>(100);
-            Container.BindInterfacesAndSelfTo<EventController>().AsSingle().NonLazy();
+            Container.BindInitializableExecutionOrder<GameDayCycleController>(100);
+            Container.BindInterfacesAndSelfTo<GameDayCycleController>().AsSingle().NonLazy();
             Container.BindInterfacesAndSelfTo<DialogueService>().AsSingle();
             Container.BindInterfacesAndSelfTo<DialogueInputController>().AsSingle();
             Container.BindInterfacesAndSelfTo<SideEffectsService>().AsSingle();

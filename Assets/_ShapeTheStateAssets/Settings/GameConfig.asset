@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::ShapeTheState.Config.GameConfigInstaller
   Configs:
-  - rid: 3782067661083770880
+  - rid: 3782067698325520540
   references:
     version: 2
     RefIds:
-    - rid: 3782067661083770880
-      type: {class: EventController/Config, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
+    - rid: 3782067698325520540
+      type: {class: GameDayCycleController/Config, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
       data:
+        DoSpeakerAnimation: 0
         DialoguePool:
         - {fileID: 11400000, guid: d9198a18740d7944a869f073209248d0, type: 2}
         - {fileID: 11400000, guid: 7c6f7a23c54553f49aef74d852bcff30, type: 2}
