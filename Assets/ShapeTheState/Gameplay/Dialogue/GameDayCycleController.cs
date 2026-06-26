@@ -9,6 +9,7 @@ using ShapeTheState.Gameplay.Input;
 using ShapeTheState.Gameplay.Kingdom;
 using SolarHarmony.Config;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using Zenject;
 
 namespace ShapeTheState.Gameplay.Events
@@ -36,7 +37,6 @@ namespace ShapeTheState.Gameplay.Events
         {
             [BoxGroup("Debug")]
             public bool DoSpeakerAnimation = true;
-            public DialogueSequenceSO[] DialoguePool;
         }
         
 #if UNITY_EDITOR
@@ -46,24 +46,26 @@ namespace ShapeTheState.Gameplay.Events
         public void Initialize()
         {
             _sideEffects.OnSideEffectExecuted += effect => _dailyEffects.Add(effect);
-            if (_config.DialoguePool.Length == 0)
-            {
-                Debug.LogError("Dialogue sequence pool is empty, no dialogue will run!");
-                return;
-            }
-            
             EventLoop().Forget();
         }
 
         public async UniTaskVoid EventLoop()
         {
+            IList<DialogueSequenceSO> sequences = await Addressables.LoadAssetsAsync<DialogueSequenceSO>("DialogueSequence");
+
+            if (sequences.Count == 0)
+            {
+                Debug.LogError("Dialogue sequence pool is empty, no dialogue will run!");
+                return;
+            }
+            
             await _aspectsService.AspectsLoaded.Task;
             
             while (true)
             {
                 for (int i = 0; i < PeoplePerDay; i++)
                 {
-                    await ExecDialogueSequence();
+                    await ExecDialogueSequence(sequences);
                 }
 
                 if (_outcome.IsGameOver)
@@ -78,12 +80,12 @@ namespace ShapeTheState.Gameplay.Events
             }
         }
 
-        private async UniTask ExecDialogueSequence()
+        private async UniTask ExecDialogueSequence(IList<DialogueSequenceSO> sequences)
         {
             if (_config.DoSpeakerAnimation)
                 await _speakerMovement.WalkOnScreen();
                 
-            var validSequences = _config.DialoguePool
+            var validSequences = sequences
                 .Where(s => _conditionService.Evaluate(s.Conditions))
                 .ToArray();
 

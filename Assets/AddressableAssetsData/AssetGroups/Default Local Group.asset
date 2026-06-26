@@ -27,6 +27,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - KingdomAspect
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c1e0c9737beec0a4fa4c258bdeff38e4
+    m_Address: Assets/_ShapeTheStateAssets/Dialogue/Sequences
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - DialogueSequence
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f79ee41e809139e4a9520e66399f38d9
     m_Address: Assets/_ShapeTheStateAssets/Kingdom/Aspects/Gold.asset
     m_ReadOnly: 0
