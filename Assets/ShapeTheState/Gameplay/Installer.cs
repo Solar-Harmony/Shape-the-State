@@ -19,6 +19,7 @@ namespace ShapeTheState.Gameplay
             Container.BindInitializableExecutionOrder<GameDayCycleController>(100);
             Container.BindInterfacesAndSelfTo<GameDayCycleController>().AsSingle().NonLazy();
             Container.BindInterfacesAndSelfTo<DialogueService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<GameOutcomeManager>().AsSingle();
             Container.BindInterfacesAndSelfTo<DialogueInputController>().AsSingle();
             Container.BindInterfacesAndSelfTo<SideEffectsService>().AsSingle();
             Container.BindInterfacesAndSelfTo<DialogueConditionService>().AsSingle();

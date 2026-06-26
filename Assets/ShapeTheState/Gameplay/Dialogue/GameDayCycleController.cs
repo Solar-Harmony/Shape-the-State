@@ -22,11 +22,12 @@ namespace ShapeTheState.Gameplay.Events
         [Inject] private KingdomAspectsService _aspectsService;
         [Inject] private SideEffectsService _sideEffects;
         [Inject] private DialogueInputController _dialogueInput;
+        [Inject] private GameOutcomeManager _outcome;
         
-        private bool _isRunning;
         private readonly List<IDialogueSideEffect> _dailyEffects = new();
         private const int PeoplePerDay = 3;
-        private int _day = 1;
+        public int CurrentDay { get; private set; } = 1;
+
         public event Action<int, IReadOnlyList<IDialogueSideEffect>> OnDayOver;
         public event Action OnHideDayRundown;
 
@@ -51,7 +52,6 @@ namespace ShapeTheState.Gameplay.Events
                 return;
             }
             
-            _isRunning = true; 
             EventLoop().Forget();
         }
 
@@ -59,19 +59,22 @@ namespace ShapeTheState.Gameplay.Events
         {
             await _aspectsService.AspectsLoaded.Task;
             
-            while (_isRunning)
+            while (true)
             {
                 for (int i = 0; i < PeoplePerDay; i++)
                 {
                     await ExecDialogueSequence();
                 }
+
+                if (_outcome.IsGameOver)
+                    return;
                 
-                OnDayOver?.Invoke(_day, _dailyEffects);
+                OnDayOver?.Invoke(CurrentDay, _dailyEffects);
                 await _dialogueInput.WaitForConfirmAsync();
                 OnHideDayRundown?.Invoke();
                 
                 _dailyEffects.Clear();
-                _day++;
+                CurrentDay++;
             }
         }
 
