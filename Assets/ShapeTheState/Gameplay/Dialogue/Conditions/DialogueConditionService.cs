@@ -4,47 +4,46 @@ using System.Linq;
 using ShapeTheState.Gameplay.Kingdom;
 using Zenject;
 
-namespace ShapeTheState.Gameplay.Dialogue
+namespace ShapeTheState.Gameplay.Dialogue;
+
+public class DialogueConditionService
 {
-    public class DialogueConditionService
+    [Inject] private KingdomAspectsService _aspectsService;
+    [Inject] private DialogueHistoryService _historyService;
+
+    public bool Evaluate(List<IDialogueCondition> conditions)
     {
-        [Inject] private KingdomAspectsService _aspectsService;
-        [Inject] private DialogueHistoryService _historyService;
+        return conditions.All(Evaluate);
+    }
 
-        public bool Evaluate(List<IDialogueCondition> conditions)
+    private bool Evaluate(IDialogueCondition condition)
+    {
+        if (condition is AspectCondition aspectCondition)
         {
-            return conditions.All(Evaluate);
+            int currentVal = _aspectsService.GetAspect(aspectCondition.Aspect);
+            return EvaluateComparison(aspectCondition.ComparisonOperator, currentVal, aspectCondition.Value);
         }
 
-        private bool Evaluate(IDialogueCondition condition)
+        if (condition is EventCountCondition eventCondition)
         {
-            if (condition is AspectCondition aspectCondition)
-            {
-                int currentVal = _aspectsService.GetAspect(aspectCondition.Aspect);
-                return EvaluateComparison(aspectCondition.ComparisonOperator, currentVal, aspectCondition.Value);
-            }
-
-            if (condition is EventCountCondition eventCondition)
-            {
-                int currentVal = _historyService.GetPlayCount(eventCondition.Sequence);
-                return EvaluateComparison(eventCondition.ComparisonOperator, currentVal, eventCondition.Count);
-            }
+            int currentVal = _historyService.GetPlayCount(eventCondition.Sequence);
+            return EvaluateComparison(eventCondition.ComparisonOperator, currentVal, eventCondition.Count);
+        }
             
-            return true;
-        }
+        return true;
+    }
 
-        private bool EvaluateComparison(ComparisonOperator op, int currentVal, int targetVal)
+    private bool EvaluateComparison(ComparisonOperator op, int currentVal, int targetVal)
+    {
+        return op switch
         {
-            return op switch
-            {
-                ComparisonOperator.Equal => currentVal == targetVal,
-                ComparisonOperator.NotEqual => currentVal != targetVal,
-                ComparisonOperator.LessThan => currentVal < targetVal,
-                ComparisonOperator.GreaterThan => currentVal > targetVal,
-                ComparisonOperator.LessThanOrEqual => currentVal <= targetVal,
-                ComparisonOperator.GreaterThanOrEqual => currentVal >= targetVal,
-                _ => throw new ArgumentOutOfRangeException(nameof(op), op, null)
-            };
-        }
+            ComparisonOperator.Equal => currentVal == targetVal,
+            ComparisonOperator.NotEqual => currentVal != targetVal,
+            ComparisonOperator.LessThan => currentVal < targetVal,
+            ComparisonOperator.GreaterThan => currentVal > targetVal,
+            ComparisonOperator.LessThanOrEqual => currentVal <= targetVal,
+            ComparisonOperator.GreaterThanOrEqual => currentVal >= targetVal,
+            _ => throw new ArgumentOutOfRangeException(nameof(op), op, null)
+        };
     }
 }

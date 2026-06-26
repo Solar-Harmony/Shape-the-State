@@ -1,14 +1,13 @@
 ﻿using ArtificeToolkit.Attributes;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.Events
+namespace ShapeTheState.Gameplay.Events;
+
+[CreateAssetMenu(menuName = "Shape the State/Dialogue/Speaker")]
+public class SpeakerSO : ScriptableObject
 {
-    [CreateAssetMenu(menuName = "Shape the State/Dialogue/Speaker")]
-    public class SpeakerSO : ScriptableObject
-    {
-        public string Name => name;
+    public string Name => name;
         
-        [Required]
-        public Sprite Avatar;
-    }
+    [Required]
+    public Sprite Avatar;
 }

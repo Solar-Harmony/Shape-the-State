@@ -6,79 +6,77 @@ using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Input;
 using UnityEngine;
-using Zenject;
 
-namespace ShapeTheState.Gameplay.Events
+namespace ShapeTheState.Gameplay.Events;
+
+public class DialogueService(
+    DialogueInputController dialogueInput,
+    SideEffectsService sideEffects,
+    DialogueHistoryService historyService
+) 
 {
-    public class DialogueService
-    {
-        [Inject] private DialogueInputController _dialogueInput;
-        [Inject] private SideEffectsService _sideEffects;
-        [Inject] private DialogueHistoryService _historyService;
-
-        public delegate UniTask SpeakDialogueDelegate(MessageInfo info, CancellationToken skipAnimationToken);
-        public event SpeakDialogueDelegate OnShowMessageRequested;
-        public event Action OnInvalidChoice;
-        public event Action OnHideRequested;
+    public delegate UniTask SpeakDialogueDelegate(MessageInfo info, CancellationToken skipAnimationToken);
+    public event SpeakDialogueDelegate OnShowMessageRequested;
+    public event Action OnInvalidChoice;
+    public event Action OnHideRequested;
         
-        public async UniTask RunDialogueAsync(DialogueSequenceSO sequence)
-        {
-            Debug.Assert(sequence);
-            Debug.Assert(sequence.SpeakerSO, "Sequence has no speaker!");
+    public async UniTask RunDialogueAsync(DialogueSequenceSO sequence)
+    {
+        Debug.Assert(sequence);
+        Debug.Assert(sequence.SpeakerSO, "Sequence has no speaker!");
             
-            foreach (var line in sequence.Lines)
+        foreach (var line in sequence.Lines)
+        {
+            await SpeakDialogueLineAsync(sequence.SpeakerSO, line);
+
+            if (line.Choices.Length == 0)
             {
-                await SpeakDialogueLineAsync(sequence.SpeakerSO, line);
+                await dialogueInput.WaitForConfirmAsync();
+            }
+            else
+            {
+                int choiceIdx = await GetChoiceAsync(line);
+                DialogueChoice choice = line.Choices[choiceIdx];
 
-                if (line.Choices.Length == 0)
+                foreach (var sideEffect in choice.SideEffects)
                 {
-                    await _dialogueInput.WaitForConfirmAsync();
-                }
-                else
-                {
-                    int choiceIdx = await GetChoiceAsync(line);
-                    DialogueChoice choice = line.Choices[choiceIdx];
-
-                    foreach (var sideEffect in choice.SideEffects)
-                    {
-                        _sideEffects.Execute(sideEffect);
-                    }
+                    sideEffects.Execute(sideEffect);
                 }
             }
-            
-            _historyService.RecordPlayed(sequence);
-            OnHideRequested?.Invoke();
         }
+            
+        historyService.RecordPlayed(sequence);
+        OnHideRequested?.Invoke();
+    }
 
-        private async UniTask<int> GetChoiceAsync(DialogueLine line)
+    private async UniTask<int> GetChoiceAsync(DialogueLine line)
+    {
+        while (true)
         {
-            while (true)
-            {
-                int choice = await _dialogueInput.WaitForChooseAsync();
-                if (choice >= 0 && choice < line.Choices.Length)
-                    return choice;
+            int choice = await dialogueInput.WaitForChooseAsync();
+            if (choice >= 0 && choice < line.Choices.Length)
+                return choice;
                         
-                OnInvalidChoice?.Invoke();
-            }
+            OnInvalidChoice?.Invoke();
         }
+    }
 
-        private async UniTask SpeakDialogueLineAsync(SpeakerSO speaker, DialogueLine line)
+    private async UniTask SpeakDialogueLineAsync(SpeakerSO speaker, DialogueLine line)
+    {
+        using var skipAnimationCts = new CancellationTokenSource();
+        dialogueInput.WaitForConfirmAndCancelAsync(skipAnimationCts).Forget();
+        if (OnShowMessageRequested != null)
         {
-            using var skipAnimationCts = new CancellationTokenSource();
-            _dialogueInput.WaitForConfirmAndCancelAsync(skipAnimationCts).Forget();
-            if (OnShowMessageRequested != null)
-            {
-                MessageInfo info = new(speaker.Name, line.Prompt, GetChoiceNames(line));
-                await OnShowMessageRequested.Invoke(info, skipAnimationCts.Token);
-            }
-            skipAnimationCts.Cancel();
+            MessageInfo info = new(speaker.Name, line.Prompt, GetChoiceNames(line));
+            await OnShowMessageRequested.Invoke(info, skipAnimationCts.Token);
         }
+        skipAnimationCts.Cancel();
+    }
 
-        private string[] GetChoiceNames(DialogueLine line)
-        {
-            return line.Choices.Length == 0 
-                ? new[] { "ENTER to continue" } 
-                : line.Choices.Select(x => x.Prompt).ToArray();
-        }
+    private string[] GetChoiceNames(DialogueLine line)
+    {
+        return line.Choices.Length == 0 
+            ? new[] { "ENTER to continue" } 
+            : line.Choices.Select(x => x.Prompt).ToArray();
     }
 }

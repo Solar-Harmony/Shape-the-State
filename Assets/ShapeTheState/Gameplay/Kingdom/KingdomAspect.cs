@@ -1,14 +1,13 @@
-﻿namespace ShapeTheState.Gameplay.Kingdom
+﻿namespace ShapeTheState.Gameplay.Kingdom;
+
+public class KingdomAspect
 {
-    public class KingdomAspect
-    {
-        public KingdomAspectSO Config;
-        public int Value;
+    public KingdomAspectSO Config;
+    public int Value;
         
-        public KingdomAspect(KingdomAspectSO config)
-        {
-            Config = config;
-            Value = config.StartingValue;
-        }
+    public KingdomAspect(KingdomAspectSO config)
+    {
+        Config = config;
+        Value = config.StartingValue;
     }
 }

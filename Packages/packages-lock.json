@@ -26,6 +26,13 @@
       "dependencies": {},
       "hash": "e5acc106ee196bc5a32fb14cdf2987b0f96d11e0"
     },
+    "com.kandreyc.unity-csharp-patch": {
+      "version": "https://github.com/kandreyc/unity-csharp-patch.git#v1.6.0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "5efe0855410091a105721c0095d3af32759b1516"
+    },
     "com.unity.2d.animation": {
       "version": "13.0.5",
       "depth": 0,

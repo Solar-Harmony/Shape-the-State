@@ -2,10 +2,9 @@
 using ShapeTheState.Gameplay.Kingdom;
 using UnityEngine.Events;
 
-namespace ShapeTheState.Gameplay.Events
+namespace ShapeTheState.Gameplay.Events;
+
+public interface IDialogueSideEffect
 {
-    public interface IDialogueSideEffect
-    {
         
-    }
 }

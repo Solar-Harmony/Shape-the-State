@@ -2,16 +2,15 @@
 using ArtificeToolkit.Attributes;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.Events
+namespace ShapeTheState.Gameplay.Events;
+
+[Serializable]
+public record DialogueChoice
 {
-    [Serializable]
-    public record DialogueChoice
-    {
-        [ValidateInput(nameof(IsValidPrompt), "Prompt must not be empty.")]
-        public string Prompt;
-        public bool IsValidPrompt => !string.IsNullOrWhiteSpace(Prompt);
+    [ValidateInput(nameof(IsValidPrompt), "Prompt must not be empty.")]
+    public string Prompt;
+    public bool IsValidPrompt => !string.IsNullOrWhiteSpace(Prompt);
         
-        [SerializeReference]
-        public IDialogueSideEffect[] SideEffects;
-    }
+    [SerializeReference]
+    public IDialogueSideEffect[] SideEffects;
 }

@@ -3,31 +3,30 @@ using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.Kingdom;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.Dialogue
+namespace ShapeTheState.Gameplay.Dialogue;
+
+[Serializable]
+public enum ComparisonOperator
 {
-    [Serializable]
-    public enum ComparisonOperator
-    {
-        [InspectorName("≥")] GreaterThanOrEqual,
-        [InspectorName(">")] GreaterThan,
-        [InspectorName("≤")] LessThanOrEqual,
-        [InspectorName("<")] LessThan,
-        [InspectorName("=")] Equal,
-        [InspectorName("≠")] NotEqual,
-    }
+    [InspectorName("≥")] GreaterThanOrEqual,
+    [InspectorName(">")] GreaterThan,
+    [InspectorName("≤")] LessThanOrEqual,
+    [InspectorName("<")] LessThan,
+    [InspectorName("=")] Equal,
+    [InspectorName("≠")] NotEqual,
+}
     
-    [Serializable]
-    public class AspectCondition : IDialogueCondition
-    {
-        [Required]
-        [HorizontalGroup("Condition"), HideLabel]
-        public KingdomAspectSO Aspect;
+[Serializable]
+public class AspectCondition : IDialogueCondition
+{
+    [Required]
+    [HorizontalGroup("Condition"), HideLabel]
+    public KingdomAspectSO Aspect;
         
-        [HorizontalGroup("Condition"), HideLabel]
-        public ComparisonOperator ComparisonOperator;
+    [HorizontalGroup("Condition"), HideLabel]
+    public ComparisonOperator ComparisonOperator;
         
-        [MinValue(0)]
-        [HorizontalGroup("Condition"), HideLabel]
-        public int Value;
-    }
+    [MinValue(0)]
+    [HorizontalGroup("Condition"), HideLabel]
+    public int Value;
 }

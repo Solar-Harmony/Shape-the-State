@@ -1,16 +1,15 @@
 ﻿using System;
 using ArtificeToolkit.Attributes;
 
-namespace ShapeTheState.Gameplay.Events
+namespace ShapeTheState.Gameplay.Events;
+
+[Serializable]
+public record DialogueLine
 {
-    [Serializable]
-    public record DialogueLine
-    {
-        [ValidateInput(nameof(HasPrompt), "Prompt must not be empty.")]
-        public string Prompt;
-        public bool HasPrompt => !string.IsNullOrEmpty(Prompt);
+    [ValidateInput(nameof(HasPrompt), "Prompt must not be empty.")]
+    public string Prompt;
+    public bool HasPrompt => !string.IsNullOrEmpty(Prompt);
         
-        [ListElementName("Prompt")]
-        public DialogueChoice[] Choices;
-    }
+    [ListElementName("Prompt")]
+    public DialogueChoice[] Choices;
 }
