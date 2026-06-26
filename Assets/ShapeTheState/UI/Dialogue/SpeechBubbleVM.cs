@@ -6,31 +6,31 @@ using Zenject;
 
 namespace BoleteHell.Utils.Advisor
 {
-    public class SpeechBubbleVM : IInitializable, IDisposable
+    public class SpeechBubbleVM(
+        DialogueService dialogueService,
+        SpeechBubble speechBubble
+    ) : IInitializable, IDisposable
     {
-        [Inject] private DialogueService _dialogueService;
-        [Inject] private SpeechBubble _speechBubble;
-
         public void Initialize()
         {
-            _dialogueService.OnShowMessageRequested += HandleShowMessage;
-            _dialogueService.OnHideRequested += HandleHide;
+            dialogueService.OnShowMessageRequested += HandleShowMessage;
+            dialogueService.OnHideRequested += HandleHide;
         }
 
         public void Dispose()
         {
-            _dialogueService.OnShowMessageRequested -= HandleShowMessage;
-            _dialogueService.OnHideRequested -= HandleHide;
+            dialogueService.OnShowMessageRequested -= HandleShowMessage;
+            dialogueService.OnHideRequested -= HandleHide;
         }
 
         private async UniTask HandleShowMessage(MessageInfo info, CancellationToken skipAnimationToken)
         {
-            await _speechBubble.ShowMessageAsync(info, skipAnimationToken);
+            await speechBubble.ShowMessageAsync(info, skipAnimationToken);
         }
 
         private void HandleHide()
         {
-            _speechBubble.Hide();
+            speechBubble.Hide();
         }
     }
 }

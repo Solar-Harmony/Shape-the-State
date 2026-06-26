@@ -6,10 +6,11 @@ using Zenject;
 
 namespace ShapeTheState.Gameplay.Kingdom;
 
-public class GameOutcomeManager : IInitializable
+public class GameOutcomeManager(
+    KingdomAspectsService aspects,
+    GameOutcomeManager.Config config
+) : IInitializable
 {
-    [Inject] private KingdomAspectsService _aspects;
-
     [Serializable, GameConfig]
     public class Config
     {
@@ -18,8 +19,6 @@ public class GameOutcomeManager : IInitializable
 
     public bool IsGameOver { get; private set; } = false;
 
-    [Inject] private Config _config;
-        
     // TODO: we need to do this often. store the data better?
     private readonly Dictionary<KingdomAspectSO, List<GameOverCondition>> _gameOverConditions = new();
 
@@ -28,7 +27,7 @@ public class GameOutcomeManager : IInitializable
 
     public void Initialize()
     {
-        foreach (var condition in _config.GameOverConditions)
+        foreach (var condition in config.GameOverConditions)
         {
             if (_gameOverConditions.ContainsKey(condition.Aspect))
             {
@@ -40,7 +39,7 @@ public class GameOutcomeManager : IInitializable
             }
         }
             
-        _aspects.OnAspectChanged += (aspect, newValue) =>
+        aspects.OnAspectChanged += (aspect, newValue) =>
         {
             _gameOverConditions.TryGetValue(aspect, out var conditions);
 

@@ -14,17 +14,17 @@ using Zenject;
 
 namespace ShapeTheState.Gameplay.Events;
 
-public class GameDayCycleController : IInitializable
+public class GameDayCycleController(
+    DialogueService dialogues,
+    SpeakerMovement speakerMovement,
+    GameDayCycleController.Config config,
+    DialogueConditionService conditionService,
+    KingdomAspectsService aspectsService,
+    SideEffectsService sideEffects,
+    DialogueInputController dialogueInput,
+    GameOutcomeManager outcome
+) : IInitializable
 {
-    [Inject] private DialogueService _dialogues;
-    [Inject] private SpeakerMovement _speakerMovement;
-    [Inject] private Config _config;
-    [Inject] private DialogueConditionService _conditionService;
-    [Inject] private KingdomAspectsService _aspectsService;
-    [Inject] private SideEffectsService _sideEffects;
-    [Inject] private DialogueInputController _dialogueInput;
-    [Inject] private GameOutcomeManager _outcome;
-        
     private readonly List<IDialogueSideEffect> _dailyEffects = new();
     private const int PeoplePerDay = 3;
     public int CurrentDay { get; private set; } = 1;
@@ -45,7 +45,7 @@ public class GameDayCycleController : IInitializable
 
     public void Initialize()
     {
-        _sideEffects.OnSideEffectExecuted += effect => _dailyEffects.Add(effect);
+        sideEffects.OnSideEffectExecuted += effect => _dailyEffects.Add(effect);
         EventLoop().Forget();
     }
 
@@ -59,7 +59,7 @@ public class GameDayCycleController : IInitializable
             return;
         }
             
-        await _aspectsService.AspectsLoaded.Task;
+        await aspectsService.AspectsLoaded.Task;
             
         while (true)
         {
@@ -68,11 +68,11 @@ public class GameDayCycleController : IInitializable
                 await ExecDialogueSequence(sequences);
             }
 
-            if (_outcome.IsGameOver)
+            if (outcome.IsGameOver)
                 return;
                 
             OnDayOver?.Invoke(CurrentDay, _dailyEffects);
-            await _dialogueInput.WaitForConfirmAsync();
+            await dialogueInput.WaitForConfirmAsync();
             OnHideDayRundown?.Invoke();
                 
             _dailyEffects.Clear();
@@ -82,11 +82,11 @@ public class GameDayCycleController : IInitializable
 
     private async UniTask ExecDialogueSequence(IList<DialogueSequenceSO> sequences)
     {
-        if (_config.DoSpeakerAnimation)
-            await _speakerMovement.WalkOnScreen();
+        if (config.DoSpeakerAnimation)
+            await speakerMovement.WalkOnScreen();
                 
         var validSequences = sequences
-            .Where(s => _conditionService.Evaluate(s.Conditions))
+            .Where(s => conditionService.Evaluate(s.Conditions))
             .ToArray();
 
 #if UNITY_EDITOR
@@ -103,9 +103,9 @@ public class GameDayCycleController : IInitializable
         }
 
         var randomSequence = validSequences[UnityEngine.Random.Range(0, validSequences.Length)];
-        await _dialogues.RunDialogueAsync(randomSequence);
+        await dialogues.RunDialogueAsync(randomSequence);
                 
-        if (_config.DoSpeakerAnimation)
-            await _speakerMovement.WalkOffScreen();
+        if (config.DoSpeakerAnimation)
+            await speakerMovement.WalkOffScreen();
     }
 }

@@ -6,11 +6,11 @@ using Zenject;
 
 namespace ShapeTheState.Gameplay.Dialogue;
 
-public class DialogueConditionService
+public class DialogueConditionService(
+    KingdomAspectsService aspectsService,
+    DialogueHistoryService historyService
+)
 {
-    [Inject] private KingdomAspectsService _aspectsService;
-    [Inject] private DialogueHistoryService _historyService;
-
     public bool Evaluate(List<IDialogueCondition> conditions)
     {
         return conditions.All(Evaluate);
@@ -20,20 +20,20 @@ public class DialogueConditionService
     {
         if (condition is AspectCondition aspectCondition)
         {
-            int currentVal = _aspectsService.GetAspect(aspectCondition.Aspect);
+            int currentVal = aspectsService.GetAspect(aspectCondition.Aspect);
             return EvaluateComparison(aspectCondition.ComparisonOperator, currentVal, aspectCondition.Value);
         }
 
         if (condition is EventCountCondition eventCondition)
         {
-            int currentVal = _historyService.GetPlayCount(eventCondition.Sequence);
+            int currentVal = historyService.GetPlayCount(eventCondition.Sequence);
             return EvaluateComparison(eventCondition.ComparisonOperator, currentVal, eventCondition.Count);
         }
             
         return true;
     }
 
-    private bool EvaluateComparison(ComparisonOperator op, int currentVal, int targetVal)
+    private static bool EvaluateComparison(ComparisonOperator op, int currentVal, int targetVal)
     {
         return op switch
         {
