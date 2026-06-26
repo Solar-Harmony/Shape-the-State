@@ -1,7 +1,7 @@
 using BoleteHell.Utils.Advisor;
 using Zenject;
 
-namespace ShapeTheState.Gameplay
+namespace ShapeTheState.UI
 {
     public class UIInstaller : Installer<UIInstaller>
     {
