@@ -26,6 +26,7 @@ MonoBehaviour:
         - {fileID: 11400000, guid: d9198a18740d7944a869f073209248d0, type: 2}
         - {fileID: 11400000, guid: 7c6f7a23c54553f49aef74d852bcff30, type: 2}
         - {fileID: 11400000, guid: 368ed2e35d0f832439949985aca04a2c, type: 2}
+        - {fileID: 11400000, guid: b7fa03f06a3d4e04cb1564037a960751, type: 2}
     - rid: 3782067698325520728
       type: {class: GameOutcomeManager/Config, ns: ShapeTheState.Gameplay.Kingdom, asm: Gameplay}
       data:
