@@ -44,13 +44,23 @@ namespace ShapeTheState.Editor
         {
             rootVisualElement.Clear();
 
+            var splitView = new TwoPaneSplitView(0, 300, TwoPaneSplitViewOrientation.Vertical);
+            splitView.style.flexGrow = 1;
+            rootVisualElement.Add(splitView);
+
+            var topPane = new VisualElement();
+            splitView.Add(topPane);
+
+            var bottomPane = new VisualElement();
+            splitView.Add(bottomPane);
+
             var scrollView = new ScrollView(ScrollViewMode.Vertical);
-            rootVisualElement.Add(scrollView);
+            topPane.Add(scrollView);
 
             var topBar = new VisualElement { style = { flexDirection = FlexDirection.Row, paddingBottom = 10, paddingTop = 10, paddingLeft = 5, borderBottomWidth = 1, borderBottomColor = Color.gray } };
             var refreshButton = new Button(RefreshWindow) { text = "Refresh" };
             topBar.Add(refreshButton);
-            rootVisualElement.Insert(0, topBar);
+            topPane.Insert(0, topBar);
 
             var sequenceGuids = AssetDatabase.FindAssets("t:DialogueSequenceSO");
             var sequences = sequenceGuids
@@ -137,6 +147,11 @@ namespace ShapeTheState.Editor
                 row.Add(statusLabel);
                 scrollView.Add(row);
             }
+
+            var graphView = new DialogueGraphView(this);
+            graphView.OnRequestRefresh = RefreshWindow;
+            bottomPane.Add(graphView);
+            graphView.Populate(sequences);
         }
 
         private bool EvaluateAspectCondition(AspectCondition aspectCondition, int currentVal)

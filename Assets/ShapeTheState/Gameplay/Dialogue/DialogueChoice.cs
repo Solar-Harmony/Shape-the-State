@@ -16,7 +16,7 @@ public record DialogueChoice
     [SerializeReference, ForceArtifice]
     public IDialogueSideEffect[] SideEffects;
 
-    [SerializeReference] 
+    [SerializeReference, ForceArtifice] 
     public List<DialogueLine> FollowUpLines = [];
 }
 
