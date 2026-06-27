@@ -11,6 +11,5 @@ public record DialogueLine
     public string Prompt;
     public bool HasPrompt => !string.IsNullOrEmpty(Prompt);
         
-    [ListElementName("Prompt")]
     public List<DialogueChoice> Choices;
 }
