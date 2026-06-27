@@ -37,19 +37,24 @@ public class DialogueService(
         {
             await SpeakDialogueLineAsync(speaker, line);
 
+            foreach (var sideEffect in line.SideEffects)
+            {
+                sideEffects.Execute(sideEffect);
+            }
+
             if (line.Choices.Count == 0)
             {
                 await dialogueInput.WaitForConfirmAsync();
                 continue;
             }
-
-            foreach (var sideEffect in line.SideEffects)
-            {
-                sideEffects.Execute(sideEffect);
-            }
             
             int choiceIdx = await RequestPlayerChoiceAsync(line);
             DialogueChoice choice = line.Choices[choiceIdx];
+            
+            foreach (var sideEffect in choice.SideEffects)
+            {
+                sideEffects.Execute(sideEffect);
+            }
             
             if (choice.FollowUpLines is { Count: > 0 })
             {
