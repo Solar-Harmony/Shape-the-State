@@ -18,9 +18,15 @@ namespace ShapeTheState.Editor
         [SerializeField] private Vector3 _graphViewPosition = Vector3.zero;
         [SerializeField] private Vector3 _graphViewScale = Vector3.one;
         [SerializeField] private bool _listCollapsed;
+        [SerializeField] private float _sidePanelWidth = 450f;
         private DialogueSequenceSO _selectedSequence;
         
         private bool _refreshRequested;
+
+        public void SetSidePanelWidth(float width)
+        {
+            _sidePanelWidth = width;
+        }
         private double _lastRefreshTime;
         private double _ignoreRefreshesUntilTime;
         private const double RefreshCooldown = 0.5;
@@ -117,35 +123,60 @@ namespace ShapeTheState.Editor
             if (container == null)
             {
                 rootVisualElement.Clear();
+                
+                var topBar = new VisualElement { name = "top-bar", style = { flexDirection = FlexDirection.RowReverse, paddingBottom = 5, paddingTop = 5, paddingLeft = 5, borderBottomWidth = 1, borderBottomColor = Color.gray } };
+                topBar.Add(new Button(() => {
+                    CreateNewSequenceAsset();
+                }) { text = "New Sequence" });
+                topBar.Add(new Button(RefreshWindow) { text = "Refresh" });
+                rootVisualElement.Add(topBar);
+
                 container = new VisualElement { name = "main-container", style = { flexDirection = FlexDirection.Row, flexGrow = 1 } };
                 rootVisualElement.Add(container);
 
-                var leftPane = new VisualElement { name = "graph-pane", style = { flexGrow = 1 } };
+                var leftPane = new VisualElement { name = "graph-pane", style = { flexGrow = 1, overflow = Overflow.Hidden } };
                 container.Add(leftPane);
 
-                var rightPane = new VisualElement { name = "list-pane", style = { width = 450, borderLeftWidth = 1, borderLeftColor = Color.gray } };
-                rightPane.style.display = _listCollapsed ? DisplayStyle.None : DisplayStyle.Flex;
+                var rightPane = new VisualElement { name = "list-pane", style = { width = _listCollapsed ? 0 : _sidePanelWidth, borderLeftWidth = 1, borderLeftColor = Color.gray, overflow = Overflow.Hidden } };
+                rightPane.style.transitionProperty = new StyleList<StylePropertyName>(new List<StylePropertyName> { new StylePropertyName("width") });
+                rightPane.style.transitionDuration = new StyleList<TimeValue>(new List<TimeValue> { new TimeValue(0.3f, TimeUnit.Second) });
                 container.Add(rightPane);
 
-                var leftTopBar = new VisualElement { style = { flexDirection = FlexDirection.Row, paddingBottom = 5, paddingTop = 5, paddingLeft = 5, borderBottomWidth = 1, borderBottomColor = Color.gray } };
-                
-                leftTopBar.Add(new Button(() => {
-                    CreateNewSequenceAsset();
-                }) { text = "New Sequence" });
+                var listContainer = new VisualElement { name = "list-container", style = { flexGrow = 1 } };
+                rightPane.Add(listContainer);
 
-                leftTopBar.Add(new Button(RefreshWindow) { text = "Refresh" });
-                leftTopBar.Add(new Button(() => {
-                    _listCollapsed = !_listCollapsed;
-                    var rp = rootVisualElement.Q<VisualElement>("list-pane");
-                    if (rp != null) rp.style.display = _listCollapsed ? DisplayStyle.None : DisplayStyle.Flex;
-                }) { text = "Toggle List" });
-                leftPane.Add(leftTopBar);
+                var resizer = new VisualElement {
+                    style = {
+                        width = 5, position = Position.Absolute, left = 0, top = 0, bottom = 0,
+                        cursor = new StyleCursor(StyleKeyword.Null), backgroundColor = new Color(0,0,0,0.01f)
+                    }
+                };
+                rightPane.Add(resizer);
+                resizer.AddManipulator(new ResizerManipulator(rightPane, this));
 
                 _graphView = new DialogueGraphView(this);
                 _graphView.contentViewContainer.style.translate = new Translate(_graphViewPosition.x, _graphViewPosition.y, _graphViewPosition.z);
                 _graphView.contentViewContainer.style.scale = new Scale(_graphViewScale);
                 _graphView.OnRequestRefresh = RequestRefresh;
                 leftPane.Add(_graphView);
+
+                var hamburger = new Button(() => {
+                    _listCollapsed = !_listCollapsed;
+                    var rp = rootVisualElement.Q<VisualElement>("list-pane");
+                    if (rp != null) rp.style.width = _listCollapsed ? 0 : _sidePanelWidth;
+                }) {
+                    text = "≡",
+                    style = {
+                        position = Position.Absolute,
+                        right = -5, top = 10, width = 30, height = 30,
+                        backgroundColor = new Color(0.2f, 0.2f, 0.2f, 0.9f),
+                        borderBottomLeftRadius = 5, borderTopLeftRadius = 5,
+                        borderBottomWidth = 1, borderTopWidth = 1, borderLeftWidth = 1, borderRightWidth = 0,
+                        borderBottomColor = Color.gray, borderTopColor = Color.gray, borderLeftColor = Color.gray,
+                        fontSize = 18, unityTextAlign = TextAnchor.MiddleCenter
+                    }
+                };
+                leftPane.Add(hamburger);
             }
 
             if (_graphView != null)
@@ -188,11 +219,13 @@ namespace ShapeTheState.Editor
 
         private void PopulateList(VisualElement rightPaneEl)
         {
-            rightPaneEl.Clear();
-            rightPaneEl.style.display = _listCollapsed ? DisplayStyle.None : DisplayStyle.Flex;
+            var listContainer = rightPaneEl.Q<VisualElement>("list-container");
+            if (listContainer == null) return;
+            
+            listContainer.Clear();
 
             var scrollView = new ScrollView(ScrollViewMode.Vertical);
-            rightPaneEl.Add(scrollView);
+            listContainer.Add(scrollView);
 
             var header = new VisualElement { style = { flexDirection = FlexDirection.Row, backgroundColor = new Color(0.15f, 0.15f, 0.15f), borderBottomWidth = 1, borderBottomColor = Color.gray, paddingLeft = 5, paddingTop = 5, paddingBottom = 5 } };
             header.Add(new Label("Sequence") { style = { width = 200, unityFontStyleAndWeight = FontStyle.Bold } });
@@ -336,6 +369,71 @@ namespace ShapeTheState.Editor
                 ComparisonOperator.GreaterThanOrEqual => "≥",
                 _ => "?"
             };
+        }
+    }
+
+    public class ResizerManipulator : MouseManipulator
+    {
+        private VisualElement _target;
+        private DialogueSequencesWindow _window;
+        private bool _isDragging;
+
+        public ResizerManipulator(VisualElement target, DialogueSequencesWindow window)
+        {
+            _target = target;
+            _window = window;
+            activators.Add(new ManipulatorActivationFilter { button = MouseButton.LeftMouse });
+        }
+
+        protected override void RegisterCallbacksOnTarget()
+        {
+            target.RegisterCallback<MouseDownEvent>(OnMouseDown);
+            target.RegisterCallback<MouseMoveEvent>(OnMouseMove);
+            target.RegisterCallback<MouseUpEvent>(OnMouseUp);
+            target.RegisterCallback<MouseCaptureOutEvent>(OnMouseCaptureOut);
+        }
+
+        protected override void UnregisterCallbacksFromTarget()
+        {
+            target.UnregisterCallback<MouseDownEvent>(OnMouseDown);
+            target.UnregisterCallback<MouseMoveEvent>(OnMouseMove);
+            target.UnregisterCallback<MouseUpEvent>(OnMouseUp);
+            target.UnregisterCallback<MouseCaptureOutEvent>(OnMouseCaptureOut);
+        }
+
+        private void OnMouseDown(MouseDownEvent e)
+        {
+            if (CanStartManipulation(e))
+            {
+                e.StopPropagation();
+                _isDragging = true;
+                target.CaptureMouse();
+            }
+        }
+
+        private void OnMouseMove(MouseMoveEvent e)
+        {
+            if (_isDragging)
+            {
+                float diff = e.mouseDelta.x; 
+                float newWidth = Mathf.Clamp(_target.resolvedStyle.width - diff, 200, 800);
+                _target.style.width = newWidth;
+                _window.SetSidePanelWidth(newWidth);
+            }
+        }
+
+        private void OnMouseUp(MouseUpEvent e)
+        {
+            if (_isDragging)
+            {
+                _isDragging = false;
+                target.ReleaseMouse();
+            }
+        }
+
+        private void OnMouseCaptureOut(MouseCaptureOutEvent e)
+        {
+            _isDragging = false;
         }
     }
 }
