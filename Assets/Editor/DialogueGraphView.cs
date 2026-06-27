@@ -26,19 +26,21 @@ namespace ShapeTheState.Editor
         {
             var edgesToCreate = new List<Edge> { edge };
             var change = new GraphViewChange { edgesToCreate = edgesToCreate };
+            
+            // Unity's GraphView automatically handles visual edge creation internally 
+            // when dropping a dragged edge onto a port if it's compatible.
+            // We just need to trigger the logic that updates our SO, but we don't
+            // need to manually add the edge to the graph view as that causes duplicates.
+
             if (graphView.graphViewChanged != null)
             {
-                change = graphView.graphViewChanged(change);
+                graphView.graphViewChanged(change);
             }
-
-            if (change.edgesToCreate != null)
+            
+            // Autoformat explicitly on connection
+            if (graphView is DialogueGraphView dgv)
             {
-                foreach (var e in change.edgesToCreate)
-                {
-                    graphView.AddElement(e);
-                    e.input.Connect(e);
-                    e.output.Connect(e);
-                }
+                dgv.schedule.Execute(() => dgv.AutoFormat());
             }
         }
     }
@@ -63,6 +65,7 @@ namespace ShapeTheState.Editor
 
             if (_sourcePort == null)
             {
+                tree.Add(new SearchTreeEntry(new GUIContent("New Sequence")) { level = 1, userData = "new_sequence" });
                 tree.Add(new SearchTreeEntry(new GUIContent("Dialogue Line")) { level = 1, userData = "line" });
                 tree.Add(new SearchTreeEntry(new GUIContent("Choice")) { level = 1, userData = "choice" });
                 
@@ -138,12 +141,15 @@ namespace ShapeTheState.Editor
 
             switch (entry.userData)
             {
+                case "new_sequence":
+                    _graphView.CreateNewSequenceAsset();
+                    return true;
                 case "line":
                     var line = new DialogueLine { Prompt = "New Prompt", Choices = new List<DialogueChoice>() };
                     newNode = new DialogueNode(_graphView, line, null);
                     break;
                 case "choice":
-                    var choice = new DialogueChoice { Prompt = "New Choice", FollowUpLines = new List<DialogueLine>(), SideEffects = new IDialogueSideEffect[0] };
+                    var choice = new DialogueChoice { Prompt = "New Choice", FollowUpLines = new List<DialogueLine>(), SideEffects = new List<IDialogueSideEffect> ()};
                     newNode = new ChoiceNode(_graphView, choice, null);
                     break;
                 case "aspect_cond":
@@ -172,15 +178,82 @@ namespace ShapeTheState.Editor
 
                     if (targetPort != null)
                     {
-                        var edge = new Edge { output = _sourcePort.direction == Direction.Output ? _sourcePort : targetPort, input = _sourcePort.direction == Direction.Input ? _sourcePort : targetPort };
-                        var change = new GraphViewChange { edgesToCreate = new List<Edge> { edge } };
-                        _graphView.graphViewChanged?.Invoke(change);
+                        // "Insert in between" logic
+                        if (_sourcePort.direction == Direction.Output)
+                        {
+                            var existingEdges = _sourcePort.connections.ToList();
+                            Port newNodeOutput = newNode.Query<Port>().Where(p => p.direction == Direction.Output).First();
+                            
+                            if (newNodeOutput != null)
+                            {
+                                foreach (var existingEdge in existingEdges)
+                                {
+                                    bool shouldTransfer = !(newNode is ChoiceNode && existingEdge.input.node is ChoiceNode);
+
+                                    if (shouldTransfer)
+                                    {
+                                        _graphView.RemoveElement(existingEdge);
+                                        existingEdge.input.Disconnect(existingEdge);
+                                        existingEdge.output.Disconnect(existingEdge);
+
+                                        var transferEdge = new Edge { output = newNodeOutput, input = existingEdge.input };
+                                        transferEdge.input.Connect(transferEdge);
+                                        transferEdge.output.Connect(transferEdge);
+                                        _graphView.AddElement(transferEdge);
+                                    }
+                                }
+                            }
+                        }
+                        else if (_sourcePort.direction == Direction.Input)
+                        {
+                            var existingEdges = _sourcePort.connections.ToList();
+                            Port newNodeInput = newNode.Query<Port>().Where(p => p.direction == Direction.Input).First();
+                            
+                            if (newNodeInput != null)
+                            {
+                                foreach (var existingEdge in existingEdges)
+                                {
+                                    bool shouldTransfer = true;
+                                    if (newNode is ChoiceNode && existingEdge.output.node is ChoiceNode) shouldTransfer = false;
+                                    if (newNode is SideEffectNode || newNode is ConditionNode) shouldTransfer = false;
+
+                                    if (shouldTransfer)
+                                    {
+                                        _graphView.RemoveElement(existingEdge);
+                                        existingEdge.input.Disconnect(existingEdge);
+                                        existingEdge.output.Disconnect(existingEdge);
+
+                                        var transferEdge = new Edge { output = existingEdge.output, input = newNodeInput };
+                                        transferEdge.input.Connect(transferEdge);
+                                        transferEdge.output.Connect(transferEdge);
+                                        _graphView.AddElement(transferEdge);
+                                    }
+                                }
+                            }
+                        }
+
+                        var newEdge = new Edge { output = _sourcePort.direction == Direction.Output ? _sourcePort : targetPort, input = _sourcePort.direction == Direction.Input ? _sourcePort : targetPort };
                         
-                        _graphView.AddElement(edge);
-                        edge.input.Connect(edge);
-                        edge.output.Connect(edge);
+                        // We ONLY connect it to ports and add to graph, we don't manually invoke graphViewChanged. 
+                        // It will trigger when elements are added/removed internally or when we force sync.
+                        newEdge.input.Connect(newEdge);
+                        newEdge.output.Connect(newEdge);
+                        _graphView.AddElement(newEdge);
                     }
                 }
+                
+                // Force sync and autoformat after search window modifications
+                _graphView.schedule.Execute(() => {
+                    if (_graphView.graphViewChanged != null)
+                    {
+                        _graphView.graphViewChanged(new GraphViewChange());
+                    }
+
+                    _graphView.schedule.Execute(() => {
+                        _graphView.AutoFormat();
+                    });
+                });
+                
                 return true;
             }
 
@@ -215,6 +288,453 @@ namespace ShapeTheState.Editor
             graphViewChanged = OnGraphViewChanged;
 
             _searchWindow = ScriptableObject.CreateInstance<DialogueSearchWindow>();
+
+            serializeGraphElements = SerializeGraphElementsImpl;
+            canPasteSerializedData = CanPasteSerializedDataImpl;
+            unserializeAndPaste = UnserializeAndPasteImpl;
+        }
+
+        [Serializable]
+        private class CopyPasteData
+        {
+            public List<NodeData> Nodes = new List<NodeData>();
+        }
+
+        [Serializable]
+        private class NodeData
+        {
+            public string Type;
+            public Vector2 Position;
+            public string JsonData;
+        }
+
+        [Serializable]
+        private class AspectCondWrapper { public KingdomAspectSO Aspect; public ComparisonOperator Op; public int Val; }
+        [Serializable]
+        private class EventCondWrapper { public DialogueSequenceSO Seq; public ComparisonOperator Op; public int Val; }
+        [Serializable]
+        private class SideEffectWrapper { public KingdomAspectSO Aspect; public int Delta; }
+
+        private string SerializeGraphElementsImpl(IEnumerable<GraphElement> elements)
+        {
+            var data = new CopyPasteData();
+            foreach (var element in elements)
+            {
+                if (element is DialogueNode dn)
+                {
+                    var clone = new DialogueLine { Prompt = dn.Data.Prompt };
+                    data.Nodes.Add(new NodeData { Type = "Dialogue", Position = dn.GetPosition().position, JsonData = JsonUtility.ToJson(clone) });
+                }
+                else if (element is ChoiceNode cn)
+                {
+                    var clone = new DialogueChoice { Prompt = cn.Data.Prompt };
+                    data.Nodes.Add(new NodeData { Type = "Choice", Position = cn.GetPosition().position, JsonData = JsonUtility.ToJson(clone) });
+                }
+                else if (element is ConditionNode condNode)
+                {
+                    if (condNode.Data is AspectCondition ac)
+                    {
+                        var wrapper = new AspectCondWrapper { Aspect = ac.Aspect, Op = ac.ComparisonOperator, Val = ac.Value };
+                        data.Nodes.Add(new NodeData { Type = "AspectCond", Position = condNode.GetPosition().position, JsonData = JsonUtility.ToJson(wrapper) });
+                    }
+                    else if (condNode.Data is EventCountCondition ec)
+                    {
+                        var wrapper = new EventCondWrapper { Seq = ec.Sequence, Op = ec.ComparisonOperator, Val = ec.Count };
+                        data.Nodes.Add(new NodeData { Type = "EventCond", Position = condNode.GetPosition().position, JsonData = JsonUtility.ToJson(wrapper) });
+                    }
+                }
+                else if (element is SideEffectNode seNode)
+                {
+                    var wrapper = new SideEffectWrapper { Aspect = seNode.Data.Aspect, Delta = seNode.Data.Delta };
+                    data.Nodes.Add(new NodeData { Type = "SideEffect", Position = seNode.GetPosition().position, JsonData = JsonUtility.ToJson(wrapper) });
+                }
+            }
+            return JsonUtility.ToJson(data);
+        }
+
+        private bool CanPasteSerializedDataImpl(string data)
+        {
+            try
+            {
+                return JsonUtility.FromJson<CopyPasteData>(data).Nodes.Count > 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private void UnserializeAndPasteImpl(string operationName, string data)
+        {
+            var pasteData = JsonUtility.FromJson<CopyPasteData>(data);
+            if (pasteData == null || pasteData.Nodes == null) return;
+
+            ClearSelection();
+
+            foreach (var nodeData in pasteData.Nodes)
+            {
+                Node newNode = null;
+                if (nodeData.Type == "Dialogue")
+                {
+                    var line = JsonUtility.FromJson<DialogueLine>(nodeData.JsonData) ?? new DialogueLine();
+                    line.Choices = new List<DialogueChoice>();
+                    newNode = new DialogueNode(this, line, null);
+                }
+                else if (nodeData.Type == "Choice")
+                {
+                    var choice = JsonUtility.FromJson<DialogueChoice>(nodeData.JsonData) ?? new DialogueChoice();
+                    choice.FollowUpLines = new List<DialogueLine>();
+                    choice.SideEffects = new List<IDialogueSideEffect>();
+                    newNode = new ChoiceNode(this, choice, null);
+                }
+                else if (nodeData.Type == "AspectCond")
+                {
+                    var w = JsonUtility.FromJson<AspectCondWrapper>(nodeData.JsonData);
+                    newNode = new ConditionNode(this, new AspectCondition { Aspect = w.Aspect, ComparisonOperator = w.Op, Value = w.Val }, null);
+                }
+                else if (nodeData.Type == "EventCond")
+                {
+                    var w = JsonUtility.FromJson<EventCondWrapper>(nodeData.JsonData);
+                    newNode = new ConditionNode(this, new EventCountCondition { Sequence = w.Seq, ComparisonOperator = w.Op, Count = w.Val }, null);
+                }
+                else if (nodeData.Type == "SideEffect")
+                {
+                    var w = JsonUtility.FromJson<SideEffectWrapper>(nodeData.JsonData);
+                    newNode = new SideEffectNode(this, new ChangeKingdomState { Aspect = w.Aspect, Delta = w.Delta }, null);
+                }
+
+                if (newNode != null)
+                {
+                    newNode.SetPosition(new Rect(nodeData.Position + new Vector2(50, 50), Vector2.zero));
+                    AddElement(newNode);
+                    AddToSelection(newNode);
+                }
+            }
+        }
+
+        public void ValidateAllNodes()
+        {
+            foreach (var kvp in _sequenceNodeMap)
+            {
+                ValidateNodes(kvp.Key, kvp.Value);
+            }
+        }
+
+        private void ValidateNodes(DialogueSequenceSO owner, SequenceNode seqNode)
+        {
+            if (owner == null || seqNode == null) return;
+            var so = new SerializedObject(owner);
+
+            var soLogs = new List<ArtificeToolkit.Editor.Artifice_Validator.ValidatorLog>();
+            var prop = so.GetIterator();
+            if (prop.NextVisible(true)) {
+                do {
+                    if (prop.name == "Lines" || prop.name == "Conditions") {
+                        ArtificeToolkit.Editor.Artifice_ValidatorExtensions.GenerateValidatorLogs(prop, soLogs, GetType());
+                        continue;
+                    }
+                    GetValidationErrorsRecursive(prop, soLogs);
+                } while (prop.NextVisible(false));
+            }
+            seqNode.SetValidationErrors(soLogs);
+
+            var conditionEdges = seqNode.ConditionPort.connections.ToList();
+            var conditionsProp = so.FindProperty("Conditions");
+            if (conditionsProp != null)
+            {
+                for (int i = 0; i < conditionEdges.Count; i++)
+                {
+                    if (i < conditionsProp.arraySize && conditionEdges[i].output.node is ConditionNode cNode)
+                    {
+                        ValidateNode(cNode, conditionsProp.GetArrayElementAtIndex(i));
+                    }
+                }
+            }
+
+            var edges = seqNode.OutputPort.connections.ToList();
+            if (edges.Count > 0 && edges[0].input.node is DialogueNode firstNode)
+            {
+                var linesProp = so.FindProperty("Lines");
+                if (linesProp != null)
+                {
+                    TraverseAndValidate(firstNode, linesProp, 0);
+                }
+            }
+        }
+
+        private int TraverseAndValidate(DialogueNode node, SerializedProperty listProp, int index)
+        {
+            if (index >= listProp.arraySize) return index;
+            
+            var elementProp = listProp.GetArrayElementAtIndex(index);
+            ValidateNode(node, elementProp);
+
+            var choicesProp = elementProp.FindPropertyRelative("Choices");
+            
+            var edges = node.OutputPort.connections.ToList();
+            edges.Sort((a, b) => a.input.node.GetPosition().y.CompareTo(b.input.node.GetPosition().y));
+            
+            bool hasFollowUpDialogue = false;
+            foreach (var edge in edges)
+            {
+                if (edge.input.node is DialogueNode nextDialogue)
+                {
+                    index = TraverseAndValidate(nextDialogue, listProp, index + 1);
+                    hasFollowUpDialogue = true;
+                }
+            }
+
+            if (!hasFollowUpDialogue && choicesProp != null)
+            {
+                int choiceIndex = 0;
+                foreach (var edge in edges)
+                {
+                    if (edge.input.node is ChoiceNode choiceNode)
+                    {
+                        if (choiceIndex < choicesProp.arraySize)
+                        {
+                            var choiceProp = choicesProp.GetArrayElementAtIndex(choiceIndex);
+                            ValidateNode(choiceNode, choiceProp);
+
+                            var sideEffectsProp = choiceProp.FindPropertyRelative("SideEffects");
+                            var seEdges = choiceNode.SideEffectPort.connections.ToList();
+                            seEdges.Sort((a, b) => a.output.node.GetPosition().y.CompareTo(b.output.node.GetPosition().y));
+                            
+                            if (sideEffectsProp != null)
+                            {
+                                for (int seIndex = 0; seIndex < seEdges.Count; seIndex++)
+                                {
+                                    if (seIndex < sideEffectsProp.arraySize && seEdges[seIndex].output.node is SideEffectNode seNode)
+                                    {
+                                        ValidateNode(seNode, sideEffectsProp.GetArrayElementAtIndex(seIndex));
+                                    }
+                                }
+                            }
+
+                            var followUpsProp = choiceProp.FindPropertyRelative("FollowUpLines");
+                            var choiceEdges = choiceNode.OutputPort.connections.ToList();
+                            if (choiceEdges.Count > 0 && choiceEdges[0].input.node is DialogueNode choiceNextNode && followUpsProp != null)
+                            {
+                                TraverseAndValidate(choiceNextNode, followUpsProp, 0);
+                            }
+                        }
+                        choiceIndex++;
+                    }
+                }
+            }
+
+            return index;
+        }
+
+        private void ValidateNode(BaseNode node, SerializedProperty property)
+        {
+            var logs = new List<ArtificeToolkit.Editor.Artifice_Validator.ValidatorLog>();
+            GetValidationErrorsRecursive(property, logs);
+            node.SetValidationErrors(logs);
+        }
+
+        private void GetValidationErrorsRecursive(SerializedProperty property, List<ArtificeToolkit.Editor.Artifice_Validator.ValidatorLog> logs)
+        {
+            if (property == null) return;
+            
+            ArtificeToolkit.Editor.Artifice_ValidatorExtensions.GenerateValidatorLogs(property, logs, GetType());
+
+            if (property.propertyType != SerializedPropertyType.Generic && property.propertyType != SerializedPropertyType.ManagedReference) return;
+
+            var endProp = property.GetEndProperty();
+            var childProp = property.Copy();
+            if (childProp.NextVisible(true))
+            {
+                do
+                {
+                    if (SerializedProperty.EqualContents(childProp, endProp)) break;
+                    
+                    if (childProp.name == "Choices" || childProp.name == "FollowUpLines" || childProp.name == "SideEffects" || childProp.name == "Conditions" || childProp.name == "Lines")
+                    {
+                        ArtificeToolkit.Editor.Artifice_ValidatorExtensions.GenerateValidatorLogs(childProp, logs, GetType());
+                        continue; 
+                    }
+                    
+                    GetValidationErrorsRecursive(childProp, logs);
+                } while (childProp.NextVisible(false));
+            }
+        }
+
+        public void AutoFormat()
+        {
+            float currentY = 0;
+            foreach (var kvp in _sequenceNodeMap)
+            {
+                var seqNode = kvp.Value;
+                
+                seqNode.SetPosition(new Rect(new Vector2(0, currentY), Vector2.zero));
+                
+                var conditionEdges = seqNode.ConditionPort.connections.ToList();
+                if (conditionEdges.Count > 0)
+                {
+                    float condHeight = conditionEdges.Count * 120;
+                    float condY = currentY - (condHeight / 2f) + 60;
+                    foreach (var edge in conditionEdges)
+                    {
+                        if (edge.output.node is ConditionNode condNode)
+                        {
+                            condNode.SetPosition(new Rect(new Vector2(-500, condY), Vector2.zero));
+                            condY += 120;
+                        }
+                    }
+                }
+                
+                var edges = seqNode.OutputPort.connections.ToList();
+                if (edges.Count > 0 && edges[0].input.node is DialogueNode firstNode)
+                {
+                    float sequenceHeight = FormatNodes(firstNode, new Vector2(400, currentY));
+                    currentY += sequenceHeight + 350;
+                }
+                else
+                {
+                    currentY += 150 + 350;
+                }
+            }
+        }
+
+        private float GetNodeSubtreeHeight(DialogueNode node)
+        {
+            float height = 0;
+            var edges = node.OutputPort.connections.ToList();
+            edges.Sort((a, b) => a.input.node.GetPosition().y.CompareTo(b.input.node.GetPosition().y));
+            
+            var choices = edges.Where(e => e.input.node is ChoiceNode).Select(e => e.input.node as ChoiceNode).ToList();
+            if (choices.Count > 0)
+            {
+                foreach (var choice in choices)
+                {
+                    height += GetChoiceSubtreeHeight(choice) + 120;
+                }
+            }
+            else
+            {
+                var nextDialogueEdge = edges.FirstOrDefault(e => e.input.node is DialogueNode);
+                if (nextDialogueEdge != null)
+                {
+                    height = GetNodeSubtreeHeight(nextDialogueEdge.input.node as DialogueNode);
+                }
+                else
+                {
+                    height = 180;
+                }
+            }
+            return Mathf.Max(180, height);
+        }
+
+        private float GetChoiceSubtreeHeight(ChoiceNode choiceNode)
+        {
+            var edges = choiceNode.OutputPort.connections.ToList();
+            if (edges.Count > 0 && edges[0].input.node is DialogueNode nextNode)
+            {
+                return GetNodeSubtreeHeight(nextNode);
+            }
+            return 150;
+        }
+
+        private float FormatNodes(DialogueNode startNode, Vector2 pos)
+        {
+            float totalHeight = 0;
+            Node currentNode = startNode;
+            Vector2 currentPos = pos;
+
+            var visited = new HashSet<Node>();
+
+            while (currentNode != null)
+            {
+                if (visited.Contains(currentNode)) break;
+                visited.Add(currentNode);
+
+                currentNode.SetPosition(new Rect(currentPos, Vector2.zero));
+                
+                if (currentNode is DialogueNode node)
+                {
+                    var edges = node.OutputPort.connections.ToList();
+                    edges.Sort((a, b) => a.input.node.GetPosition().y.CompareTo(b.input.node.GetPosition().y));
+                    
+                    var choices = edges.Where(e => e.input.node is ChoiceNode).Select(e => e.input.node as ChoiceNode).ToList();
+                    
+                    if (choices.Count > 0)
+                    {
+                        float subtreeHeight = 0;
+                        foreach (var choice in choices)
+                        {
+                            subtreeHeight += GetChoiceSubtreeHeight(choice) + 120;
+                        }
+                        
+                        float childY = currentPos.y - (subtreeHeight / 2f) + 100;
+                        
+                        foreach (var choiceNode in choices)
+                        {
+                            float xOffset = 0;
+                            var seEdges = choiceNode.SideEffectPort.connections.ToList();
+                            seEdges.Sort((a, b) => a.output.node.GetPosition().y.CompareTo(b.output.node.GetPosition().y));
+                            
+                            if (seEdges.Count > 0)
+                            {
+                                float seStepY = 80;
+                                float seEstimatedHeight = 60;
+                                float seTotalHeight = (seEdges.Count - 1) * seStepY + seEstimatedHeight;
+                                float choiceNodeEstimatedHeight = 80;
+                                float seY = childY + (choiceNodeEstimatedHeight / 2f) - (seTotalHeight / 2f);
+                                
+                                foreach (var seEdge in seEdges)
+                                {
+                                    if (seEdge.output.node is SideEffectNode seNode)
+                                    {
+                                        seNode.SetPosition(new Rect(new Vector2(currentPos.x + 550, seY), Vector2.zero));
+                                        seY += seStepY;
+                                    }
+                                }
+                                xOffset = 380;
+                            }
+                            
+                            float choiceX = currentPos.x + 550 + xOffset;
+                            choiceNode.SetPosition(new Rect(new Vector2(choiceX, childY), Vector2.zero));
+                            
+                            var choiceNextEdges = choiceNode.OutputPort.connections.ToList();
+                            if (choiceNextEdges.Count > 0 && choiceNextEdges[0].input.node is DialogueNode choiceNextNode)
+                            {
+                                float followUpX = choiceX + 450;
+                                float h = FormatNodes(choiceNextNode, new Vector2(followUpX, childY));
+                                childY += h + 120;
+                            }
+                            else
+                            {
+                                childY += 150 + 120; 
+                            }
+                        }
+                        
+                        totalHeight = Mathf.Max(totalHeight, subtreeHeight);
+                        currentNode = null;
+                    }
+                    else
+                    {
+                        var nextDialogueEdge = edges.FirstOrDefault(e => e.input.node is DialogueNode);
+                        if (nextDialogueEdge != null)
+                        {
+                            currentPos.x += 600;
+                            totalHeight = Mathf.Max(totalHeight, 180);
+                            currentNode = nextDialogueEdge.input.node as DialogueNode;
+                        }
+                        else
+                        {
+                            totalHeight = Mathf.Max(totalHeight, 150);
+                            currentNode = null;
+                        }
+                    }
+                }
+                else
+                {
+                    break;
+                }
+            }
+            
+            return totalHeight;
         }
 
         public void Populate(IEnumerable<DialogueSequenceSO> sequences)
@@ -240,7 +760,7 @@ namespace ShapeTheState.Editor
                     foreach (var cond in seq.Conditions)
                     {
                         var condNode = new ConditionNode(this, cond, seq);
-                        condNode.SetPosition(new Rect(new Vector2(-450, condY), Vector2.zero));
+                        condNode.SetPosition(new Rect(new Vector2(-500, condY), Vector2.zero));
                         AddElement(condNode);
                         Connect(condNode.OutputPort, seqNode.ConditionPort);
                         condY += 120;
@@ -252,6 +772,7 @@ namespace ShapeTheState.Editor
             }
             
             graphViewChanged = OnGraphViewChanged; // Re-enable event after population
+            ValidateAllNodes();
         }
 
         public void FocusSequence(DialogueSequenceSO seq)
@@ -305,8 +826,8 @@ namespace ShapeTheState.Editor
             Vector3 targetPosition = new Vector3(-rect.center.x * targetScale + windowWidth / 2, -rect.center.y * targetScale + windowHeight / 2, 0);
 
             // Animate
-            var startPos = viewTransform.position;
-            var startScale = viewTransform.scale;
+            var startPos = (Vector3)contentViewContainer.resolvedStyle.translate;
+            var startScale = contentViewContainer.resolvedStyle.scale.value;
             var targetScaleVec = new Vector3(targetScale, targetScale, 1);
 
             var startTimestamp = EditorApplication.timeSinceStartup;
@@ -319,8 +840,11 @@ namespace ShapeTheState.Editor
                 // Smoothstep
                 float st = t * t * (3 - 2 * t);
                 
-                viewTransform.position = Vector3.Lerp(startPos, targetPosition, st);
-                viewTransform.scale = Vector3.Lerp(startScale, targetScaleVec, st);
+                var lerpedPos = Vector3.Lerp(startPos, targetPosition, st);
+                var lerpedScale = Vector3.Lerp(startScale, targetScaleVec, st);
+                
+                contentViewContainer.style.translate = new Translate(lerpedPos.x, lerpedPos.y, lerpedPos.z);
+                contentViewContainer.style.scale = new Scale(lerpedScale);
 
                 if (t >= 1) return;
             }).Until(() => EditorApplication.timeSinceStartup - startTimestamp >= duration);
@@ -422,22 +946,28 @@ namespace ShapeTheState.Editor
                         var choiceNode = new ChoiceNode(this, choice, owner);
                         
                         float xOffset = 0;
-                        if (choice.SideEffects != null && choice.SideEffects.Length > 0)
+                        if (choice.SideEffects != null && choice.SideEffects.Count > 0)
                         {
-                            float seHeight = choice.SideEffects.Length * 120;
-                            float seY = childY - (seHeight / 2f) + 60;
+                            // Improved Side Effect Node spacing and center alignment
+                            float seStepY = 80;
+                            float seEstimatedHeight = 60;
+                            float seTotalHeight = (choice.SideEffects.Count - 1) * seStepY + seEstimatedHeight;
+                            float choiceNodeEstimatedHeight = 80;
+                            float seY = childY + (choiceNodeEstimatedHeight / 2f) - (seTotalHeight / 2f);
+
                             foreach (var se in choice.SideEffects)
                             {
                                 var seNode = new SideEffectNode(this, se, owner);
-                                seNode.SetPosition(new Rect(new Vector2(currentPos.x + 400, seY), Vector2.zero));
+                                seNode.SetPosition(new Rect(new Vector2(currentPos.x + 550, seY), Vector2.zero));
                                 AddElement(seNode);
                                 Connect(seNode.OutputPort, choiceNode.SideEffectPort);
-                                seY += 120;
+                                seY += seStepY;
                             }
-                            xOffset = 320;
+                            xOffset = 380;
                         }
 
-                        choiceNode.SetPosition(new Rect(new Vector2(currentPos.x + 400 + xOffset, childY), Vector2.zero));
+                        float choiceX = currentPos.x + 550 + xOffset;
+                        choiceNode.SetPosition(new Rect(new Vector2(choiceX, childY), Vector2.zero));
                         AddElement(choiceNode);
                         
                         // Default Edge for now to ensure it works, we'll style it later
@@ -448,9 +978,10 @@ namespace ShapeTheState.Editor
 
                         List<DialogueLine> nextLines = choice.FollowUpLines != null && choice.FollowUpLines.Count > 0 
                             ? choice.FollowUpLines 
-                            : (i + 1 < lines.Count ? lines.Skip(i + 1).ToList() : null);
+                            : null;
 
-                        float h = DrawLines(nextLines, owner, choiceNode, choiceNode.OutputPort, new Vector2(currentPos.x + 750 + xOffset, childY));
+                        float followUpX = choiceX + 450;
+                        float h = DrawLines(nextLines, owner, choiceNode, choiceNode.OutputPort, new Vector2(followUpX, childY));
                         childY += h + 120;
                     }
 
@@ -461,7 +992,7 @@ namespace ShapeTheState.Editor
                 {
                     previousNode = node;
                     previousPort = node.OutputPort; 
-                    currentPos.x += 500;
+                    currentPos.x += 600;
                     totalHeight = Mathf.Max(totalHeight, 180);
                 }
                 else
@@ -483,118 +1014,145 @@ namespace ShapeTheState.Editor
 
         private GraphViewChange OnGraphViewChanged(GraphViewChange change)
         {
-            if (change.edgesToCreate != null)
-            {
-                foreach (var edge in change.edgesToCreate)
-                {
-                    if (edge.output.node is SequenceNode sn && edge.input.node is DialogueNode ln)
-                    {
-                        Undo.RecordObject(sn.Owner, "Set Start Line");
-                        if (!sn.Target.Lines.Contains(ln.Data)) sn.Target.Lines.Insert(0, ln.Data);
-                        ln.Owner = sn.Owner;
-                        EditorUtility.SetDirty(sn.Owner);
-                    }
-                    else if (edge.output.node is DialogueNode lnSource && edge.input.node is ChoiceNode cn)
-                    {
-                        Undo.RecordObject(lnSource.Owner, "Add Choice");
-                        if (!lnSource.Data.Choices.Contains(cn.Data)) lnSource.Data.Choices.Add(cn.Data);
-                        cn.Owner = lnSource.Owner;
-                        EditorUtility.SetDirty(lnSource.Owner);
-                    }
-                    else if (edge.output.node is DialogueNode lnSource2 && edge.input.node is DialogueNode lnTarget)
-                    {
-                        var list = FindDialogueLineList(lnSource2.Owner, lnSource2.Data);
-                        if (list != null)
-                        {
-                            Undo.RecordObject(lnSource2.Owner, "Add Follow-up Line");
-                            int index = list.IndexOf(lnSource2.Data);
-                            if (!list.Contains(lnTarget.Data)) list.Insert(index + 1, lnTarget.Data);
-                            lnTarget.Owner = lnSource2.Owner;
-                            EditorUtility.SetDirty(lnSource2.Owner);
-                        }
-                    }
-                    else if (edge.output.node is ChoiceNode cn2 && edge.input.node is DialogueNode ln2)
-                    {
-                        Undo.RecordObject(cn2.Owner, "Add Follow-up");
-                        if (!cn2.Data.FollowUpLines.Contains(ln2.Data)) cn2.Data.FollowUpLines.Add(ln2.Data);
-                        ln2.Owner = cn2.Owner;
-                        EditorUtility.SetDirty(cn2.Owner);
-                    }
-                    else if (edge.output.node is SideEffectNode sdn && edge.input.node is ChoiceNode cn3 && edge.input == cn3.SideEffectPort)
-                    {
-                        Undo.RecordObject(cn3.Owner, "Add Side Effect");
-                        var list = cn3.Data.SideEffects?.ToList() ?? new List<IDialogueSideEffect>();
-                        if (!list.Contains(sdn.Data))
-                        {
-                            list.Add(sdn.Data);
-                            cn3.Data.SideEffects = list.ToArray();
-                            sdn.Owner = cn3.Owner;
-                        }
-                        EditorUtility.SetDirty(cn3.Owner);
-                    }
-                    else if (edge.output.node is ConditionNode condNode && edge.input.node is SequenceNode seqNode && edge.input == seqNode.ConditionPort)
-                    {
-                        Undo.RecordObject(seqNode.Owner, "Add Condition");
-                        if (!seqNode.Target.Conditions.Contains(condNode.Data)) seqNode.Target.Conditions.Add(condNode.Data);
-                        condNode.Owner = seqNode.Owner;
-                        EditorUtility.SetDirty(seqNode.Owner);
-                    }
-                }
-            }
-
             if (change.elementsToRemove != null)
             {
+                var edgesToRemove = new List<Edge>();
                 foreach (var element in change.elementsToRemove)
                 {
                     if (element is Edge edge)
                     {
-                        if (edge.output.node is SequenceNode sn && edge.input.node is DialogueNode ln && sn.Owner != null)
+                        edgesToRemove.Add(edge);
+                    }
+                    else if (element is Node node)
+                    {
+                        foreach (var port in node.Query<Port>().ToList())
                         {
-                            Undo.RecordObject(sn.Owner, "Remove Start Line");
-                            sn.Target.Lines.Remove(ln.Data);
-                            EditorUtility.SetDirty(sn.Owner);
-                        }
-                        else if (edge.output.node is DialogueNode ln2 && edge.input.node is ChoiceNode cn && ln2.Owner != null)
-                        {
-                            Undo.RecordObject(ln2.Owner, "Remove Choice");
-                            ln2.Data.Choices.Remove(cn.Data);
-                            EditorUtility.SetDirty(ln2.Owner);
-                        }
-                        else if (edge.output.node is DialogueNode lnSource && edge.input.node is DialogueNode lnTarget && lnSource.Owner != null)
-                        {
-                            var list = FindDialogueLineList(lnSource.Owner, lnSource.Data);
-                            if (list != null)
+                            foreach (var connectedEdge in port.connections)
                             {
-                                Undo.RecordObject(lnSource.Owner, "Remove Follow-up Line");
-                                list.Remove(lnTarget.Data);
-                                EditorUtility.SetDirty(lnSource.Owner);
+                                edgesToRemove.Add(connectedEdge);
                             }
                         }
-                        else if (edge.output.node is ChoiceNode cn2 && edge.input.node is DialogueNode ln3 && cn2.Owner != null)
-                        {
-                            Undo.RecordObject(cn2.Owner, "Remove Follow-up");
-                            cn2.Data.FollowUpLines.Remove(ln3.Data);
-                            EditorUtility.SetDirty(cn2.Owner);
-                        }
-                        else if (edge.output.node is SideEffectNode sn2 && edge.input.node is ChoiceNode cn3 && edge.input == cn3.SideEffectPort && cn3.Owner != null)
-                        {
-                            Undo.RecordObject(cn3.Owner, "Remove Side Effect");
-                            var list = cn3.Data.SideEffects.ToList();
-                            list.Remove(sn2.Data);
-                            cn3.Data.SideEffects = list.ToArray();
-                            EditorUtility.SetDirty(cn3.Owner);
-                        }
-                        else if (edge.output.node is ConditionNode condNode && edge.input.node is SequenceNode seqNode && edge.input == seqNode.ConditionPort && seqNode.Owner != null)
-                        {
-                            Undo.RecordObject(seqNode.Owner, "Remove Condition");
-                            seqNode.Target.Conditions.Remove(condNode.Data);
-                            EditorUtility.SetDirty(seqNode.Owner);
-                        }
+                    }
+                }
+
+                foreach (var edge in edgesToRemove)
+                {
+                    if (!change.elementsToRemove.Contains(edge))
+                    {
+                        change.elementsToRemove.Add(edge);
                     }
                 }
             }
 
+            this.schedule.Execute(SyncAllSOs);
+
             return change;
+        }
+
+        private void SyncAllSOs()
+        {
+            if (window is DialogueSequencesWindow seqWindow)
+            {
+                seqWindow.IgnoreRefreshes(0.5f);
+            }
+            
+            foreach (var kvp in _sequenceNodeMap)
+            {
+                SyncSOFromGraph(kvp.Key, kvp.Value);
+            }
+            
+            ValidateAllNodes();
+        }
+
+        private void SyncSOFromGraph(DialogueSequenceSO owner, SequenceNode seqNode)
+        {
+            if (owner == null || seqNode == null) return;
+            
+            Undo.RecordObject(owner, "Update Sequence Graph");
+
+            // Rebuild conditions
+            owner.Conditions.Clear();
+            foreach (var edge in seqNode.ConditionPort.connections)
+            {
+                if (edge.output.node is ConditionNode condNode)
+                {
+                    owner.Conditions.Add(condNode.Data);
+                }
+            }
+
+            // Rebuild lines
+            owner.Lines.Clear();
+            var currentLines = new List<DialogueLine>();
+            
+            var edges = seqNode.OutputPort.connections.ToList();
+            if (edges.Count > 0 && edges[0].input.node is DialogueNode firstNode)
+            {
+                TraverseAndRebuild(firstNode, currentLines, owner);
+            }
+            
+            owner.Lines = currentLines;
+            EditorUtility.SetDirty(owner);
+        }
+
+        private void TraverseAndRebuild(DialogueNode node, List<DialogueLine> currentList, DialogueSequenceSO owner)
+        {
+            if (node == null || node.Data == null) return;
+            
+            node.Owner = owner;
+            currentList.Add(node.Data);
+            
+            node.Data.Choices ??= new List<DialogueChoice>();
+            node.Data.Choices.Clear();
+
+            var edges = node.OutputPort.connections.ToList();
+            edges.Sort((a, b) => a.input.node.GetPosition().y.CompareTo(b.input.node.GetPosition().y));
+            
+            bool hasFollowUpDialogue = false;
+            foreach (var edge in edges)
+            {
+                if (edge.input.node is DialogueNode nextDialogue)
+                {
+                    TraverseAndRebuild(nextDialogue, currentList, owner);
+                    hasFollowUpDialogue = true;
+                }
+            }
+
+            if (!hasFollowUpDialogue)
+            {
+                foreach (var edge in edges)
+                {
+                    if (edge.input.node is ChoiceNode choiceNode)
+                    {
+                        choiceNode.Owner = owner;
+                        node.Data.Choices.Add(choiceNode.Data);
+                        
+                        var sideEffects = new List<IDialogueSideEffect>();
+                        var seEdges = choiceNode.SideEffectPort.connections.ToList();
+                        seEdges.Sort((a, b) => a.output.node.GetPosition().y.CompareTo(b.output.node.GetPosition().y));
+                        
+                        foreach (var seEdge in seEdges)
+                        {
+                            if (seEdge.output.node is SideEffectNode seNode)
+                            {
+                                seNode.Owner = owner;
+                                sideEffects.Add(seNode.Data);
+                            }
+                        }
+                        choiceNode.Data.SideEffects ??= new List<IDialogueSideEffect>();
+                        choiceNode.Data.SideEffects.Clear();
+                        choiceNode.Data.SideEffects.AddRange(sideEffects);
+
+                        choiceNode.Data.FollowUpLines ??= new List<DialogueLine>();
+                        choiceNode.Data.FollowUpLines.Clear();
+
+                        var choiceEdges = choiceNode.OutputPort.connections.ToList();
+                        if (choiceEdges.Count > 0 && choiceEdges[0].input.node is DialogueNode choiceNextNode)
+                        {
+                            TraverseAndRebuild(choiceNextNode, choiceNode.Data.FollowUpLines, owner);
+                        }
+                    }
+                }
+            }
         }
 
         public override void BuildContextualMenu(ContextualMenuPopulateEvent evt)
@@ -617,7 +1175,7 @@ namespace ShapeTheState.Editor
             SearchWindow.Open(new SearchWindowContext(screenPos, 240, 320), _searchWindow);
         }
 
-        private void CreateNewSequenceAsset()
+        public void CreateNewSequenceAsset()
         {
             var seq = ScriptableObject.CreateInstance<DialogueSequenceSO>();
             string folder = "Assets/_ShapeTheStateAssets/Dialogue/Sequences";
@@ -628,6 +1186,10 @@ namespace ShapeTheState.Editor
             AssetDatabase.CreateAsset(seq, path);
             AssetDatabase.SaveAssets();
             OnRequestRefresh?.Invoke();
+            
+            this.schedule.Execute(() => {
+                FocusSequence(seq);
+            }).StartingIn(600);
         }
 
         public override List<Port> GetCompatiblePorts(Port startPort, NodeAdapter nodeAdapter)
@@ -687,33 +1249,6 @@ namespace ShapeTheState.Editor
             }).ToList();
         }
 
-        private List<DialogueLine> FindDialogueLineList(DialogueSequenceSO sequence, DialogueLine lineToFind)
-        {
-            if (sequence.Lines.Contains(lineToFind)) return sequence.Lines;
-            
-            foreach (var line in sequence.Lines)
-            {
-                var result = FindDialogueLineListRecursive(line, lineToFind);
-                if (result != null) return result;
-            }
-            return null;
-        }
-
-        private List<DialogueLine> FindDialogueLineListRecursive(DialogueLine parentLine, DialogueLine lineToFind)
-        {
-            if (parentLine.Choices == null) return null;
-            foreach (var choice in parentLine.Choices)
-            {
-                if (choice.FollowUpLines.Contains(lineToFind)) return choice.FollowUpLines;
-                foreach (var line in choice.FollowUpLines)
-                {
-                    var result = FindDialogueLineListRecursive(line, lineToFind);
-                    if (result != null) return result;
-                }
-            }
-            return null;
-        }
-
         private bool IsAncestor(Node potentialAncestor, Node node)
         {
             var visited = new HashSet<Node>();
@@ -749,6 +1284,45 @@ namespace ShapeTheState.Editor
             GraphView = graphView;
             title = headerTitle;
             AddToClassList("base-node");
+            
+            RegisterCallback<PointerDownEvent>(evt => {
+                if (evt.clickCount == 2 && Owner != null)
+                {
+                    Selection.activeObject = Owner;
+                    EditorGUIUtility.PingObject(Owner);
+                    EditorUtility.FocusProjectWindow();
+                    evt.StopPropagation();
+                }
+            });
+        }
+
+        public void SetValidationErrors(List<ArtificeToolkit.Editor.Artifice_Validator.ValidatorLog> logs)
+        {
+            var errorIcon = titleContainer.Q<VisualElement>("validation-error");
+            if (logs != null && logs.Count > 0)
+            {
+                if (errorIcon == null)
+                {
+                    errorIcon = new VisualElement { name = "validation-error" };
+                    errorIcon.style.width = 16;
+                    errorIcon.style.height = 16;
+                    errorIcon.style.marginRight = 5;
+                    errorIcon.style.alignSelf = Align.Center;
+                    var icon = EditorGUIUtility.IconContent("console.erroricon.sml").image as Texture2D;
+                    errorIcon.style.backgroundImage = icon;
+                    titleContainer.Insert(0, errorIcon); // Insert before title
+                }
+                
+                string errorMsg = string.Join("\n", logs.Select(l => l.Message.Replace("ValidateInput: ", "")));
+                errorIcon.tooltip = errorMsg;
+            }
+            else
+            {
+                if (errorIcon != null)
+                {
+                    errorIcon.RemoveFromHierarchy();
+                }
+            }
         }
 
         protected Port CreatePort(Orientation orientation, Direction direction, Port.Capacity capacity, Type type)
@@ -786,6 +1360,8 @@ namespace ShapeTheState.Editor
             Target = seq;
             Owner = seq;
             AddToClassList("sequence-node");
+            capabilities &= ~Capabilities.Deletable;
+            capabilities &= ~Capabilities.Copiable;
 
             var nameField = new TextField { value = seq.name };
             BeautifyField(nameField, 18, true);
@@ -838,6 +1414,7 @@ namespace ShapeTheState.Editor
             promptField.RegisterValueChangedCallback(evt => {
                 Data.Prompt = evt.newValue;
                 if (Owner != null) EditorUtility.SetDirty(Owner);
+                GraphView.schedule.Execute(() => GraphView.ValidateAllNodes());
             });
             mainContainer.Insert(1, promptField);
             
@@ -873,6 +1450,7 @@ namespace ShapeTheState.Editor
             promptField.RegisterValueChangedCallback(evt => {
                 Data.Prompt = evt.newValue;
                 if (Owner != null) EditorUtility.SetDirty(Owner);
+                GraphView.schedule.Execute(() => GraphView.ValidateAllNodes());
             });
             mainContainer.Insert(1, promptField);
 
@@ -911,6 +1489,7 @@ namespace ShapeTheState.Editor
                 if (Owner != null) Undo.RecordObject(Owner, "Change Aspect");
                 Data.Aspect = evt.newValue as KingdomAspectSO;
                 if (Owner != null) EditorUtility.SetDirty(Owner);
+                GraphView.schedule.Execute(() => GraphView.ValidateAllNodes());
             });
             row.Add(aspectField);
 
@@ -927,6 +1506,7 @@ namespace ShapeTheState.Editor
                 Data.Delta = evt.newValue;
                 UpdateDeltaColor(deltaField);
                 if (Owner != null) EditorUtility.SetDirty(Owner);
+                GraphView.schedule.Execute(() => GraphView.ValidateAllNodes());
             });
             row.Add(deltaField);
             mainContainer.Insert(1, row);
@@ -973,6 +1553,7 @@ namespace ShapeTheState.Editor
                     if (Owner != null) Undo.RecordObject(Owner, "Change Aspect");
                     ac.Aspect = evt.newValue as KingdomAspectSO;
                     if (Owner != null) EditorUtility.SetDirty(Owner);
+                    GraphView.schedule.Execute(() => GraphView.ValidateAllNodes());
                 });
                 row.Add(aspectField);
 
@@ -983,6 +1564,7 @@ namespace ShapeTheState.Editor
                     if (Owner != null) Undo.RecordObject(Owner, "Change Operator");
                     ac.ComparisonOperator = (ComparisonOperator)evt.newValue;
                     if (Owner != null) EditorUtility.SetDirty(Owner);
+                    GraphView.schedule.Execute(() => GraphView.ValidateAllNodes());
                 });
                 row.Add(opField);
 
@@ -996,6 +1578,7 @@ namespace ShapeTheState.Editor
                 valField.RegisterValueChangedCallback(evt => {
                     ac.Value = evt.newValue;
                     if (Owner != null) EditorUtility.SetDirty(Owner);
+                    GraphView.schedule.Execute(() => GraphView.ValidateAllNodes());
                 });
                 row.Add(valField);
             }
@@ -1009,6 +1592,7 @@ namespace ShapeTheState.Editor
                     if (Owner != null) Undo.RecordObject(Owner, "Change Target Sequence");
                     ec.Sequence = evt.newValue as DialogueSequenceSO;
                     if (Owner != null) EditorUtility.SetDirty(Owner);
+                    GraphView.schedule.Execute(() => GraphView.ValidateAllNodes());
                 });
                 row.Add(seqField);
 
@@ -1019,6 +1603,7 @@ namespace ShapeTheState.Editor
                     if (Owner != null) Undo.RecordObject(Owner, "Change Operator");
                     ec.ComparisonOperator = (ComparisonOperator)evt.newValue;
                     if (Owner != null) EditorUtility.SetDirty(Owner);
+                    GraphView.schedule.Execute(() => GraphView.ValidateAllNodes());
                 });
                 row.Add(opField);
 
@@ -1032,6 +1617,7 @@ namespace ShapeTheState.Editor
                 valField.RegisterValueChangedCallback(evt => {
                     ec.Count = evt.newValue;
                     if (Owner != null) EditorUtility.SetDirty(Owner);
+                    GraphView.schedule.Execute(() => GraphView.ValidateAllNodes());
                 });
                 row.Add(valField);
             }

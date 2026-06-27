@@ -14,7 +14,7 @@ public record DialogueChoice
     public bool IsValidPrompt => !string.IsNullOrWhiteSpace(Prompt);
         
     [SerializeReference, ForceArtifice]
-    public IDialogueSideEffect[] SideEffects;
+    public List<IDialogueSideEffect> SideEffects = new();
 
     [SerializeReference, ForceArtifice] 
     public List<DialogueLine> FollowUpLines = [];

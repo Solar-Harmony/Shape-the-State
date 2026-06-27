@@ -19,7 +19,13 @@ namespace ShapeTheState.Editor
         [SerializeField] private bool _listCollapsed;
         private bool _refreshRequested;
         private double _lastRefreshTime;
+        private double _ignoreRefreshesUntilTime;
         private const double RefreshCooldown = 0.5;
+
+        public void IgnoreRefreshes(float duration)
+        {
+            _ignoreRefreshesUntilTime = EditorApplication.timeSinceStartup + duration;
+        }
 
         [MenuItem("Window/Shape the State/Dialogue Sequences")]
         public static void ShowWindow()
@@ -46,8 +52,8 @@ namespace ShapeTheState.Editor
         {
             if (_graphView != null)
             {
-                _graphViewPosition = _graphView.viewTransform.position;
-                _graphViewScale = _graphView.viewTransform.scale;
+                _graphViewPosition = (Vector3)_graphView.contentViewContainer.resolvedStyle.translate;
+                _graphViewScale = _graphView.contentViewContainer.resolvedStyle.scale.value;
             }
             EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
             Undo.undoRedoPerformed -= RequestRefresh;
@@ -66,7 +72,11 @@ namespace ShapeTheState.Editor
             }
         }
 
-        private void RequestRefresh() => _refreshRequested = true;
+        private void RequestRefresh()
+        {
+            if (EditorApplication.timeSinceStartup < _ignoreRefreshesUntilTime) return;
+            _refreshRequested = true;
+        }
 
         private UndoPropertyModification[] OnPostprocessModifications(UndoPropertyModification[] modifications)
         {
@@ -112,15 +122,15 @@ namespace ShapeTheState.Editor
                 leftPane.Add(leftTopBar);
 
                 _graphView = new DialogueGraphView(this);
-                _graphView.viewTransform.position = _graphViewPosition;
-                _graphView.viewTransform.scale = _graphViewScale;
+                _graphView.contentViewContainer.style.translate = new Translate(_graphViewPosition.x, _graphViewPosition.y, _graphViewPosition.z);
+                _graphView.contentViewContainer.style.scale = new Scale(_graphViewScale);
                 _graphView.OnRequestRefresh = RequestRefresh;
                 leftPane.Add(_graphView);
             }
 
             // Save camera state before refresh
-            _graphViewPosition = _graphView.viewTransform.position;
-            _graphViewScale = _graphView.viewTransform.scale;
+            _graphViewPosition = (Vector3)_graphView.contentViewContainer.resolvedStyle.translate;
+            _graphViewScale = _graphView.contentViewContainer.resolvedStyle.scale.value;
 
             var rightPaneEl = container.Q<VisualElement>("list-pane");
             rightPaneEl.Clear();
@@ -130,10 +140,10 @@ namespace ShapeTheState.Editor
             rightPaneEl.Add(scrollView);
 
             // Table Header
-            var header = new VisualElement { style = { flexDirection = FlexDirection.Row, backgroundColor = new Color(0.15f, 0.15f, 0.15f), borderBottomWidth = 1, borderBottomColor = Color.gray, paddingLeft = 5 } };
+            var header = new VisualElement { style = { flexDirection = FlexDirection.Row, backgroundColor = new Color(0.15f, 0.15f, 0.15f), borderBottomWidth = 1, borderBottomColor = Color.gray, paddingLeft = 5, paddingTop = 5, paddingBottom = 5 } };
             header.Add(new Label("Sequence") { style = { width = 200, unityFontStyleAndWeight = FontStyle.Bold } });
-            header.Add(new Label("Is Possible?") { style = { width = 250, unityFontStyleAndWeight = FontStyle.Bold, marginLeft = 5 } });
-            header.Add(new Label("Force") { style = { width = 50, unityFontStyleAndWeight = FontStyle.Bold, marginLeft = 5 } });
+            header.Add(new Label("Is Possible?") { style = { flexGrow = 1, width = 150, unityFontStyleAndWeight = FontStyle.Bold, marginLeft = 5 } });
+            header.Add(new Label("Force") { style = { width = 60, unityFontStyleAndWeight = FontStyle.Bold, marginLeft = 5, unityTextAlign = TextAnchor.MiddleCenter } });
             scrollView.Add(header);
 
             var sequenceGuids = AssetDatabase.FindAssets("t:DialogueSequenceSO");
@@ -157,10 +167,9 @@ namespace ShapeTheState.Editor
             {
                 var row = new VisualElement { style = { flexDirection = FlexDirection.Row, paddingBottom = 5, paddingTop = 5, paddingLeft = 5, borderBottomWidth = 1, borderBottomColor = new Color(0.2f, 0.2f, 0.2f), alignItems = Align.Center } };
                 
-                var linkBtn = new Label(seq.name) { style = { width = 200 } };
-                linkBtn.AddToClassList("ellipsis-text");
-                linkBtn.AddToClassList("interactive-label");
-                linkBtn.RegisterCallback<PointerDownEvent>(evt => {
+                row.RegisterCallback<PointerEnterEvent>(evt => row.style.backgroundColor = new Color(0.25f, 0.25f, 0.25f));
+                row.RegisterCallback<PointerLeaveEvent>(evt => row.style.backgroundColor = Color.clear);
+                row.RegisterCallback<PointerDownEvent>(evt => {
                     if (evt.clickCount == 1) _graphView.FocusSequence(seq);
                     else if (evt.clickCount == 2)
                     {
@@ -169,6 +178,9 @@ namespace ShapeTheState.Editor
                         EditorUtility.FocusProjectWindow();
                     }
                 });
+                
+                var linkBtn = new Label(seq.name) { style = { width = 200 } };
+                linkBtn.AddToClassList("ellipsis-text");
                 row.Add(linkBtn);
 
                 bool allPassed = true;
@@ -198,7 +210,7 @@ namespace ShapeTheState.Editor
                     }
                 }
 
-                var statusContainer = new VisualElement { style = { width = 250, marginLeft = 5, flexDirection = FlexDirection.Row, alignItems = Align.Center } };
+                var statusContainer = new VisualElement { style = { flexGrow = 1, width = 150, marginLeft = 5, flexDirection = FlexDirection.Row, alignItems = Align.Center } };
                 var statusLabel = new Label();
                 statusLabel.style.unityTextAlign = TextAnchor.MiddleLeft;
                 statusLabel.style.whiteSpace = WhiteSpace.Normal;
@@ -217,9 +229,8 @@ namespace ShapeTheState.Editor
                 statusContainer.Add(statusLabel);
                 row.Add(statusContainer);
 
+                var toggleContainer = new VisualElement { style = { width = 60, marginLeft = 5, alignItems = Align.Center, justifyContent = Justify.Center } };
                 var toggle = new Toggle();
-                toggle.style.width = 50;
-                toggle.style.marginLeft = 5;
 #if UNITY_EDITOR
                 toggle.value = GameDayCycleController.DebugOverrideSequences.Contains(seq);
                 toggle.RegisterValueChangedCallback(evt => {
@@ -229,7 +240,8 @@ namespace ShapeTheState.Editor
                         GameDayCycleController.DebugOverrideSequences.Remove(seq);
                 });
 #endif
-                row.Add(toggle);
+                toggleContainer.Add(toggle);
+                row.Add(toggleContainer);
 
                 scrollView.Add(row);
             }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
 using UnityEngine;
@@ -13,7 +13,7 @@ public record DialogueLine
     public bool HasPrompt => !string.IsNullOrEmpty(Prompt);
     
     [SerializeReference, ForceArtifice]
-    public IDialogueSideEffect[] SideEffects;
+    public List<IDialogueSideEffect> SideEffects = new();
         
     public List<DialogueChoice> Choices;
 }
