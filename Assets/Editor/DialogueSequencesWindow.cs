@@ -27,6 +27,18 @@ namespace ShapeTheState.Editor
             _ignoreRefreshesUntilTime = EditorApplication.timeSinceStartup + duration;
         }
 
+        public void RefreshListOnly()
+        {
+            var rightPaneEl = rootVisualElement.Q<VisualElement>("list-pane");
+            if (rightPaneEl != null)
+            {
+                var state = _listCollapsed;
+                _listCollapsed = false; // Temp override if needed
+                PopulateList(rightPaneEl);
+                _listCollapsed = state;
+            }
+        }
+
         [MenuItem("Window/Shape the State/Dialogue Sequences")]
         public static void ShowWindow()
         {
@@ -133,6 +145,21 @@ namespace ShapeTheState.Editor
             _graphViewScale = _graphView.contentViewContainer.resolvedStyle.scale.value;
 
             var rightPaneEl = container.Q<VisualElement>("list-pane");
+            
+            var sequenceGuids = AssetDatabase.FindAssets("t:DialogueSequenceSO");
+            var sequences = sequenceGuids
+                .Select(guid => AssetDatabase.LoadAssetAtPath<DialogueSequenceSO>(AssetDatabase.GUIDToAssetPath(guid)))
+                .Where(seq => seq != null)
+                .OrderBy(seq => seq.name)
+                .ToList();
+
+            PopulateList(rightPaneEl, sequences);
+
+            _graphView.Populate(sequences);
+        }
+
+        private void PopulateList(VisualElement rightPaneEl, List<DialogueSequenceSO> sequences = null)
+        {
             rightPaneEl.Clear();
             rightPaneEl.style.display = _listCollapsed ? DisplayStyle.None : DisplayStyle.Flex;
 
@@ -146,12 +173,15 @@ namespace ShapeTheState.Editor
             header.Add(new Label("Force") { style = { width = 60, unityFontStyleAndWeight = FontStyle.Bold, marginLeft = 5, unityTextAlign = TextAnchor.MiddleCenter } });
             scrollView.Add(header);
 
-            var sequenceGuids = AssetDatabase.FindAssets("t:DialogueSequenceSO");
-            var sequences = sequenceGuids
-                .Select(guid => AssetDatabase.LoadAssetAtPath<DialogueSequenceSO>(AssetDatabase.GUIDToAssetPath(guid)))
-                .Where(seq => seq != null)
-                .OrderBy(seq => seq.name)
-                .ToList();
+            if (sequences == null)
+            {
+                var sequenceGuids = AssetDatabase.FindAssets("t:DialogueSequenceSO");
+                sequences = sequenceGuids
+                    .Select(guid => AssetDatabase.LoadAssetAtPath<DialogueSequenceSO>(AssetDatabase.GUIDToAssetPath(guid)))
+                    .Where(seq => seq != null)
+                    .OrderBy(seq => seq.name)
+                    .ToList();
+            }
 
             KingdomAspectsService aspectsService = null;
             if (Application.isPlaying)
@@ -245,8 +275,6 @@ namespace ShapeTheState.Editor
 
                 scrollView.Add(row);
             }
-
-            _graphView.Populate(sequences);
         }
 
         private bool EvaluateAspectCondition(AspectCondition aspectCondition, int currentVal)

@@ -1298,29 +1298,53 @@ namespace ShapeTheState.Editor
 
         public void SetValidationErrors(List<ArtificeToolkit.Editor.Artifice_Validator.ValidatorLog> logs)
         {
-            var errorIcon = titleContainer.Q<VisualElement>("validation-error");
+            var errorBanner = mainContainer.Q<VisualElement>("validation-error-banner");
             if (logs != null && logs.Count > 0)
             {
-                if (errorIcon == null)
+                if (errorBanner == null)
                 {
-                    errorIcon = new VisualElement { name = "validation-error" };
+                    errorBanner = new VisualElement { name = "validation-error-banner" };
+                    errorBanner.style.flexDirection = FlexDirection.Row;
+                    errorBanner.style.backgroundColor = new Color(0.3f, 0.1f, 0.1f, 0.8f);
+                    errorBanner.style.paddingLeft = 5;
+                    errorBanner.style.paddingRight = 5;
+                    errorBanner.style.paddingTop = 3;
+                    errorBanner.style.paddingBottom = 3;
+                    errorBanner.style.borderBottomLeftRadius = 5;
+                    errorBanner.style.borderBottomRightRadius = 5;
+                    errorBanner.style.alignItems = Align.Center;
+
+                    var errorIcon = new VisualElement();
                     errorIcon.style.width = 16;
                     errorIcon.style.height = 16;
                     errorIcon.style.marginRight = 5;
-                    errorIcon.style.alignSelf = Align.Center;
                     var icon = EditorGUIUtility.IconContent("console.erroricon.sml").image as Texture2D;
                     errorIcon.style.backgroundImage = icon;
-                    titleContainer.Insert(0, errorIcon); // Insert before title
+                    errorBanner.Add(errorIcon);
+
+                    var errorLabel = new Label();
+                    errorLabel.name = "validation-error-label";
+                    errorLabel.style.whiteSpace = WhiteSpace.Normal;
+                    errorLabel.style.color = new Color(1f, 0.6f, 0.6f);
+                    errorLabel.style.fontSize = 11;
+                    errorLabel.style.flexShrink = 1;
+                    errorBanner.Add(errorLabel);
+
+                    mainContainer.Add(errorBanner);
                 }
                 
                 string errorMsg = string.Join("\n", logs.Select(l => l.Message.Replace("ValidateInput: ", "")));
-                errorIcon.tooltip = errorMsg;
+                var label = errorBanner.Q<Label>("validation-error-label");
+                if (label != null)
+                {
+                    label.text = errorMsg;
+                }
             }
             else
             {
-                if (errorIcon != null)
+                if (errorBanner != null)
                 {
-                    errorIcon.RemoveFromHierarchy();
+                    errorBanner.RemoveFromHierarchy();
                 }
             }
         }
@@ -1355,6 +1379,8 @@ namespace ShapeTheState.Editor
         public DialogueSequenceSO Target;
         public Port ConditionPort;
         public Port OutputPort;
+        private IVisualElementScheduledItem _renameTask;
+
         public SequenceNode(DialogueGraphView graphView, DialogueSequenceSO seq) : base(graphView, "Dialogue Sequence")
         {
             Target = seq;
@@ -1366,10 +1392,26 @@ namespace ShapeTheState.Editor
             var nameField = new TextField { value = seq.name };
             BeautifyField(nameField, 18, true);
             nameField.AddToClassList("sequence-name-field");
+            
             nameField.RegisterValueChangedCallback(evt => {
-                string path = AssetDatabase.GetAssetPath(Target);
-                AssetDatabase.RenameAsset(path, evt.newValue);
-                AssetDatabase.SaveAssets();
+                string newName = evt.newValue;
+                _renameTask?.Pause();
+                _renameTask = GraphView.schedule.Execute(() => {
+                    if (Target != null && newName != Target.name && !string.IsNullOrWhiteSpace(newName))
+                    {
+                        string path = AssetDatabase.GetAssetPath(Target);
+                        if (!string.IsNullOrEmpty(path))
+                        {
+                            AssetDatabase.RenameAsset(path, newName);
+                            AssetDatabase.SaveAssets();
+                            
+                            if (GraphView.window is DialogueSequencesWindow seqWindow)
+                            {
+                                seqWindow.RefreshListOnly();
+                            }
+                        }
+                    }
+                }).StartingIn(1000); 
             });
             mainContainer.Insert(1, nameField);
 
