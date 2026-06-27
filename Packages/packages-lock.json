@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "com.abzorba.artificetoolkit": {
-      "version": "file:artificetoolkit",
+      "version": "file:com.abzorba.artificetoolkit",
       "depth": 0,
       "source": "embedded",
       "dependencies": {
