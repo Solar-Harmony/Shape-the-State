@@ -7,26 +7,57 @@ namespace ShapeTheState.Editor.DialogueSystem
 {
     public class DialogueGraphLayouter
     {
+        private const float ConditionTargetYOffset = 100f;
+        private const float ConditionStepY = 120f;
+        private const float ConditionHeaderOffset = 12f;
+        private const float ConditionNodeX = -600f;
+        
+        private const float DialogueFirstNodeX = 400f;
+        private const float DialogueNodeStepX = 600f;
+        private const float DialogueNodeEstimatedHeight = 180f;
+        
+        private const float ChoiceSubtreePaddingY = 120f;
+        private const float ChoiceNodeEstimatedHeight = 80f;
+        private const float ChoiceNodeDefaultHeight = 150f;
+        private const float ChoiceNodeBaseXOffset = 550f;
+        private const float ChoiceNodeFollowUpXOffset = 450f;
+        private const float ChoiceChildYOffset = 40f;
+        
+        private const float SideEffectStepY = 80f;
+        private const float SideEffectPortYOffset = 60f;
+        private const float SideEffectHeaderOffset = 12f;
+        private const float SideEffectXOffset = 550f;
+        private const float ChoiceShiftXWhenSideEffects = 380f;
+
+        private Dictionary<Node, float> _heightCache;
+        private HashSet<Node> _visitedNodes;
+        private HashSet<Node> _heightVisited;
+        private Dictionary<Port, List<Edge>> _sortedEdgesCache;
+
         public void AutoFormat(SequenceNode seqNode)
         {
             if (seqNode == null) return;
 
-            float currentY = 0;
-            seqNode.SetPosition(new Rect(new Vector2(0, currentY), Vector2.zero));
+            _heightCache = new Dictionary<Node, float>();
+            _visitedNodes = new HashSet<Node>();
+            _heightVisited = new HashSet<Node>();
+            _sortedEdgesCache = new Dictionary<Port, List<Edge>>();
+
+            float currentY = 0f;
+            seqNode.SetPosition(new Rect(new Vector2(0, currentY), seqNode.GetPosition().size));
             
             var conditionEdges = seqNode.ConditionPort.connections.ToList();
             if (conditionEdges.Count > 0)
             {
-                float targetY = currentY + 100; // ConditionPort is below header and fields
-                float stepY = 120;
-                float startY = targetY - 12 - (conditionEdges.Count - 1) * (stepY / 2f);
+                float targetY = currentY + ConditionTargetYOffset;
+                float startY = targetY - ConditionHeaderOffset - (conditionEdges.Count - 1) * (ConditionStepY / 2f);
                 float condY = startY;
                 foreach (var edge in conditionEdges)
                 {
                     if (edge.output.node is ConditionNode condNode)
                     {
-                        condNode.SetPosition(new Rect(new Vector2(-600, condY), Vector2.zero));
-                        condY += stepY;
+                        condNode.SetPosition(new Rect(new Vector2(ConditionNodeX, condY), condNode.GetPosition().size));
+                        condY += ConditionStepY;
                     }
                 }
             }
@@ -34,22 +65,57 @@ namespace ShapeTheState.Editor.DialogueSystem
             var edges = seqNode.OutputPort.connections.ToList();
             if (edges.Count > 0 && edges[0].input.node is DialogueNode firstNode)
             {
-                FormatNodes(firstNode, new Vector2(400, currentY));
+                FormatNodes(firstNode, new Vector2(DialogueFirstNodeX, currentY));
             }
+            
+            _heightCache = null;
+            _visitedNodes = null;
+            _heightVisited = null;
+            _sortedEdgesCache = null;
+        }
+
+        private List<Edge> GetSortedEdges(Port port, bool isOutputNode = false)
+        {
+            if (_sortedEdgesCache.TryGetValue(port, out var cachedEdges))
+            {
+                return cachedEdges;
+            }
+
+            var edges = port.connections.ToList();
+            if (isOutputNode)
+            {
+                edges.Sort((a, b) => a.output.node.GetPosition().y.CompareTo(b.output.node.GetPosition().y));
+            }
+            else
+            {
+                edges.Sort((a, b) => a.input.node.GetPosition().y.CompareTo(b.input.node.GetPosition().y));
+            }
+            
+            _sortedEdgesCache[port] = edges;
+            return edges;
         }
 
         private float GetNodeSubtreeHeight(DialogueNode node)
         {
-            float height = 0;
-            var edges = node.OutputPort.connections.ToList();
-            edges.Sort((a, b) => a.input.node.GetPosition().y.CompareTo(b.input.node.GetPosition().y));
+            if (_heightCache.TryGetValue(node, out float cachedHeight))
+            {
+                return cachedHeight;
+            }
+
+            if (!_heightVisited.Add(node))
+            {
+                return DialogueNodeEstimatedHeight;
+            }
+
+            float height = 0f;
+            var edges = GetSortedEdges(node.OutputPort);
             
             var choices = edges.Where(e => e.input.node is ChoiceNode).Select(e => e.input.node as ChoiceNode).ToList();
             if (choices.Count > 0)
             {
                 foreach (var choice in choices)
                 {
-                    height += GetChoiceSubtreeHeight(choice) + 120;
+                    height += GetChoiceSubtreeHeight(choice) + ChoiceSubtreePaddingY;
                 }
             }
             else
@@ -61,93 +127,110 @@ namespace ShapeTheState.Editor.DialogueSystem
                 }
                 else
                 {
-                    height = 180;
+                    height = DialogueNodeEstimatedHeight;
                 }
             }
-            return Mathf.Max(180, height);
+            
+            _heightVisited.Remove(node);
+            
+            float finalHeight = Mathf.Max(DialogueNodeEstimatedHeight, height);
+            _heightCache[node] = finalHeight;
+            return finalHeight;
         }
 
         private float GetChoiceSubtreeHeight(ChoiceNode choiceNode)
         {
+            if (_heightCache.TryGetValue(choiceNode, out float cachedHeight))
+            {
+                return cachedHeight;
+            }
+
+            if (!_heightVisited.Add(choiceNode))
+            {
+                return ChoiceNodeDefaultHeight;
+            }
+            
+            float height = ChoiceNodeDefaultHeight;
             var edges = choiceNode.OutputPort.connections.ToList();
             if (edges.Count > 0 && edges[0].input.node is DialogueNode nextNode)
             {
-                return GetNodeSubtreeHeight(nextNode);
+                height = GetNodeSubtreeHeight(nextNode);
             }
-            return 150;
+            
+            _heightVisited.Remove(choiceNode);
+            
+            _heightCache[choiceNode] = height;
+            return height;
+        }
+
+        private float GetStandardDistanceX(Node fromNode, Node toNode, float customOffset = 0f)
+        {
+            // Abstraction for standard node distance calculation.
+            // Currently falls back to old hardcoded offsets to preserve layout exactly, 
+            // but can be safely upgraded to: `fromNode.layout.width + StandardGapX` later.
+            return customOffset;
         }
 
         private float FormatNodes(DialogueNode startNode, Vector2 pos)
         {
-            float totalHeight = 0;
+            float totalHeight = 0f;
             Node currentNode = startNode;
             Vector2 currentPos = pos;
 
-            var visited = new HashSet<Node>();
-
             while (currentNode != null)
             {
-                if (visited.Contains(currentNode)) break;
-                visited.Add(currentNode);
+                if (!_visitedNodes.Add(currentNode)) break;
 
-                currentNode.SetPosition(new Rect(currentPos, Vector2.zero));
+                currentNode.SetPosition(new Rect(currentPos, currentNode.GetPosition().size));
                 
                 if (currentNode is DialogueNode node)
                 {
-                    var edges = node.OutputPort.connections.ToList();
-                    edges.Sort((a, b) => a.input.node.GetPosition().y.CompareTo(b.input.node.GetPosition().y));
-                    
+                    var edges = GetSortedEdges(node.OutputPort);
                     var choices = edges.Where(e => e.input.node is ChoiceNode).Select(e => e.input.node as ChoiceNode).ToList();
                     
                     if (choices.Count > 0)
                     {
-                        float subtreeHeight = 0;
+                        float subtreeHeight = 0f;
                         foreach (var choice in choices)
                         {
-                            subtreeHeight += GetChoiceSubtreeHeight(choice) + 120;
+                            subtreeHeight += GetChoiceSubtreeHeight(choice) + ChoiceSubtreePaddingY;
                         }
                         
-                        float childY = currentPos.y - (subtreeHeight / 2f) + 40;
+                        float childY = currentPos.y - (subtreeHeight / 2f) + ChoiceChildYOffset;
                         
                         foreach (var choiceNode in choices)
                         {
-                            float choiceNodeEstimatedHeight = 80;
-                            float currentChoiceHeight = GetChoiceSubtreeHeight(choiceNode) + 120;
+                            float currentChoiceHeight = GetChoiceSubtreeHeight(choiceNode) + ChoiceSubtreePaddingY;
                             float sliceCenterY = childY + (currentChoiceHeight / 2f);
-                            float choiceY = sliceCenterY - (choiceNodeEstimatedHeight / 2f);
+                            float choiceY = sliceCenterY - (ChoiceNodeEstimatedHeight / 2f);
                             
-                            float xOffset = 0;
-                            var seEdges = choiceNode.SideEffectPort.connections.ToList();
-                            seEdges.Sort((a, b) => a.output.node.GetPosition().y.CompareTo(b.output.node.GetPosition().y));
+                            float xOffset = 0f;
+                            var seEdges = GetSortedEdges(choiceNode.SideEffectPort, true);
                             
                             if (seEdges.Count > 0)
                             {
-                                float seStepY = 80;
-                                
-                                // The SideEffectPort is located below the header and text field, roughly 60px from the top
-                                float sideEffectPortY = choiceY + 60;
-                                // Port is in header of SideEffectNode (+12px)
-                                float seY = sideEffectPortY - 12 - (seEdges.Count - 1) * (seStepY / 2f);
+                                float sideEffectPortY = choiceY + SideEffectPortYOffset;
+                                float seY = sideEffectPortY - SideEffectHeaderOffset - (seEdges.Count - 1) * (SideEffectStepY / 2f);
                                 
                                 foreach (var seEdge in seEdges)
                                 {
                                     if (seEdge.output.node is SideEffectNode seNode)
                                     {
-                                        seNode.SetPosition(new Rect(new Vector2(currentPos.x + 550, seY), Vector2.zero));
-                                        seY += seStepY;
+                                        float seX = currentPos.x + GetStandardDistanceX(node, seNode, SideEffectXOffset);
+                                        seNode.SetPosition(new Rect(new Vector2(seX, seY), seNode.GetPosition().size));
+                                        seY += SideEffectStepY;
                                     }
                                 }
-                                xOffset = 380;
+                                xOffset = ChoiceShiftXWhenSideEffects;
                             }
                             
-                            float choiceX = currentPos.x + 550 + xOffset;
-                            choiceNode.SetPosition(new Rect(new Vector2(choiceX, choiceY), Vector2.zero));
+                            float choiceX = currentPos.x + GetStandardDistanceX(node, choiceNode, ChoiceNodeBaseXOffset + xOffset);
+                            choiceNode.SetPosition(new Rect(new Vector2(choiceX, choiceY), choiceNode.GetPosition().size));
                             
                             var choiceNextEdges = choiceNode.OutputPort.connections.ToList();
                             if (choiceNextEdges.Count > 0 && choiceNextEdges[0].input.node is DialogueNode choiceNextNode)
                             {
-                                float followUpX = choiceX + 450;
-                                // Align the tops so the header ports create a perfectly horizontal line
+                                float followUpX = choiceX + GetStandardDistanceX(choiceNode, choiceNextNode, ChoiceNodeFollowUpXOffset);
                                 FormatNodes(choiceNextNode, new Vector2(followUpX, choiceY));
                             }
                             
@@ -162,13 +245,13 @@ namespace ShapeTheState.Editor.DialogueSystem
                         var nextDialogueEdge = edges.FirstOrDefault(e => e.input.node is DialogueNode);
                         if (nextDialogueEdge != null)
                         {
-                            currentPos.x += 600;
-                            totalHeight = Mathf.Max(totalHeight, 180);
+                            currentPos.x += GetStandardDistanceX(node, nextDialogueEdge.input.node, DialogueNodeStepX);
+                            totalHeight = Mathf.Max(totalHeight, DialogueNodeEstimatedHeight);
                             currentNode = nextDialogueEdge.input.node as DialogueNode;
                         }
                         else
                         {
-                            totalHeight = Mathf.Max(totalHeight, 150);
+                            totalHeight = Mathf.Max(totalHeight, ChoiceNodeDefaultHeight);
                             currentNode = null;
                         }
                     }
