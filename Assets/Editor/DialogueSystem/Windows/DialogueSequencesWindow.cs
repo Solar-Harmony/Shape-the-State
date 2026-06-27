@@ -8,6 +8,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Zenject;
+using ShapeTheState.Editor.DialogueSystem;
 
 namespace ShapeTheState.Editor
 {
@@ -17,6 +18,8 @@ namespace ShapeTheState.Editor
         [SerializeField] private Vector3 _graphViewPosition = Vector3.zero;
         [SerializeField] private Vector3 _graphViewScale = Vector3.one;
         [SerializeField] private bool _listCollapsed;
+        private DialogueSequenceSO _selectedSequence;
+        
         private bool _refreshRequested;
         private double _lastRefreshTime;
         private double _ignoreRefreshesUntilTime;
@@ -33,7 +36,7 @@ namespace ShapeTheState.Editor
             if (rightPaneEl != null)
             {
                 var state = _listCollapsed;
-                _listCollapsed = false; // Temp override if needed
+                _listCollapsed = false; 
                 PopulateList(rightPaneEl);
                 _listCollapsed = state;
             }
@@ -94,7 +97,7 @@ namespace ShapeTheState.Editor
         {
             foreach (var mod in modifications)
             {
-                if (mod.currentValue.target is DialogueSequenceSO)
+                if (mod.currentValue.target is DialogueSequenceSO && mod.currentValue.target == _selectedSequence)
                 {
                     RequestRefresh();
                     break;
@@ -125,6 +128,11 @@ namespace ShapeTheState.Editor
                 container.Add(rightPane);
 
                 var leftTopBar = new VisualElement { style = { flexDirection = FlexDirection.Row, paddingBottom = 5, paddingTop = 5, paddingLeft = 5, borderBottomWidth = 1, borderBottomColor = Color.gray } };
+                
+                leftTopBar.Add(new Button(() => {
+                    CreateNewSequenceAsset();
+                }) { text = "New Sequence" });
+
                 leftTopBar.Add(new Button(RefreshWindow) { text = "Refresh" });
                 leftTopBar.Add(new Button(() => {
                     _listCollapsed = !_listCollapsed;
@@ -140,25 +148,45 @@ namespace ShapeTheState.Editor
                 leftPane.Add(_graphView);
             }
 
-            // Save camera state before refresh
-            _graphViewPosition = (Vector3)_graphView.contentViewContainer.resolvedStyle.translate;
-            _graphViewScale = _graphView.contentViewContainer.resolvedStyle.scale.value;
+            if (_graphView != null)
+            {
+                _graphViewPosition = (Vector3)_graphView.contentViewContainer.resolvedStyle.translate;
+                _graphViewScale = _graphView.contentViewContainer.resolvedStyle.scale.value;
+            }
 
             var rightPaneEl = container.Q<VisualElement>("list-pane");
-            
-            var sequenceGuids = AssetDatabase.FindAssets("t:DialogueSequenceSO");
-            var sequences = sequenceGuids
-                .Select(guid => AssetDatabase.LoadAssetAtPath<DialogueSequenceSO>(AssetDatabase.GUIDToAssetPath(guid)))
-                .Where(seq => seq != null)
-                .OrderBy(seq => seq.name)
-                .ToList();
+            PopulateList(rightPaneEl);
 
-            PopulateList(rightPaneEl, sequences);
-
-            _graphView.Populate(sequences);
+            if (_selectedSequence != null)
+            {
+                _graphView.Populate(_selectedSequence);
+            }
+            else
+            {
+                _graphView.Populate(null);
+            }
         }
 
-        private void PopulateList(VisualElement rightPaneEl, List<DialogueSequenceSO> sequences = null)
+        private void CreateNewSequenceAsset()
+        {
+            var seq = ScriptableObject.CreateInstance<DialogueSequenceSO>();
+            string folder = "Assets/_ShapeTheStateAssets/Dialogue/Sequences";
+            if (!AssetDatabase.IsValidFolder(folder)) {
+                folder = "Assets";
+            }
+            string path = AssetDatabase.GenerateUniqueAssetPath($"{folder}/New Sequence.asset");
+            AssetDatabase.CreateAsset(seq, path);
+            AssetDatabase.SaveAssets();
+            
+            _selectedSequence = seq;
+            RefreshWindow();
+            
+            rootVisualElement.schedule.Execute(() => {
+                _graphView.AutoFormat();
+            }).StartingIn(600);
+        }
+
+        private void PopulateList(VisualElement rightPaneEl)
         {
             rightPaneEl.Clear();
             rightPaneEl.style.display = _listCollapsed ? DisplayStyle.None : DisplayStyle.Flex;
@@ -166,22 +194,18 @@ namespace ShapeTheState.Editor
             var scrollView = new ScrollView(ScrollViewMode.Vertical);
             rightPaneEl.Add(scrollView);
 
-            // Table Header
             var header = new VisualElement { style = { flexDirection = FlexDirection.Row, backgroundColor = new Color(0.15f, 0.15f, 0.15f), borderBottomWidth = 1, borderBottomColor = Color.gray, paddingLeft = 5, paddingTop = 5, paddingBottom = 5 } };
             header.Add(new Label("Sequence") { style = { width = 200, unityFontStyleAndWeight = FontStyle.Bold } });
             header.Add(new Label("Is Possible?") { style = { flexGrow = 1, width = 150, unityFontStyleAndWeight = FontStyle.Bold, marginLeft = 5 } });
             header.Add(new Label("Force") { style = { width = 60, unityFontStyleAndWeight = FontStyle.Bold, marginLeft = 5, unityTextAlign = TextAnchor.MiddleCenter } });
             scrollView.Add(header);
 
-            if (sequences == null)
-            {
-                var sequenceGuids = AssetDatabase.FindAssets("t:DialogueSequenceSO");
-                sequences = sequenceGuids
-                    .Select(guid => AssetDatabase.LoadAssetAtPath<DialogueSequenceSO>(AssetDatabase.GUIDToAssetPath(guid)))
-                    .Where(seq => seq != null)
-                    .OrderBy(seq => seq.name)
-                    .ToList();
-            }
+            var sequenceGuids = AssetDatabase.FindAssets("t:DialogueSequenceSO");
+            var sequences = sequenceGuids
+                .Select(guid => AssetDatabase.LoadAssetAtPath<DialogueSequenceSO>(AssetDatabase.GUIDToAssetPath(guid)))
+                .Where(seq => seq != null)
+                .OrderBy(seq => seq.name)
+                .ToList();
 
             KingdomAspectsService aspectsService = null;
             if (Application.isPlaying)
@@ -197,10 +221,19 @@ namespace ShapeTheState.Editor
             {
                 var row = new VisualElement { style = { flexDirection = FlexDirection.Row, paddingBottom = 5, paddingTop = 5, paddingLeft = 5, borderBottomWidth = 1, borderBottomColor = new Color(0.2f, 0.2f, 0.2f), alignItems = Align.Center } };
                 
-                row.RegisterCallback<PointerEnterEvent>(evt => row.style.backgroundColor = new Color(0.25f, 0.25f, 0.25f));
-                row.RegisterCallback<PointerLeaveEvent>(evt => row.style.backgroundColor = Color.clear);
+                if (_selectedSequence == seq)
+                {
+                    row.style.backgroundColor = new Color(0.3f, 0.4f, 0.5f);
+                }
+
+                row.RegisterCallback<PointerEnterEvent>(evt => { if (_selectedSequence != seq) row.style.backgroundColor = new Color(0.25f, 0.25f, 0.25f); });
+                row.RegisterCallback<PointerLeaveEvent>(evt => { if (_selectedSequence != seq) row.style.backgroundColor = Color.clear; });
                 row.RegisterCallback<PointerDownEvent>(evt => {
-                    if (evt.clickCount == 1) _graphView.FocusSequence(seq);
+                    if (evt.clickCount == 1) 
+                    {
+                        _selectedSequence = seq;
+                        RefreshWindow();
+                    }
                     else if (evt.clickCount == 2)
                     {
                         Selection.activeObject = seq;
