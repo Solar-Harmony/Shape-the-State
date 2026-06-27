@@ -1,0 +1,224 @@
+/* DialogueGraph.uss */
+
+.dialogue-graph {
+    flex-grow: 1;
+}
+
+.square-edge {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* Base Node Styles */
+.base-node {
+    /* title-container is a child of the node */
+}
+
+.base-node #title {
+    align-items: center;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.base-node #title-label {
+    -unity-text-align: middle-left;
+    flex-grow: 1;
+    margin-left: 5px;
+}
+
+.base-node #title-button-container {
+    display: none;
+}
+
+/* Merged Port Styles */
+.merged-port {
+    height: 20px;
+}
+
+.merged-port Label {
+    display: none;
+}
+
+/* Field Styles */
+.beautified-field {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.beautified-field-transparent, 
+.beautified-field-transparent #unity-text-input,
+.beautified-field-transparent .unity-base-field__input {
+    background-color: rgba(0, 0, 0, 0);
+    border-top-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+}
+
+.beautified-field-large,
+.beautified-field-large .unity-base-text-field__input,
+.beautified-field-large .unity-text-field__input,
+.beautified-field-large #unity-text-input,
+.beautified-field-large .unity-base-field__input,
+.beautified-field-large .unity-text-element {
+    font-size: 16px;
+}
+
+.beautified-field-small {
+    font-size: 12px;
+}
+
+.beautified-field-small .unity-base-text-field__input,
+.beautified-field-small .unity-text-field__input,
+.beautified-field-small #unity-text-input,
+.beautified-field-small .unity-base-field__input,
+.beautified-field-small .unity-text-element {
+    font-size: 12px;
+    -unity-font-size: 12px;
+}
+
+.beautified-field-normal {
+    font-size: 13px;
+}
+
+.beautified-field-normal .unity-base-text-field__input,
+.beautified-field-normal .unity-text-field__input,
+.beautified-field-normal #unity-text-input,
+.beautified-field-normal .unity-base-field__input,
+.beautified-field-normal .unity-text-element {
+    font-size: 13px;
+    -unity-font-size: 13px;
+}
+
+/* Specific Node Styles */
+.sequence-node {
+    width: 300px;
+}
+
+.sequence-node #title {
+    background-color: rgb(102, 38, 115); /* 0.4, 0.15, 0.45 */
+}
+
+.sequence-name-field {
+    -unity-font-style: bold;
+}
+
+.sequence-speaker-field {
+    flex-grow: 1;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+}
+
+.dialogue-node {
+    width: 400px;
+}
+
+.dialogue-node #title {
+    background-color: rgb(31, 89, 115); /* 0.12, 0.35, 0.45 */
+}
+
+.dialogue-prompt-field {
+    white-space: normal;
+    flex-grow: 1;
+}
+
+.choice-node {
+    width: 300px;
+}
+
+.choice-node #title {
+    background-color: rgb(115, 64, 31); /* 0.45, 0.25, 0.12 */
+}
+
+.side-effect-node {
+    width: 320px;
+}
+
+.side-effect-node #title {
+    background-color: rgb(38, 89, 38); /* 0.15, 0.35, 0.15 */
+}
+
+.condition-node {
+    width: 400px;
+}
+
+.condition-node #title {
+    background-color: rgb(26, 77, 77); /* 0.1, 0.3, 0.3 */
+}
+
+/* Layout Rows */
+.node-row {
+    flex-direction: row;
+    align-items: center;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-bottom: 4px;
+}
+
+.flex-grow-1 {
+    flex-grow: 1;
+}
+
+.flex-shrink-1 {
+    flex-shrink: 1;
+}
+
+.flex-shrink-0 {
+    flex-shrink: 0;
+}
+
+.width-80 {
+    width: 80px;
+}
+
+.width-60 {
+    width: 60px;
+}
+
+.width-50 {
+    width: 50px;
+}
+
+.text-align-right #unity-text-input {
+    -unity-text-align: middle-right;
+}
+
+.ellipsis-text {
+    overflow: hidden;
+    flex-shrink: 1;
+    min-width: 0;
+    -unity-text-overflow-position: end;
+    white-space: nowrap;
+}
+
+.ellipsis-text .unity-text-element {
+    overflow: hidden;
+    -unity-text-overflow-position: end;
+    white-space: nowrap;
+}
+
+.interactive-label {
+    color: rgb(0, 180, 255);
+    text-decoration: underline;
+}
+
+.interactive-label:hover {
+    color: rgb(100, 200, 255);
+}
+
+/* Dynamic Colors */
+.delta-positive #unity-text-input {
+    color: rgb(128, 255, 128);
+}
+
+.delta-negative #unity-text-input {
+    color: rgb(255, 128, 128);
+}
+
+.delta-neutral #unity-text-input {
+    color: rgb(255, 179, 51);
+}
