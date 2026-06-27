@@ -1,8 +1,10 @@
 using UnityEditor;
 using UnityEngine.UIElements;
+using UnityEditor.UIElements;
 using ShapeTheState.Gameplay.Events;
 using ShapeTheState.Gameplay.Dialogue;
 using UnityEditor.Search;
+using ObjectField = UnityEditor.UIElements.ObjectField;
 
 namespace ShapeTheState.Editor.DialogueSystem
 {

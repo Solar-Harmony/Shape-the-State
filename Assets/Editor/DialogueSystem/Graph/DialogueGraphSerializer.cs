@@ -18,12 +18,16 @@ namespace ShapeTheState.Editor.DialogueSystem
             _graphView = graphView;
         }
 
+        private float _tempY = 0;
+
         public void Populate(DialogueSequenceSO seq)
         {
             if (seq == null) return;
             
+            _tempY = 0;
             var seqNode = new SequenceNode(_graphView, seq);
-            seqNode.SetPosition(new Rect(new Vector2(0, 0), Vector2.zero));
+            seqNode.SetPosition(new Rect(new Vector2(0, _tempY), Vector2.zero));
+            _tempY += 100;
             _graphView.AddElement(seqNode);
 
             if (seq.Conditions != null)
@@ -36,52 +40,30 @@ namespace ShapeTheState.Editor.DialogueSystem
                     
                     if (condNode != null)
                     {
+                        condNode.SetPosition(new Rect(new Vector2(0, _tempY), Vector2.zero));
+                        _tempY += 100;
                         _graphView.AddElement(condNode);
                         Connect(condNode.OutputPort, seqNode.ConditionPort);
                     }
                 }
             }
 
-            DrawLines(seq.Lines, seq, seqNode.OutputPort, new Vector2(400, 0));
-        }
-
-        private float GetSubtreeHeight(List<DialogueLine> lines)
-        {
-            if (lines == null || lines.Count == 0) return 150;
+            CreateNodesLogical(seq.Lines, seq, seqNode.OutputPort);
             
-            float height = 0;
-            var firstLine = lines[0];
-            if (firstLine.Choices != null && firstLine.Choices.Count > 0)
-            {
-                foreach (var choice in firstLine.Choices)
-                {
-                    height += GetSubtreeHeight(choice.FollowUpLines) + 120;
-                }
-            }
-            else if (lines.Count > 1)
-            {
-                height = GetSubtreeHeight(lines.Skip(1).ToList());
-            }
-            else
-            {
-                height = 180;
-            }
-            return Mathf.Max(180, height);
+            _graphView.AutoFormat();
         }
 
-        private float DrawLines(List<DialogueLine> lines, DialogueSequenceSO owner, Port parentPort, Vector2 pos)
+        private void CreateNodesLogical(List<DialogueLine> lines, DialogueSequenceSO owner, Port parentPort)
         {
-            if (lines == null || lines.Count == 0) return 150;
+            if (lines == null) return;
 
-            float totalHeight = 0;
             Port previousPort = parentPort;
-            Vector2 currentPos = pos;
 
-            for (int i = 0; i < lines.Count; i++)
+            foreach (var line in lines)
             {
-                var line = lines[i];
                 var node = new DialogueNode(_graphView, line, owner);
-                node.SetPosition(new Rect(currentPos, Vector2.zero));
+                node.SetPosition(new Rect(new Vector2(0, _tempY), Vector2.zero));
+                _tempY += 100;
                 _graphView.AddElement(node);
 
                 if (previousPort != null)
@@ -91,70 +73,39 @@ namespace ShapeTheState.Editor.DialogueSystem
 
                 if (line.Choices != null && line.Choices.Count > 0)
                 {
-                    float subtreeHeight = 0;
-                    foreach(var c in line.Choices) {
-                        subtreeHeight += GetSubtreeHeight(c.FollowUpLines) + 120;
-                    }
-                    
-                    float childY = currentPos.y - (subtreeHeight / 2f) + 100;
                     Port choicesPort = node.OutputPort;
                     
-                    for (int j = 0; j < line.Choices.Count; j++)
+                    foreach (var choice in line.Choices)
                     {
-                        var choice = line.Choices[j];
                         var choiceNode = new ChoiceNode(_graphView, choice, owner);
+                        choiceNode.SetPosition(new Rect(new Vector2(0, _tempY), Vector2.zero));
+                        _tempY += 100;
+                        _graphView.AddElement(choiceNode);
                         
-                        float xOffset = 0;
-                        if (choice.SideEffects != null && choice.SideEffects.Count > 0)
+                        if (choice.SideEffects != null)
                         {
-                            float seStepY = 80;
-                            float seEstimatedHeight = 60;
-                            float seTotalHeight = (choice.SideEffects.Count - 1) * seStepY + seEstimatedHeight;
-                            float choiceNodeEstimatedHeight = 80;
-                            float seY = childY + (choiceNodeEstimatedHeight / 2f) - (seTotalHeight / 2f);
-
                             foreach (var se in choice.SideEffects)
                             {
                                 var seNode = new SideEffectNode(_graphView, se, owner);
-                                seNode.SetPosition(new Rect(new Vector2(currentPos.x + 550, seY), Vector2.zero));
+                                seNode.SetPosition(new Rect(new Vector2(0, _tempY), Vector2.zero));
+                                _tempY += 100;
                                 _graphView.AddElement(seNode);
                                 Connect(seNode.OutputPort, choiceNode.SideEffectPort);
-                                seY += seStepY;
                             }
-                            xOffset = 380;
                         }
-
-                        float choiceX = currentPos.x + 550 + xOffset;
-                        choiceNode.SetPosition(new Rect(new Vector2(choiceX, childY), Vector2.zero));
-                        _graphView.AddElement(choiceNode);
                         
                         Connect(choicesPort, choiceNode.InputPort);
 
-                        List<DialogueLine> nextLines = choice.FollowUpLines != null && choice.FollowUpLines.Count > 0 
-                            ? choice.FollowUpLines 
-                            : null;
-
-                        float followUpX = choiceX + 450;
-                        float h = DrawLines(nextLines, owner, choiceNode.OutputPort, new Vector2(followUpX, childY));
-                        childY += h + 120;
+                        if (choice.FollowUpLines != null && choice.FollowUpLines.Count > 0)
+                        {
+                            CreateNodesLogical(choice.FollowUpLines, owner, choiceNode.OutputPort);
+                        }
                     }
-
-                    totalHeight = Mathf.Max(totalHeight, subtreeHeight);
-                    return totalHeight;
+                    return; // Tree branches out, so we exit this sequential loop
                 }
-                else if (i + 1 < lines.Count)
-                {
-                    previousPort = node.OutputPort; 
-                    currentPos.x += 600;
-                    totalHeight = Mathf.Max(totalHeight, 180);
-                }
-                else
-                {
-                    totalHeight = Mathf.Max(totalHeight, 150);
-                }
+                
+                previousPort = node.OutputPort; 
             }
-
-            return totalHeight;
         }
 
         private void Connect(Port output, Port input)

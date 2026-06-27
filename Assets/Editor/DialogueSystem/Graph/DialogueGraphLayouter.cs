@@ -17,14 +17,16 @@ namespace ShapeTheState.Editor.DialogueSystem
             var conditionEdges = seqNode.ConditionPort.connections.ToList();
             if (conditionEdges.Count > 0)
             {
-                float condHeight = conditionEdges.Count * 120;
-                float condY = currentY - (condHeight / 2f) + 60;
+                float targetY = currentY + 100; // ConditionPort is below header and fields
+                float stepY = 120;
+                float startY = targetY - 12 - (conditionEdges.Count - 1) * (stepY / 2f);
+                float condY = startY;
                 foreach (var edge in conditionEdges)
                 {
                     if (edge.output.node is ConditionNode condNode)
                     {
-                        condNode.SetPosition(new Rect(new Vector2(-500, condY), Vector2.zero));
-                        condY += 120;
+                        condNode.SetPosition(new Rect(new Vector2(-600, condY), Vector2.zero));
+                        condY += stepY;
                     }
                 }
             }
@@ -105,10 +107,15 @@ namespace ShapeTheState.Editor.DialogueSystem
                             subtreeHeight += GetChoiceSubtreeHeight(choice) + 120;
                         }
                         
-                        float childY = currentPos.y - (subtreeHeight / 2f) + 100;
+                        float childY = currentPos.y - (subtreeHeight / 2f) + 40;
                         
                         foreach (var choiceNode in choices)
                         {
+                            float choiceNodeEstimatedHeight = 80;
+                            float currentChoiceHeight = GetChoiceSubtreeHeight(choiceNode) + 120;
+                            float sliceCenterY = childY + (currentChoiceHeight / 2f);
+                            float choiceY = sliceCenterY - (choiceNodeEstimatedHeight / 2f);
+                            
                             float xOffset = 0;
                             var seEdges = choiceNode.SideEffectPort.connections.ToList();
                             seEdges.Sort((a, b) => a.output.node.GetPosition().y.CompareTo(b.output.node.GetPosition().y));
@@ -116,10 +123,11 @@ namespace ShapeTheState.Editor.DialogueSystem
                             if (seEdges.Count > 0)
                             {
                                 float seStepY = 80;
-                                float seEstimatedHeight = 60;
-                                float seTotalHeight = (seEdges.Count - 1) * seStepY + seEstimatedHeight;
-                                float choiceNodeEstimatedHeight = 80;
-                                float seY = childY + (choiceNodeEstimatedHeight / 2f) - (seTotalHeight / 2f);
+                                
+                                // The SideEffectPort is located below the header and text field, roughly 60px from the top
+                                float sideEffectPortY = choiceY + 60;
+                                // Port is in header of SideEffectNode (+12px)
+                                float seY = sideEffectPortY - 12 - (seEdges.Count - 1) * (seStepY / 2f);
                                 
                                 foreach (var seEdge in seEdges)
                                 {
@@ -133,19 +141,17 @@ namespace ShapeTheState.Editor.DialogueSystem
                             }
                             
                             float choiceX = currentPos.x + 550 + xOffset;
-                            choiceNode.SetPosition(new Rect(new Vector2(choiceX, childY), Vector2.zero));
+                            choiceNode.SetPosition(new Rect(new Vector2(choiceX, choiceY), Vector2.zero));
                             
                             var choiceNextEdges = choiceNode.OutputPort.connections.ToList();
                             if (choiceNextEdges.Count > 0 && choiceNextEdges[0].input.node is DialogueNode choiceNextNode)
                             {
                                 float followUpX = choiceX + 450;
-                                float h = FormatNodes(choiceNextNode, new Vector2(followUpX, childY));
-                                childY += h + 120;
+                                // Align the tops so the header ports create a perfectly horizontal line
+                                FormatNodes(choiceNextNode, new Vector2(followUpX, choiceY));
                             }
-                            else
-                            {
-                                childY += 150 + 120; 
-                            }
+                            
+                            childY += currentChoiceHeight;
                         }
                         
                         totalHeight = Mathf.Max(totalHeight, subtreeHeight);

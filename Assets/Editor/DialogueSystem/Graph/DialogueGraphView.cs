@@ -87,6 +87,66 @@ namespace ShapeTheState.Editor.DialogueSystem
 
             graphViewChanged = OnGraphViewChanged;
             ValidateAllNodes();
+            
+            schedule.Execute(FrameAllSmoothly).StartingIn(50);
+        }
+
+        public void FrameAllSmoothly()
+        {
+            var nodes = graphElements.ToList().OfType<Node>().ToList();
+            if (nodes.Count == 0) return;
+
+            Rect rect = nodes[0].layout;
+            foreach (var n in nodes.Skip(1))
+            {
+                var layout = n.layout;
+                rect.xMin = Mathf.Min(rect.xMin, layout.xMin);
+                rect.yMin = Mathf.Min(rect.yMin, layout.yMin);
+                rect.xMax = Mathf.Max(rect.xMax, layout.xMax);
+                rect.yMax = Mathf.Max(rect.yMax, layout.yMax);
+            }
+
+            rect.xMin -= 50;
+            rect.yMin -= 50;
+            rect.xMax += 50;
+            rect.yMax += 50;
+
+            float windowWidth = layout.width;
+            float windowHeight = layout.height;
+            if (windowWidth <= 0 || windowHeight <= 0)
+            {
+                FrameAll();
+                return;
+            }
+
+            float scaleX = windowWidth / rect.width;
+            float scaleY = windowHeight / rect.height;
+            float targetScale = Mathf.Min(scaleX, scaleY);
+            targetScale = Mathf.Clamp(targetScale, minScale, maxScale);
+
+            Vector3 targetPosition = new Vector3(-rect.center.x * targetScale + windowWidth / 2, -rect.center.y * targetScale + windowHeight / 2, 0);
+
+            var startPos = (Vector3)contentViewContainer.resolvedStyle.translate;
+            var startScale = contentViewContainer.resolvedStyle.scale.value;
+            var targetScaleVec = new Vector3(targetScale, targetScale, 1);
+
+            var startTimestamp = EditorApplication.timeSinceStartup;
+            const float duration = 0.3f;
+
+            this.schedule.Execute(() => {
+                float t = (float)(EditorApplication.timeSinceStartup - startTimestamp) / duration;
+                if (t > 1) t = 1;
+
+                float st = t * t * (3 - 2 * t);
+                
+                var lerpedPos = Vector3.Lerp(startPos, targetPosition, st);
+                var lerpedScale = Vector3.Lerp(startScale, targetScaleVec, st);
+                
+                contentViewContainer.style.translate = new Translate(lerpedPos.x, lerpedPos.y, lerpedPos.z);
+                contentViewContainer.style.scale = new Scale(lerpedScale);
+
+                if (t >= 1) return;
+            }).Until(() => EditorApplication.timeSinceStartup - startTimestamp >= duration);
         }
 
         public void AutoFormat()
