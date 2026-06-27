@@ -29,5 +29,7 @@ public class GameplayInstaller : Installer<GameplayInstaller>
 
         Container.BindInterfacesAndSelfTo<AspectConditionEvaluator>().AsSingle();
         Container.BindInterfacesAndSelfTo<EventCountConditionEvaluator>().AsSingle();
+
+        Container.BindInterfacesAndSelfTo<ChangeKingdomStateHandler>().AsSingle();
     }
 }
