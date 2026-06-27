@@ -1,6 +1,5 @@
 {
   "dependencies": {
-    "com.abzorba.artificetoolkit": "https://github.com/AbZorbaGames/artificetoolkit.git",
     "com.bandoware.gameplaytags": "https://github.com/BandoWare/GameplayTags.git",
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
     "com.kandreyc.unity-csharp-patch": "https://github.com/kandreyc/unity-csharp-patch.git#v1.6.0",

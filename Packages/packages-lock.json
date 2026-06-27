@@ -1,14 +1,13 @@
 {
   "dependencies": {
     "com.abzorba.artificetoolkit": {
-      "version": "https://github.com/AbZorbaGames/artificetoolkit.git",
+      "version": "file:artificetoolkit",
       "depth": 0,
-      "source": "git",
+      "source": "embedded",
       "dependencies": {
         "com.unity.editorcoroutines": "1.0.0",
         "com.unity.nuget.newtonsoft-json": "3.0.2"
-      },
-      "hash": "4fdc7416d4497dd5888599d0a213cd2bb6cad1d6"
+      }
     },
     "com.bandoware.gameplaytags": {
       "version": "https://github.com/BandoWare/GameplayTags.git",
