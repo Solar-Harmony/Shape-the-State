@@ -26,13 +26,19 @@ MonoBehaviour:
       SideEffects:
       - rid: 3782067678447141323
       - rid: 3782067678447141324
+      FollowUpLines:
+      - rid: 3782067726157611300
     - Prompt: Train the peasants
       SideEffects:
       - rid: 3782067678447141325
       - rid: 3782067678447141326
+      FollowUpLines:
+      - rid: 3782067726157611298
     - Prompt: Execute him
       SideEffects:
       - rid: 3782067678447141327
+      FollowUpLines:
+      - rid: 3782067726157611299
   references:
     version: 2
     RefIds:
@@ -61,3 +67,18 @@ MonoBehaviour:
       data:
         Aspect: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
         Delta: -15
+    - rid: 3782067726157611298
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
+      data:
+        Prompt: Yes, sire. The peasants will be happy with the extra help.
+        Choices: []
+    - rid: 3782067726157611299
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
+      data:
+        Prompt: What? No! *AUUHRGH*
+        Choices: []
+    - rid: 3782067726157611300
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
+      data:
+        Prompt: At once, milord! The guards will be dispatched.
+        Choices: []

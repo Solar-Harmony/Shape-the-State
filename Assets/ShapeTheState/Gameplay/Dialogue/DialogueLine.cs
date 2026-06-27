@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
 
 namespace ShapeTheState.Gameplay.Events;
@@ -11,5 +12,5 @@ public record DialogueLine
     public bool HasPrompt => !string.IsNullOrEmpty(Prompt);
         
     [ListElementName("Prompt")]
-    public DialogueChoice[] Choices;
+    public List<DialogueChoice> Choices;
 }

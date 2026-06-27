@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
 using UnityEngine;
 
@@ -13,4 +14,8 @@ public record DialogueChoice
         
     [SerializeReference]
     public IDialogueSideEffect[] SideEffects;
+
+    [SerializeReference] 
+    public List<DialogueLine> FollowUpLines = [];
 }
+

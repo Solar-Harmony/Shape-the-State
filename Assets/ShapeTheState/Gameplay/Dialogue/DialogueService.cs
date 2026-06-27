@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using BoleteHell.Utils.Advisor;
@@ -22,39 +23,48 @@ public class DialogueService(
         
     public async UniTask RunDialogueAsync(DialogueSequenceSO sequence)
     {
-        Debug.Assert(sequence);
-        Debug.Assert(sequence.SpeakerSO, "Sequence has no speaker!");
-            
-        foreach (var line in sequence.Lines)
-        {
-            await SpeakDialogueLineAsync(sequence.SpeakerSO, line);
+        Debug.Assert(sequence is { SpeakerSO: not null, Lines.Count: > 0 }, "Dialogue sequence is invalid.");
 
-            if (line.Choices.Length == 0)
-            {
-                await dialogueInput.WaitForConfirmAsync();
-            }
-            else
-            {
-                int choiceIdx = await GetChoiceAsync(line);
-                DialogueChoice choice = line.Choices[choiceIdx];
-
-                foreach (var sideEffect in choice.SideEffects)
-                {
-                    sideEffects.Execute(sideEffect);
-                }
-            }
-        }
+        await ProcessLinesAsync(sequence.SpeakerSO, sequence.Lines);
             
         historyService.RecordPlayed(sequence);
         OnHideRequested?.Invoke();
     }
 
-    private async UniTask<int> GetChoiceAsync(DialogueLine line)
+    private async UniTask ProcessLinesAsync(SpeakerSO speaker, List<DialogueLine> lines)
+    {
+        foreach (var line in lines)
+        {
+            await SpeakDialogueLineAsync(speaker, line);
+
+            if (line.Choices.Count == 0)
+            {
+                await dialogueInput.WaitForConfirmAsync();
+                continue;
+            }
+
+            int choiceIdx = await RequestPlayerChoiceAsync(line);
+            DialogueChoice choice = line.Choices[choiceIdx];
+
+            foreach (var sideEffect in choice.SideEffects)
+            {
+                sideEffects.Execute(sideEffect);
+            }
+
+            if (choice.FollowUpLines is { Count: > 0 })
+            {
+                await ProcessLinesAsync(speaker, choice.FollowUpLines);
+                return;
+            }
+        }
+    }
+
+    private async UniTask<int> RequestPlayerChoiceAsync(DialogueLine line)
     {
         while (true)
         {
             int choice = await dialogueInput.WaitForChooseAsync();
-            if (choice >= 0 && choice < line.Choices.Length)
+            if (choice >= 0 && choice < line.Choices.Count)
                 return choice;
                         
             OnInvalidChoice?.Invoke();
@@ -73,10 +83,10 @@ public class DialogueService(
         skipAnimationCts.Cancel();
     }
 
-    private string[] GetChoiceNames(DialogueLine line)
+    private static string[] GetChoiceNames(DialogueLine line)
     {
-        return line.Choices.Length == 0 
-            ? new[] { "ENTER to continue" } 
+        return line.Choices.Count == 0 
+            ? ["ENTER to continue"]
             : line.Choices.Select(x => x.Prompt).ToArray();
     }
 }

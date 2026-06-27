@@ -16,11 +16,11 @@ public class DialogueSequenceSO : ScriptableObject
     [Required]
     public SpeakerSO SpeakerSO;
         
-    [SerializeReference, ForceArtifice]
-    public List<IDialogueCondition> Conditions = new();
+    [SerializeReference]
+    public List<IDialogueCondition> Conditions = [];
         
     [ValidateInput(nameof(HasLines), "You must provide lines")]
     [ListElementName("Prompt")]
-    public DialogueLine[] Lines;
-    public bool HasLines => Lines.Length > 0;
+    public List<DialogueLine> Lines = [];
+    public bool HasLines => Lines.Count > 0;
 }

@@ -21,9 +21,11 @@ MonoBehaviour:
     - Prompt: Yes
       SideEffects:
       - rid: 3782067704695357514
+      FollowUpLines: []
     - Prompt: No
       SideEffects:
       - rid: 3782067704695357515
+      FollowUpLines: []
   references:
     version: 2
     RefIds:
