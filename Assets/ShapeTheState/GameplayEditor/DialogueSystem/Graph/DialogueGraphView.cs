@@ -50,7 +50,7 @@ namespace ShapeTheState.Editor.DialogueSystem
         {
             window = editorWindow;
             
-            var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/Editor/DialogueGraph.uss");
+            var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/ShapeTheState/GameplayEditor/DialogueSystem/DialogueGraph.uss");
             if (styleSheet != null) styleSheets.Add(styleSheet);
             AddToClassList("dialogue-graph");
             

@@ -152,6 +152,14 @@ namespace ShapeTheState.Editor
                     }
                 };
                 rightPane.Add(resizer);
+                
+                var cursorContainer = new IMGUIContainer(() => {
+                    EditorGUIUtility.AddCursorRect(new Rect(0, 0, resizer.layout.width, resizer.layout.height), MouseCursor.SplitResizeLeftRight);
+                });
+                cursorContainer.style.position = Position.Absolute;
+                cursorContainer.style.left = 0; cursorContainer.style.top = 0; cursorContainer.style.right = 0; cursorContainer.style.bottom = 0;
+                resizer.Add(cursorContainer);
+                
                 resizer.AddManipulator(new ResizerManipulator(rightPane, this));
 
                 _graphView = new DialogueGraphView(this);
@@ -407,6 +415,7 @@ namespace ShapeTheState.Editor
             {
                 e.StopPropagation();
                 _isDragging = true;
+                _target.style.transitionDuration = new StyleList<TimeValue>(new System.Collections.Generic.List<TimeValue>());
                 target.CaptureMouse();
             }
         }
@@ -427,13 +436,18 @@ namespace ShapeTheState.Editor
             if (_isDragging)
             {
                 _isDragging = false;
+                _target.style.transitionDuration = new StyleList<TimeValue>(new System.Collections.Generic.List<TimeValue> { new TimeValue(0.3f, TimeUnit.Second) });
                 target.ReleaseMouse();
             }
         }
 
         private void OnMouseCaptureOut(MouseCaptureOutEvent e)
         {
-            _isDragging = false;
+            if (_isDragging)
+            {
+                _isDragging = false;
+                _target.style.transitionDuration = new StyleList<TimeValue>(new System.Collections.Generic.List<TimeValue> { new TimeValue(0.3f, TimeUnit.Second) });
+            }
         }
     }
 }
