@@ -6,14 +6,14 @@ using UnityEngine;
 namespace ShapeTheState.Gameplay.Events;
 
 [Serializable]
-public record DialogueLine
+public class DialogueLine
 {
     [ValidateInput(nameof(HasPrompt), "Prompt must not be empty.")]
     public string Prompt;
     public bool HasPrompt => !string.IsNullOrEmpty(Prompt);
     
     [SerializeReference, ForceArtifice]
-    public List<IDialogueSideEffect> SideEffects = new();
+    public List<IDialogueSideEffect> SideEffects = [];
         
     public List<DialogueChoice> Choices;
 }

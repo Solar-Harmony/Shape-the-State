@@ -6,7 +6,7 @@ using UnityEngine;
 namespace ShapeTheState.Gameplay.Events;
 
 [Serializable]
-public record DialogueChoice
+public class DialogueChoice
 {
     [ValidateInput(nameof(IsValidPrompt), "Prompt must not be empty.")]
     public string Prompt;
@@ -14,7 +14,7 @@ public record DialogueChoice
     public bool IsValidPrompt => !string.IsNullOrWhiteSpace(Prompt);
         
     [SerializeReference, ForceArtifice]
-    public List<IDialogueSideEffect> SideEffects = new();
+    public List<IDialogueSideEffect> SideEffects = [];
 
     [SerializeReference, ForceArtifice] 
     public List<DialogueLine> FollowUpLines = [];
