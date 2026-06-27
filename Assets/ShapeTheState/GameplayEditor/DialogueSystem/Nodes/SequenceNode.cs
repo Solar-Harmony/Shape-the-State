@@ -40,10 +40,7 @@ namespace ShapeTheState.Editor.DialogueSystem
                             AssetDatabase.RenameAsset(path, newName);
                             AssetDatabase.SaveAssets();
                             
-                            if (GraphView.window is DialogueSequencesWindow seqWindow)
-                            {
-                                seqWindow.RefreshListOnly();
-                            }
+                            DialogueOutlinerWindow.RefreshAll();
                         }
                     }
                 }).StartingIn(1000); 

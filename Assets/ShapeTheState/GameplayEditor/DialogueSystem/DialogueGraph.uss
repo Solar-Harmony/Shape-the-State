@@ -77,7 +77,6 @@
 .beautified-field-small .unity-base-field__input,
 .beautified-field-small .unity-text-element {
     font-size: 12px;
-    -unity-font-size: 12px;
 }
 
 .beautified-field-normal {
@@ -90,7 +89,6 @@
 .beautified-field-normal .unity-base-field__input,
 .beautified-field-normal .unity-text-element {
     font-size: 13px;
-    -unity-font-size: 13px;
 }
 
 /* Specific Node Styles */
@@ -203,7 +201,6 @@
 
 .interactive-label {
     color: rgb(0, 180, 255);
-    text-decoration: underline;
 }
 
 .interactive-label:hover {
@@ -221,4 +218,66 @@
 
 .delta-neutral #unity-text-input {
     color: rgb(255, 179, 51);
+}
+
+/* Floating Buttons */
+.floating-button-bar {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    flex-direction: row;
+}
+
+.floating-button {
+    width: 32px;
+    height: 32px;
+    margin-right: 5px;
+    background-color: rgba(40, 40, 40, 0.8);
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: rgba(100, 100, 100, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.floating-button:hover {
+    background-color: rgba(60, 60, 60, 0.9);
+}
+
+.floating-button #icon {
+    width: 16px;
+    height: 16px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* Outliner Styles */
+.outliner-header {
+    flex-direction: row;
+    background-color: rgb(38, 38, 38);
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(128, 128, 128);
+    padding: 5px;
+}
+
+.outliner-header-label {
+    -unity-font-style: bold;
+}
+
+.outliner-row {
+    flex-direction: row;
+    padding: 5px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(51, 51, 51);
+    align-items: center;
+}
+
+.outliner-row:hover {
+    background-color: rgb(64, 64, 64);
+}
+
+.outliner-row-selected {
+    background-color: rgb(77, 102, 128);
+}
+.outliner-row-selected:hover {
+    background-color: rgb(89, 115, 140);
 }

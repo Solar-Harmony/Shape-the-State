@@ -96,14 +96,14 @@ namespace ShapeTheState.Editor.DialogueSystem
             var nodes = graphElements.ToList().OfType<Node>().ToList();
             if (nodes.Count == 0) return;
 
-            Rect rect = nodes[0].layout;
+            Rect rect = nodes[0].GetPosition();
             foreach (var n in nodes.Skip(1))
             {
-                var layout = n.layout;
-                rect.xMin = Mathf.Min(rect.xMin, layout.xMin);
-                rect.yMin = Mathf.Min(rect.yMin, layout.yMin);
-                rect.xMax = Mathf.Max(rect.xMax, layout.xMax);
-                rect.yMax = Mathf.Max(rect.yMax, layout.yMax);
+                var pos = n.GetPosition();
+                rect.xMin = Mathf.Min(rect.xMin, pos.xMin);
+                rect.yMin = Mathf.Min(rect.yMin, pos.yMin);
+                rect.xMax = Mathf.Max(rect.xMax, pos.xMax);
+                rect.yMax = Mathf.Max(rect.yMax, pos.yMax);
             }
 
             rect.xMin -= 50;
@@ -115,8 +115,17 @@ namespace ShapeTheState.Editor.DialogueSystem
             float windowHeight = layout.height;
             if (windowWidth <= 0 || windowHeight <= 0)
             {
-                FrameAll();
-                return;
+                // If view hasn't been laid out yet, use the current window size as a fallback
+                if (window != null && window.position.width > 0)
+                {
+                    windowWidth = window.position.width;
+                    windowHeight = window.position.height;
+                }
+                else
+                {
+                    FrameAll();
+                    return;
+                }
             }
 
             float scaleX = windowWidth / rect.width;
@@ -126,8 +135,10 @@ namespace ShapeTheState.Editor.DialogueSystem
 
             Vector3 targetPosition = new Vector3(-rect.center.x * targetScale + windowWidth / 2, -rect.center.y * targetScale + windowHeight / 2, 0);
 
-            var startPos = (Vector3)contentViewContainer.resolvedStyle.translate;
-            var startScale = contentViewContainer.resolvedStyle.scale.value;
+#pragma warning disable CS0618
+            var startPos = viewTransform.position;
+            var startScale = viewTransform.scale;
+#pragma warning restore CS0618
             var targetScaleVec = new Vector3(targetScale, targetScale, 1);
 
             var startTimestamp = EditorApplication.timeSinceStartup;
@@ -142,8 +153,7 @@ namespace ShapeTheState.Editor.DialogueSystem
                 var lerpedPos = Vector3.Lerp(startPos, targetPosition, st);
                 var lerpedScale = Vector3.Lerp(startScale, targetScaleVec, st);
                 
-                contentViewContainer.style.translate = new Translate(lerpedPos.x, lerpedPos.y, lerpedPos.z);
-                contentViewContainer.style.scale = new Scale(lerpedScale);
+                UpdateViewTransform(lerpedPos, lerpedScale);
 
                 if (t >= 1) return;
             }).Until(() => EditorApplication.timeSinceStartup - startTimestamp >= duration);
@@ -199,9 +209,9 @@ namespace ShapeTheState.Editor.DialogueSystem
         {
             if (CurrentSequence == null) return;
 
-            if (window is DialogueSequencesWindow seqWindow)
+            if (window is DialogueGraphWindow seqWindow)
             {
-                seqWindow.IgnoreRefreshes(0.5f);
+                seqWindow.IgnoreRefreshes(1f);
             }
             
             _serializer.SyncSOFromGraph(CurrentSequence);
