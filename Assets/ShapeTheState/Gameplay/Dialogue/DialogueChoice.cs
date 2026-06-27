@@ -13,7 +13,7 @@ public record DialogueChoice
 
     public bool IsValidPrompt => !string.IsNullOrWhiteSpace(Prompt);
         
-    [SerializeReference]
+    [SerializeReference, ForceArtifice]
     public IDialogueSideEffect[] SideEffects;
 
     [SerializeReference] 
