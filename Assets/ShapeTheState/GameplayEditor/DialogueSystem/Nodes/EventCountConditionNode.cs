@@ -10,7 +10,7 @@ namespace ShapeTheState.Editor.DialogueSystem
 {
     public class EventCountConditionNode : ConditionNode
     {
-        public EventCountCondition Data { get; private set; }
+        public EventCountCondition Data { get; }
 
         public EventCountConditionNode(DialogueGraphView graphView, EventCountCondition cond, DialogueSequenceSO owner) : base(graphView, "Play Count Condition", owner)
         {

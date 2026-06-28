@@ -12,8 +12,8 @@ namespace ShapeTheState.Editor.DialogueSystem
 {
     public class SideEffectNode : BaseNode
     {
-        public ChangeKingdomState Data { get; private set; }
-        public Port OutputPort { get; private set; }
+        public ChangeKingdomState Data { get; }
+        public Port OutputPort { get; }
 
         public SideEffectNode(DialogueGraphView graphView, IDialogueSideEffect effect, DialogueSequenceSO owner) : base(graphView, "Kingdom State Change", owner)
         {
@@ -70,5 +70,28 @@ namespace ShapeTheState.Editor.DialogueSystem
         }
 
         public override object GetData() => Data;
+
+        public override bool CanConnectTo(Port thisPort, Port otherPort, BaseNode otherNode)
+        {
+            if (otherNode is ChoiceNode cn && otherPort == cn.SideEffectPort) return true;
+            return false;
+        }
+
+        public override void ConfigureSearchWindow(Port sourcePort, ref bool allowLines, ref bool allowChoices, ref bool allowConditions, ref bool allowSideEffects)
+        {
+            if (sourcePort.direction == Direction.Output)
+            {
+                allowChoices = true;
+            }
+        }
+
+        public override void TraverseAndRebuild(DialogueSequenceSO owner, object context)
+        {
+            Owner = owner;
+            if (context is System.Collections.Generic.List<IDialogueSideEffect> effects)
+            {
+                effects.Add(Data);
+            }
+        }
     }
 }

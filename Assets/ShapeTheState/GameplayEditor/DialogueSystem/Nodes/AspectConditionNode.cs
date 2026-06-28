@@ -9,7 +9,7 @@ namespace ShapeTheState.Editor.DialogueSystem
 {
     public class AspectConditionNode : ConditionNode
     {
-        public AspectCondition Data { get; private set; }
+        public AspectCondition Data { get; }
 
         public AspectConditionNode(DialogueGraphView graphView, AspectCondition cond, DialogueSequenceSO owner) : base(graphView, "Aspect Check Condition", owner)
         {

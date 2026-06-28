@@ -13,7 +13,7 @@ namespace ShapeTheState.Editor.DialogueSystem
     public abstract class BaseNode : Node
     {
         public DialogueSequenceSO Owner { get; set; }
-        protected DialogueGraphView GraphView { get; private set; }
+        protected DialogueGraphView GraphView { get; }
 
         protected BaseNode(DialogueGraphView graphView, string headerTitle, DialogueSequenceSO owner)
         {
@@ -34,6 +34,48 @@ namespace ShapeTheState.Editor.DialogueSystem
         }
 
         public abstract object GetData();
+
+        public virtual bool CanConnectTo(Port thisPort, Port otherPort, BaseNode otherNode) { return false; }
+        
+        public virtual void ConfigureSearchWindow(Port sourcePort, ref bool allowLines, ref bool allowChoices, ref bool allowConditions, ref bool allowSideEffects) {}
+        
+        public virtual void TraverseAndRebuild(DialogueSequenceSO owner, object context) {}
+        
+        public virtual int TraverseAndValidate(SerializedProperty property, int index) { return index; }
+
+        public void ValidateSelf(SerializedProperty property, Type ownerType)
+        {
+            var logs = new List<ArtificeToolkit.Editor.Artifice_Validator.ValidatorLog>();
+            GetValidationErrorsRecursive(property, logs, ownerType);
+            SetValidationErrors(logs);
+        }
+
+        public static void GetValidationErrorsRecursive(SerializedProperty property, List<Artifice_Validator.ValidatorLog> logs, Type ownerType)
+        {
+            if (property == null) return;
+            
+            Artifice_ValidatorExtensions.GenerateValidatorLogs(property, logs, ownerType);
+
+            if (property.propertyType != SerializedPropertyType.Generic && property.propertyType != SerializedPropertyType.ManagedReference) return;
+
+            var endProp = property.GetEndProperty();
+            var childProp = property.Copy();
+            if (childProp.NextVisible(true))
+            {
+                do
+                {
+                    if (SerializedProperty.EqualContents(childProp, endProp)) break;
+                    
+                    if (childProp.name == "Choices" || childProp.name == "FollowUpLines" || childProp.name == "SideEffects" || childProp.name == "Conditions" || childProp.name == "Lines")
+                    {
+                        Artifice_ValidatorExtensions.GenerateValidatorLogs(childProp, logs, ownerType);
+                        continue; 
+                    }
+                    
+                    GetValidationErrorsRecursive(childProp, logs, ownerType);
+                } while (childProp.NextVisible(false));
+            }
+        }
         
         public void SetValidationErrors(List<Artifice_Validator.ValidatorLog> logs)
         {

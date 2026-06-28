@@ -11,6 +11,12 @@ namespace ShapeTheState.Editor.DialogueSystem
 {
     public class DialogueGraphSerializer
     {
+        private static readonly Dictionary<Type, Func<DialogueGraphView, DialogueCondition, DialogueSequenceSO, ConditionNode>> ConditionNodeFactory = new()
+        {
+            { typeof(AspectCondition), (view, cond, seq) => new AspectConditionNode(view, cond as AspectCondition, seq) },
+            { typeof(EventCountCondition), (view, cond, seq) => new EventCountConditionNode(view, cond as EventCountCondition, seq) }
+        };
+
         private readonly DialogueGraphView _graphView;
 
         public DialogueGraphSerializer(DialogueGraphView graphView)
@@ -30,16 +36,13 @@ namespace ShapeTheState.Editor.DialogueSystem
             _tempY += 100;
             _graphView.AddElement(seqNode);
 
-            if (seq.Conditions != null)
+            if (seq.Conditions != null && seq.Conditions.Conditions != null)
             {
                 foreach (var cond in seq.Conditions.Conditions)
                 {
-                    ConditionNode condNode = null;
-                    if (cond is AspectCondition ac) condNode = new AspectConditionNode(_graphView, ac, seq);
-                    else if (cond is EventCountCondition ec) condNode = new EventCountConditionNode(_graphView, ec, seq);
-                    
-                    if (condNode != null)
+                    if (cond != null && ConditionNodeFactory.TryGetValue(cond.GetType(), out var factory))
                     {
+                        var condNode = factory(_graphView, cond, seq);
                         condNode.SetPosition(new Rect(new Vector2(0, _tempY), Vector2.zero));
                         _tempY += 100;
                         _graphView.AddElement(condNode);
@@ -126,92 +129,9 @@ namespace ShapeTheState.Editor.DialogueSystem
 
             Undo.RecordObject(owner, "Update Sequence Graph");
 
-            // Rebuild conditions
-            owner.Conditions.Conditions.Clear();
-            var condEdges = seqNode.ConditionPort.connections.ToList();
-            // Optional: sort conditions by Y pos so they match visually, though not strictly required
-            condEdges.Sort((a, b) => a.output.node.GetPosition().y.CompareTo(b.output.node.GetPosition().y));
-            foreach (var edge in condEdges)
-            {
-                if (edge.output.node is ConditionNode condNode)
-                {
-                    owner.Conditions.Conditions.Add(condNode.GetData() as DialogueCondition);
-                }
-            }
-
-            // Rebuild lines
-            owner.Lines.Clear();
-            var currentLines = new List<DialogueLine>();
+            seqNode.TraverseAndRebuild(owner, null);
             
-            var edges = seqNode.OutputPort.connections.ToList();
-            if (edges.Count > 0 && edges[0].input.node is DialogueNode firstNode)
-            {
-                TraverseAndRebuild(firstNode, currentLines, owner);
-            }
-            
-            owner.Lines = currentLines;
             EditorUtility.SetDirty(owner);
-        }
-
-        private void TraverseAndRebuild(DialogueNode node, List<DialogueLine> currentList, DialogueSequenceSO owner)
-        {
-            if (node == null || node.Data == null) return;
-            
-            node.Owner = owner;
-            currentList.Add(node.Data);
-            
-            node.Data.Choices ??= new List<DialogueChoice>();
-            node.Data.Choices.Clear();
-
-            var edges = node.OutputPort.connections.ToList();
-            edges.Sort((a, b) => a.input.node.GetPosition().y.CompareTo(b.input.node.GetPosition().y));
-            
-            bool hasFollowUpDialogue = false;
-            foreach (var edge in edges)
-            {
-                if (edge.input.node is DialogueNode nextDialogue)
-                {
-                    TraverseAndRebuild(nextDialogue, currentList, owner);
-                    hasFollowUpDialogue = true;
-                }
-            }
-
-            if (!hasFollowUpDialogue)
-            {
-                foreach (var edge in edges)
-                {
-                    if (edge.input.node is ChoiceNode choiceNode)
-                    {
-                        choiceNode.Owner = owner;
-                        node.Data.Choices.Add(choiceNode.Data);
-                        
-                        var sideEffects = new List<IDialogueSideEffect>();
-                        var seEdges = choiceNode.SideEffectPort.connections.ToList();
-                        seEdges.Sort((a, b) => a.output.node.GetPosition().y.CompareTo(b.output.node.GetPosition().y));
-                        
-                        foreach (var seEdge in seEdges)
-                        {
-                            if (seEdge.output.node is SideEffectNode seNode)
-                            {
-                                seNode.Owner = owner;
-                                sideEffects.Add(seNode.Data);
-                            }
-                        }
-                        choiceNode.Data.SideEffects ??= new List<IDialogueSideEffect>();
-                        choiceNode.Data.SideEffects.Clear();
-                        choiceNode.Data.SideEffects.AddRange(sideEffects);
-
-                        choiceNode.Data.FollowUpLines ??= new List<DialogueLine>();
-                        choiceNode.Data.FollowUpLines.Clear();
-
-                        var choiceEdges = choiceNode.OutputPort.connections.ToList();
-                        if (choiceEdges.Count > 0 && choiceEdges[0].input.node is DialogueNode choiceNextNode)
-                        {
-                            TraverseAndRebuild(choiceNextNode, choiceNode.Data.FollowUpLines, owner);
-                        }
-                    }
-                }
-            }
         }
     }
 }

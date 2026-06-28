@@ -30,49 +30,10 @@ namespace ShapeTheState.Editor.DialogueSystem
 
             if (_sourcePort != null)
             {
-                var sourceNode = _sourcePort.node;
-                allowLines = allowChoices = allowConditions = allowSideEffects = false;
-
-                if (_sourcePort.direction == Direction.Output)
+                if (_sourcePort.node is BaseNode baseNode)
                 {
-                    if (sourceNode is DialogueNode || sourceNode is ChoiceNode || sourceNode is SequenceNode)
-                    {
-                        allowLines = true;
-                        allowChoices = sourceNode is DialogueNode;
-                    }
-                    else if (sourceNode is ConditionNode)
-                    {
-                        // Output of Condition goes to Sequence Node (not allowed to create a new sequence from search usually, but let's allow condition -> nothing)
-                        allowConditions = false; 
-                    }
-                    else if (sourceNode is SideEffectNode)
-                    {
-                        allowChoices = true;
-                    }
-                }
-                else // Input Port
-                {
-                    if (sourceNode is ChoiceNode cn && _sourcePort == cn.SideEffectPort)
-                    {
-                        allowSideEffects = true;
-                    }
-                    else if (sourceNode is ChoiceNode)
-                    {
-                        allowLines = true;
-                    }
-                    else if (sourceNode is DialogueNode)
-                    {
-                        allowLines = true;
-                        allowChoices = true;
-                    }
-                    else if (sourceNode is SequenceNode sn && _sourcePort == sn.ConditionPort)
-                    {
-                        allowConditions = true;
-                    }
-                    else if (sourceNode is SequenceNode)
-                    {
-                        allowConditions = true; // For conditions
-                    }
+                    allowLines = allowChoices = allowConditions = allowSideEffects = false;
+                    baseNode.ConfigureSearchWindow(_sourcePort, ref allowLines, ref allowChoices, ref allowConditions, ref allowSideEffects);
                 }
             }
 

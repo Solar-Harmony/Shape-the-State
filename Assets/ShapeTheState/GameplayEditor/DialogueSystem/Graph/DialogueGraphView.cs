@@ -241,25 +241,10 @@ namespace ShapeTheState.Editor.DialogueSystem
                 var outputPort = startPort.direction == Direction.Output ? startPort : p;
                 var inputPort = startPort.direction == Direction.Input ? startPort : p;
 
-                if (outputPort.node is SequenceNode sn && inputPort.node is DialogueNode)
-                    return !outputPort.connections.Any();
-
-                if (outputPort.node is DialogueNode dn)
+                if (outputPort.node is BaseNode outNode && inputPort.node is BaseNode inNode)
                 {
-                    if (inputPort.node is ChoiceNode cn && inputPort == cn.InputPort)
-                        return !outputPort.connections.Any(c => c.input.node is DialogueNode);
-                    if (inputPort.node is DialogueNode)
-                        return !outputPort.connections.Any();
+                    return outNode.CanConnectTo(outputPort, inputPort, inNode);
                 }
-
-                if (outputPort.node is ChoiceNode cn2 && inputPort.node is DialogueNode)
-                    return !outputPort.connections.Any();
-
-                if (outputPort.node is SideEffectNode && inputPort.node is ChoiceNode cn3 && inputPort == cn3.SideEffectPort)
-                    return true;
-
-                if (outputPort.node is ConditionNode && inputPort.node is SequenceNode sn2 && inputPort == sn2.ConditionPort)
-                    return true;
                 
                 return false;
             }).ToList();
@@ -268,152 +253,15 @@ namespace ShapeTheState.Editor.DialogueSystem
         public void ValidateAllNodes()
         {
             if (CurrentSequence == null) return;
-            
-            var so = new SerializedObject(CurrentSequence);
-            var nodes = graphElements.ToList().OfType<BaseNode>().ToList();
-            
-            // To properly assign errors, we can use the validation logic on the SO and route it back.
-            // For now, we clear all errors, then traverse the properties just like the original logic did.
-            // Moving fully decoupled validation is complex without ID mapping in the data structure, 
-            // so we preserve the validation behavior but isolated here.
 
+            var nodes = graphElements.ToList().OfType<BaseNode>().ToList();
             foreach (var node in nodes) node.SetValidationErrors(null);
 
             var seqNode = nodes.OfType<SequenceNode>().FirstOrDefault();
-            if (seqNode == null) return;
-
-            var soLogs = new List<ArtificeToolkit.Editor.Artifice_Validator.ValidatorLog>();
-            var prop = so.GetIterator();
-            if (prop.NextVisible(true)) {
-                do {
-                    if (prop.name == "Lines" || prop.name == "Conditions") {
-                        ArtificeToolkit.Editor.Artifice_ValidatorExtensions.GenerateValidatorLogs(prop, soLogs, GetType());
-                        continue;
-                    }
-                    GetValidationErrorsRecursive(prop, soLogs);
-                } while (prop.NextVisible(false));
-            }
-            seqNode.SetValidationErrors(soLogs);
-
-            var conditionEdges = seqNode.ConditionPort.connections.ToList();
-            var conditionsProp = so.FindProperty("Conditions");
-            if (conditionsProp != null)
+            if (seqNode != null)
             {
-                for (int i = 0; i < conditionEdges.Count; i++)
-                {
-                    if (i < conditionsProp.arraySize && conditionEdges[i].output.node is ConditionNode cNode)
-                    {
-                        ValidateNode(cNode, conditionsProp.GetArrayElementAtIndex(i));
-                    }
-                }
+                seqNode.TraverseAndValidate(null, 0);
             }
-
-            var edges = seqNode.OutputPort.connections.ToList();
-            if (edges.Count > 0 && edges[0].input.node is DialogueNode firstNode)
-            {
-                var linesProp = so.FindProperty("Lines");
-                if (linesProp != null)
-                {
-                    TraverseAndValidate(firstNode, linesProp, 0);
-                }
-            }
-        }
-
-        private void ValidateNode(BaseNode node, SerializedProperty property)
-        {
-            var logs = new List<ArtificeToolkit.Editor.Artifice_Validator.ValidatorLog>();
-            GetValidationErrorsRecursive(property, logs);
-            node.SetValidationErrors(logs);
-        }
-
-        private void GetValidationErrorsRecursive(SerializedProperty property, List<ArtificeToolkit.Editor.Artifice_Validator.ValidatorLog> logs)
-        {
-            if (property == null) return;
-            
-            ArtificeToolkit.Editor.Artifice_ValidatorExtensions.GenerateValidatorLogs(property, logs, GetType());
-
-            if (property.propertyType != SerializedPropertyType.Generic && property.propertyType != SerializedPropertyType.ManagedReference) return;
-
-            var endProp = property.GetEndProperty();
-            var childProp = property.Copy();
-            if (childProp.NextVisible(true))
-            {
-                do
-                {
-                    if (SerializedProperty.EqualContents(childProp, endProp)) break;
-                    
-                    if (childProp.name == "Choices" || childProp.name == "FollowUpLines" || childProp.name == "SideEffects" || childProp.name == "Conditions" || childProp.name == "Lines")
-                    {
-                        ArtificeToolkit.Editor.Artifice_ValidatorExtensions.GenerateValidatorLogs(childProp, logs, GetType());
-                        continue; 
-                    }
-                    
-                    GetValidationErrorsRecursive(childProp, logs);
-                } while (childProp.NextVisible(false));
-            }
-        }
-
-        private int TraverseAndValidate(DialogueNode node, SerializedProperty listProp, int index)
-        {
-            if (index >= listProp.arraySize) return index;
-            
-            var elementProp = listProp.GetArrayElementAtIndex(index);
-            ValidateNode(node, elementProp);
-
-            var choicesProp = elementProp.FindPropertyRelative("Choices");
-            
-            var edges = node.OutputPort.connections.ToList();
-            edges.Sort((a, b) => a.input.node.GetPosition().y.CompareTo(b.input.node.GetPosition().y));
-            
-            bool hasFollowUpDialogue = false;
-            foreach (var edge in edges)
-            {
-                if (edge.input.node is DialogueNode nextDialogue)
-                {
-                    index = TraverseAndValidate(nextDialogue, listProp, index + 1);
-                    hasFollowUpDialogue = true;
-                }
-            }
-
-            if (!hasFollowUpDialogue && choicesProp != null)
-            {
-                int choiceIndex = 0;
-                foreach (var edge in edges)
-                {
-                    if (edge.input.node is ChoiceNode choiceNode)
-                    {
-                        if (choiceIndex < choicesProp.arraySize)
-                        {
-                            var choiceProp = choicesProp.GetArrayElementAtIndex(choiceIndex);
-                            ValidateNode(choiceNode, choiceProp);
-
-                            var sideEffectsProp = choiceProp.FindPropertyRelative("SideEffects");
-                            var seEdges = choiceNode.SideEffectPort.connections.ToList();
-                            seEdges.Sort((a, b) => a.output.node.GetPosition().y.CompareTo(b.output.node.GetPosition().y));
-                            
-                            if (sideEffectsProp != null)
-                            {
-                                for (int seIndex = 0; seIndex < seEdges.Count; seIndex++)
-                                {
-                                    if (seIndex < sideEffectsProp.arraySize && seEdges[seIndex].output.node is SideEffectNode seNode)
-                                    {
-                                        ValidateNode(seNode, sideEffectsProp.GetArrayElementAtIndex(seIndex));
-                                    }
-                                }
-                            }
-
-                            var followUpsProp = choiceProp.FindPropertyRelative("FollowUpLines");
-                            var choiceEdges = choiceNode.OutputPort.connections.ToList();
-                            if (choiceEdges.Count > 0 && choiceEdges[0].input.node is DialogueNode choiceNextNode && followUpsProp != null)
-                            {
-                                TraverseAndValidate(choiceNextNode, followUpsProp, 0);
-                            }
-                        }
-                        choiceIndex++;
-                    }
-                }
-            }
-            return index;
         }
     }
 }
