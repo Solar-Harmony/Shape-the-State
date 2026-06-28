@@ -85,6 +85,14 @@ namespace ShapeTheState.Editor.DialogueSystem
             }
         }
 
+        public override int TraverseAndValidate(UnityEditor.SerializedProperty property, int index)
+        {
+            if (index >= property.arraySize) return index;
+            var effectProp = property.GetArrayElementAtIndex(index);
+            ValidateSelf(effectProp, GetType());
+            return index;
+        }
+
         public override void TraverseAndRebuild(DialogueSequenceSO owner, object context)
         {
             Owner = owner;

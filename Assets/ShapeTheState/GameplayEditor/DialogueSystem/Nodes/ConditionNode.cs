@@ -22,6 +22,7 @@ namespace ShapeTheState.Editor.DialogueSystem
         public override bool CanConnectTo(Port thisPort, Port otherPort, BaseNode otherNode)
         {
             if (otherNode is SequenceNode sn && otherPort == sn.ConditionPort) return true;
+            if (otherNode is DialogueNode dn && dn.SpecialPromptPorts.Contains(otherPort)) return true;
             return false;
         }
 
@@ -31,6 +32,14 @@ namespace ShapeTheState.Editor.DialogueSystem
             {
                 allowConditions = false;
             }
+        }
+
+        public override int TraverseAndValidate(UnityEditor.SerializedProperty property, int index)
+        {
+            if (index >= property.arraySize) return index;
+            var condProp = property.GetArrayElementAtIndex(index);
+            ValidateSelf(condProp, GetType());
+            return index;
         }
 
         public override void TraverseAndRebuild(DialogueSequenceSO owner, object context)

@@ -124,6 +124,15 @@
     flex-grow: 1;
 }
 
+.dialogue-node .port {
+    margin-left: 0;
+    align-self: center;
+}
+
+.dialogue-prompt-field-special {
+    padding-left: 0;
+}
+
 .choice-node {
     width: 300px;
 }

@@ -220,6 +220,7 @@ namespace ShapeTheState.Editor.DialogueSystem
 
         public override void BuildContextualMenu(ContextualMenuPopulateEvent evt)
         {
+            if (evt.target is Node || (evt.target as VisualElement)?.GetFirstAncestorOfType<Node>() != null) return;
             OpenSearchWindow(evt.mousePosition, null);
         }
 
@@ -243,7 +244,7 @@ namespace ShapeTheState.Editor.DialogueSystem
 
                 if (outputPort.node is BaseNode outNode && inputPort.node is BaseNode inNode)
                 {
-                    return outNode.CanConnectTo(outputPort, inputPort, inNode);
+                    return outNode.CanConnectTo(outputPort, inputPort, inNode) || inNode.CanConnectTo(inputPort, outputPort, outNode);
                 }
                 
                 return false;

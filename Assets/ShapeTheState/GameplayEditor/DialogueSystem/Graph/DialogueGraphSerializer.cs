@@ -74,6 +74,28 @@ namespace ShapeTheState.Editor.DialogueSystem
                     Connect(previousPort, node.InputPort);
                 }
 
+                if (line.SpecialPrompts != null)
+                {
+                    for (int i = 0; i < line.SpecialPrompts.Count; i++)
+                    {
+                        var cand = line.SpecialPrompts[i];
+                        if (cand.ConditionSet != null && cand.ConditionSet.Conditions != null)
+                        {
+                            foreach (var cond in cand.ConditionSet.Conditions)
+                            {
+                                if (cond != null && ConditionNodeFactory.TryGetValue(cond.GetType(), out var factory))
+                                {
+                                    var condNode = factory(_graphView, cond, owner);
+                                    condNode.SetPosition(new Rect(new Vector2(-250, _tempY), Vector2.zero));
+                                    _tempY += 100;
+                                    _graphView.AddElement(condNode);
+                                    Connect(condNode.OutputPort, node.SpecialPromptPorts[i]);
+                                }
+                            }
+                        }
+                    }
+                }
+
                 if (line.Choices != null && line.Choices.Count > 0)
                 {
                     Port choicesPort = node.OutputPort;
