@@ -8,29 +8,27 @@ namespace ShapeTheState.Gameplay.Dialogue;
 
 public class DialogueConditionService
 {
-    private readonly Dictionary<Type, IDialogueConditionEvaluator> _evaluators;
+    private readonly Dictionary<Type, IDialogueConditionSource> _sources;
 
-    public DialogueConditionService(List<IDialogueConditionEvaluator> evaluators)
+    public DialogueConditionService(List<IDialogueConditionSource> evaluators)
     {
-        _evaluators = evaluators.ToDictionary(e => e.ConditionType);
+        _sources = evaluators.ToDictionary(e => e.ConditionType);
     }
 
-    public bool Evaluate(List<IDialogueCondition> conditions)
+    public bool Evaluate(DialogueConditions set)
     {
-        return conditions.All(Evaluate);
+        return set.Type == DialogueConditionType.All 
+            ? set.Conditions.All(Evaluate)
+            : set.Conditions.Any(Evaluate);
     }
 
-    private bool Evaluate(IDialogueCondition condition)
+    private bool Evaluate(DialogueCondition condition)
     {
-        if (_evaluators.TryGetValue(condition.GetType(), out var evaluator))
-        {
-            return evaluator.Evaluate(condition);
-        }
-            
-        return true;
+        var source = _sources[condition.GetType()];
+        return EvaluateComparison(condition.Operator, source.GetValue(condition), condition.Value);
     }
 
-    public static bool EvaluateComparison(ComparisonOperator op, int currentVal, int targetVal)
+    private static bool EvaluateComparison(ComparisonOperator op, int currentVal, int targetVal)
     {
         return op switch
         {

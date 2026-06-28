@@ -65,12 +65,12 @@ namespace ShapeTheState.Editor.DialogueSystem
                     }
                     else if (bn is AspectConditionNode ac)
                     {
-                        var wrapper = new AspectCondWrapper { Aspect = ac.Data.Aspect, Op = ac.Data.ComparisonOperator, Val = ac.Data.Value };
+                        var wrapper = new AspectCondWrapper { Aspect = ac.Data.Aspect, Op = ac.Data.Operator, Val = ac.Data.Value };
                         nd.Type = "AspectCond"; nd.JsonData = JsonUtility.ToJson(wrapper);
                     }
                     else if (bn is EventCountConditionNode ec)
                     {
-                        var wrapper = new EventCondWrapper { Seq = ec.Data.Sequence, Op = ec.Data.ComparisonOperator, Val = ec.Data.Count };
+                        var wrapper = new EventCondWrapper { Seq = ec.Data.Sequence, Op = ec.Data.Operator, Val = ec.Data.Value };
                         nd.Type = "EventCond"; nd.JsonData = JsonUtility.ToJson(wrapper);
                     }
                     else if (bn is SideEffectNode seNode)
@@ -137,12 +137,12 @@ namespace ShapeTheState.Editor.DialogueSystem
                 else if (nodeData.Type == "AspectCond")
                 {
                     var w = JsonUtility.FromJson<AspectCondWrapper>(nodeData.JsonData);
-                    newNode = new AspectConditionNode(graphView, new AspectCondition { Aspect = w.Aspect, ComparisonOperator = w.Op, Value = w.Val }, sequenceSO);
+                    newNode = new AspectConditionNode(graphView, new AspectCondition { Aspect = w.Aspect, Operator = w.Op, Value = w.Val }, sequenceSO);
                 }
                 else if (nodeData.Type == "EventCond")
                 {
                     var w = JsonUtility.FromJson<EventCondWrapper>(nodeData.JsonData);
-                    newNode = new EventCountConditionNode(graphView, new EventCountCondition { Sequence = w.Seq, ComparisonOperator = w.Op, Count = w.Val }, sequenceSO);
+                    newNode = new EventCountConditionNode(graphView, new EventCountCondition { Sequence = w.Seq, Operator = w.Op, Value = w.Val }, sequenceSO);
                 }
                 else if (nodeData.Type == "SideEffect")
                 {

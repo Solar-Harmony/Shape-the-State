@@ -27,8 +27,8 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         Container.BindInterfacesAndSelfTo<InputRouter>().FromNewComponentOnRoot().AsSingle();
         Container.BindInterfacesAndSelfTo<KingdomAspectsService>().AsSingle().NonLazy();
 
-        Container.BindInterfacesAndSelfTo<AspectConditionEvaluator>().AsSingle();
-        Container.BindInterfacesAndSelfTo<EventCountConditionEvaluator>().AsSingle();
+        Container.BindInterfacesAndSelfTo<AspectConditionSource>().AsSingle();
+        Container.BindInterfacesAndSelfTo<EventCountConditionSource>().AsSingle();
 
         Container.BindInterfacesAndSelfTo<ChangeKingdomStateHandler>().AsSingle();
     }

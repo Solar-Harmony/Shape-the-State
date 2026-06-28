@@ -150,7 +150,7 @@ namespace ShapeTheState.Editor
 
                 if (seq.Conditions != null)
                 {
-                    foreach (var condition in seq.Conditions)
+                    foreach (var condition in seq.Conditions.Conditions)
                     {
                         if (condition is AspectCondition aspectCond)
                         {
@@ -166,7 +166,7 @@ namespace ShapeTheState.Editor
                             if (!passed)
                             {
                                 allPassed = false;
-                                failedReasons.Add($"{GetOperatorString(aspectCond.ComparisonOperator)}{aspectCond.Value} {aspectCond.Aspect.Name}, has {currentValue}");
+                                failedReasons.Add($"{GetOperatorString(aspectCond.Operator)}{aspectCond.Value} {aspectCond.Aspect.Name}, has {currentValue}");
                             }
                         }
                     }
@@ -211,7 +211,7 @@ namespace ShapeTheState.Editor
 
         private bool EvaluateAspectCondition(AspectCondition aspectCondition, int currentVal)
         {
-            return aspectCondition.ComparisonOperator switch
+            return aspectCondition.Operator switch
             {
                 ComparisonOperator.Equal => currentVal == aspectCondition.Value,
                 ComparisonOperator.NotEqual => currentVal != aspectCondition.Value,

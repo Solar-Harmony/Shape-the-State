@@ -29,12 +29,12 @@ namespace ShapeTheState.Editor.DialogueSystem
             });
             row.Add(aspectField);
 
-            var opField = new EnumField(cond.ComparisonOperator);
+            var opField = new EnumField(cond.Operator);
             opField.AddToClassList("width-60");
             opField.AddToClassList("flex-shrink-0");
             opField.RegisterValueChangedCallback(evt => {
                 if (Owner != null) Undo.RecordObject(Owner, "Change Operator");
-                cond.ComparisonOperator = (ComparisonOperator)evt.newValue;
+                cond.Operator = (ComparisonOperator)evt.newValue;
                 if (Owner != null) EditorUtility.SetDirty(Owner);
                 GraphView.schedule.Execute(() => GraphView.ValidateAllNodes());
             });

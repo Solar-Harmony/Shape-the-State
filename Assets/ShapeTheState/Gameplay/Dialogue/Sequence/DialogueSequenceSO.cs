@@ -15,11 +15,10 @@ public class DialogueSequenceSO : ScriptableObject
 {
     [Required]
     public SpeakerSO SpeakerSO;
-        
-    [SerializeReference, ForceArtifice]
-    public List<IDialogueCondition> Conditions = [];
-        
-    [ValidateInput(nameof(HasLines), "You must provide lines")]
-    public List<DialogueLine> Lines = [];
-    public bool HasLines => Lines.Count > 0;
+    
+    [InlineProperty(InlinePropertyStyle.WithoutTitle)]
+    public DialogueConditions Conditions;
+
+    [NotEmpty]
+    public List<DialogueLine> Lines;
 }

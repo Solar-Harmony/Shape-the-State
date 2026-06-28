@@ -13,7 +13,8 @@ namespace ShapeTheState.Gameplay.Events;
 public class DialogueService(
     DialogueInputController dialogueInput,
     SideEffectsService sideEffects,
-    DialogueHistoryService historyService
+    DialogueHistoryService historyService,
+    DialogueConditionService conditionService
 ) 
 {
     public delegate UniTask SpeakDialogueDelegate(MessageInfo info, CancellationToken skipAnimationToken);
@@ -24,7 +25,7 @@ public class DialogueService(
     public async UniTask RunDialogueAsync(DialogueSequenceSO sequence)
     {
         Debug.Assert(sequence is { SpeakerSO: not null, Lines.Count: > 0 }, "Dialogue sequence is invalid.");
-
+        
         await ProcessLinesAsync(sequence.SpeakerSO, sequence.Lines);
             
         historyService.RecordPlayed(sequence);
@@ -76,13 +77,22 @@ public class DialogueService(
         }
     }
 
+    private string SelectPrompt(DialogueLine line)
+    {
+        var specialPrompt = line.SpecialPrompts
+            .FirstOrDefault(p => conditionService.Evaluate(p.ConditionSet))
+            ?.Prompt;
+        
+        return specialPrompt ?? line.Prompt;
+    }
+
     private async UniTask SpeakDialogueLineAsync(SpeakerSO speaker, DialogueLine line)
     {
         using var skipAnimationCts = new CancellationTokenSource();
         dialogueInput.WaitForConfirmAndCancelAsync(skipAnimationCts).Forget();
         if (OnShowMessageRequested != null)
         {
-            MessageInfo info = new(speaker.Name, line.Prompt, GetChoiceNames(line));
+            MessageInfo info = new(speaker.Name, SelectPrompt(line), GetChoiceNames(line));
             await OnShowMessageRequested.Invoke(info, skipAnimationCts.Token);
         }
         skipAnimationCts.Cancel();

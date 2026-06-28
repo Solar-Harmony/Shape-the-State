@@ -8,15 +8,13 @@ namespace ShapeTheState.Gameplay.Events;
 [Serializable]
 public class DialogueChoice
 {
-    [ValidateInput(nameof(IsValidPrompt), "Prompt must not be empty.")]
+    [NotEmpty]
     public string Prompt;
-
-    public bool IsValidPrompt => !string.IsNullOrWhiteSpace(Prompt);
-        
+    
     [SerializeReference, ForceArtifice]
-    public List<IDialogueSideEffect> SideEffects = [];
+    public List<IDialogueSideEffect> SideEffects;
 
     [SerializeReference, ForceArtifice] 
-    public List<DialogueLine> FollowUpLines = [];
+    public List<DialogueLine> FollowUpLines;
 }
 

@@ -32,7 +32,7 @@ namespace ShapeTheState.Editor.DialogueSystem
 
             if (seq.Conditions != null)
             {
-                foreach (var cond in seq.Conditions)
+                foreach (var cond in seq.Conditions.Conditions)
                 {
                     ConditionNode condNode = null;
                     if (cond is AspectCondition ac) condNode = new AspectConditionNode(_graphView, ac, seq);
@@ -127,7 +127,7 @@ namespace ShapeTheState.Editor.DialogueSystem
             Undo.RecordObject(owner, "Update Sequence Graph");
 
             // Rebuild conditions
-            owner.Conditions.Clear();
+            owner.Conditions.Conditions.Clear();
             var condEdges = seqNode.ConditionPort.connections.ToList();
             // Optional: sort conditions by Y pos so they match visually, though not strictly required
             condEdges.Sort((a, b) => a.output.node.GetPosition().y.CompareTo(b.output.node.GetPosition().y));
@@ -135,7 +135,7 @@ namespace ShapeTheState.Editor.DialogueSystem
             {
                 if (edge.output.node is ConditionNode condNode)
                 {
-                    owner.Conditions.Add(condNode.GetData() as IDialogueCondition);
+                    owner.Conditions.Conditions.Add(condNode.GetData() as DialogueCondition);
                 }
             }
 

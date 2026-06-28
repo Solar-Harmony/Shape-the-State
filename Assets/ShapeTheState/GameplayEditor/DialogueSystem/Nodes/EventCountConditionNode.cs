@@ -30,18 +30,18 @@ namespace ShapeTheState.Editor.DialogueSystem
             });
             row.Add(seqField);
 
-            var opField = new EnumField(cond.ComparisonOperator);
+            var opField = new EnumField(cond.Operator);
             opField.AddToClassList("width-60");
             opField.AddToClassList("flex-shrink-0");
             opField.RegisterValueChangedCallback(evt => {
                 if (Owner != null) Undo.RecordObject(Owner, "Change Operator");
-                cond.ComparisonOperator = (ComparisonOperator)evt.newValue;
+                cond.Operator = (ComparisonOperator)evt.newValue;
                 if (Owner != null) EditorUtility.SetDirty(Owner);
                 GraphView.schedule.Execute(() => GraphView.ValidateAllNodes());
             });
             row.Add(opField);
 
-            var valField = new IntegerField { value = cond.Count };
+            var valField = new IntegerField { value = cond.Value };
             BeautifyField(valField, 13, false); 
             valField.AddToClassList("width-50");
             valField.AddToClassList("flex-shrink-0");
@@ -49,7 +49,7 @@ namespace ShapeTheState.Editor.DialogueSystem
                 if (Owner != null) Undo.RecordObject(Owner, "Change Count");
             });
             valField.RegisterValueChangedCallback(evt => {
-                cond.Count = evt.newValue;
+                cond.Value = evt.newValue;
                 if (Owner != null) EditorUtility.SetDirty(Owner);
                 GraphView.schedule.Execute(() => GraphView.ValidateAllNodes());
             });

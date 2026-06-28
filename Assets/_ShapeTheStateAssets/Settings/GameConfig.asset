@@ -13,29 +13,16 @@ MonoBehaviour:
   m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::ShapeTheState.Config.GameConfigInstaller
   Configs:
-  - rid: 3782067698325520540
-  - rid: 3782067698325520728
+  - rid: 3782067745251917898
+  - rid: 3782067745251917899
   references:
     version: 2
     RefIds:
-    - rid: 3782067698325520540
+    - rid: 3782067745251917898
       type: {class: GameDayCycleController/Config, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
       data:
         DoSpeakerAnimation: 0
-        DialoguePool:
-        - {fileID: 11400000, guid: d9198a18740d7944a869f073209248d0, type: 2}
-        - {fileID: 11400000, guid: 7c6f7a23c54553f49aef74d852bcff30, type: 2}
-        - {fileID: 11400000, guid: 368ed2e35d0f832439949985aca04a2c, type: 2}
-        - {fileID: 11400000, guid: b7fa03f06a3d4e04cb1564037a960751, type: 2}
-    - rid: 3782067698325520728
+    - rid: 3782067745251917899
       type: {class: GameOutcomeManager/Config, ns: ShapeTheState.Gameplay.Kingdom, asm: Gameplay}
       data:
-        GameOverConditions:
-        - Outcome: 0
-          Aspect: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
-          TargetValue: 100
-          Reason: You are gay af
-        - Outcome: 1
-          Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
-          TargetValue: 0
-          Reason: You are so fucking broke
+        GameOverConditions: []

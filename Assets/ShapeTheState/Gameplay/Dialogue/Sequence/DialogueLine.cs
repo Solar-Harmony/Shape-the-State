@@ -8,12 +8,14 @@ namespace ShapeTheState.Gameplay.Events;
 [Serializable]
 public class DialogueLine
 {
-    [ValidateInput(nameof(HasPrompt), "Prompt must not be empty.")]
+    [NotEmpty]
     public string Prompt;
-    public bool HasPrompt => !string.IsNullOrEmpty(Prompt);
+    
+    // Conditional prompts. If none matches, the default prompt is used. If multiple match, the first is taken.
+    public List<DialoguePromptCandidate> SpecialPrompts;
     
     [SerializeReference, ForceArtifice]
-    public List<IDialogueSideEffect> SideEffects = [];
-        
+    public List<IDialogueSideEffect> SideEffects;
+    
     public List<DialogueChoice> Choices;
 }

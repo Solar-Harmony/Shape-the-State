@@ -25,7 +25,7 @@ public class GameDayCycleController(
     GameOutcomeManager outcome
 ) : IInitializable
 {
-    private readonly List<IDialogueSideEffect> _dailyEffects = new();
+    private readonly List<IDialogueSideEffect> _dailyEffects = [];
     private const int PeoplePerDay = 3;
     public int CurrentDay { get; private set; } = 1;
 

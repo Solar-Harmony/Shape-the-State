@@ -13,10 +13,32 @@ MonoBehaviour:
   m_Name: Test 1 Choice
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Events.DialogueSequenceSO
   SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
+  Conditions:
+    Type: 0
+    Conditions:
+    - rid: -2
   Lines:
-  - Prompt: Milord, I just wanted to let you know you are the best ruler who has
-      ever lived.
+  - Prompt: Greetings, milord.
+    SpecialPrompts:
+    - Prompt: Milord, our kingdom thrives under your rule.
+      ConditionSet:
+        Type: 0
+        Conditions:
+        - rid: 3782067745648803918
+    - Prompt: Milord, our kingdom is fucking dog shit under your rule.
+      ConditionSet:
+        Type: 0
+        Conditions: []
+    SideEffects: []
     Choices: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3782067745648803918
+      type: {class: AspectCondition, ns: ShapeTheState.Gameplay.Dialogue, asm: Gameplay}
+      data:
+        Operator: 0
+        Value: 0
+        Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}

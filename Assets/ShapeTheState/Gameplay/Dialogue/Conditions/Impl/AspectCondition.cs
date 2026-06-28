@@ -1,32 +1,13 @@
 using System;
 using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.Kingdom;
-using UnityEngine;
 
 namespace ShapeTheState.Gameplay.Dialogue;
 
 [Serializable]
-public enum ComparisonOperator
-{
-    [InspectorName("≥")] GreaterThanOrEqual,
-    [InspectorName(">")] GreaterThan,
-    [InspectorName("≤")] LessThanOrEqual,
-    [InspectorName("<")] LessThan,
-    [InspectorName("=")] Equal,
-    [InspectorName("≠")] NotEqual,
-}
-    
-[Serializable]
-public class AspectCondition : IDialogueCondition
+public class AspectCondition : DialogueCondition
 {
     [Required]
-    [HorizontalGroup("Condition"), HideLabel]
+    [HorizontalGroup(Group), HideLabel]
     public KingdomAspectSO Aspect;
-        
-    [HorizontalGroup("Condition"), HideLabel]
-    public ComparisonOperator ComparisonOperator;
-        
-    [MinValue(0)]
-    [HorizontalGroup("Condition"), HideLabel]
-    public int Value;
 }
