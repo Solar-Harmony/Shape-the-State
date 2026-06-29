@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEditor.Experimental.GraphView;
-using UnityEngine.UIElements;
 using ShapeTheState.Gameplay.Events;
 using ShapeTheState.Gameplay.Dialogue;
 
@@ -45,9 +44,9 @@ namespace ShapeTheState.Editor.DialogueSystem
         public override void TraverseAndRebuild(DialogueSequenceSO owner, object context)
         {
             Owner = owner;
-            if (context is List<DialogueCondition> conditions)
+            if (context is List<ICondition> conditions)
             {
-                conditions.Add(GetData() as DialogueCondition);
+                conditions.Add(GetData() as ICondition);
             }
         }
     }

@@ -17,7 +17,7 @@ public class DialogueSequenceSO : ScriptableObject
     public SpeakerSO SpeakerSO;
     
     [InlineProperty(InlinePropertyStyle.WithoutTitle)]
-    public DialogueConditions Conditions;
+    public ConditionSet Conditions;
 
     [NotEmpty]
     public List<DialogueLine> Lines;

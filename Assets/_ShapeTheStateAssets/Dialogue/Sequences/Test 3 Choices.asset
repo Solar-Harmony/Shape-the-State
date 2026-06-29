@@ -13,14 +13,24 @@ MonoBehaviour:
   m_Name: Test 3 Choices
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Events.DialogueSequenceSO
   SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
-  Conditions: []
+  Conditions:
+    Type: 0
+    Conditions:
+    - rid: 3782067770224279629
+    - rid: 3782067770224279630
   Lines:
   - Prompt: Well-met, sire. I bring news from the eastern lands.
+    SpecialPrompts: []
+    SideEffects: []
     Choices: []
   - Prompt: They say that syndicates of crime are threatening the farmers. We ought
       to take swift action to eliminate this scourge.
+    SpecialPrompts: []
+    SideEffects: []
     Choices: []
   - Prompt: Would you rather reinforce the guard, or train the militia better?
+    SpecialPrompts: []
+    SideEffects: []
     Choices:
     - Prompt: Send guards
       SideEffects:
@@ -71,14 +81,35 @@ MonoBehaviour:
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
       data:
         Prompt: Yes, sire. The peasants will be happy with the extra help.
+        SpecialPrompts: []
+        SideEffects: []
         Choices: []
     - rid: 3782067726157611299
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
       data:
         Prompt: What? No! *AUUHRGH*
+        SpecialPrompts: []
+        SideEffects: []
         Choices: []
     - rid: 3782067726157611300
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
       data:
         Prompt: At once, milord! The guards will be dispatched.
+        SpecialPrompts: []
+        SideEffects: []
         Choices: []
+    - rid: 3782067770224279629
+      type: {class: AspectCondition, ns: ShapeTheState.Gameplay.Dialogue, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Operator: 0
+        Value: 0
+    - rid: 3782067770224279630
+      type: {class: HasTagsCondition, ns: ShapeTheState.Gameplay.Dialogue, asm: Gameplay}
+      data:
+        IncludedTags:
+          m_SerializedExplicitTags:
+          - Test
+          - Gay
+        ExcludedTags:
+          m_SerializedExplicitTags: []

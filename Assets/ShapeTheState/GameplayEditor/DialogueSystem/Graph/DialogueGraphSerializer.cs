@@ -11,10 +11,11 @@ namespace ShapeTheState.Editor.DialogueSystem
 {
     public class DialogueGraphSerializer
     {
-        private static readonly Dictionary<Type, Func<DialogueGraphView, DialogueCondition, DialogueSequenceSO, ConditionNode>> ConditionNodeFactory = new()
+        private static readonly Dictionary<Type, Func<DialogueGraphView, ICondition, DialogueSequenceSO, ConditionNode>> ConditionNodeFactory = new()
         {
             { typeof(AspectCondition), (view, cond, seq) => new AspectConditionNode(view, cond as AspectCondition, seq) },
-            { typeof(EventCountCondition), (view, cond, seq) => new EventCountConditionNode(view, cond as EventCountCondition, seq) }
+            { typeof(SequenceCountCondition), (view, cond, seq) => new EventCountConditionNode(view, cond as SequenceCountCondition, seq) },
+            { typeof(HasTagsCondition), (view, cond, seq) => new HasTagConditionNode(view, cond as HasTagsCondition, seq) }
         };
 
         private readonly DialogueGraphView _graphView;

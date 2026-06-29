@@ -47,6 +47,7 @@ namespace ShapeTheState.Editor.DialogueSystem
                 tree.Add(new SearchTreeGroupEntry(new GUIContent("Conditions"), 1));
                 tree.Add(new SearchTreeEntry(new GUIContent("Aspect Check")) { level = 2, userData = "aspect_cond" });
                 tree.Add(new SearchTreeEntry(new GUIContent("Play Count")) { level = 2, userData = "play_cond" });
+                tree.Add(new SearchTreeEntry(new GUIContent("Tag Check")) { level = 2, userData = "tag_cond" });
             }
 
             if (allowSideEffects)
@@ -77,7 +78,10 @@ namespace ShapeTheState.Editor.DialogueSystem
                     newNode = new AspectConditionNode(_graphView, new AspectCondition(), sequenceSO);
                     break;
                 case "play_cond":
-                    newNode = new EventCountConditionNode(_graphView, new EventCountCondition(), sequenceSO);
+                    newNode = new EventCountConditionNode(_graphView, new SequenceCountCondition(), sequenceSO);
+                    break;
+                case "tag_cond":
+                    newNode = new HasTagConditionNode(_graphView, new HasTagsCondition(), sequenceSO);
                     break;
                 case "side_effect":
                     newNode = new SideEffectNode(_graphView, new ChangeKingdomState(), sequenceSO);

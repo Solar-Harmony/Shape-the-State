@@ -142,7 +142,7 @@ namespace ShapeTheState.Editor.DialogueSystem
                 else if (nodeData.Type == "EventCond")
                 {
                     var w = JsonUtility.FromJson<EventCondWrapper>(nodeData.JsonData);
-                    newNode = new EventCountConditionNode(graphView, new EventCountCondition { Sequence = w.Seq, Operator = w.Op, Value = w.Val }, sequenceSO);
+                    newNode = new EventCountConditionNode(graphView, new SequenceCountCondition { Sequence = w.Seq, Operator = w.Op, Value = w.Val }, sequenceSO);
                 }
                 else if (nodeData.Type == "SideEffect")
                 {

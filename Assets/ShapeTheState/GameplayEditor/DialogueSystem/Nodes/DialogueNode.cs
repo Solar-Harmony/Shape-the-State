@@ -300,8 +300,8 @@ namespace ShapeTheState.Editor.DialogueSystem
             for (int i = 0; i < Data.SpecialPrompts.Count; i++)
             {
                 var cand = Data.SpecialPrompts[i];
-                cand.ConditionSet ??= new DialogueConditions();
-                cand.ConditionSet.Conditions ??= new System.Collections.Generic.List<DialogueCondition>();
+                cand.ConditionSet ??= new ConditionSet();
+                cand.ConditionSet.Conditions ??= new System.Collections.Generic.List<ICondition>();
                 cand.ConditionSet.Conditions.Clear();
 
                 var port = SpecialPromptPorts[i];

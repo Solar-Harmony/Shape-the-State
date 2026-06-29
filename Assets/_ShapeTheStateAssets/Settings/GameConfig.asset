@@ -21,7 +21,7 @@ MonoBehaviour:
     - rid: 3782067745251917898
       type: {class: GameDayCycleController/Config, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
       data:
-        DoSpeakerAnimation: 0
+        DoSpeakerAnimation: 1
     - rid: 3782067745251917899
       type: {class: GameOutcomeManager/Config, ns: ShapeTheState.Gameplay.Kingdom, asm: Gameplay}
       data:

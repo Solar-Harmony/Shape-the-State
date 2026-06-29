@@ -25,10 +25,6 @@ MonoBehaviour:
         Type: 0
         Conditions:
         - rid: 3782067745648803918
-    - Prompt: Milord, our kingdom is fucking dog shit under your rule.
-      ConditionSet:
-        Type: 0
-        Conditions: []
     SideEffects: []
     Choices: []
   references:

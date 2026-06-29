@@ -6,10 +6,10 @@ using UnityEngine;
 namespace ShapeTheState.Gameplay.Dialogue;
 
 [Serializable]
-public class DialogueConditions
+public class ConditionSet
 {
     public DialogueConditionType Type = DialogueConditionType.All;
     
     [SerializeReference, ForceArtifice]
-    public List<DialogueCondition> Conditions;
+    public List<ICondition> Conditions;
 }

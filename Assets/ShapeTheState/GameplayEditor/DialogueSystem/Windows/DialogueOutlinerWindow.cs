@@ -148,7 +148,7 @@ namespace ShapeTheState.Editor
                 bool allPassed = true;
                 List<string> failedReasons = new List<string>();
 
-                if (seq.Conditions != null)
+                if (seq.Conditions?.Conditions != null)
                 {
                     foreach (var condition in seq.Conditions.Conditions)
                     {
