@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
+using ShapeTheState.Gameplay.Dialogue;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Zenject;

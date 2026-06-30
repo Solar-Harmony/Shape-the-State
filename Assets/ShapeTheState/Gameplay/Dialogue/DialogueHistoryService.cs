@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using ShapeTheState.Gameplay.Events;
+using ShapeTheState.Gameplay.Dialogue.Sequence;
 
 namespace ShapeTheState.Gameplay.Dialogue;
 

@@ -1,8 +1,15 @@
+using System.Linq;
 using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Gameplay.Dialogue;
-using ShapeTheState.Gameplay.Events;
+using ShapeTheState.Gameplay.GameplayLoop;
 using ShapeTheState.Gameplay.Input;
-using ShapeTheState.Gameplay.Kingdom;
+using ShapeTheState.Gameplay.World;
+using ShapeTheState.Gameplay.World.Attributes;
+using ShapeTheState.Gameplay.World.Conditions;
+using ShapeTheState.Gameplay.World.Conditions.Impl;
+using ShapeTheState.Gameplay.World.SideEffects;
+using ShapeTheState.Gameplay.World.SideEffects.Impl;
+using UnityEditor;
 using Zenject;
 using Object = UnityEngine.Object;
 
@@ -16,21 +23,34 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         var speakerMovement = Object.FindFirstObjectByType<SpeakerMovement>();
         Container.BindInstance(speakerMovement).AsSingle().NonLazy();
             
-        Container.BindInitializableExecutionOrder<GameDayCycleController>(100);
-        Container.BindInterfacesAndSelfTo<GameDayCycleController>().AsSingle().NonLazy();
-        Container.BindInterfacesAndSelfTo<DialogueHistoryService>().AsSingle();
-        Container.BindInterfacesAndSelfTo<DialogueService>().AsSingle();
+        Container.BindInitializableExecutionOrder<GameplayLoopController>(100);
+        Container.BindInterfacesAndSelfTo<GameplayLoopController>().AsSingle().NonLazy();
         Container.BindInterfacesAndSelfTo<GameOutcomeManager>().AsSingle();
-        Container.BindInterfacesAndSelfTo<DialogueInputController>().AsSingle();
-        Container.BindInterfacesAndSelfTo<SideEffectsService>().AsSingle();
-        Container.BindInterfacesAndSelfTo<DialogueConditionService>().AsSingle();
+        Container.BindInterfacesAndSelfTo<DayNightCycleController>().AsSingle();
+        
+        Container.BindInterfacesAndSelfTo<DialogueService>().AsSingle();
+        Container.BindInterfacesAndSelfTo<DialogueHistoryService>().AsSingle();
+        Container.BindInterfacesAndSelfTo<SequenceScheduler>().AsSingle();
+        
         Container.BindInterfacesAndSelfTo<InputRouter>().FromNewComponentOnRoot().AsSingle();
-        Container.BindInterfacesAndSelfTo<KingdomAspectsService>().AsSingle().NonLazy();
-
-        Container.BindInterfacesAndSelfTo<AspectConditionEvaluator>().AsSingle();
-        Container.BindInterfacesAndSelfTo<EventCountConditionEvaluator>().AsSingle();
-
-        Container.BindInterfacesAndSelfTo<ChangeKingdomStateHandler>().AsSingle();
+        Container.BindInterfacesAndSelfTo<DialogueInputController>().AsSingle();
+        
+        Container.BindInterfacesAndSelfTo<WorldAttributesService>().AsSingle().NonLazy();
+        Container.BindInterfacesAndSelfTo<WorldConditionsService>().AsSingle();
+        Container.BindInterfacesAndSelfTo<WorldSideEffectsService>().AsSingle();
         Container.BindInterfacesAndSelfTo<WorldTagsService>().AsSingle();
+        
+        PolymorphicBind<IWorldConditionSpec>();
+        PolymorphicBind<ISideEffect>();
+    }
+
+    private void PolymorphicBind<T>()
+    {
+        var conditionTypes = TypeCache.GetTypesDerivedFrom<T>();
+
+        foreach (var type in conditionTypes.Where(t => !t.IsAbstract))
+        {
+            Container.Bind<T>().To(type).AsSingle();
+        }
     }
 }

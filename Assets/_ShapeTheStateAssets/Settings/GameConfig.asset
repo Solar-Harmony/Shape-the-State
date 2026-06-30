@@ -13,16 +13,16 @@ MonoBehaviour:
   m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::ShapeTheState.Config.GameConfigInstaller
   Configs:
-  - rid: 3782067745251917898
-  - rid: 3782067745251917899
+  - rid: 3782067795074220107
+  - rid: 3782067795074220108
   references:
     version: 2
     RefIds:
-    - rid: 3782067745251917898
-      type: {class: GameDayCycleController/Config, ns: ShapeTheState.Gameplay.Events, asm: Gameplay}
-      data:
-        DoSpeakerAnimation: 1
-    - rid: 3782067745251917899
-      type: {class: GameOutcomeManager/Config, ns: ShapeTheState.Gameplay.Kingdom, asm: Gameplay}
+    - rid: 3782067795074220107
+      type: {class: GameOutcomeManager/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
       data:
         GameOverConditions: []
+    - rid: 3782067795074220108
+      type: {class: GameplayLoopController/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
+      data:
+        DoSpeakerAnimation: 1

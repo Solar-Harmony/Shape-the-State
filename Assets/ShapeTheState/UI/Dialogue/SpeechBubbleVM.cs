@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.Events;
+using ShapeTheState.Gameplay.Dialogue;
 using Zenject;
 
 namespace BoleteHell.Utils.Advisor

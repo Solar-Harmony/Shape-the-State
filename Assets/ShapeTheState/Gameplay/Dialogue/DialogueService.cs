@@ -2,19 +2,20 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using BoleteHell.Utils.Advisor;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.Dialogue;
+using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.Input;
+using ShapeTheState.Gameplay.World.Conditions;
+using ShapeTheState.Gameplay.World.SideEffects;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.Events;
+namespace ShapeTheState.Gameplay.Dialogue;
 
 public class DialogueService(
     DialogueInputController dialogueInput,
-    SideEffectsService sideEffects,
+    WorldSideEffectsService sideEffects,
     DialogueHistoryService historyService,
-    DialogueConditionService conditionService
+    WorldConditionsService conditionService
 ) 
 {
     public delegate UniTask SpeakDialogueDelegate(MessageInfo info, CancellationToken skipAnimationToken);
