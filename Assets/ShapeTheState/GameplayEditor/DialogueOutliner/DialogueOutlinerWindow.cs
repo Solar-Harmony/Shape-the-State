@@ -75,8 +75,9 @@ public class DialogueOutlinerWindow : EditorWindow
     {
         rootVisualElement.Clear();
 
-        var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/ShapeTheState/GameplayEditor/DialogueGraph/DialogueGraph.uss");
-        if (styleSheet != null) rootVisualElement.styleSheets.Add(styleSheet);
+        var styleSheet =  AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/ShapeTheState/GameplayEditor/DialogueOutliner/DialogueOutliner.uss");
+        Debug.Assert(styleSheet);
+        rootVisualElement.styleSheets.Add(styleSheet);
 
         var listContainer = new VisualElement { name = "list-container", style = { flexGrow = 1 } };
         rootVisualElement.Add(listContainer);
