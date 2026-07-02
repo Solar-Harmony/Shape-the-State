@@ -4,7 +4,7 @@ using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Dialogue;
 using Zenject;
 
-namespace BoleteHell.Utils.Advisor
+namespace ShapeTheState.UI.Dialogue
 {
     public class SpeechBubbleVM(
         DialogueService dialogueService,

@@ -1,4 +1,4 @@
-using BoleteHell.Utils.Advisor;
+using ShapeTheState.UI.Dialogue;
 using Zenject;
 
 namespace ShapeTheState.UI
