@@ -8,6 +8,9 @@ public class SpeakerMovement : MonoBehaviour
 {
     [SerializeField]
     private SpriteRenderer _spriteRenderer;
+    
+    [SerializeField]
+    private SpriteRenderer _reflectionRenderer;
         
     [SerializeField]
     private Transform _onScreenPosition;
@@ -29,6 +32,7 @@ public class SpeakerMovement : MonoBehaviour
     public void SetSprite(Sprite sprite)
     {
         _spriteRenderer.sprite = sprite;
+        _reflectionRenderer.sprite = sprite;
     }
 
     public async UniTask WalkOnScreen()

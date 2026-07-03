@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.Input;
 using ShapeTheState.Gameplay.World.Conditions;
@@ -16,8 +15,7 @@ public class DialogueService(
     DialogueInputController dialogueInput,
     WorldSideEffectsService sideEffects,
     DialogueHistoryService historyService,
-    WorldConditionsService conditionService,
-    SpeakerMovement movement
+    WorldConditionsService conditionService
 ) 
 {
     public delegate UniTask SpeakDialogueDelegate(MessageInfo info, CancellationToken skipAnimationToken);
@@ -29,7 +27,6 @@ public class DialogueService(
     {
         Debug.Assert(sequence is { SpeakerSO: not null, Lines.Count: > 0 }, "Dialogue sequence is invalid.");
         
-        movement.SetSprite(sequence.SpeakerSO.Avatar);
         await ProcessLinesAsync(sequence.SpeakerSO, sequence.Lines);
             
         historyService.RecordPlayed(sequence);

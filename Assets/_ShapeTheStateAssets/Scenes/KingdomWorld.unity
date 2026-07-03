@@ -890,7 +890,7 @@ GameObject:
   - component: {fileID: 864726679}
   - component: {fileID: 864726678}
   m_Layer: 0
-  m_Name: Character Sprite
+  m_Name: Character Sprite Fake Reflection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2117,6 +2117,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Character.SpeakerMovement
   _spriteRenderer: {fileID: 6359524053446674958}
+  _reflectionRenderer: {fileID: 864726678}
   _onScreenPosition: {fileID: 456804258}
   _offScreenPosition: {fileID: 316245746}
   _moveDurationSecs: 3
