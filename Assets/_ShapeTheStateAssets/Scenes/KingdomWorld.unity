@@ -2120,7 +2120,7 @@ MonoBehaviour:
   _reflectionRenderer: {fileID: 864726678}
   _onScreenPosition: {fileID: 456804258}
   _offScreenPosition: {fileID: 316245746}
-  _moveDurationSecs: 3
+  _moveDurationSecs: 2
   _walkBobAmplitude: 3
   _walkBobFrequency: 10
 --- !u!1660057539 &9223372036854775807

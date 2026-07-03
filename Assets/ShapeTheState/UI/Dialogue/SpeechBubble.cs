@@ -1,6 +1,9 @@
+using System;
 using System.Threading;
+using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Dialogue;
+using SolarHarmony.Config;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Zenject;
@@ -11,9 +14,27 @@ public class SpeechBubble : MonoBehaviour
 {
     [SerializeField]
     private UIDocument _ui;
+    
+    [Serializable, GameConfig]
+    public class TypewriteConfig
+    {
+        [MeasureUnit("x")] [ArtificeToolkit.Attributes.Range(0, 1)]
+        public float PauseLengthMultiplier = 1.0f;
         
-    [SerializeField]
-    private float _typewriteDelayMult = 1.0f;
+        [MeasureUnit("ms")]
+        public int DefaultPauseMs = 20;
+        
+        [MeasureUnit("ms")]
+        public int ShortPunctuationPauseMs = 40;
+        
+        [MeasureUnit("ms")]
+        public int MediumPunctuationPauseMs = 80;
+        
+        [MeasureUnit("ms")]
+        public int LongPunctuationPauseMs = 160;
+    }
+    
+    [Inject] private TypewriteConfig _config;
         
     private VisualElement _root;
     private VisualElement _main;
@@ -105,15 +126,15 @@ public class SpeechBubble : MonoBehaviour
             string hidden = message[(i + 1)..];
             messageLabel.text = $"{visible}<color=#00000000>{hidden}</color>";
 
-            float charDelay = message[i] switch
+            int charDelay = message[i] switch
             {
-                '.' or '!' or '?' => 0.16f,
-                ';' or ':' => 0.08f,
-                ',' => 0.04f,
-                _ => 0.02f
+                '.' or '!' or '?' => _config.LongPunctuationPauseMs,
+                ';' or ':' => _config.MediumPunctuationPauseMs,
+                ',' => _config.ShortPunctuationPauseMs,
+                _ => _config.DefaultPauseMs
             };
 
-            int delayMs = (int)(charDelay * _typewriteDelayMult * 1000);
+            int delayMs = Mathf.RoundToInt(charDelay * _config.PauseLengthMultiplier);
             await UniTask.Delay(delayMs, cancellationToken: skipAnimationToken).SuppressCancellationThrow();
         }
             

@@ -17,6 +17,7 @@ MonoBehaviour:
   - rid: 3782067795074220108
   - rid: 9013098196692107264
   - rid: 9013098205766746112
+  - rid: 9013098205766746194
   references:
     version: 2
     RefIds:
@@ -46,3 +47,11 @@ MonoBehaviour:
       type: {class: SequencePoolService/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
       data:
         MinSequencesPerDay: 5
+    - rid: 9013098205766746194
+      type: {class: SpeechBubble/TypewriteConfig, ns: ShapeTheState.UI.Dialogue, asm: UI}
+      data:
+        PauseLengthMultiplier: 1
+        DefaultPauseMs: 20
+        ShortPunctuationPauseMs: 40
+        MediumPunctuationPauseMs: 80
+        LongPunctuationPauseMs: 160
