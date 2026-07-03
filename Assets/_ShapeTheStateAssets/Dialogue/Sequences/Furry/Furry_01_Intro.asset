@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
+  m_Name: Furry_01_Intro
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  SpeakerSO: {fileID: 11400000, guid: 40562a3873b91214f9f556ba6e6c8d66, type: 2}
+  Repeatable: 0
+  MinDaysBeforeRepeat: 0
+  Conditions:
+    Type: 0
+    Conditions: []
+  Lines:
+  - Prompt: My liege. I once was your father's personal assistant before he had be
+      rot in a closet. I am told you are a different man. May I resume my duties
+      as the royal entertainer?
+    SpecialPrompts: []
+    SideEffects: []
+    Choices:
+    - Prompt: Yes
+      SideEffects:
+      - rid: 9013098205766746199
+      - rid: 9013098205766746205
+      FollowUpLines:
+      - rid: 9013098205766746200
+    - Prompt: No
+      SideEffects: []
+      FollowUpLines:
+      - rid: 9013098205766746197
+  references:
+    version: 2
+    RefIds:
+    - rid: 9013098205766746197
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Very well. I shall set for a course of my own.
+        SpecialPrompts: []
+        SideEffects: []
+        Choices: []
+    - rid: 9013098205766746199
+      type: {class: ModifyAspectSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
+        Delta: 1
+    - rid: 9013098205766746200
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Formidable! I will be at your service as soon as I am properly repaired.
+          I trust you will see to that, milord? I am no use to you in this derelict
+          condition.
+        SpecialPrompts: []
+        SideEffects: []
+        Choices:
+        - Prompt: Yes
+          SideEffects:
+          - rid: 9013098205766746204
+          FollowUpLines:
+          - rid: 9013098205766746203
+        - Prompt: No
+          SideEffects: []
+          FollowUpLines:
+          - rid: 9013098205766746202
+    - rid: 9013098205766746202
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Unthinkable! You will have to do better.
+        SpecialPrompts: []
+        SideEffects: []
+        Choices: []
+    - rid: 9013098205766746203
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Thank you, milord! I shall be at your service once the repairs are
+          complete. Farewell!
+        SpecialPrompts: []
+        SideEffects: []
+        Choices: []
+    - rid: 9013098205766746204
+      type: {class: ModifyAspectSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Delta: 0
+    - rid: 9013098205766746205
+      type: {class: ScheduleSequenceEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Sequence: {fileID: 11400000, guid: e733a1d27128b8640a82696e40be38ca, type: 2}
+        DaysFromNow: 0

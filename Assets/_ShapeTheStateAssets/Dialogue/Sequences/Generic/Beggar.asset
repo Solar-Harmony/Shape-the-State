@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c060a318e74f40dd8646acca39740bba, type: 3}
   m_Name: Beggar
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.SpeakerSO
-  Avatar: {fileID: 2960445778578631552, guid: 560001efb0ce3f045bf1dd59e98d9b59, type: 3}
+  Avatar: {fileID: -2034698323350995513, guid: 3a1dc48ef80c0374d9a92f79c6191246, type: 3}
