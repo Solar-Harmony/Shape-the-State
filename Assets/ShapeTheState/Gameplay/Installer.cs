@@ -23,6 +23,9 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         var speakerMovement = Object.FindFirstObjectByType<SpeakerMovement>();
         Container.BindInstance(speakerMovement).AsSingle().NonLazy();
             
+        Container.BindInitializableExecutionOrder<SequencePoolService>(50);
+        Container.BindInterfacesAndSelfTo<SequencePoolService>().AsSingle();
+
         Container.BindInitializableExecutionOrder<GameplayLoopController>(100);
         Container.BindInterfacesAndSelfTo<GameplayLoopController>().AsSingle().NonLazy();
         Container.BindInterfacesAndSelfTo<GameOutcomeManager>().AsSingle();

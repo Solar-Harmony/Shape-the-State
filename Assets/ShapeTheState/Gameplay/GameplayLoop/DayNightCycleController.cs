@@ -5,6 +5,10 @@
 /// </summary>
 public class DayNightCycleController
 {
-    public float TimeOfDay { get; private set; }
-    public int Today { get; private set; }
+    public int CurrentDay { get; private set; } = 1;
+
+    public void AdvanceDay()
+    {
+        CurrentDay++;
+    }
 }

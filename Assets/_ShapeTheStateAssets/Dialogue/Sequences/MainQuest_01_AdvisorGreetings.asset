@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
-  m_Name: 01_Advisor_Greetings 1
+  m_Name: MainQuest_01_AdvisorGreetings
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
   SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
   Conditions:
@@ -41,7 +41,6 @@ MonoBehaviour:
       SideEffects: []
       FollowUpLines:
       - rid: 3782067795074220111
-      - rid: 3782067806424006733
     - Prompt: No
       SideEffects: []
       FollowUpLines:
@@ -54,11 +53,7 @@ MonoBehaviour:
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
         Prompt: Presently, sire. Good luck!
-        SpecialPrompts:
-        - Prompt: 
-          ConditionSet:
-            Type: 0
-            Conditions: []
+        SpecialPrompts: []
         SideEffects: []
         Choices: []
     - rid: 3782067795074220112
@@ -73,13 +68,6 @@ MonoBehaviour:
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
         Prompt: ...
-        SpecialPrompts: []
-        SideEffects: []
-        Choices: []
-    - rid: 3782067806424006733
-      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
-      data:
-        Prompt: 
         SpecialPrompts: []
         SideEffects: []
         Choices: []

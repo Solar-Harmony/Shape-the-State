@@ -190,12 +190,12 @@ public class DialogueOutlinerWindow : EditorWindow
             var toggleContainer = new VisualElement { style = { width = 60, marginLeft = 5, alignItems = Align.Center, justifyContent = Justify.Center } };
             var toggle = new Toggle();
 #if UNITY_EDITOR
-            toggle.value = GameplayLoopController.DebugOverrideSequences.Contains(seq);
+            toggle.value = SequencePoolService.DebugOverrideSequences.Contains(seq);
             toggle.RegisterValueChangedCallback(evt => {
                 if (evt.newValue)
-                    GameplayLoopController.DebugOverrideSequences.Add(seq);
+                    SequencePoolService.DebugOverrideSequences.Add(seq);
                 else
-                    GameplayLoopController.DebugOverrideSequences.Remove(seq);
+                    SequencePoolService.DebugOverrideSequences.Remove(seq);
             });
 #endif
             toggleContainer.Add(toggle);

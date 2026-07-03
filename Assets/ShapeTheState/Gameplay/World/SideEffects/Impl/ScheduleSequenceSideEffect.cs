@@ -17,6 +17,6 @@ public class ScheduleSequenceEffect(SequenceScheduler scheduler) : SideEffect<Sc
 {
     protected override void Execute(ScheduleSequenceEffectSpec spec)
     {
-        scheduler.Schedule(spec.Sequence, spec.DaysFromNow);
+        scheduler.ScheduleIn(spec.Sequence, spec.DaysFromNow);
     }
 }

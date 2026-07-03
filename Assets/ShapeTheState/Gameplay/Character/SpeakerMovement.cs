@@ -26,6 +26,11 @@ public class SpeakerMovement : MonoBehaviour
     [SerializeField]
     private float _walkBobFrequency;
 
+    public void SetSprite(Sprite sprite)
+    {
+        _spriteRenderer.sprite = sprite;
+    }
+
     public async UniTask WalkOnScreen()
     {
         _spriteRenderer.flipX = false;

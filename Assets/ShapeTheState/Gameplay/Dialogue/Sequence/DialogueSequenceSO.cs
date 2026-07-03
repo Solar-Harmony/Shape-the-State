@@ -8,13 +8,25 @@ namespace ShapeTheState.Gameplay.Dialogue.Sequence;
 /// <summary>
 /// Represents a single interaction with a NPC. The lines are spoken in order,
 /// separated by the player pressing [space]. After the last line, the outcomes
-/// are evaluated: either nothing, or a player choice. 
+/// are evaluated: either nothing, or a player choice.
+///
+/// Ideas:
+/// - Randomize speaker sprite
+/// - Markdown in prompt
+/// - Text template expansion in prompt
+/// - Fix dialogue still working when defeated
 /// </summary>
 [CreateAssetMenu(menuName = "Shape the State/Dialogue/Sequence", order = -66)]
 public class DialogueSequenceSO : ScriptableObject
 {
     [Required]
     public SpeakerSO SpeakerSO;
+    
+    [HorizontalGroup("r")] [HideLabel]
+    public bool Repeatable = true;
+    
+    [HorizontalGroup("r")] [MinValue(0)]
+    public int MinDaysBeforeRepeat = 0;
     
     [InlineProperty(InlinePropertyStyle.WithoutTitle)]
     public ConditionSet Conditions;

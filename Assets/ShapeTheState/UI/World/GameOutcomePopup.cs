@@ -12,7 +12,7 @@ namespace ShapeTheState.UI.Kingdom
         private UIDocument _ui;
 
         [Inject] private GameOutcomeManager _gameOutcomeManager;
-        [Inject] private GameplayLoopController _dayCycleController;
+        [Inject] private DayNightCycleController _dayCycleController;
 
         private VisualElement _root;
         private Label _outcome;
