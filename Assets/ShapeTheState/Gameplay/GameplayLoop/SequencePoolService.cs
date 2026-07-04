@@ -63,8 +63,8 @@ public class SequencePoolService(
     /// <summary>
     /// Builds the list of sequences that should be played today.
     /// Starts with scheduled sequences, then adds random ones if needed.
-    /// Note that scheduled sequences ignore conditions.
     /// Chosen sequences will be excluded from future generations (permanently or temporarily depending on their repeat policy). 
+    /// Sequences scheduled with DaysFromNow=0 via side effects are played immediately after the current sequence.
     /// </summary>
     public IEnumerable<DialogueSequenceSO> ConsumeDailySequences()
     {
@@ -86,27 +86,37 @@ public class SequencePoolService(
         }
 #endif
         
-        var scheduledSequences = GetScheduledSequences();
-        foreach (var seq in scheduledSequences)
-        {
-            numSequences++;
-            TryConsumeSequence(seq);
-            yield return seq;
-        }
+        var queue = new Queue<DialogueSequenceSO>(GetScheduledSequences());
         
-        while (numSequences < _config.MinSequencesPerDay)
+        while (queue.Count > 0 || numSequences < _config.MinSequencesPerDay)
         {
-            // TODO: Scheduled sequences appear in _availableSequences so they can be in the random pool. Should we prevent that?
-            if (_availableSequences.Count == 0)
+            if (queue.Count == 0)
             {
-                OnNoSequenceAvailable?.Invoke();
-                yield break;
+                if (_availableSequences.Count == 0)
+                {
+                    OnNoSequenceAvailable?.Invoke();
+                    yield break;
+                }
+                
+                var seq = ChooseRandomSequence(_availableSequences);
+                if (!conditions.Evaluate(seq.Conditions))
+                {
+                    _availableSequences.Remove(seq);
+                    continue;
+                }
+                
+                queue.Enqueue(seq);
             }
             
+            var current = queue.Dequeue();
             numSequences++;
-            var seq = ChooseRandomSequence(_availableSequences);
-            TryConsumeSequence(seq);
-            yield return seq;
+            TryConsumeSequence(current);
+            yield return current;
+            
+            foreach (var immediate in scheduler.ConsumeImmediateQueue())
+            {
+                queue.Enqueue(immediate);
+            }
         }
     }
     

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Utils;
@@ -28,6 +29,9 @@ public class SequenceScheduler(DayNightCycleController calendar) : IInitializabl
 
     // FIXME: This probably shouldn't be here. Maybe we could have a generic schedule with callbacks?
     private readonly Dictionary<int, List<DialogueSequenceSO>> _disabledSequencesSchedule = [];
+    
+    // Sequences scheduled to play immediately after the current sequence (DaysFromNow = 0).
+    private readonly List<DialogueSequenceSO> _immediateQueue = [];
     
     [Serializable, GameConfig]
     public class Config
@@ -68,9 +72,22 @@ public class SequenceScheduler(DayNightCycleController calendar) : IInitializabl
     {
         Debug.Assert(sequence, "Tried to schedule null sequence");
         Debug.Assert(daysFromNow >= 0, "Tried to schedule sequence to the past");
+
+        if (daysFromNow == 0)
+        {
+            _immediateQueue.Add(sequence);
+            return;
+        }
         
         int key = calendar.CurrentDay + daysFromNow;
         _schedule.MultimapAdd(key, sequence);
+    }
+
+    public IReadOnlyList<DialogueSequenceSO> ConsumeImmediateQueue()
+    {
+        var items = _immediateQueue.ToList();
+        _immediateQueue.Clear();
+        return items;
     }
 
     public void ScheduleToEnable(DialogueSequenceSO sequence, int daysFromNow)
