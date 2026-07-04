@@ -15,17 +15,17 @@ public class ScheduleSequence
     [Required]
     public DialogueSequenceSO Sequence;
     
-    [Min(1)]
+    [MinValue(1)]
     public int Day;
 }
 
 /// <summary>
-/// Schedules a sequence in N turns.
+/// Schedules a sequence on a specific day.
 /// </summary>
 public class SequenceScheduler(DayNightCycleController calendar) : IInitializable
 {
     private readonly Dictionary<int, List<DialogueSequenceSO>> _schedule = [];
-    
+
     // FIXME: This probably shouldn't be here. Maybe we could have a generic schedule with callbacks?
     private readonly Dictionary<int, List<DialogueSequenceSO>> _disabledSequencesSchedule = [];
     
@@ -34,19 +34,18 @@ public class SequenceScheduler(DayNightCycleController calendar) : IInitializabl
     {
         public List<ScheduleSequence> ScheduledSequences = [];
     }
-    
+
     [Inject]
     private Config _config;
-    
+
     public void Initialize()
     {
-       foreach (var sequence in _config.ScheduledSequences)
-       {
-           ScheduleFor(sequence.Sequence, sequence.Day);
-       }
+        foreach (var sequence in _config.ScheduledSequences)
+        {
+            ScheduleFor(sequence.Sequence, sequence.Day);
+        }
     }
-    
-    // FIXME: We never clear past days' sequences
+
     public IReadOnlyList<DialogueSequenceSO> DailySequences
     {
         get
@@ -67,18 +66,30 @@ public class SequenceScheduler(DayNightCycleController calendar) : IInitializabl
 
     public void ScheduleIn(DialogueSequenceSO sequence, int daysFromNow)
     {
+        Debug.Assert(sequence, "Tried to schedule null sequence");
+        Debug.Assert(daysFromNow >= 0, "Tried to schedule sequence to the past");
+        
         int key = calendar.CurrentDay + daysFromNow;
         _schedule.MultimapAdd(key, sequence);
     }
-    
+
     public void ScheduleToEnable(DialogueSequenceSO sequence, int daysFromNow)
     {
         int key = calendar.CurrentDay + daysFromNow;
         _disabledSequencesSchedule.MultimapAdd(key, sequence);
     }
-
+    
     public void ScheduleFor(DialogueSequenceSO sequence, int specificDay)
     {
+        Debug.Assert(sequence, "Tried to schedule null sequence");
+        Debug.Assert(specificDay >= 0, "Tried to schedule to negative day");
+        
         _schedule.MultimapAdd(specificDay, sequence);
+    }
+
+    public void ClearDay(int day)
+    {
+        Debug.Assert(_schedule.ContainsKey(day), "Tried to clear non-existent day");
+        _schedule.Remove(day);
     }
 }

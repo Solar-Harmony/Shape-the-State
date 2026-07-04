@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c060a318e74f40dd8646acca39740bba, type: 3}
+  m_Name: Daemon
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Events.SpeakerSO
+  Avatar: {fileID: 7806903185615573512, guid: 26f31b16afa10b243b11b1b8e74d0996, type: 3}
+  AvatarSpeak: {fileID: 1893276273518535577, guid: e8c2f8f2b5c2490499978dcae6eac320, type: 3}
+  Floats:
+    Enabled: 1
+    Amplitude: 0.59
+    Frequency: 0.3
+    SwayAngle: 0.64
+    SwayFrequency: 0.62

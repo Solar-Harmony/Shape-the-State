@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
+using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Gameplay.Dialogue;
 using SolarHarmony.Config;
 using UnityEngine;
@@ -43,9 +44,8 @@ public class SpeechBubble : MonoBehaviour
     private Label _messageLabel;
     private bool _isActive = false;
 
-    private CancellationToken _cancellationToken;
-
     [Inject] private SpeechBubbleVM _viewModel;
+    [Inject] private SpeakerMovement _speakerMovement;
         
     private void Start()
     {
@@ -117,6 +117,8 @@ public class SpeechBubble : MonoBehaviour
 
     private async UniTask TypewriteAsync(string message, Label messageLabel, CancellationToken skipAnimationToken)
     {
+        bool mouthOpen = false;
+
         for (int i = 0; i < message.Length; i++)
         {
             if (skipAnimationToken.IsCancellationRequested)
@@ -125,6 +127,20 @@ public class SpeechBubble : MonoBehaviour
             string visible = message[..(i + 1)];
             string hidden = message[(i + 1)..];
             messageLabel.text = $"{visible}<color=#00000000>{hidden}</color>";
+
+            if (IsPhoneticPause(message[i]))
+            {
+                if (mouthOpen)
+                {
+                    mouthOpen = false;
+                    _speakerMovement.SetMouthOpen(false);
+                }
+            }
+            else if (!mouthOpen && IsPhoneticMouthOpen(message[i]))
+            {
+                mouthOpen = true;
+                _speakerMovement.SetMouthOpen(true);
+            }
 
             int charDelay = message[i] switch
             {
@@ -137,7 +153,21 @@ public class SpeechBubble : MonoBehaviour
             int delayMs = Mathf.RoundToInt(charDelay * _config.PauseLengthMultiplier);
             await UniTask.Delay(delayMs, cancellationToken: skipAnimationToken).SuppressCancellationThrow();
         }
-            
+
+        if (mouthOpen)
+            _speakerMovement.SetMouthOpen(false);
+        
         messageLabel.text = message;
+    }
+
+    private static bool IsPhoneticMouthOpen(char c)
+    {
+        return c is 'a' or 'e' or 'i' or 'o' or 'u' or 'y'
+            or 'A' or 'E' or 'I' or 'O' or 'U' or 'Y';
+    }
+
+    private static bool IsPhoneticPause(char c)
+    {
+        return c is ' ' or '.' or ',' or '!' or '?' or ';' or ':';
     }
 }

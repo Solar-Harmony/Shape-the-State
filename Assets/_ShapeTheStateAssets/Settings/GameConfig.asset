@@ -13,41 +13,15 @@ MonoBehaviour:
   m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::ShapeTheState.Config.GameConfigInstaller
   Configs:
-  - rid: 3782067795074220107
-  - rid: 3782067795074220108
-  - rid: 9013098196692107264
-  - rid: 9013098205766746112
-  - rid: 9013098205766746194
+  - rid: 9013098226039914570
+  - rid: 9013098226039914571
+  - rid: 9013098226039914572
+  - rid: 9013098226039914573
+  - rid: 9013098226039914574
   references:
     version: 2
     RefIds:
-    - rid: 3782067795074220107
-      type: {class: GameOutcomeManager/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
-      data:
-        GameOverConditions:
-        - Outcome: 1
-          Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
-          TargetValue: 0
-          Reason: Brokie brokie
-        - Outcome: 1
-          Aspect: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
-          TargetValue: 0
-          Reason: nobody wants to live in your shithole
-    - rid: 3782067795074220108
-      type: {class: GameplayLoopController/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
-      data:
-        DoSpeakerAnimation: 1
-    - rid: 9013098196692107264
-      type: {class: SequenceScheduler/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
-      data:
-        ScheduledSequences:
-        - Sequence: {fileID: 11400000, guid: 1456d1981de18b74ca231c989d33dbc4, type: 2}
-          Day: 1
-    - rid: 9013098205766746112
-      type: {class: SequencePoolService/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
-      data:
-        MinSequencesPerDay: 5
-    - rid: 9013098205766746194
+    - rid: 9013098226039914570
       type: {class: SpeechBubble/TypewriteConfig, ns: ShapeTheState.UI.Dialogue, asm: UI}
       data:
         PauseLengthMultiplier: 1
@@ -55,3 +29,22 @@ MonoBehaviour:
         ShortPunctuationPauseMs: 40
         MediumPunctuationPauseMs: 80
         LongPunctuationPauseMs: 160
+    - rid: 9013098226039914571
+      type: {class: GameplayLoopController/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
+      data:
+        DoSpeakerAnimation: 1
+    - rid: 9013098226039914572
+      type: {class: SequencePoolService/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
+      data:
+        MinSequencesPerDay: 5
+        MaxSequencesPerDay: 10
+    - rid: 9013098226039914573
+      type: {class: GameOutcomeManager/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
+      data:
+        GameOverConditions: []
+    - rid: 9013098226039914574
+      type: {class: SequenceScheduler/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
+      data:
+        ScheduledSequences:
+        - Sequence: {fileID: 11400000, guid: 1456d1981de18b74ca231c989d33dbc4, type: 2}
+          Day: 1

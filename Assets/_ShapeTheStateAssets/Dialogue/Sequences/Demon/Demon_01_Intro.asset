@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
+  m_Name: Demon_01_Intro
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  SpeakerSO: {fileID: 11400000, guid: 01229ad8487218e45b7a7b63a851ca61, type: 2}
+  Repeatable: 0
+  MinDaysBeforeRepeat: 0
+  Conditions:
+    Type: 0
+    Conditions: []
+  Lines:
+  - Prompt: Well, well, a new king! Quite the interesting fellow, too.
+    SpecialPrompts: []
+    SideEffects: []
+    Choices: []
+  - Prompt: I must admit your father was a thorough bother. His stubborn principles
+      kept him blind to the worth of... certain opportunities.
+    SpecialPrompts: []
+    SideEffects: []
+    Choices: []
+  - Prompt: Yet you are not him. Perhaps you will prove more receptive?
+    SpecialPrompts: []
+    SideEffects: []
+    Choices:
+    - Prompt: Speak your mind.
+      SideEffects: []
+      FollowUpLines:
+      - rid: 9013098226039914575
+      - rid: 9013098226039914576
+      - rid: 9013098226039914577
+      - rid: 9013098226039914578
+    - Prompt: Begone, creature of evil!
+      SideEffects: []
+      FollowUpLines: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 9013098226039914575
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Indeed? With pleasure. Let me preface with that, despite what you
+          may think, I do not feed on souls - it's a common misconception.
+        SpecialPrompts: []
+        SideEffects: []
+        Choices: []
+    - rid: 9013098226039914576
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: What I demand, sire, is far more mundane. GOLD. What for? Shan't
+          tell. But for YOU, milord? Souls. Lots of souls to populate your budding
+          kingdom.
+        SpecialPrompts: []
+        SideEffects: []
+        Choices: []
+    - rid: 9013098226039914577
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: A fair warning, these souls will be a bit roughened up - fished from
+          various corners of hell - but with time under you care, I'm sure they will
+          wind up into honest people, eh?
+        SpecialPrompts: []
+        SideEffects: []
+        Choices: []
+    - rid: 9013098226039914578
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: So, gold in exchange of strong, hard-working people. What say you?
+          Call it a deal, and I shall get to work post-haste.
+        SpecialPrompts: []
+        SideEffects: []
+        Choices:
+        - Prompt: Accept
+          SideEffects: []
+          FollowUpLines:
+          - rid: 9013098226039914579
+        - Prompt: Refuse
+          SideEffects: []
+          FollowUpLines:
+          - rid: 9013098226039914580
+    - rid: 9013098226039914579
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Excellent! You are most unlike your father. Don't worry, I'll make
+          sure not to bring him back to you. Now, let me grab a few coins and get
+          to search. See you soon... milord.
+        SpecialPrompts: []
+        SideEffects:
+        - rid: 9013098226039914581
+        Choices: []
+    - rid: 9013098226039914580
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Ah... so be it. Careful; you may yet hear of me in more desperate
+          times. We will see then if your resolve holds. Good luck!
+        SpecialPrompts: []
+        SideEffects: []
+        Choices: []
+    - rid: 9013098226039914581
+      type: {class: ModifyAspectSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Delta: -15

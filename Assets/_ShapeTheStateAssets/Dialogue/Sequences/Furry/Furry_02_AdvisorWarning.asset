@@ -30,7 +30,7 @@ MonoBehaviour:
     - rid: 9013098205766746207
       type: {class: SequenceCountConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
       data:
-        Sequence: {fileID: 11400000}
+        Sequence: {fileID: 11400000, guid: 0533c171cc7cce240a2a1eae9a003c51, type: 2}
         Operator: 4
         Value: 1
         DaysSincePlayed: 0

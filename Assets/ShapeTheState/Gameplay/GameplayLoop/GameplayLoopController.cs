@@ -69,7 +69,7 @@ public class GameplayLoopController(
 
     private async UniTask PlayDialogueSequence(DialogueSequenceSO sequence)
     {
-        speakerMovement.SetSprite(sequence.SpeakerSO.Avatar);
+        speakerMovement.SetSpeakingSprites(sequence.SpeakerSO.Avatar, sequence.SpeakerSO.AvatarSpeak, sequence.SpeakerSO.Floats, sequence.SpeakerSO.PositionOffset);
 
         if (config.DoSpeakerAnimation)
             await speakerMovement.WalkOnScreen();
