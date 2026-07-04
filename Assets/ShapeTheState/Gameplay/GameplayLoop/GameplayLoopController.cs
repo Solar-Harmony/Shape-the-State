@@ -54,6 +54,8 @@ public class GameplayLoopController(
             foreach (var seq in sequencePool.ConsumeDailySequences())
             {
                 await PlayDialogueSequence(seq);
+                if (outcome.IsGameOver)
+                    break;
             }
 
             if (outcome.IsGameOver)
@@ -82,7 +84,7 @@ public class GameplayLoopController(
 
         await dialogues.PlayDialogueAsync(sequence);
 
-        if (config.DoSpeakerAnimation)
+        if (config.DoSpeakerAnimation && !outcome.IsGameOver)
         {
             using var walkCts = new CancellationTokenSource();
             dialogueInput.WaitForConfirmAndCancelAsync(walkCts).Forget();

@@ -26,7 +26,11 @@ public class GameOutcomeManager(
     public delegate void GameOverDelegate(GameOutcome outcome, string reason);
     public event GameOverDelegate OnGameOver;
     
-    public void GameOver(GameOutcome outcome, string reason) => OnGameOver?.Invoke(outcome, reason);
+    public void GameOver(GameOutcome outcome, string reason)
+    {
+        IsGameOver = true;
+        OnGameOver?.Invoke(outcome, reason);
+    }
 
     public void Initialize()
     {
@@ -56,8 +60,7 @@ public class GameOutcomeManager(
 
                 if (isVictory || isDefeat)
                 {
-                    OnGameOver?.Invoke(condition.Outcome, condition.Reason);
-                    IsGameOver = true;
+                    GameOver(condition.Outcome, condition.Reason);
                 }
             }
         };
