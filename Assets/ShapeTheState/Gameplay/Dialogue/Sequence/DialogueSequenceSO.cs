@@ -14,10 +14,7 @@ namespace ShapeTheState.Gameplay.Dialogue.Sequence;
 /// - Randomize speaker sprite
 /// - Markdown in prompt
 /// - Text template expansion in prompt
-/// - Fix dialogue still working when defeated
 /// - Bias sequence selection so you can never get same in a row, and the probability of 2 in a row is ery low
-/// - Add skip speaker animation
-/// - Support sequence right after the other
 /// </summary>
 [CreateAssetMenu(menuName = "Shape the State/Dialogue/Sequence", order = -66)]
 public class DialogueSequenceSO : ScriptableObject

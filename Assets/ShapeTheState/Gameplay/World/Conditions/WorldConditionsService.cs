@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 namespace ShapeTheState.Gameplay.World.Conditions;
 
@@ -15,7 +16,10 @@ public class WorldConditionsService
 
     public bool Evaluate(ConditionSet set)
     {
-        if (set?.Conditions == null || set.Conditions.Count == 0) return true;
+        Debug.Assert(set.Conditions != null, "Cannot evaluate null condition set.");
+
+        if (set.Conditions.Count == 0)
+            return true;
         
         return set.Type == WorldConditionType.All 
             ? set.Conditions.All(Evaluate)
@@ -24,13 +28,9 @@ public class WorldConditionsService
 
     private bool Evaluate(IWorldConditionSpec condition)
     {
-        if (condition == null) return true;
-        
-        if (!_sources.TryGetValue(condition.GetType(), out IWorldCondition evaluator))
-        {
-            return true;
-        }
-        
+        Debug.Assert(condition != null, "Cannot evaluate null condition.");
+
+        IWorldCondition evaluator = _sources[condition.GetType()];
         return evaluator.IsTrue(condition);
     }
 

@@ -43,7 +43,7 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         Container.BindInterfacesAndSelfTo<WorldSideEffectsService>().AsSingle();
         Container.BindInterfacesAndSelfTo<WorldTagsService>().AsSingle();
         
-        PolymorphicBind<IWorldConditionSpec>();
+        PolymorphicBind<IWorldCondition>();
         PolymorphicBind<ISideEffect>();
     }
 

@@ -109,4 +109,24 @@ public class SequenceScheduler(DayNightCycleController calendar) : IInitializabl
         Debug.Assert(_schedule.ContainsKey(day), "Tried to clear non-existent day");
         _schedule.Remove(day);
     }
+
+    public int GetScheduledDay(DialogueSequenceSO sequence)
+    {
+        foreach (var kvp in _schedule)
+        {
+            if (kvp.Value.Contains(sequence))
+                return kvp.Key;
+        }
+        return -1;
+    }
+
+    public int GetReEnableDay(DialogueSequenceSO sequence)
+    {
+        foreach (var kvp in _disabledSequencesSchedule)
+        {
+            if (kvp.Value.Contains(sequence))
+                return kvp.Key;
+        }
+        return -1;
+    }
 }

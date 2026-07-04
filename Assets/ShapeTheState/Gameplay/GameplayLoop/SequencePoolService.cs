@@ -129,11 +129,16 @@ public class SequencePoolService(
                 return;
             }
             
+            _availableSequences.Remove(seq);
             scheduler.ScheduleToEnable(seq, seq.MinDaysBeforeRepeat);
         }
-
-        _availableSequences.Remove(seq);
+        else
+        {
+            _availableSequences.Remove(seq);
+        }
     }
+
+    public bool IsAvailable(DialogueSequenceSO seq) => _availableSequences.Contains(seq);
 
     public DialogueSequenceSO ChooseRandomSequence(HashSet<DialogueSequenceSO> pool)
     {
