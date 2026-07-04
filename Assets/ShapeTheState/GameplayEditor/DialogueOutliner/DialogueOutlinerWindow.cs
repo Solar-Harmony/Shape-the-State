@@ -34,7 +34,7 @@ public class DialogueOutlinerWindow : EditorWindow
         EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
         EditorApplication.update += OnEditorUpdate;
         Undo.undoRedoPerformed += UpdateStatuses;
-        EditorApplication.projectChanged += UpdateStatuses;
+        EditorApplication.projectChanged += BuildUI;
         Selection.selectionChanged += OnSelectionChanged;
 
         OnSelectionChanged();
@@ -45,7 +45,7 @@ public class DialogueOutlinerWindow : EditorWindow
         EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
         EditorApplication.update -= OnEditorUpdate;
         Undo.undoRedoPerformed -= UpdateStatuses;
-        EditorApplication.projectChanged -= UpdateStatuses;
+        EditorApplication.projectChanged -= BuildUI;
         Selection.selectionChanged -= OnSelectionChanged;
     }
 

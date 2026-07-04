@@ -37,11 +37,18 @@ MonoBehaviour:
       type: {class: SequencePoolService/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
       data:
         MinSequencesPerDay: 5
-        MaxSequencesPerDay: 10
     - rid: 9013098226039914573
       type: {class: GameOutcomeManager/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
       data:
-        GameOverConditions: []
+        GameOverConditions:
+        - Outcome: 1
+          Aspect: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+          TargetValue: 0
+          Reason: The people abandon you
+        - Outcome: 1
+          Aspect: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
+          TargetValue: 0
+          Reason: The people are gone
     - rid: 9013098226039914574
       type: {class: SequenceScheduler/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
       data:
