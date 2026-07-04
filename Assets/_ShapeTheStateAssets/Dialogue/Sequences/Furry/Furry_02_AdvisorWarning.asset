@@ -22,11 +22,14 @@ MonoBehaviour:
   Lines:
   - Prompt: 'Sire, I must caution you that I have never heard of this strange character. '
     SpecialPrompts: []
-    SideEffects: []
+    SideEffects:
+    - rid: -2
     Choices: []
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 9013098205766746207
       type: {class: SequenceCountConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
       data:

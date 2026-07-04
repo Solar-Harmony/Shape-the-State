@@ -25,6 +25,8 @@ public class GameOutcomeManager(
 
     public delegate void GameOverDelegate(GameOutcome outcome, string reason);
     public event GameOverDelegate OnGameOver;
+    
+    public void GameOver(GameOutcome outcome, string reason) => OnGameOver?.Invoke(outcome, reason);
 
     public void Initialize()
     {

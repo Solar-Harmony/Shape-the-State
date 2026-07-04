@@ -44,10 +44,9 @@ MonoBehaviour:
       FollowUpLines:
       - rid: 3782067795074220111
     - Prompt: No
-      SideEffects: []
-      FollowUpLines:
-      - rid: 3782067795074220112
-      - rid: 3782067795074220113
+      SideEffects:
+      - rid: 9013098226039914582
+      FollowUpLines: []
   references:
     version: 2
     RefIds:
@@ -58,18 +57,8 @@ MonoBehaviour:
         SpecialPrompts: []
         SideEffects: []
         Choices: []
-    - rid: 3782067795074220112
-      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+    - rid: 9013098226039914582
+      type: {class: ScriptedGameOverSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
       data:
-        Prompt: Of course, sire. You are welcome to collect your thoughts. Let me
-          know when you area ready.
-        SpecialPrompts: []
-        SideEffects: []
-        Choices: []
-    - rid: 3782067795074220113
-      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
-      data:
-        Prompt: ...
-        SpecialPrompts: []
-        SideEffects: []
-        Choices: []
+        Outcome: 1
+        Reason: You are not fit to rule.
