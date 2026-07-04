@@ -9,9 +9,7 @@ public abstract class WorldCondition<T> : IWorldCondition where T : IWorldCondit
     public bool IsTrue(IWorldConditionSpec condition)
     {
         if (condition is T typedCondition)
-        {
             return IsTrue(typedCondition);
-        }
 
         throw new ArgumentException("Incompatible condition type");
     }

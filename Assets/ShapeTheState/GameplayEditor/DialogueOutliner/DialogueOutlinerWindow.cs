@@ -1,14 +1,9 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using BandoWare.GameplayTags;
 using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.GameplayLoop;
-using ShapeTheState.Gameplay.World;
-using ShapeTheState.Gameplay.World.Attributes;
 using ShapeTheState.Gameplay.World.Conditions;
-using ShapeTheState.Gameplay.World.Conditions.Impl;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -198,10 +193,8 @@ public class DialogueOutlinerWindow : EditorWindow
             return;
         }
 
-        WorldAttributesService attributesService = null;
+        WorldConditionsService conditionsService = null;
         DialogueHistoryService historyService = null;
-        DayNightCycleController calendar = null;
-        WorldTagsService tagsService = null;
         SequencePoolService poolService = null;
         SequenceScheduler scheduler = null;
         if (Application.isPlaying)
@@ -209,10 +202,8 @@ public class DialogueOutlinerWindow : EditorWindow
             var sceneContext = FindFirstObjectByType<SceneContext>();
             if (sceneContext != null)
             {
-                attributesService = sceneContext.Container.TryResolve<WorldAttributesService>();
+                conditionsService = sceneContext.Container.TryResolve<WorldConditionsService>();
                 historyService = sceneContext.Container.TryResolve<DialogueHistoryService>();
-                calendar = sceneContext.Container.TryResolve<DayNightCycleController>();
-                tagsService = sceneContext.Container.TryResolve<WorldTagsService>();
                 poolService = sceneContext.Container.TryResolve<SequencePoolService>();
                 scheduler = sceneContext.Container.TryResolve<SequenceScheduler>();
             }
@@ -221,72 +212,19 @@ public class DialogueOutlinerWindow : EditorWindow
         foreach (var seq in _sequences)
         {
             bool allPassed = true;
-            List<string> failedReasons = new List<string>();
+            var failedReasons = new List<string>();
 
-            if (seq.Conditions?.Conditions != null)
+            if (seq.Conditions?.Conditions != null && seq.Conditions.Conditions.Count > 0)
             {
-                foreach (var condition in seq.Conditions.Conditions)
+                if (conditionsService != null)
                 {
-                    if (condition is AspectValueConditionSpec aspectCond)
+                    allPassed = conditionsService.Evaluate(seq.Conditions);
+
+                    if (!allPassed)
                     {
-                        if (aspectCond.Aspect == null) continue;
-
-                        int currentValue = aspectCond.Aspect.StartingValue;
-                        if (attributesService != null && attributesService.Aspects != null && attributesService.Aspects.TryGetValue(aspectCond.Aspect, out var kingdomAspect))
+                        foreach (var condition in seq.Conditions.Conditions)
                         {
-                            currentValue = kingdomAspect.Value;
-                        }
-
-                        bool passed = EvaluateAspectCondition(aspectCond, currentValue);
-                        if (!passed)
-                        {
-                            allPassed = false;
-                            failedReasons.Add($"{GetOperatorString(aspectCond.Operator)}{aspectCond.Value} {aspectCond.Aspect.Name}, has {currentValue}");
-                        }
-                    }
-                    else if (condition is SequenceCountConditionSpec seqCountCond)
-                    {
-                        if (seqCountCond.Sequence == null) continue;
-
-                        int count;
-                        int lastPlayedDay;
-                        int currentDay;
-
-                        if (historyService != null && calendar != null)
-                        {
-                            count = historyService.GetPlayCount(seqCountCond.Sequence);
-                            lastPlayedDay = historyService.GetLastPlayedDay(seqCountCond.Sequence);
-                            currentDay = calendar.CurrentDay;
-                        }
-                        else
-                        {
-                            count = 0;
-                            lastPlayedDay = 0;
-                            currentDay = 1;
-                        }
-
-                        bool passed = WorldConditionsService.EvaluateComparison(count, seqCountCond.Operator, seqCountCond.Value);
-
-                        if (passed && seqCountCond.DaysSincePlayed > 0)
-                        {
-                            passed = currentDay - lastPlayedDay >= seqCountCond.DaysSincePlayed;
-                        }
-
-                        if (!passed)
-                        {
-                            allPassed = false;
-                            failedReasons.Add($"played \"{seqCountCond.Sequence.name}\" {count} times, need {GetOperatorString(seqCountCond.Operator)}{seqCountCond.Value}");
-                        }
-                    }
-                    else if (condition is TagsConditionSpec tagsCond)
-                    {
-                        var currentTags = tagsService?.Tags ?? new GameplayTagContainer();
-                        bool passed = currentTags.HasAll(tagsCond.IncludedTags) && !currentTags.HasAny(tagsCond.ExcludedTags);
-
-                        if (!passed)
-                        {
-                            allPassed = false;
-                            failedReasons.Add("tags don't match");
+                            failedReasons.Add(condition.GetType().Name);
                         }
                     }
                 }
@@ -300,9 +238,23 @@ public class DialogueOutlinerWindow : EditorWindow
 
             if (_statusLabels.TryGetValue(seq, out var statusLabel))
             {
-                if (!allPassed)
+                if (conditionsService == null)
                 {
-                    statusLabel.text = "No, " + string.Join(", ", failedReasons);
+                    if (seq.Conditions?.Conditions != null && seq.Conditions.Conditions.Count > 0)
+                    {
+                        var names = seq.Conditions.Conditions.Select(c => c.GetType().Name);
+                        statusLabel.text = "Conditions: " + string.Join(", ", names);
+                    }
+                    else
+                    {
+                        statusLabel.text = "Edit Mode";
+                    }
+
+                    statusLabel.style.color = new Color(0.6f, 0.6f, 0.6f);
+                }
+                else if (!allPassed)
+                {
+                    statusLabel.text = "No" + (failedReasons.Count > 0 ? ", " + string.Join(", ", failedReasons) : "");
                     statusLabel.style.color = new Color(0.8f, 0.2f, 0.2f);
                 }
                 else
@@ -342,33 +294,5 @@ public class DialogueOutlinerWindow : EditorWindow
                     row.RemoveFromClassList("outliner-row-selected");
             }
         }
-    }
-
-    private bool EvaluateAspectCondition(AspectValueConditionSpec aspectCondition, int currentVal)
-    {
-        return aspectCondition.Operator switch
-        {
-            ComparisonOperator.Equal => currentVal == aspectCondition.Value,
-            ComparisonOperator.NotEqual => currentVal != aspectCondition.Value,
-            ComparisonOperator.LessThan => currentVal < aspectCondition.Value,
-            ComparisonOperator.GreaterThan => currentVal > aspectCondition.Value,
-            ComparisonOperator.LessThanOrEqual => currentVal <= aspectCondition.Value,
-            ComparisonOperator.GreaterThanOrEqual => currentVal >= aspectCondition.Value,
-            _ => throw new ArgumentOutOfRangeException()
-        };
-    }
-
-    private string GetOperatorString(ComparisonOperator op)
-    {
-        return op switch
-        {
-            ComparisonOperator.Equal => "=",
-            ComparisonOperator.NotEqual => "\u2260",
-            ComparisonOperator.LessThan => "<",
-            ComparisonOperator.GreaterThan => ">",
-            ComparisonOperator.LessThanOrEqual => "\u2264",
-            ComparisonOperator.GreaterThanOrEqual => "\u2265",
-            _ => "?"
-        };
     }
 }
