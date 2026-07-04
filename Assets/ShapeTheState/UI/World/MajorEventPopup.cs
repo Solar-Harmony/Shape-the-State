@@ -1,7 +1,5 @@
 using System.Collections.Generic;
 using ShapeTheState.Gameplay.GameplayLoop;
-using ShapeTheState.Gameplay.Kingdom;
-using ShapeTheState.Gameplay.World;
 using ShapeTheState.Gameplay.World.Attributes;
 using ShapeTheState.Gameplay.World.SideEffects;
 using ShapeTheState.Gameplay.World.SideEffects.Impl;
@@ -9,7 +7,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using Zenject;
 
-namespace ShapeTheState.UI.Kingdom
+namespace ShapeTheState.UI.World
 {
     public class MajorEventPopup : MonoBehaviour
     {

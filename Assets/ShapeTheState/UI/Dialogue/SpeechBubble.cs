@@ -11,7 +11,7 @@ using Zenject;
 
 namespace ShapeTheState.UI.Dialogue;
 
-public class SpeechBubble : MonoBehaviour
+public class SpeechBubble : MonoBehaviour, IDialoguePresenter
 {
     [SerializeField]
     private UIDocument _ui;
@@ -19,8 +19,11 @@ public class SpeechBubble : MonoBehaviour
     [Serializable, GameConfig]
     public class TypewriteConfig
     {
-        [MeasureUnit("x")] [ArtificeToolkit.Attributes.Range(0, 1)]
+        [MeasureUnit("x")] [ArtificeToolkit.Attributes.Range(0.5f, 10f)]
         public float PauseLengthMultiplier = 1.0f;
+        
+        [MeasureUnit("ms")]
+        public int TransitionDuration = 250;
         
         [MeasureUnit("ms")]
         public int DefaultPauseMs = 20;
@@ -44,7 +47,6 @@ public class SpeechBubble : MonoBehaviour
     private Label _messageLabel;
     private bool _isActive = false;
 
-    [Inject] private SpeechBubbleVM _viewModel;
     [Inject] private SpeakerMovement _speakerMovement;
         
     private void Start()
@@ -64,6 +66,8 @@ public class SpeechBubble : MonoBehaviour
         _choices = _root.Q<VisualElement>("choices");
         Debug.Assert(_main != null);
         Debug.Assert(_choices != null);
+
+        _main.style.transitionDuration = new StyleList<TimeValue>([new TimeValue(_config.TransitionDuration, TimeUnit.Millisecond)]);
             
         _speakerLabel = _root.Q<Label>("speaker");
         _messageLabel = _root.Q<Label>("message");
@@ -87,7 +91,9 @@ public class SpeechBubble : MonoBehaviour
         _messageLabel.text = "";
 
         const int maxChoices = 3;
-        Debug.Assert(info.Choices.Length <= maxChoices, $"Only {maxChoices} choices supported by UI");
+        if (info.Choices.Length > maxChoices)
+            throw new NotSupportedException($"Only {maxChoices} choices supported by speech bubble UI at the moment.");
+        
         for (int i = 0; i < maxChoices; i++)
         {
             VisualElement elem = _choices.Q(i.ToString());
@@ -107,22 +113,21 @@ public class SpeechBubble : MonoBehaviour
         if (!wasActive)
         {
             _main.RemoveFromClassList("hidden");
-            // Wait for animation
-            await UniTask.Delay(250, cancellationToken: skipAnimationToken).SuppressCancellationThrow();
+            await UniTask.Delay(_config.TransitionDuration, cancellationToken: skipAnimationToken).SuppressCancellationThrow();
         }
 
         await TypewriteAsync(info.Message, _messageLabel, skipAnimationToken);
     }
 
-    public void Hide()
+    public void HideMessage()
     {
-        if (_main != null)
-        {
-            _main.style.position = StyleKeyword.None;
-            _main.style.left = StyleKeyword.None;
-            _main.style.top = StyleKeyword.None;
-            _main.AddToClassList("hidden");
-        }
+        if (_main == null)
+            throw new InvalidOperationException("Speech bubble is not initialized.");
+        
+        _main.style.position = StyleKeyword.None;
+        _main.style.left = StyleKeyword.None;
+        _main.style.top = StyleKeyword.None;
+        _main.AddToClassList("hidden");
         _isActive = false;
     }
 

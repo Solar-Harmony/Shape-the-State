@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ArtificeToolkit.Editor;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
@@ -8,9 +9,9 @@ namespace SolarHarmony.Config
     [CustomEditor(typeof(GameConfigInstaller))]
     public class GameConfigInstallerEditor : UnityEditor.Editor
     {
-        private TextField _searchField;
         private VisualElement _contentContainer;
         private readonly List<ConfigUIElement> _configElements = new();
+        private ArtificeDrawer _drawer;
 
         private class ConfigUIElement
         {
@@ -20,12 +21,15 @@ namespace SolarHarmony.Config
 
         private class PropertyUIElement
         {
-            public PropertyField Field;
+            public VisualElement Container;
             public string Name;
         }
 
         public override VisualElement CreateInspectorGUI()
         {
+            _drawer?.Dispose();
+            _drawer = new ArtificeDrawer();
+
             var root = new VisualElement();
 
             var header = new VisualElement
@@ -35,9 +39,9 @@ namespace SolarHarmony.Config
                     backgroundColor = new StyleColor(new UnityEngine.Color(0.2f, 0.2f, 0.2f)),
                     paddingTop = 5,
                     paddingBottom = 5,
-                    paddingLeft = 20, // Re-add padding so the search bar isn't glued to the edges
+                    paddingLeft = 20,
                     paddingRight = 20,
-                    marginLeft = -20, // Negative margins to stretch past the default Inspector padding
+                    marginLeft = -20,
                     marginRight = -20,
                     marginTop = -5,
                     marginBottom = 10
@@ -58,23 +62,21 @@ namespace SolarHarmony.Config
             var configsProp = serializedObject.FindProperty("Configs");
             if (configsProp == null || !configsProp.isArray)
                 return root;
-            
+
             for (int i = 0; i < configsProp.arraySize; i++)
             {
                 var elementProp = configsProp.GetArrayElementAtIndex(i);
                 var typeName = elementProp.managedReferenceFullTypename;
                 if (string.IsNullOrEmpty(typeName)) continue;
 
-                // Extract the actual class name
                 var parts = typeName.Split(' ');
                 var fullClassName = parts.Length > 1 ? parts[1] : typeName;
-                    
+
                 var displayName = fullClassName;
-                
-                // Handle Unity's managed reference formats for nested classes which can use + or /
+
                 int nestedDelimiterIndex = fullClassName.IndexOf('+');
                 if (nestedDelimiterIndex < 0) nestedDelimiterIndex = fullClassName.IndexOf('/');
-                
+
                 if (nestedDelimiterIndex >= 0)
                 {
                     var beforeNested = fullClassName.Substring(0, nestedDelimiterIndex);
@@ -106,21 +108,24 @@ namespace SolarHarmony.Config
                 bool hasVisibleChildren = false;
 
                 var endProp = elementProp.GetEndProperty();
-                elementProp.NextVisible(true); // Enter children
-                    
+                elementProp.NextVisible(true);
+
                 while (!SerializedProperty.EqualContents(elementProp, endProp))
                 {
-                    var propField = new PropertyField(elementProp);
-                    propField.BindProperty(elementProp);
-                    foldout.Add(propField);
+                    var propContainer = _drawer.CreatePropertyGUI(elementProp.Copy());
 
-                    configElement.Properties.Add(new PropertyUIElement
+                    if (propContainer != null)
                     {
-                        Field = propField,
-                        Name = elementProp.displayName.ToLower()
-                    });
-                        
-                    hasVisibleChildren = true;
+                        var propertyName = elementProp.displayName.ToLower();
+                        foldout.Add(propContainer);
+                        configElement.Properties.Add(new PropertyUIElement
+                        {
+                            Container = propContainer,
+                            Name = propertyName
+                        });
+                        hasVisibleChildren = true;
+                    }
+
                     elementProp.NextVisible(false);
                 }
 
@@ -143,7 +148,7 @@ namespace SolarHarmony.Config
                     config.Foldout.style.display = DisplayStyle.Flex;
                     foreach (var prop in config.Properties)
                     {
-                        prop.Field.style.display = DisplayStyle.Flex;
+                        prop.Container.style.display = DisplayStyle.Flex;
                     }
                 }
                 return;
@@ -159,17 +164,23 @@ namespace SolarHarmony.Config
                 {
                     if (prop.Name.Contains(query) || config.Foldout.text.ToLower().Contains(query))
                     {
-                        prop.Field.style.display = DisplayStyle.Flex;
+                        prop.Container.style.display = DisplayStyle.Flex;
                         anyPropVisible = true;
                     }
                     else
                     {
-                        prop.Field.style.display = DisplayStyle.None;
+                        prop.Container.style.display = DisplayStyle.None;
                     }
                 }
 
                 config.Foldout.style.display = anyPropVisible ? DisplayStyle.Flex : DisplayStyle.None;
             }
+        }
+
+        private void OnDisable()
+        {
+            _drawer?.Dispose();
+            _drawer = null;
         }
     }
 }

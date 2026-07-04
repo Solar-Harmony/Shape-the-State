@@ -175,6 +175,7 @@ public class DialogueOutlinerWindow : EditorWindow
                     SequencePoolService.DebugOverrideSequences.Remove(seq);
             });
 #endif
+            
             toggleContainer.Add(toggle);
             row.Add(toggleContainer);
 
@@ -182,7 +183,27 @@ public class DialogueOutlinerWindow : EditorWindow
             _rows[seq] = row;
         }
 
+        var footer = new VisualElement();
+        footer.AddToClassList("outliner-footer");
+        var addButton = new Button(() => CreateNewSequence());
+        addButton.text = "+ New Sequence";
+        addButton.AddToClassList("outliner-add-button");
+        footer.Add(addButton);
+        listContainer.Add(footer);
+
         UpdateStatuses();
+    }
+
+    private static void CreateNewSequence()
+    {
+        var folder = "Assets/_ShapeTheStateAssets/Dialogue/Sequences";
+        var path = AssetDatabase.GenerateUniqueAssetPath($"{folder}/NewSequence.asset");
+        var seq = ScriptableObject.CreateInstance<DialogueSequenceSO>();
+        AssetDatabase.CreateAsset(seq, path);
+        AssetDatabase.SaveAssets();
+        Selection.activeObject = seq;
+        EditorGUIUtility.PingObject(seq);
+        GetWindow<DialogueOutlinerWindow>().BuildUI();
     }
 
     public void UpdateStatuses()

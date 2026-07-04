@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 namespace ShapeTheState.Gameplay.World.SideEffects;
 
@@ -17,11 +18,12 @@ public class WorldSideEffectsService
 
     public void Execute(ISideEffectDefinition spec)
     {
-        if (_handlers.TryGetValue(spec.GetType(), out ISideEffect effect))
-        {
-            effect.Execute(spec);
-        }
+        Type effectType = spec.GetType();
+        _handlers.TryGetValue(effectType, out ISideEffect effect);
+        if (effect == null)
+            throw new InvalidOperationException($"Side effect not registered: '{effectType.Name}'");
         
+        effect.Execute(spec);
         OnSideEffectExecuted?.Invoke(spec);
     }
 }

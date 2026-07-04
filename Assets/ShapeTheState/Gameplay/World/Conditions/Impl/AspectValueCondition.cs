@@ -2,6 +2,7 @@ using System;
 using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.World.Attributes;
+using ShapeTheState.Gameplay.World.Utils;
 
 namespace ShapeTheState.Gameplay.World.Conditions.Impl;
 
@@ -21,12 +22,13 @@ public class AspectValueConditionSpec : IWorldConditionSpec
 }
 
 public class AspectValueCondition(
-    WorldAttributesService attributesService
+    WorldAttributesService attributesService,
+    Comparator comparator
 ) : WorldCondition<AspectValueConditionSpec>
 {
     protected override bool IsTrue(AspectValueConditionSpec condition)
     {
         int currentVal = attributesService.GetAspect(condition.Aspect);
-        return WorldConditionsService.EvaluateComparison(currentVal, condition.Operator, condition.Value);
+        return comparator.Compare(currentVal, condition.Operator, condition.Value);
     }
 }

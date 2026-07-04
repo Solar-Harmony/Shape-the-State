@@ -3,6 +3,7 @@ using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.GameplayLoop;
+using ShapeTheState.Gameplay.World.Utils;
 
 namespace ShapeTheState.Gameplay.World.Conditions.Impl;
 
@@ -26,13 +27,14 @@ public class SequenceCountConditionSpec : IWorldConditionSpec
 
 public class SequenceCountCondition(
     DialogueHistoryService historyService,
-    DayNightCycleController calendar
+    DayNightCycleController calendar,
+    Comparator comparator
 ) : WorldCondition<SequenceCountConditionSpec>
 {
     protected override bool IsTrue(SequenceCountConditionSpec condition)
     {
         int count = historyService.GetPlayCount(condition.Sequence);
-        bool playedEnoughTimes = WorldConditionsService.EvaluateComparison(count, condition.Operator, condition.Value);
+        bool playedEnoughTimes = comparator.Compare(count, condition.Operator, condition.Value);
         if (!playedEnoughTimes) 
             return false;
         

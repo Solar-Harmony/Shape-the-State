@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
+using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.World.Conditions;
 using SolarHarmony.Config;
@@ -16,22 +17,21 @@ public class SequencePoolService(
     SequenceScheduler scheduler
 ) : IInitializable
 {
-    public UniTask LoadTask { get; private set; }
-    private IReadOnlyList<DialogueSequenceSO> _allSequences;
-
-    public event Action OnNoSequenceAvailable;
-
-#if UNITY_EDITOR
-    public static readonly List<DialogueSequenceSO> DebugOverrideSequences = [];
-#endif
-
     [Serializable, GameConfig]
     public class Config
     {
         public int MinSequencesPerDay = 5;
     }
-
     [Inject] private Config _config;
+    
+    public UniTask LoadTask { get; private set; }
+    private IReadOnlyList<DialogueSequenceSO> _allSequences = [];
+    private IndexedSet<DialogueSequenceSO> _availableSequences = [];
+    public event Action OnNoSequenceAvailable;
+
+#if UNITY_EDITOR
+    public static readonly List<DialogueSequenceSO> DebugOverrideSequences = [];
+#endif
     
     public void Initialize()
     {
@@ -46,7 +46,8 @@ public class SequencePoolService(
     private async UniTask LoadSequencesAsync()
     {
         _allSequences = (await Addressables.LoadAssetsAsync<DialogueSequenceSO>("DialogueSequence")).ToList();
-        _availableSequences = _allSequences.ToHashSet();
+        _availableSequences = new IndexedSet<DialogueSequenceSO>(_allSequences);
+        
         Debug.Assert(_allSequences.Count > 0);
     }
 
@@ -58,7 +59,6 @@ public class SequencePoolService(
             .ToList();
     }
     
-    private HashSet<DialogueSequenceSO> _availableSequences = [];
     
     /// <summary>
     /// Builds the list of sequences that should be played today.
@@ -97,8 +97,8 @@ public class SequencePoolService(
                     OnNoSequenceAvailable?.Invoke();
                     yield break;
                 }
-                
-                var seq = ChooseRandomSequence(_availableSequences);
+
+                var seq = _availableSequences.GetRandom();
                 if (!conditions.Evaluate(seq.Conditions))
                 {
                     _availableSequences.Remove(seq);
@@ -139,11 +139,4 @@ public class SequencePoolService(
     }
 
     public bool IsAvailable(DialogueSequenceSO seq) => _availableSequences.Contains(seq);
-
-    public DialogueSequenceSO ChooseRandomSequence(HashSet<DialogueSequenceSO> pool)
-    {
-        // TODO: This is O(n) on a hashset. 
-        int idx = UnityEngine.Random.Range(0, pool.Count);
-        return pool.ElementAt(idx);
-    }
 }

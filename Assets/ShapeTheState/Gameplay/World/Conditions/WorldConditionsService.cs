@@ -16,7 +16,8 @@ public class WorldConditionsService
 
     public bool Evaluate(ConditionSet set)
     {
-        Debug.Assert(set.Conditions != null, "Cannot evaluate null condition set.");
+        if (set.Conditions == null)
+            throw new ArgumentNullException(nameof(set.Conditions));
 
         if (set.Conditions.Count == 0)
             return true;
@@ -28,23 +29,14 @@ public class WorldConditionsService
 
     private bool Evaluate(IWorldConditionSpec condition)
     {
-        Debug.Assert(condition != null, "Cannot evaluate null condition.");
+        if (condition == null)
+            throw new ArgumentNullException(nameof(condition));
 
-        IWorldCondition evaluator = _sources[condition.GetType()];
+        Type type = condition.GetType();
+        _sources.TryGetValue(type, out IWorldCondition evaluator);
+        if (evaluator == null)
+            throw new InvalidOperationException($"Condition not registered: '{type.Name}'");
+        
         return evaluator.IsTrue(condition);
-    }
-
-    public static bool EvaluateComparison(int currentVal, ComparisonOperator op, int targetVal)
-    {
-        return op switch
-        {
-            ComparisonOperator.Equal => currentVal == targetVal,
-            ComparisonOperator.NotEqual => currentVal != targetVal,
-            ComparisonOperator.LessThan => currentVal < targetVal,
-            ComparisonOperator.GreaterThan => currentVal > targetVal,
-            ComparisonOperator.LessThanOrEqual => currentVal <= targetVal,
-            ComparisonOperator.GreaterThanOrEqual => currentVal >= targetVal,
-            _ => throw new ArgumentOutOfRangeException(nameof(op), op, null)
-        };
     }
 }

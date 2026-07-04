@@ -1,4 +1,5 @@
-﻿using System.Threading;
+﻿using System;
+using System.Threading;
 using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
@@ -80,13 +81,13 @@ public class SpeakerMovement : MonoBehaviour
 
     private void ApplySpriteScale(Sprite sprite)
     {
-        if (sprite == null || _targetHeightUnits <= 0f)
-            return;
+        if (!sprite)
+            throw new ArgumentNullException(nameof(sprite));
+        
+        if (_targetHeightUnits <= 0f)
+            throw new ArgumentOutOfRangeException(nameof(_targetHeightUnits));
         
         float nativeHeight = sprite.bounds.size.y;
-        if (nativeHeight <= 0f)
-            return;
-        
         float scale = _targetHeightUnits / nativeHeight;
         _spriteRenderer.transform.localScale = new Vector3(scale, scale, 1f);
         
@@ -96,7 +97,7 @@ public class SpeakerMovement : MonoBehaviour
 
     public void SetMouthOpen(bool open)
     {
-        if (_speakerSO?.AvatarSpeak == null)
+        if (!_speakerSO?.AvatarSpeak)
             return;
         
         Sprite target = open ? _speakerSO.AvatarSpeak : _speakerSO.Avatar;

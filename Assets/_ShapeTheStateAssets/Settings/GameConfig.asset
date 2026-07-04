@@ -25,6 +25,7 @@ MonoBehaviour:
       type: {class: SpeechBubble/TypewriteConfig, ns: ShapeTheState.UI.Dialogue, asm: UI}
       data:
         PauseLengthMultiplier: 1
+        TransitionDuration: 250
         DefaultPauseMs: 20
         ShortPunctuationPauseMs: 40
         MediumPunctuationPauseMs: 80
@@ -43,10 +44,12 @@ MonoBehaviour:
         GameOverConditions:
         - Outcome: 1
           Aspect: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+          Operator: 2
           TargetValue: 0
           Reason: The people abandon you
         - Outcome: 1
           Aspect: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
+          Operator: 2
           TargetValue: 0
           Reason: The people are gone
     - rid: 9013098226039914574

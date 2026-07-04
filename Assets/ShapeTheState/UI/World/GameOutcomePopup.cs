@@ -1,10 +1,9 @@
 using ShapeTheState.Gameplay.GameplayLoop;
-using ShapeTheState.Gameplay.Kingdom;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Zenject;
 
-namespace ShapeTheState.UI.Kingdom
+namespace ShapeTheState.UI.World
 {
     public class GameOutcomePopup : MonoBehaviour
     {
@@ -35,10 +34,7 @@ namespace ShapeTheState.UI.Kingdom
 
         private void OnDestroy()
         {
-            if (_gameOutcomeManager != null)
-            {
-                _gameOutcomeManager.OnGameOver -= HandleGameOver;
-            }
+            _gameOutcomeManager.OnGameOver -= HandleGameOver;
         }
 
         private void HandleGameOver(GameOutcome outcome, string reason)

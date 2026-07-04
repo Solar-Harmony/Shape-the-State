@@ -70,8 +70,11 @@ public class SequenceScheduler(DayNightCycleController calendar) : IInitializabl
 
     public void ScheduleIn(DialogueSequenceSO sequence, int daysFromNow)
     {
-        Debug.Assert(sequence, "Tried to schedule null sequence");
-        Debug.Assert(daysFromNow >= 0, "Tried to schedule sequence to the past");
+        if (!sequence) 
+            throw new ArgumentNullException(nameof(sequence));
+        
+        if (daysFromNow < 0)
+            throw new ArgumentOutOfRangeException(nameof(daysFromNow), "Cannot schedule a sequence in the past.");
 
         if (daysFromNow == 0)
         {
@@ -98,16 +101,19 @@ public class SequenceScheduler(DayNightCycleController calendar) : IInitializabl
     
     public void ScheduleFor(DialogueSequenceSO sequence, int specificDay)
     {
-        Debug.Assert(sequence, "Tried to schedule null sequence");
-        Debug.Assert(specificDay >= 0, "Tried to schedule to negative day");
+        if (!sequence)
+            throw new ArgumentNullException(nameof(sequence));
+        
+        if (specificDay < 0)
+            throw new ArgumentOutOfRangeException(nameof(specificDay), "Cannot schedule a sequence in the past.");
         
         _schedule.MultimapAdd(specificDay, sequence);
     }
 
     public void ClearDay(int day)
     {
-        Debug.Assert(_schedule.ContainsKey(day), "Tried to clear non-existent day");
-        _schedule.Remove(day);
+        if (!_schedule.Remove(day))
+            throw new ArgumentException($"Could not remove scheduled entries for invalid day: {day}");
     }
 
     public int GetScheduledDay(DialogueSequenceSO sequence)

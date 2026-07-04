@@ -9,6 +9,7 @@ using ShapeTheState.Gameplay.World.Conditions;
 using ShapeTheState.Gameplay.World.Conditions.Impl;
 using ShapeTheState.Gameplay.World.SideEffects;
 using ShapeTheState.Gameplay.World.SideEffects.Impl;
+using ShapeTheState.Gameplay.World.Utils;
 using UnityEditor;
 using Zenject;
 using Object = UnityEngine.Object;
@@ -42,6 +43,8 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         Container.BindInterfacesAndSelfTo<WorldConditionsService>().AsSingle();
         Container.BindInterfacesAndSelfTo<WorldSideEffectsService>().AsSingle();
         Container.BindInterfacesAndSelfTo<WorldTagsService>().AsSingle();
+
+        Container.Bind<Comparator>().AsSingle();
         
         PolymorphicBind<IWorldCondition>();
         PolymorphicBind<ISideEffect>();

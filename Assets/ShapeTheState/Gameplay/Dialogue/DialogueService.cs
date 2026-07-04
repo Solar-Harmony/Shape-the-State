@@ -15,14 +15,11 @@ public class DialogueService(
     DialogueInputController dialogueInput,
     WorldSideEffectsService sideEffects,
     DialogueHistoryService historyService,
-    WorldConditionsService conditionService
+    WorldConditionsService conditionService,
+    IDialoguePresenter presenter
 ) 
 {
-    public delegate UniTask SpeakDialogueDelegate(MessageInfo info, CancellationToken skipAnimationToken);
-    public event SpeakDialogueDelegate OnShowMessageRequested;
     public event Action<int> OnChoiceMade;
-    public event Action OnInvalidChoice;
-    public event Action OnHideRequested;
         
     public async UniTask PlayDialogueAsync(DialogueSequenceSO sequence)
     {
@@ -31,7 +28,7 @@ public class DialogueService(
         await ProcessLinesAsync(sequence.SpeakerSO, sequence.Lines);
             
         historyService.RecordPlayed(sequence);
-        OnHideRequested?.Invoke();
+        presenter.HideMessage();
     }
 
     private async UniTask ProcessLinesAsync(SpeakerSO speaker, List<DialogueLine> lines)
@@ -77,8 +74,6 @@ public class DialogueService(
                 OnChoiceMade?.Invoke(choice);
                 return choice;
             }
-                        
-            OnInvalidChoice?.Invoke();
         }
     }
 
@@ -95,11 +90,8 @@ public class DialogueService(
     {
         using var skipAnimationCts = new CancellationTokenSource();
         dialogueInput.WaitForConfirmAndCancelAsync(skipAnimationCts).Forget();
-        if (OnShowMessageRequested != null)
-        {
-            MessageInfo info = new(speaker.Name, SelectPrompt(line), GetChoiceNames(line));
-            await OnShowMessageRequested.Invoke(info, skipAnimationCts.Token);
-        }
+        MessageInfo info = new(speaker.Name, SelectPrompt(line), GetChoiceNames(line));
+        await presenter.ShowMessageAsync(info, skipAnimationCts.Token);
         skipAnimationCts.Cancel();
     }
 

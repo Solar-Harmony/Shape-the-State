@@ -10,7 +10,7 @@ public class ScriptedGameOverSideEffectSpec : ISideEffectDefinition
     public string Reason;
 }
 
-public class ScriptedGameOverSideEffect(GameOutcomeManager outcomeService) : SideEffect<ScriptedGameOverSideEffectSpec>
+public class ScriptedGameOverSideEffect(GameOutcomeManager outcomeService ) : SideEffect<ScriptedGameOverSideEffectSpec>
 {
     protected override void Execute(ScriptedGameOverSideEffectSpec spec)
     {

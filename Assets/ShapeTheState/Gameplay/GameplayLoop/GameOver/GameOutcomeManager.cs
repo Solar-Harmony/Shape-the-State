@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
-using ShapeTheState.Gameplay.World;
+using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.World.Attributes;
+using ShapeTheState.Gameplay.World.Utils;
 using SolarHarmony.Config;
 using Zenject;
 
@@ -9,13 +10,15 @@ namespace ShapeTheState.Gameplay.GameplayLoop;
 
 public class GameOutcomeManager(
     WorldAttributesService attributes,
-    GameOutcomeManager.Config config
+    GameOutcomeManager.Config config,
+    Comparator comparator
 ) : IInitializable
 {
     [Serializable, GameConfig]
     public class Config
     {
-        public GameOverCondition[] GameOverConditions;
+        [ForceArtifice]
+        public List<GameOverCondition> GameOverConditions;
     }
 
     public bool IsGameOver { get; private set; } = false;
@@ -42,7 +45,7 @@ public class GameOutcomeManager(
             }
             else
             {
-                _gameOverConditions.Add(condition.Aspect, new List<GameOverCondition> { condition });
+                _gameOverConditions.Add(condition.Aspect, [condition]);
             }
         }
             
@@ -52,13 +55,11 @@ public class GameOutcomeManager(
 
             if (conditions == null)
                 return;
-                
+            
             foreach (var condition in conditions)
             {
-                bool isVictory = condition.Outcome == GameOutcome.Victory && newValue >= condition.TargetValue;
-                bool isDefeat = condition.Outcome == GameOutcome.Defeat && newValue <= condition.TargetValue;
-
-                if (isVictory || isDefeat)
+                bool isGameOver = comparator.Compare(newValue, condition.Operator, condition.TargetValue);
+                if (isGameOver)
                 {
                     GameOver(condition.Outcome, condition.Reason);
                 }

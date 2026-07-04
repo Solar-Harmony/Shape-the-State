@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.World.Conditions;
+namespace ShapeTheState.Gameplay.World.Utils;
 
 [Serializable]
 public enum ComparisonOperator

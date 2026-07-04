@@ -20,6 +20,10 @@
     padding: 5px;
 }
 
+#list-container > ScrollView {
+    flex-grow: 1;
+}
+
 .outliner-header-label {
     -unity-font-style: bold;
 }
@@ -42,4 +46,30 @@
 
 .outliner-row-selected:hover {
     background-color: rgb(89, 115, 140);
+}
+
+.outliner-footer {
+    flex-direction: row;
+    padding: 8px;
+    justify-content: center;
+    border-top-width: 1px;
+    border-top-color: rgb(128, 128, 128);
+    background-color: rgb(38, 38, 38);
+}
+
+.outliner-add-button {
+    flex-grow: 1;
+    align-self: flex-end;
+    height: 28px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    background-color: rgb(50, 70, 50);
+    border-color: rgb(70, 100, 70);
+    border-width: 1px;
+    color: rgb(180, 220, 180);
+}
+
+.outliner-add-button:hover {
+    background-color: rgb(60, 85, 60);
 }

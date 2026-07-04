@@ -22,7 +22,7 @@ public class WorldAttributesService : IInitializable
     public int ModifyAspect(WorldAttributeSO aspect, int delta)
     {
         ref int value = ref Aspects[aspect].Value;
-        value = Math.Max(0, value + delta);
+        value += delta;
         OnAspectChanged?.Invoke(aspect, value);
         return value;
     }

@@ -7,9 +7,7 @@ namespace ShapeTheState.UI
     {
         public override void InstallBindings()
         {
-            Container.BindInitializableExecutionOrder<SpeechBubbleVM>(-100);
             Container.BindInterfacesAndSelfTo<SpeechBubble>().FromComponentsInHierarchy().AsSingle();
-            Container.BindInterfacesAndSelfTo<SpeechBubbleVM>().AsSingle().NonLazy();
         }
     }
 }
