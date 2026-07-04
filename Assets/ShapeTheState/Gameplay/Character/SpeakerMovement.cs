@@ -183,8 +183,8 @@ public class SpeakerMovement : MonoBehaviour
             
             _spriteRenderer.transform.localPosition = pos;
             _spriteRenderer.transform.localRotation = rot;
-            _reflectionRenderer.transform.localPosition = _reflectionRestPosition + new Vector3(0f, yOffset, 0f);
-            _reflectionRenderer.transform.localRotation = _reflectionRestRotation * Quaternion.Euler(0f, 0f, sway);
+            _reflectionRenderer.transform.localPosition = _reflectionRestPosition + new Vector3(0f, -yOffset, 0f);
+            _reflectionRenderer.transform.localRotation = _reflectionRestRotation * Quaternion.Euler(0f, 0f, -sway);
             
             await UniTask.Yield(PlayerLoopTiming.Update, ct);
         }

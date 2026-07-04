@@ -18,7 +18,7 @@ MonoBehaviour:
   SpeechBubblePositionOffset: {x: 0.2, y: 0.87, z: 0}
   FloatingConfig:
     Enabled: 1
-    Amplitude: 0.2
-    Frequency: 1.2
-    SwayAngle: 2
-    SwayFrequency: 0.6
+    Amplitude: 0.3
+    Frequency: 0.53
+    SwayAngle: 1.83
+    SwayFrequency: 0.44
