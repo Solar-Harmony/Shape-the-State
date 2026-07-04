@@ -75,6 +75,11 @@ public class SpeechBubble : MonoBehaviour
     {
         Init();
 
+        Vector3 offset = _speakerMovement.SpeechBubblePositionOffset;
+        _main.style.position = Position.Relative;
+        _main.style.left = offset.x;
+        _main.style.top = -offset.y;
+
         bool wasActive = _isActive;
         _isActive = true;
 
@@ -111,7 +116,13 @@ public class SpeechBubble : MonoBehaviour
 
     public void Hide()
     {
-        _main?.AddToClassList("hidden");
+        if (_main != null)
+        {
+            _main.style.position = StyleKeyword.None;
+            _main.style.left = StyleKeyword.None;
+            _main.style.top = StyleKeyword.None;
+            _main.AddToClassList("hidden");
+        }
         _isActive = false;
     }
 

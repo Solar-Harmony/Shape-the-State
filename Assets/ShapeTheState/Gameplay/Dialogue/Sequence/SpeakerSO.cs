@@ -1,5 +1,4 @@
-﻿using System;
-using ArtificeToolkit.Attributes;
+﻿using ArtificeToolkit.Attributes;
 using UnityEngine;
 
 namespace ShapeTheState.Gameplay.Dialogue.Sequence;
@@ -11,27 +10,10 @@ public class SpeakerSO : ScriptableObject
         
     [Required]
     public Sprite Avatar;
-
     public Sprite AvatarSpeak;
-
     public Vector3 PositionOffset;
-    
-    [Serializable]
-    public class FloatConfig
-    {
-        public bool Enabled;
-        
-        [MeasureUnit("u")]
-        public float Amplitude = 0.2f;
-        
-        public float Frequency = 1.2f;
-        
-        [MeasureUnit("°")]
-        public float SwayAngle = 2f;
-        
-        public float SwayFrequency = 0.6f;
-    }
+    public Vector3 SpeechBubblePositionOffset;
     
     [BoxGroup("Floating")]
-    public FloatConfig Floats;
+    public SpeakerFloatingConfig FloatingConfig;
 }

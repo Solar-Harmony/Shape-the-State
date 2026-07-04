@@ -20,6 +20,7 @@ public class DialogueService(
 {
     public delegate UniTask SpeakDialogueDelegate(MessageInfo info, CancellationToken skipAnimationToken);
     public event SpeakDialogueDelegate OnShowMessageRequested;
+    public event Action<int> OnChoiceMade;
     public event Action OnInvalidChoice;
     public event Action OnHideRequested;
         
@@ -72,7 +73,10 @@ public class DialogueService(
         {
             int choice = await dialogueInput.WaitForChooseAsync();
             if (choice >= 0 && choice < line.Choices.Count)
+            {
+                OnChoiceMade?.Invoke(choice);
                 return choice;
+            }
                         
             OnInvalidChoice?.Invoke();
         }

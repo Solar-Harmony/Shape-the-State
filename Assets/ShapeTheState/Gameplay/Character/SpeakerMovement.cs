@@ -8,20 +8,14 @@ namespace ShapeTheState.Gameplay.Character;
 
 public class SpeakerMovement : MonoBehaviour
 {
-    [SerializeField]
-    private SpriteRenderer _spriteRenderer;
+    [SerializeField] private SpriteRenderer _spriteRenderer;
+    [SerializeField] private SpriteRenderer _reflectionRenderer;
+    [SerializeField] private Transform _onScreenPosition;
+    [SerializeField] private Transform _offScreenPosition;
+    [SerializeField] private Transform _speechBubble;
     
-    [SerializeField]
-    private SpriteRenderer _reflectionRenderer;
-        
-    [SerializeField]
-    private Transform _onScreenPosition;
-        
-    [SerializeField]
-    private Transform _offScreenPosition;
-        
-    [SerializeField] [MeasureUnit("s")]
-    private float _moveDurationSecs;
+    [SerializeField] 
+    [MeasureUnit("s")] private float _moveDurationSecs;
         
     [BoxGroup("Bobbing")]
     [SerializeField]
@@ -35,23 +29,30 @@ public class SpeakerMovement : MonoBehaviour
     [SerializeField] [MeasureUnit("u")]
     private float _targetHeightUnits = 8.5f;
     
-    private Sprite _closedMouthSprite;
-    private Sprite _openMouthSprite;
-    
+    private SpeakerSO _speakerSO;
     private Vector3 _spriteRestPosition;
     private Quaternion _spriteRestRotation;
     private Vector3 _reflectionRestPosition;
     private Quaternion _reflectionRestRotation;
     private CancellationTokenSource _floatCts;
-    private SpeakerSO.FloatConfig _floatConfig;
-    private Vector3 _positionOffset;
+    private Vector3 _bubbleRestPosition;
     
     [BoxGroup("Floating")]
-    [SerializeField] [MeasureUnit("s")]
+    [SerializeField, MeasureUnit("s")]
     private float _floatTransitionSecs = 0.25f;
     
     private float _floatIntensity;
     private bool _floatFadingOut;
+    private bool _isOnScreen;
+
+    private void Update()
+    {
+        if (_isOnScreen)
+        {
+            transform.position = _onScreenPosition.position + _speakerSO.PositionOffset;
+            _speechBubble.position = _bubbleRestPosition + _speakerSO.SpeechBubblePositionOffset;
+        }
+    }
 
     private void Awake()
     {
@@ -59,6 +60,7 @@ public class SpeakerMovement : MonoBehaviour
         _spriteRestRotation = _spriteRenderer.transform.localRotation;
         _reflectionRestPosition = _reflectionRenderer.transform.localPosition;
         _reflectionRestRotation = _reflectionRenderer.transform.localRotation;
+        _bubbleRestPosition = _speechBubble.position;
     }
 
     private void OnDestroy()
@@ -66,15 +68,14 @@ public class SpeakerMovement : MonoBehaviour
         StopFloating();
     }
 
-    public void SetSpeakingSprites(Sprite closedMouth, Sprite openMouth, SpeakerSO.FloatConfig floatConfig = null, Vector3 positionOffset = default)
+    public Vector3 SpeechBubblePositionOffset => _speakerSO?.SpeechBubblePositionOffset ?? Vector3.zero;
+
+    public void UpdateSpeakerVisuals(SpeakerSO speaker)
     {
-        _closedMouthSprite = closedMouth;
-        _openMouthSprite = openMouth;
-        _floatConfig = floatConfig;
-        _positionOffset = positionOffset;
-        _spriteRenderer.sprite = closedMouth;
-        _reflectionRenderer.sprite = closedMouth;
-        ApplySpriteScale(closedMouth);
+        _speakerSO = speaker;
+        _spriteRenderer.sprite = speaker.Avatar;
+        _reflectionRenderer.sprite = speaker.Avatar;
+        ApplySpriteScale(speaker.Avatar);
     }
 
     private void ApplySpriteScale(Sprite sprite)
@@ -95,10 +96,10 @@ public class SpeakerMovement : MonoBehaviour
 
     public void SetMouthOpen(bool open)
     {
-        if (_openMouthSprite == null)
+        if (_speakerSO?.AvatarSpeak == null)
             return;
         
-        Sprite target = open ? _openMouthSprite : _closedMouthSprite;
+        Sprite target = open ? _speakerSO.AvatarSpeak : _speakerSO.Avatar;
         _spriteRenderer.sprite = target;
         _reflectionRenderer.sprite = target;
     }
@@ -106,16 +107,17 @@ public class SpeakerMovement : MonoBehaviour
     public async UniTask WalkOnScreen()
     {
         _spriteRenderer.flipX = false;
-        Vector3 target = _onScreenPosition.position + _positionOffset;
-        await WalkToPositionAsync(_offScreenPosition.position, target);
+        await WalkToPositionAsync(_offScreenPosition.position, _onScreenPosition.position + _speakerSO.PositionOffset);
+        _isOnScreen = true;
         
-        if (_floatConfig is { Enabled: true })
+        if (_speakerSO.FloatingConfig is { Enabled: true })
             StartFloating();
     }
 
     public async UniTask WalkOffScreen()
     {
         await StopFloatingAsync();
+        _isOnScreen = false;
         _spriteRenderer.flipX = true;
         await WalkToPositionAsync(transform.position, _offScreenPosition.position);
     }
@@ -164,6 +166,7 @@ public class SpeakerMovement : MonoBehaviour
 
     private async UniTaskVoid FloatLoop(CancellationToken ct)
     {
+        var config = _speakerSO.FloatingConfig;
         float elapsed = 0f;
         while (!ct.IsCancellationRequested)
         {
@@ -172,8 +175,8 @@ public class SpeakerMovement : MonoBehaviour
             float target = _floatFadingOut ? 0f : 1f;
             _floatIntensity = Mathf.MoveTowards(_floatIntensity, target, Time.deltaTime / _floatTransitionSecs);
             
-            float yOffset = Mathf.Sin(elapsed * _floatConfig.Frequency * Mathf.PI * 2f) * _floatConfig.Amplitude * _floatIntensity;
-            float sway = Mathf.Sin(elapsed * _floatConfig.SwayFrequency * Mathf.PI * 2f) * _floatConfig.SwayAngle * _floatIntensity;
+            float yOffset = Mathf.Sin(elapsed * config.Frequency * Mathf.PI * 2f) * config.Amplitude * _floatIntensity;
+            float sway = Mathf.Sin(elapsed * config.SwayFrequency * Mathf.PI * 2f) * config.SwayAngle * _floatIntensity;
             
             Vector3 pos = _spriteRestPosition + new Vector3(0f, yOffset, 0f);
             Quaternion rot = _spriteRestRotation * Quaternion.Euler(0f, 0f, sway);

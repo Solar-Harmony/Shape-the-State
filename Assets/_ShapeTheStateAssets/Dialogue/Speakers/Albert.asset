@@ -10,13 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c060a318e74f40dd8646acca39740bba, type: 3}
-  m_Name: Daemon
+  m_Name: Albert
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Events.SpeakerSO
   Avatar: {fileID: 7806903185615573512, guid: 26f31b16afa10b243b11b1b8e74d0996, type: 3}
   AvatarSpeak: {fileID: 1893276273518535577, guid: e8c2f8f2b5c2490499978dcae6eac320, type: 3}
-  Floats:
+  PositionOffset: {x: 0, y: 1.75, z: 0}
+  SpeechBubblePositionOffset: {x: 0.2, y: 0.87, z: 0}
+  FloatingConfig:
     Enabled: 1
-    Amplitude: 0.59
-    Frequency: 0.3
-    SwayAngle: 0.64
-    SwayFrequency: 0.62
+    Amplitude: 0.2
+    Frequency: 1.2
+    SwayAngle: 2
+    SwayFrequency: 0.6
