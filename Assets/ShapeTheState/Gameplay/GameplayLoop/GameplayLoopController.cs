@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Character;
@@ -72,11 +73,21 @@ public class GameplayLoopController(
         speakerMovement.UpdateSpeakerVisuals(sequence.SpeakerSO);
 
         if (config.DoSpeakerAnimation)
-            await speakerMovement.WalkOnScreen();
+        {
+            using var walkCts = new CancellationTokenSource();
+            dialogueInput.WaitForConfirmAndCancelAsync(walkCts).Forget();
+            await speakerMovement.WalkOnScreen(walkCts.Token);
+            walkCts.Cancel();
+        }
 
         await dialogues.PlayDialogueAsync(sequence);
 
         if (config.DoSpeakerAnimation)
-            await speakerMovement.WalkOffScreen();
+        {
+            using var walkCts = new CancellationTokenSource();
+            dialogueInput.WaitForConfirmAndCancelAsync(walkCts).Forget();
+            await speakerMovement.WalkOffScreen(walkCts.Token);
+            walkCts.Cancel();
+        }
     }
 }

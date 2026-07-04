@@ -1939,6 +1939,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1531465531}
     - target: {fileID: 3158558181447168474, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: _moveDurationSecs
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3158558181447168474, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: _onScreenPosition
       value: 
       objectReference: {fileID: 456804258}

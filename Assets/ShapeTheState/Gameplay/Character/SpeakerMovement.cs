@@ -104,22 +104,22 @@ public class SpeakerMovement : MonoBehaviour
         _reflectionRenderer.sprite = target;
     }
 
-    public async UniTask WalkOnScreen()
+    public async UniTask WalkOnScreen(CancellationToken ct = default)
     {
         _spriteRenderer.flipX = false;
-        await WalkToPositionAsync(_offScreenPosition.position, _onScreenPosition.position + _speakerSO.PositionOffset);
+        await WalkToPositionAsync(_offScreenPosition.position, _onScreenPosition.position + _speakerSO.PositionOffset, ct);
         _isOnScreen = true;
         
         if (_speakerSO.FloatingConfig is { Enabled: true })
             StartFloating();
     }
 
-    public async UniTask WalkOffScreen()
+    public async UniTask WalkOffScreen(CancellationToken ct = default)
     {
         await StopFloatingAsync();
         _isOnScreen = false;
         _spriteRenderer.flipX = true;
-        await WalkToPositionAsync(transform.position, _offScreenPosition.position);
+        await WalkToPositionAsync(transform.position, _offScreenPosition.position, ct);
     }
 
     private void StartFloating()
@@ -190,15 +190,19 @@ public class SpeakerMovement : MonoBehaviour
         }
     }
 
-    private async UniTask WalkToPositionAsync(Vector2 start, Vector2 end)
+    private async UniTask WalkToPositionAsync(Vector2 start, Vector2 end, CancellationToken ct = default)
     {
         float timeElapsedSecs = 0.0f;
+        float speedMul = 1f;
 
         while (timeElapsedSecs < _moveDurationSecs)
         {
-            timeElapsedSecs += Time.deltaTime;
+            if (ct.IsCancellationRequested)
+                speedMul = Mathf.Max(speedMul, 8f);
+            
+            timeElapsedSecs += Time.deltaTime * speedMul;
                 
-            float alpha = timeElapsedSecs / _moveDurationSecs;
+            float alpha = Mathf.Clamp01(timeElapsedSecs / _moveDurationSecs);
             alpha = Mathf.SmoothStep(0f, 1f, alpha);
             Vector3 newPosition = Vector3.Lerp(start, end, alpha);
                 
