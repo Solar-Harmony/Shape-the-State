@@ -8,33 +8,33 @@ namespace ShapeTheState.Gameplay.World.Attributes;
 
 public class WorldAttributesService : IInitializable
 {
-    public Dictionary<WorldAttributeSO, WorldAttribute> Aspects { get; private set; } = new();
+    public Dictionary<WorldAttributeSO, WorldAttribute> Attributes { get; } = new();
 
-    public UniTaskCompletionSource AspectsLoaded { get; private set; } = new();
-    public event Action<WorldAttributeSO, int> OnAspectChanged;
+    public UniTaskCompletionSource AttributesLoaded { get; } = new();
+    public event Action<WorldAttributeSO, int> OnAttributeModified;
 
     public void Initialize()
     {
-        LoadAspectsAsync().Forget();
+        LoadAttributesAsync().Forget();
     }
         
-    public int GetAspect(WorldAttributeSO aspect) => Aspects[aspect].Value;
-    public int ModifyAspect(WorldAttributeSO aspect, int delta)
+    public int GetAttribute(WorldAttributeSO aspect) => Attributes[aspect].Value;
+    public int ModifyAttribute(WorldAttributeSO aspect, int delta)
     {
-        ref int value = ref Aspects[aspect].Value;
+        ref int value = ref Attributes[aspect].Value;
         value += delta;
-        OnAspectChanged?.Invoke(aspect, value);
+        OnAttributeModified?.Invoke(aspect, value);
         return value;
     }
 
-    private async UniTaskVoid LoadAspectsAsync()
+    private async UniTaskVoid LoadAttributesAsync()
     {
         IList<WorldAttributeSO> aspects = await Addressables.LoadAssetsAsync<WorldAttributeSO>("KingdomAspect");
         foreach (WorldAttributeSO aspect in aspects)
         {
-            Aspects.Add(aspect, new WorldAttribute(aspect));
+            Attributes.Add(aspect, new WorldAttribute(aspect));
         }
             
-        AspectsLoaded.TrySetResult();
+        AttributesLoaded.TrySetResult();
     }
 }

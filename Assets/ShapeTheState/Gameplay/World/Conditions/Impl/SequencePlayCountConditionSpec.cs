@@ -8,7 +8,7 @@ using ShapeTheState.Gameplay.World.Utils;
 namespace ShapeTheState.Gameplay.World.Conditions.Impl;
 
 [Serializable]
-public class SequenceCountConditionSpec : IWorldConditionSpec
+public class SequencePlayCountConditionSpec : IWorldConditionSpec
 {
     [Required]
     [HorizontalGroup, HideLabel]
@@ -34,13 +34,13 @@ public class SequenceCountConditionSpec : IWorldConditionSpec
     }
 }
 
-public class SequenceCountCondition(
+public class SequencePlayCountCondition(
     DialogueHistoryService historyService,
     DayNightCycleController calendar,
     Comparator comparator
-) : WorldCondition<SequenceCountConditionSpec>
+) : WorldCondition<SequencePlayCountConditionSpec>
 {
-    protected override bool IsTrue(SequenceCountConditionSpec condition)
+    protected override bool IsTrue(SequencePlayCountConditionSpec condition)
     {
         int count = historyService.GetPlayCount(condition.Sequence);
         bool playedEnoughTimes = comparator.Compare(count, condition.Operator, condition.Value);

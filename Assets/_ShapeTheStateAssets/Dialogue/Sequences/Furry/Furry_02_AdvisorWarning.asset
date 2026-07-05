@@ -18,7 +18,7 @@ MonoBehaviour:
   Conditions:
     Type: 0
     Conditions:
-    - rid: 9013098205766746207
+    - rid: 6591873604845044062
   Lines:
   - Prompt: 'Sire, I must caution you that I have never heard of this strange character. '
     SpecialPrompts: []
@@ -30,8 +30,8 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 9013098205766746207
-      type: {class: SequenceCountConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
+    - rid: 6591873604845044062
+      type: {class: SequencePlayCountConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
       data:
         Sequence: {fileID: 11400000, guid: 0533c171cc7cce240a2a1eae9a003c51, type: 2}
         Operator: 4

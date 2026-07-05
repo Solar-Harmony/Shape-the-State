@@ -53,7 +53,7 @@ namespace ShapeTheState.UI.World
             var summedEffects = new Dictionary<WorldAttributeSO, int>();
             foreach (var fx in effects)
             {
-                if (fx is ModifyAspectSideEffectSpec cks)
+                if (fx is ModifyAttributeSideEffectSpec cks)
                 {
                     summedEffects.TryAdd(cks.Aspect, 0);
                     summedEffects[cks.Aspect] += cks.Delta;

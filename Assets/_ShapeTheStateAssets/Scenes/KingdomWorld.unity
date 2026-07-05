@@ -769,11 +769,12 @@ Transform:
   m_GameObject: {fileID: 647203710}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.62, y: -0.77, z: -0.89}
+  m_LocalPosition: {x: -6.33, y: -0.77, z: -0.89}
   m_LocalScale: {x: 0.6677777, y: 0.6677777, z: 0.6677777}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1583987126}
+  - {fileID: 1450104920}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &647203713
@@ -1490,6 +1491,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UI::ShapeTheState.Gameplay.Kingdom.KingdomAspectsPanel
   _ui: {fileID: 1419069269}
   _aspectItemWidget: {fileID: 9197481963319205126, guid: 75418c22b4bef7d4e90ae6ec685ac33f, type: 3}
+  _updateAnimDuration: 200
 --- !u!114 &1419069269
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1528,6 +1530,75 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1450104918
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1450104920}
+  - component: {fileID: 1450104919}
+  - component: {fileID: 1450104921}
+  m_Layer: 0
+  m_Name: Player Choices UI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1450104919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450104918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 16ab117ef4b12ac4680374744ee8eff3, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 585e7b5b9555d79a1b73cabb44eb74bc, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 0
+  m_WorldSpaceWidth: 619
+  m_WorldSpaceHeight: 487.1
+  m_PivotReferenceSize: 0
+  m_Pivot: 4
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &1450104920
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450104918}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.31, y: 3.46, z: 1.3327788}
+  m_LocalScale: {x: 1.4975044, y: 1.4975044, z: 1.4975044}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 647203712}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1450104921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450104918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c86118efee0d1874bbfeee63ea49bd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.Dialogue.PlayerChoices
+  _ui: {fileID: 1450104919}
 --- !u!4 &1531465531 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3715947376613952155, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
@@ -1950,6 +2021,14 @@ PrefabInstance:
       propertyPath: _offScreenPosition
       value: 
       objectReference: {fileID: 316245746}
+    - target: {fileID: 3715947376613952155, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.82
+      objectReference: {fileID: 0}
+    - target: {fileID: 3715947376613952155, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.32
+      objectReference: {fileID: 0}
     - target: {fileID: 3856053478628138984, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_Color.b
       value: 0.7067842
@@ -1962,9 +2041,17 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.88140154
       objectReference: {fileID: 0}
+    - target: {fileID: 4239817885290321012, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_Pivot
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4239817885290321012, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_WorldSpaceHeight
+      value: 260
+      objectReference: {fileID: 0}
     - target: {fileID: 4581187654898572685, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.05
+      value: 6.63
       objectReference: {fileID: 0}
     - target: {fileID: 4581187654898572685, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_LocalPosition.y

@@ -8,6 +8,7 @@ namespace ShapeTheState.UI
         public override void InstallBindings()
         {
             Container.BindInterfacesAndSelfTo<SpeechBubble>().FromComponentsInHierarchy().AsSingle();
+            Container.BindInterfacesAndSelfTo<PlayerChoices>().FromComponentsInHierarchy().AsSingle();
         }
     }
 }

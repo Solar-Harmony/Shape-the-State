@@ -1,13 +1,14 @@
 {
   "dependencies": {
     "com.abzorba.artificetoolkit": {
-      "version": "file:com.abzorba.artificetoolkit",
+      "version": "https://github.com/Solar-Harmony/artificetoolkit.git",
       "depth": 0,
-      "source": "embedded",
+      "source": "git",
       "dependencies": {
         "com.unity.editorcoroutines": "1.0.0",
         "com.unity.nuget.newtonsoft-json": "3.0.2"
-      }
+      },
+      "hash": "4735401a92d5e7266a357078ccb855f7ad471876"
     },
     "com.bandoware.gameplaytags": {
       "version": "https://github.com/BandoWare/GameplayTags.git",
