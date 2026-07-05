@@ -81,3 +81,16 @@
     padding-bottom: 0;
     padding-left: 0;
 }
+
+#continuePrompt {
+    flex-grow: 0;
+    flex-shrink: 0;
+    -unity-text-align: middle-right;
+    font-size: 18px;
+    -unity-font-style: italic;
+    margin-top: 4px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    opacity: 0.7;
+}

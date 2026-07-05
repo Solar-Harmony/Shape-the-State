@@ -109,8 +109,8 @@ public class DialogueService(
 
     private static string[] GetChoiceNames(DialogueLine line)
     {
-        return line.Choices.Count == 0 
-            ? ["ENTER to continue"]
+        return line.Choices.Count == 0
+            ? []
             : line.Choices.Select(x => x.Prompt).ToArray();
     }
 }

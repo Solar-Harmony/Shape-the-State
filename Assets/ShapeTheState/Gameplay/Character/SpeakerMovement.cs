@@ -51,7 +51,7 @@ public class SpeakerMovement : MonoBehaviour
         if (_isOnScreen)
         {
             transform.position = _onScreenPosition.position + _speakerSO.PositionOffset;
-            _speechBubble.position = _bubbleRestPosition + _speakerSO.SpeechBubblePositionOffset;
+            _speechBubble.localPosition = _bubbleRestPosition + _speakerSO.SpeechBubblePositionOffset;
         }
     }
 
@@ -61,7 +61,7 @@ public class SpeakerMovement : MonoBehaviour
         _spriteRestRotation = _spriteRenderer.transform.localRotation;
         _reflectionRestPosition = _reflectionRenderer.transform.localPosition;
         _reflectionRestRotation = _reflectionRenderer.transform.localRotation;
-        _bubbleRestPosition = _speechBubble.position;
+        _bubbleRestPosition = _speechBubble.localPosition;
     }
 
     private void OnDestroy()

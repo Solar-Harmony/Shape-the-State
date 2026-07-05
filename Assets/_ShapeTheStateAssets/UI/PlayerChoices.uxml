@@ -1,7 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:Template name="PlayerChoiceItem" src="project://database/Assets/_ShapeTheStateAssets/UI/PlayerChoiceItem.uxml?fileID=9197481963319205126&amp;guid=d5370ad7fcc200a5fa144b221621e59e&amp;type=3#PlayerChoiceItem"/>
     <Style src="project://database/Assets/_ShapeTheStateAssets/UI/PlayerChoices.uss?fileID=7433441132597879392&amp;guid=01f32331699ad38f399db8ec01e5e1c5&amp;type=3#PlayerChoices"/>
-    <ui:VisualElement name="choices" style="flex-grow: 1; flex-shrink: 0;">
+    <ui:VisualElement name="choices" style="flex-grow: 0; flex-shrink: 1; align-items: stretch; justify-content: center;">
         <ui:Instance template="PlayerChoiceItem" name="choiceA"/>
         <ui:Instance template="PlayerChoiceItem" name="choiceB"/>
         <ui:Instance template="PlayerChoiceItem" name="choiceC"/>

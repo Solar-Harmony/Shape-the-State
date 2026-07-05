@@ -769,11 +769,12 @@ Transform:
   m_GameObject: {fileID: 647203710}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.09, y: -0.77, z: -0.89}
+  m_LocalPosition: {x: -6.33, y: -0.77, z: -0.89}
   m_LocalScale: {x: 0.6677777, y: 0.6677777, z: 0.6677777}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1583987126}
+  - {fileID: 1450104920}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &647203713
@@ -1539,6 +1540,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1450104920}
   - component: {fileID: 1450104919}
+  - component: {fileID: 1450104921}
   m_Layer: 0
   m_Name: Player Choices UI
   m_TagString: Untagged
@@ -1567,7 +1569,7 @@ MonoBehaviour:
   m_WorldSpaceWidth: 619
   m_WorldSpaceHeight: 487.1
   m_PivotReferenceSize: 0
-  m_Pivot: 0
+  m_Pivot: 4
   m_WorldSpaceCollider: {fileID: 0}
 --- !u!4 &1450104920
 Transform:
@@ -1577,13 +1579,26 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1450104918}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.29, y: 0.87, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.31, y: 3.46, z: 1.3327788}
+  m_LocalScale: {x: 1.4975044, y: 1.4975044, z: 1.4975044}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 647203712}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1450104921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450104918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c86118efee0d1874bbfeee63ea49bd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.Dialogue.PlayerChoices
+  _ui: {fileID: 1450104919}
 --- !u!4 &1531465531 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3715947376613952155, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
@@ -2006,6 +2021,14 @@ PrefabInstance:
       propertyPath: _offScreenPosition
       value: 
       objectReference: {fileID: 316245746}
+    - target: {fileID: 3715947376613952155, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.82
+      objectReference: {fileID: 0}
+    - target: {fileID: 3715947376613952155, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.32
+      objectReference: {fileID: 0}
     - target: {fileID: 3856053478628138984, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_Color.b
       value: 0.7067842
@@ -2018,9 +2041,17 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.88140154
       objectReference: {fileID: 0}
+    - target: {fileID: 4239817885290321012, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_Pivot
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4239817885290321012, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_WorldSpaceHeight
+      value: 260
+      objectReference: {fileID: 0}
     - target: {fileID: 4581187654898572685, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.05
+      value: 6.63
       objectReference: {fileID: 0}
     - target: {fileID: 4581187654898572685, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2092,4 +2123,3 @@ SceneRoots:
   - {fileID: 860636854}
   - {fileID: 456804258}
   - {fileID: 316245746}
-  - {fileID: 1450104920}
