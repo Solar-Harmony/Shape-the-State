@@ -47,7 +47,7 @@ public class GameplayLoopController(
     public async UniTaskVoid EventLoop()
     {
         await sequencePool.LoadTask;
-        await attributesService.AspectsLoaded.Task;
+        await attributesService.AttributesLoaded.Task;
 
         while (true)
         {

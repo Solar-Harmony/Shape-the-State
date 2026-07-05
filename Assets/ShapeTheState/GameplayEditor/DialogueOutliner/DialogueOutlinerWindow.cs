@@ -44,6 +44,7 @@ public class DialogueOutlinerWindow : EditorWindow
         private static readonly Color Red   = new(0.85f, 0.20f, 0.20f);
         private static readonly Color Gray  = new(0.50f, 0.50f, 0.50f);
 
+        public static SequenceStatus Invalid()    => new(OutlinerStatus.NotApplicable, "Invalid", Red);
         public static SequenceStatus NotApplicable()    => new(OutlinerStatus.NotApplicable, "N/A", Gray);
         public static SequenceStatus Playing()          => new(OutlinerStatus.Playing, "Playing", Cyan);
         public static SequenceStatus Available()        => new(OutlinerStatus.Available, "Available", Green);
@@ -71,9 +72,9 @@ public class DialogueOutlinerWindow : EditorWindow
         int reEnableDay = scheduler.GetReEnableDay(seq);
         bool inPool = pool.IsAvailable(seq);
         bool anyConditions = seq.Conditions?.Conditions is { Count: > 0 };
-        bool condPass = anyConditions ? conditions.Evaluate(seq.Conditions) : true;
+        bool condPass = !anyConditions || conditions.Evaluate(seq.Conditions);
         bool playedToday = history.GetLastPlayedDay(seq) == today && history.GetPlayCount(seq) > 0;
-
+        
         if (dialogue.CurrentSequence == seq)
             return SequenceStatus.Playing();
 
