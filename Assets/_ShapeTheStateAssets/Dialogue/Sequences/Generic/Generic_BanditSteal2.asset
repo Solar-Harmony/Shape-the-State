@@ -27,6 +27,9 @@ MonoBehaviour:
         Type: 0
         Conditions:
         - rid: 9013098235764408394
+    ConditionSet:
+      Type: 0
+      Conditions: []
     SideEffects: []
     Choices:
     - Prompt: Fine.

@@ -44,6 +44,9 @@ public class DialogueService(
     {
         foreach (var line in lines)
         {
+            if (line.Conditions != null && !conditionService.Evaluate(line.Conditions))
+                continue;
+            
             await SpeakDialogueLineAsync(speaker, line);
 
             foreach (var sideEffect in line.SideEffects)

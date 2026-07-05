@@ -138,6 +138,7 @@ public class DialogueOutlinerWindow : EditorWindow
     private List<SequenceItem> _items = new();        // displayed list (filtered)
     private ToolbarSearchField _searchField;
 
+    private Label _dayLabel;
     private VisualElement _conditionDetailsPanel;
     private ScrollView _conditionDetailsContent;
 
@@ -237,8 +238,13 @@ public class DialogueOutlinerWindow : EditorWindow
         _searchField = new ToolbarSearchField();
         _searchField.placeholderText = "Filter sequences...";
         _searchField.style.width = new StyleLength(StyleKeyword.Auto);
+        _searchField.style.flexGrow = 1;
         _searchField.RegisterValueChangedCallback(evt => ApplyFilterAndSort());
         searchBar.Add(_searchField);
+
+        _dayLabel = new Label { name = "day-label", text = Application.isPlaying ? "" : "Day ---" };
+        _dayLabel.AddToClassList("day-label");
+        searchBar.Add(_dayLabel);
         container.Add(searchBar);
 
         _listView = new MultiColumnListView { reorderable = false, sortingMode = ColumnSortingMode.Default };
@@ -395,6 +401,8 @@ public class DialogueOutlinerWindow : EditorWindow
         {
             item.Status = ComputeStatus(item.Sequence, conditionsService, historyService, poolService, scheduler, dialogueService, calendar);
         }
+
+        _dayLabel.text = calendar != null ? $"Day {calendar.CurrentDay}" : "Day ---";
 
         _listView.RefreshItems();
 

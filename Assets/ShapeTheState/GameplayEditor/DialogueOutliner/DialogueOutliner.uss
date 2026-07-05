@@ -164,8 +164,18 @@
 /* ── Search bar ──────────────────────────────────────── */
 
 .search-bar {
+    flex-direction: row;
+    align-items: center;
     padding: 5px 8px;
     background-color: rgb(38, 38, 38);
     border-bottom-width: 1px;
     border-bottom-color: rgb(128, 128, 128);
+}
+
+.day-label {
+    margin-left: auto;
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(200, 200, 200);
+    padding-right: 4px;
 }

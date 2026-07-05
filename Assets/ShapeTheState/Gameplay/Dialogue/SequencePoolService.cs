@@ -129,12 +129,14 @@ public class SequencePoolService(
                 return;
             }
             
-            _availableSequences.Remove(seq);
+            if (_availableSequences.Contains(seq))
+                _availableSequences.Remove(seq);
             scheduler.ScheduleToEnable(seq, seq.MinDaysBeforeRepeat);
         }
         else
         {
-            _availableSequences.Remove(seq);
+            if (_availableSequences.Contains(seq))
+                _availableSequences.Remove(seq);
         }
     }
 

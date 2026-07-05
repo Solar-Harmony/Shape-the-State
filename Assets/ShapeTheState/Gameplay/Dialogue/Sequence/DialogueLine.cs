@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
+using ShapeTheState.Gameplay.World.Conditions;
 using ShapeTheState.Gameplay.World.SideEffects;
-using Unity.Collections;
 using UnityEngine;
 
 namespace ShapeTheState.Gameplay.Dialogue.Sequence;
@@ -15,6 +15,9 @@ public class DialogueLine
     
     // Conditional prompts. If none matches, the default prompt is used. If multiple match, the first is taken.
     public List<DialoguePromptCandidate> SpecialPrompts;
+    
+    [InlineProperty(InlinePropertyStyle.WithoutTitle)]
+    public ConditionSet Conditions;
     
     [SerializeReference, ForceArtifice]
     public List<ISideEffectDefinition> SideEffects;
