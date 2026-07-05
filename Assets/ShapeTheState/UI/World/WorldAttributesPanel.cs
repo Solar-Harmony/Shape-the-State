@@ -7,7 +7,7 @@ using Zenject;
 
 namespace ShapeTheState.UI.World;
 
-public class KingdomAspectsPanel : MonoBehaviour
+public class WorldAttributesPanel : MonoBehaviour
 {
     [SerializeField]
     private UIDocument _ui;
@@ -31,13 +31,13 @@ public class KingdomAspectsPanel : MonoBehaviour
 
         PopulateAspects().Forget();
             
-        _attributesService.OnAspectChanged += UpdateAttribute;
+        _attributesService.OnAttributeModified += UpdateAttribute;
     }
 
     private async UniTaskVoid PopulateAspects()
     {
-        await _attributesService.AspectsLoaded.Task;
-        foreach (var aspect in _attributesService.Aspects.Keys)
+        await _attributesService.AttributesLoaded.Task;
+        foreach (var aspect in _attributesService.Attributes.Keys)
         {
             TemplateContainer widget = _aspectItemWidget.Instantiate();
             widget.Q<Image>("icon").image = aspect.Icon;

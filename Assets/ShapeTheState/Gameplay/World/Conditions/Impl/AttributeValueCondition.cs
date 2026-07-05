@@ -1,13 +1,12 @@
 using System;
 using ArtificeToolkit.Attributes;
-using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.World.Attributes;
 using ShapeTheState.Gameplay.World.Utils;
 
 namespace ShapeTheState.Gameplay.World.Conditions.Impl;
 
 [Serializable]
-public class AspectValueConditionSpec : IWorldConditionSpec
+public class AttributeValueConditionSpec : IWorldConditionSpec
 {
     [Required]
     [HorizontalGroup, HideLabel]
@@ -27,14 +26,14 @@ public class AspectValueConditionSpec : IWorldConditionSpec
     }
 }
 
-public class AspectValueCondition(
+public class AttributeValueCondition(
     WorldAttributesService attributesService,
     Comparator comparator
-) : WorldCondition<AspectValueConditionSpec>
+) : WorldCondition<AttributeValueConditionSpec>
 {
-    protected override bool IsTrue(AspectValueConditionSpec condition)
+    protected override bool IsTrue(AttributeValueConditionSpec condition)
     {
-        int currentVal = attributesService.GetAspect(condition.Aspect);
+        int currentVal = attributesService.GetAttribute(condition.Aspect);
         return comparator.Compare(currentVal, condition.Operator, condition.Value);
     }
 }

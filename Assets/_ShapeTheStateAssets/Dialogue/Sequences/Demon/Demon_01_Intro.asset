@@ -21,15 +21,24 @@ MonoBehaviour:
   Lines:
   - Prompt: Well, well, a new king! Quite the interesting fellow, too.
     SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
     SideEffects: []
     Choices: []
   - Prompt: I must admit your father was a thorough bother. His stubborn principles
       kept him blind to the worth of... certain opportunities.
     SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
     SideEffects: []
     Choices: []
   - Prompt: Yet you are not him. Perhaps you will prove more receptive?
     SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
     SideEffects: []
     Choices:
     - Prompt: Speak your mind.
@@ -45,12 +54,20 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 6591873604845044061
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
+        Delta: 5
     - rid: 9013098226039914575
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
         Prompt: Indeed? With pleasure. Let me preface with that, despite what you
           may think, I do not feed on souls - it's a common misconception.
         SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
         SideEffects: []
         Choices: []
     - rid: 9013098226039914576
@@ -60,6 +77,9 @@ MonoBehaviour:
           tell. But for YOU, milord? Souls. Lots of souls to populate your budding
           kingdom.
         SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
         SideEffects: []
         Choices: []
     - rid: 9013098226039914577
@@ -69,6 +89,9 @@ MonoBehaviour:
           various corners of hell - but with time under you care, I'm sure they will
           wind up into honest people, eh?
         SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
         SideEffects: []
         Choices: []
     - rid: 9013098226039914578
@@ -77,6 +100,9 @@ MonoBehaviour:
         Prompt: So, gold in exchange of strong, hard-working people. What say you?
           Call it a deal, and I shall get to work post-haste.
         SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
         SideEffects: []
         Choices:
         - Prompt: Accept
@@ -94,8 +120,11 @@ MonoBehaviour:
           sure not to bring him back to you. Now, let me grab a few coins and get
           to search. See you soon... milord.
         SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
         SideEffects:
-        - rid: 9013098226039914581
+        - rid: 6591873604845044061
         Choices: []
     - rid: 9013098226039914580
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
@@ -103,10 +132,8 @@ MonoBehaviour:
         Prompt: Ah... so be it. Careful; you may yet hear of me in more desperate
           times. We will see then if your resolve holds. Good luck!
         SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
         SideEffects: []
         Choices: []
-    - rid: 9013098226039914581
-      type: {class: ModifyAspectSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
-      data:
-        Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
-        Delta: -15

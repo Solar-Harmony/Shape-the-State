@@ -12,7 +12,7 @@ public class GameOutcomeManager(
     WorldAttributesService attributes,
     GameOutcomeManager.Config config,
     Comparator comparator
-) : IInitializable
+) : IInitializable, IDisposable
 {
     [Serializable, GameConfig]
     public class Config
@@ -23,7 +23,6 @@ public class GameOutcomeManager(
 
     public bool IsGameOver { get; private set; } = false;
 
-    // TODO: we need to do this often. store the data better?
     private readonly Dictionary<WorldAttributeSO, List<GameOverCondition>> _gameOverConditions = new();
 
     public delegate void GameOverDelegate(GameOutcome outcome, string reason);
@@ -48,22 +47,28 @@ public class GameOutcomeManager(
                 _gameOverConditions.Add(condition.Aspect, [condition]);
             }
         }
-            
-        attributes.OnAspectChanged += (aspect, newValue) =>
-        {
-            _gameOverConditions.TryGetValue(aspect, out var conditions);
 
-            if (conditions == null)
-                return;
-            
-            foreach (var condition in conditions)
+        attributes.OnAttributeModified += OnAttributeModified;
+    }
+
+    private void OnAttributeModified(WorldAttributeSO aspect, int newValue)
+    {
+        _gameOverConditions.TryGetValue(aspect, out var conditions);
+
+        if (conditions == null) return;
+
+        foreach (var condition in conditions)
+        {
+            bool isGameOver = comparator.Compare(newValue, condition.Operator, condition.TargetValue);
+            if (isGameOver)
             {
-                bool isGameOver = comparator.Compare(newValue, condition.Operator, condition.TargetValue);
-                if (isGameOver)
-                {
-                    GameOver(condition.Outcome, condition.Reason);
-                }
+                GameOver(condition.Outcome, condition.Reason);
             }
-        };
+        }
+    }
+    
+    public void Dispose()
+    {
+        attributes.OnAttributeModified -= OnAttributeModified;
     }
 }

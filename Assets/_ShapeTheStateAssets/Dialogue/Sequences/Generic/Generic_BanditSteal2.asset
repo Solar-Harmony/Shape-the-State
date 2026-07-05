@@ -25,7 +25,7 @@ MonoBehaviour:
     Conditions:
       Type: 0
       Conditions:
-      - rid: 9013098245556535508
+      - rid: 6591873604845044053
     SideEffects: []
     Choices:
     - Prompt: Ha! Good riddance.
@@ -36,45 +36,45 @@ MonoBehaviour:
     Conditions:
       Type: 0
       Conditions:
-      - rid: 9013098245556535509
+      - rid: 6591873604845044054
     SideEffects: []
     Choices:
     - Prompt: Fine.
       SideEffects:
-      - rid: 9013098235764408399
+      - rid: 6591873604845044055
       FollowUpLines: []
     - Prompt: Never, rogue!
       SideEffects:
-      - rid: 9013098235764408395
-      - rid: 9013098235764408396
+      - rid: 6591873604845044056
+      - rid: 6591873604845044057
       FollowUpLines: []
   references:
     version: 2
     RefIds:
-    - rid: 9013098235764408395
-      type: {class: ModifyAspectSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
-      data:
-        Aspect: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
-        Delta: -5
-    - rid: 9013098235764408396
-      type: {class: ModifyAspectSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
-      data:
-        Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
-        Delta: -5
-    - rid: 9013098235764408399
-      type: {class: ModifyAspectSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
-      data:
-        Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
-        Delta: -25
-    - rid: 9013098245556535508
-      type: {class: AspectValueConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
+    - rid: 6591873604845044053
+      type: {class: AttributeValueConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
       data:
         Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
         Operator: 1
         Value: 25
-    - rid: 9013098245556535509
-      type: {class: AspectValueConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
+    - rid: 6591873604845044054
+      type: {class: AttributeValueConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
       data:
         Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
         Operator: 0
         Value: 25
+    - rid: 6591873604845044055
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Delta: -25
+    - rid: 6591873604845044056
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
+        Delta: -5
+    - rid: 6591873604845044057
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+        Delta: -5

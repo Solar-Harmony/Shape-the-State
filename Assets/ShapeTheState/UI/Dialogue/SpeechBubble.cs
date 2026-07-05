@@ -42,12 +42,13 @@ public class SpeechBubble : MonoBehaviour, IDialoguePresenter
         
     private VisualElement _root;
     private VisualElement _main;
-    private VisualElement _choices;
     private Label _speakerLabel; 
     private Label _messageLabel;
+    private Label _continuePrompt;
     private bool _isActive = false;
 
     [Inject] private SpeakerMovement _speakerMovement;
+    [Inject] private PlayerChoices _playerChoices;
         
     private void Start()
     {
@@ -63,14 +64,13 @@ public class SpeechBubble : MonoBehaviour, IDialoguePresenter
 
         _root = _ui.rootVisualElement;
         _main = _root.Q<VisualElement>("main");
-        _choices = _root.Q<VisualElement>("choices");
         Debug.Assert(_main != null);
-        Debug.Assert(_choices != null);
 
         _main.style.transitionDuration = new StyleList<TimeValue>([new TimeValue(_config.TransitionDuration, TimeUnit.Millisecond)]);
             
         _speakerLabel = _root.Q<Label>("speaker");
         _messageLabel = _root.Q<Label>("message");
+        _continuePrompt = _root.Q<Label>("continuePrompt");
 
         _main.AddToClassList("hidden");
     }
@@ -79,37 +79,15 @@ public class SpeechBubble : MonoBehaviour, IDialoguePresenter
     {
         Init();
 
-        Vector3 offset = _speakerMovement.SpeechBubblePositionOffset;
-        _main.style.position = Position.Relative;
-        _main.style.left = offset.x;
-        _main.style.top = -offset.y;
-
         bool wasActive = _isActive;
         _isActive = true;
 
         _speakerLabel.text = info.SpeakerName;
         _messageLabel.text = "";
+        _continuePrompt.text = "Enter to skip";
 
-        const int maxChoices = 3;
-        if (info.Choices.Length > maxChoices)
-            throw new NotSupportedException($"Only {maxChoices} choices supported by speech bubble UI at the moment.");
-        
-        for (int i = 0; i < maxChoices; i++)
-        {
-            VisualElement elem = _choices.Q(i.ToString());
-            Label label = (Label)elem[0];
+        _playerChoices.ShowChoices(info.Choices);
 
-            if (i < info.Choices.Length)
-            {
-                elem.style.display = new StyleEnum<DisplayStyle>(DisplayStyle.Flex);
-                label.text = info.Choices[i];
-            }
-            else
-            {
-                elem.style.display = new StyleEnum<DisplayStyle>(DisplayStyle.None);
-            }
-        }
-            
         if (!wasActive)
         {
             _main.RemoveFromClassList("hidden");
@@ -117,6 +95,7 @@ public class SpeechBubble : MonoBehaviour, IDialoguePresenter
         }
 
         await TypewriteAsync(info.Message, _messageLabel, skipAnimationToken);
+        _continuePrompt.text = info.Choices.Length > 0 ? "Waiting for choice..." : "Enter to continue";
     }
 
     public void HideMessage()
@@ -124,10 +103,8 @@ public class SpeechBubble : MonoBehaviour, IDialoguePresenter
         if (_main == null)
             throw new InvalidOperationException("Speech bubble is not initialized.");
         
-        _main.style.position = StyleKeyword.None;
-        _main.style.left = StyleKeyword.None;
-        _main.style.top = StyleKeyword.None;
         _main.AddToClassList("hidden");
+        _playerChoices.HideChoices();
         _isActive = false;
     }
 

@@ -22,28 +22,31 @@ MonoBehaviour:
   - Prompt: Milord, I beg of you. I am poor and my family suffers. Will you grand
       me a bit of gold for me to buy a Tim Hortons Vanilla Iced Latte?
     SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
     SideEffects: []
     Choices:
     - Prompt: Y
       SideEffects:
-      - rid: 9013098205766746188
+      - rid: 6591873604845044058
       FollowUpLines:
       - rid: 9013098205766746191
     - Prompt: N
       SideEffects:
-      - rid: 9013098205766746189
+      - rid: 6591873604845044060
       FollowUpLines:
       - rid: 9013098205766746190
   references:
     version: 2
     RefIds:
-    - rid: 9013098205766746188
-      type: {class: ModifyAspectSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+    - rid: 6591873604845044058
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
       data:
         Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
-        Delta: -10
-    - rid: 9013098205766746189
-      type: {class: ModifyAspectSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+        Delta: -5
+    - rid: 6591873604845044060
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
       data:
         Aspect: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
         Delta: -1
@@ -52,6 +55,9 @@ MonoBehaviour:
       data:
         Prompt: May you rot in oblivion, you and all of the other rich folks!
         SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
         SideEffects: []
         Choices: []
     - rid: 9013098205766746191
@@ -59,5 +65,8 @@ MonoBehaviour:
       data:
         Prompt: Many thanks, your highness! I shall tell all my friends about you.
         SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
         SideEffects: []
         Choices: []
