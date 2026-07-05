@@ -156,3 +156,16 @@
 .condition-result-fail {
     color: rgb(220, 50, 50);
 }
+
+.condition-icon-invalid {
+    background-color: rgb(180, 120, 20);
+}
+
+/* ── Search bar ──────────────────────────────────────── */
+
+.search-bar {
+    padding: 5px 8px;
+    background-color: rgb(38, 38, 38);
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(128, 128, 128);
+}

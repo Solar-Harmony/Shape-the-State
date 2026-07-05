@@ -1,12 +1,15 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.GameplayLoop;
 using ShapeTheState.Gameplay.World.Conditions;
+using ShapeTheState.Gameplay.World.Attributes;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEditor.UIElements;
 using Zenject;
 
 namespace ShapeTheState.GameplayEditor.DialogueOutliner;
@@ -17,7 +20,7 @@ public class DialogueOutlinerWindow : EditorWindow
 
     public enum OutlinerStatus
     {
-        EditMode,
+        NotApplicable,
         Playing,
         Available,
         Scheduled,
@@ -35,14 +38,13 @@ public class DialogueOutlinerWindow : EditorWindow
         public int? Day => day;
         public bool HasConditionDetails => hasConditionDetails;
 
-        private static readonly Color Green    = new(0.25f, 0.80f, 0.25f);
-        private static readonly Color Cyan     = new(0.25f, 0.80f, 0.85f);
-        private static readonly Color Amber    = new(0.85f, 0.75f, 0.20f);
-        private static readonly Color Red      = new(0.85f, 0.20f, 0.20f);
-        private static readonly Color Gray     = new(0.50f, 0.50f, 0.50f);
-        private static readonly Color EditGray = new(0.55f, 0.55f, 0.55f);
+        private static readonly Color Green = new(0.25f, 0.80f, 0.25f);
+        private static readonly Color Cyan  = new(0.25f, 0.80f, 0.85f);
+        private static readonly Color Amber = new(0.85f, 0.75f, 0.20f);
+        private static readonly Color Red   = new(0.85f, 0.20f, 0.20f);
+        private static readonly Color Gray  = new(0.50f, 0.50f, 0.50f);
 
-        public static SequenceStatus EditMode(string hint) => new(OutlinerStatus.EditMode, hint, EditGray);
+        public static SequenceStatus NotApplicable()    => new(OutlinerStatus.NotApplicable, "N/A", Gray);
         public static SequenceStatus Playing()          => new(OutlinerStatus.Playing, "Playing", Cyan);
         public static SequenceStatus Available()        => new(OutlinerStatus.Available, "Available", Green);
         public static SequenceStatus Scheduled(int d)   => new(OutlinerStatus.Scheduled, $"Day {d}", Amber, day: d);
@@ -62,13 +64,7 @@ public class DialogueOutlinerWindow : EditorWindow
         DayNightCycleController calendar)
     {
         if (conditions == null)
-        {
-            bool hasConds = seq.Conditions?.Conditions is { Count: > 0 };
-            string hint = hasConds
-                ? "Edit Mode  ·  " + string.Join(", ", seq.Conditions.Conditions.Select(c => c.GetType().Name))
-                : "Edit Mode";
-            return SequenceStatus.EditMode(hint);
-        }
+            return SequenceStatus.NotApplicable();
 
         int today = calendar.CurrentDay;
         int scheduledDay = scheduler.GetScheduledDay(seq);
@@ -92,7 +88,6 @@ public class DialogueOutlinerWindow : EditorWindow
             if (inPool)
                 return SequenceStatus.Available();
 
-            // Repeatable but not in pool and not scheduled to re-enable - unexpected
             return SequenceStatus.Disabled();
         }
 
@@ -126,7 +121,7 @@ public class DialogueOutlinerWindow : EditorWindow
     private class SequenceItem
     {
         public DialogueSequenceSO Sequence;
-        public SequenceStatus Status = SequenceStatus.EditMode("Edit Mode");
+        public SequenceStatus Status = SequenceStatus.NotApplicable();
         public bool ForceEnabled;
     }
 
@@ -139,7 +134,10 @@ public class DialogueOutlinerWindow : EditorWindow
     private SequenceItem _detailsItem;
 
     private MultiColumnListView _listView;
-    private List<SequenceItem> _items = new();
+    private List<SequenceItem> _allItems = new();     // master list (never filtered out)
+    private List<SequenceItem> _items = new();        // displayed list (filtered)
+    private ToolbarSearchField _searchField;
+
     private VisualElement _conditionDetailsPanel;
     private ScrollView _conditionDetailsContent;
 
@@ -222,6 +220,7 @@ public class DialogueOutlinerWindow : EditorWindow
     private void BuildUI()
     {
         _uiBuilt = true;
+        _allItems.Clear();
         _items.Clear();
         rootVisualElement.Clear();
 
@@ -232,13 +231,36 @@ public class DialogueOutlinerWindow : EditorWindow
         var container = new VisualElement { name = "container", style = { flexGrow = 1 } };
         rootVisualElement.Add(container);
 
-        // List view
-        _listView = new MultiColumnListView { reorderable = false };
+        // Search bar
+        var searchBar = new VisualElement();
+        searchBar.AddToClassList("search-bar");
+        _searchField = new ToolbarSearchField();
+        _searchField.placeholderText = "Filter sequences...";
+        _searchField.style.width = new StyleLength(StyleKeyword.Auto);
+        _searchField.RegisterValueChangedCallback(evt => ApplyFilterAndSort());
+        searchBar.Add(_searchField);
+        container.Add(searchBar);
+
+        _listView = new MultiColumnListView { reorderable = false, sortingMode = ColumnSortingMode.Default };
         _listView.AddToClassList("sequences-table");
 
-        _listView.columns.Add(new Column { name = "Sequence", title = "Sequence", width = 200, makeCell = MakeNameCell, bindCell = BindNameCell });
-        _listView.columns.Add(new Column { name = "Status",   title = "Status",   width = 0, stretchable = true, makeCell = MakeStatusCell, bindCell = BindStatusCell });
-        _listView.columns.Add(new Column { name = "Force",    title = "Force",    width = 50, makeCell = MakeForceCell, bindCell = BindForceCell });
+        _listView.columns.Add(new Column
+        {
+            name = "Sequence", title = "Sequence", width = 200,
+            makeCell = MakeNameCell, bindCell = BindNameCell,
+            comparison = (i1, i2) => string.CompareOrdinal(_items[i1].Sequence.name, _items[i2].Sequence.name)
+        });
+        _listView.columns.Add(new Column
+        {
+            name = "Status", title = "Status", width = 0, stretchable = true, sortable = false,
+            makeCell = MakeStatusCell, bindCell = BindStatusCell
+        });
+        _listView.columns.Add(new Column
+        {
+            name = "Force", title = "Force", width = 50,
+            makeCell = MakeForceCell, bindCell = BindForceCell,
+            comparison = (i1, i2) => _items[i1].ForceEnabled.CompareTo(_items[i2].ForceEnabled)
+        });
 
         _listView.selectionChanged += OnListViewSelectionChanged;
         _listView.selectionType = SelectionType.Single;
@@ -252,7 +274,7 @@ public class DialogueOutlinerWindow : EditorWindow
 
         foreach (var seq in sequences)
         {
-            _items.Add(new SequenceItem
+            _allItems.Add(new SequenceItem
             {
                 Sequence = seq,
 #if UNITY_EDITOR
@@ -261,10 +283,9 @@ public class DialogueOutlinerWindow : EditorWindow
             });
         }
 
-        _listView.itemsSource = _items;
+        ApplyFilterAndSort();
         container.Add(_listView);
 
-        // Condition details panel (collapsed by default)
         _conditionDetailsPanel = new VisualElement { name = "condition-details" };
         _conditionDetailsPanel.AddToClassList("condition-details-panel");
         _conditionDetailsPanel.style.display = DisplayStyle.None;
@@ -278,7 +299,6 @@ public class DialogueOutlinerWindow : EditorWindow
         _conditionDetailsPanel.Add(_conditionDetailsContent);
         container.Add(_conditionDetailsPanel);
 
-        // Footer
         var footer = new VisualElement();
         footer.AddToClassList("outliner-footer");
         var addButton = new Button(() => CreateNewSequence());
@@ -293,8 +313,32 @@ public class DialogueOutlinerWindow : EditorWindow
         UpdateStatuses();
     }
 
+    // ── Search ────────────────────────────────────────────────────────
+
+    private void ApplyFilterAndSort()
+    {
+        string search = _searchField?.value?.Trim() ?? "";
+
+        IEnumerable<SequenceItem> query = _allItems;
+
+        if (search.Length > 0)
+        {
+            string lower = search.ToLowerInvariant();
+            query = query.Where(i => i.Sequence.name.ToLowerInvariant().Contains(lower));
+        }
+
+        _items.Clear();
+        _items.AddRange(query);
+        _listView.itemsSource = _items;
+        _listView.RefreshItems();
+    }
+
+    // ── Selection ─────────────────────────────────────────────────────
+
     private void OnListViewSelectionChanged(IEnumerable<object> selectedItems)
     {
+        HideConditionDetails();
+
         if (_isUpdatingSelection) return;
         var item = selectedItems.FirstOrDefault() as SequenceItem;
         if (item == null) return;
@@ -304,6 +348,8 @@ public class DialogueOutlinerWindow : EditorWindow
         Selection.activeObject = item.Sequence;
         EditorGUIUtility.PingObject(item.Sequence);
         _isUpdatingSelection = false;
+
+        ShowConditionDetails(item);
     }
 
     private static void CreateNewSequence()
@@ -345,14 +391,13 @@ public class DialogueOutlinerWindow : EditorWindow
             }
         }
 
-        foreach (var item in _items)
+        foreach (var item in _allItems)
         {
             item.Status = ComputeStatus(item.Sequence, conditionsService, historyService, poolService, scheduler, dialogueService, calendar);
         }
 
         _listView.RefreshItems();
 
-        // Refresh the details panel if it's open
         if (_detailsItem != null && _conditionDetailsPanel.style.display != DisplayStyle.None)
             ShowConditionDetails(_detailsItem);
     }
@@ -367,10 +412,7 @@ public class DialogueOutlinerWindow : EditorWindow
         var seq = item.Sequence;
         if (seq.Conditions?.Conditions == null || seq.Conditions.Conditions.Count == 0)
         {
-            var empty = new Label("No conditions defined on this sequence.");
-            empty.AddToClassList("condition-row-label");
-            _conditionDetailsContent.Add(empty);
-            _conditionDetailsPanel.style.display = DisplayStyle.Flex;
+            HideConditionDetails();
             return;
         }
 
@@ -381,42 +423,65 @@ public class DialogueOutlinerWindow : EditorWindow
             conditionsService = sceneContext?.Container.TryResolve<WorldConditionsService>();
         }
 
-        foreach (var cond in seq.Conditions.Conditions)
+        foreach (var condSpec in seq.Conditions.Conditions)
         {
-            bool? passed = conditionsService != null ? conditionsService.EvaluateCondition(cond) : null;
-            var row = BuildConditionRow(cond, passed);
-            _conditionDetailsContent.Add(row);
+            _conditionDetailsContent.Add(BuildConditionRow(condSpec, conditionsService));
         }
 
         _conditionDetailsPanel.style.display = DisplayStyle.Flex;
     }
 
-    private static VisualElement BuildConditionRow(IWorldConditionSpec condition, bool? passed)
+    private static VisualElement BuildConditionRow(IWorldConditionSpec condition, WorldConditionsService evaluator)
     {
         var row = new VisualElement();
         row.AddToClassList("condition-row");
 
+        string labelText;
+        bool? met = null;
+        bool invalid = false;
+
+        try
+        {
+            labelText = condition.Describe();
+        }
+        catch
+        {
+            labelText = "<INVALID CONDITION>";
+            invalid = true;
+        }
+
+        if (!invalid && evaluator != null)
+        {
+            try
+            {
+                met = evaluator.EvaluateCondition(condition);
+            }
+            catch
+            {
+                invalid = true;
+                labelText = "<INVALID CONDITION>";
+            }
+        }
+
         var icon = new VisualElement();
         icon.AddToClassList("condition-icon");
-        if (passed.HasValue)
-        {
-            icon.AddToClassList(passed.Value ? "condition-icon-pass" : "condition-icon-fail");
-        }
+        if (invalid)
+            icon.AddToClassList("condition-icon-invalid");
+        else if (met.HasValue)
+            icon.AddToClassList(met.Value ? "condition-icon-pass" : "condition-icon-fail");
         else
-        {
             icon.AddToClassList("condition-icon-unknown");
-        }
         row.Add(icon);
 
-        var label = new Label(condition.GetType().Name);
+        var label = new Label(labelText);
         label.AddToClassList("condition-row-label");
         row.Add(label);
 
-        if (passed.HasValue)
+        if (met.HasValue)
         {
-            var result = new Label(passed.Value ? "Passed" : "Failed");
+            var result = new Label(met.Value ? "Met" : "Unmet");
             result.AddToClassList("condition-result");
-            result.AddToClassList(passed.Value ? "condition-result-pass" : "condition-result-fail");
+            result.AddToClassList(met.Value ? "condition-result-pass" : "condition-result-fail");
             row.Add(result);
         }
 
@@ -475,7 +540,17 @@ public class DialogueOutlinerWindow : EditorWindow
     {
         var btn = (Button)evt.currentTarget;
         var item = (SequenceItem)btn.userData;
-        ShowConditionDetails(item);
+
+        if (_detailsItem == item)
+            HideConditionDetails();
+        else
+            ShowConditionDetails(item);
+    }
+
+    private void HideConditionDetails()
+    {
+        _detailsItem = null;
+        _conditionDetailsPanel.style.display = DisplayStyle.None;
     }
 
     private VisualElement MakeForceCell()

@@ -19,6 +19,12 @@ public class AspectValueConditionSpec : IWorldConditionSpec
     [MinValue(0)]
     [HorizontalGroup, HideLabel]
     public int Value;
+
+    public string Describe()
+    {
+        string name = Aspect ? Aspect.name : "???";
+        return $"{name} {Operator.ToSymbol()} {Value}";
+    }
 }
 
 public class AspectValueCondition(

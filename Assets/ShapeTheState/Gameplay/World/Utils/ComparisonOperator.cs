@@ -11,5 +11,22 @@ public enum ComparisonOperator
     [InspectorName("≤")] LessThanOrEqual,
     [InspectorName(">")] GreaterThan,
     [InspectorName("=")] Equal,
-    [InspectorName("≠")] NotEqual,
+    [InspectorName("≠")] NotEqual
+}
+
+public static class ComparisonOperatorExtensions
+{
+    public static string ToSymbol(this ComparisonOperator op)
+    {
+        return op switch
+        {
+            ComparisonOperator.GreaterThanOrEqual => "≥",
+            ComparisonOperator.LessThan          => "<",
+            ComparisonOperator.LessThanOrEqual   => "≤",
+            ComparisonOperator.GreaterThan       => ">",
+            ComparisonOperator.Equal             => "=",
+            ComparisonOperator.NotEqual          => "≠",
+            _                                     => "?"
+        };
+    }
 }

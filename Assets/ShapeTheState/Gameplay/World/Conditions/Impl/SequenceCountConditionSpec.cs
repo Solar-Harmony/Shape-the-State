@@ -23,6 +23,15 @@ public class SequenceCountConditionSpec : IWorldConditionSpec
 
     [MinValue(0)]
     public int DaysSincePlayed;
+
+    public string Describe()
+    {
+        string name = Sequence ? Sequence.name : "???";
+        string text = $"\"{name}\" played {Operator.ToSymbol()} {Value} times";
+        if (DaysSincePlayed > 0)
+            text += $" (within {DaysSincePlayed}d)";
+        return text;
+    }
 }
 
 public class SequenceCountCondition(
