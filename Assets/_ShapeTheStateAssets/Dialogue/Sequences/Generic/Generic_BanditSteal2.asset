@@ -19,17 +19,24 @@ MonoBehaviour:
     Type: 0
     Conditions: []
   Lines:
-  - Prompt: Give me all of your money. Now!
-    SpecialPrompts:
-    - Prompt: I would steal from you, but it looks like you are literally broke af.
-        How tf?!
-      ConditionSet:
-        Type: 0
-        Conditions:
-        - rid: 9013098235764408394
-    ConditionSet:
+  - Prompt: I would steal from you, but it looks like you are literally broke af.
+      How tf?!
+    SpecialPrompts: []
+    Conditions:
       Type: 0
-      Conditions: []
+      Conditions:
+      - rid: 9013098245556535508
+    SideEffects: []
+    Choices:
+    - Prompt: Ha! Good riddance.
+      SideEffects: []
+      FollowUpLines: []
+  - Prompt: Give me all of your money. Now!
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions:
+      - rid: 9013098245556535509
     SideEffects: []
     Choices:
     - Prompt: Fine.
@@ -44,12 +51,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 9013098235764408394
-      type: {class: AspectValueConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
-      data:
-        Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
-        Operator: 1
-        Value: 25
     - rid: 9013098235764408395
       type: {class: ModifyAspectSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
       data:
@@ -65,3 +66,15 @@ MonoBehaviour:
       data:
         Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
         Delta: -25
+    - rid: 9013098245556535508
+      type: {class: AspectValueConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Operator: 1
+        Value: 25
+    - rid: 9013098245556535509
+      type: {class: AspectValueConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
+      data:
+        Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Operator: 0
+        Value: 25
