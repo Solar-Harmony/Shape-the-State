@@ -13,13 +13,21 @@ namespace ShapeTheState.GameplayEditor.DialogueOutliner;
 
 public class DialogueOutlinerWindow : EditorWindow
 {
+    private class SequenceItem
+    {
+        public DialogueSequenceSO Sequence;
+        public string StatusText = "Edit Mode";
+        public Color StatusColor = new(0.6f, 0.6f, 0.6f);
+        public bool ForceEnabled;
+    }
+
     private DialogueSequenceSO _selectedSequence;
     private double _lastRefreshTime;
     private bool _uiBuilt;
-    private List<DialogueSequenceSO> _sequences = new();
-    private Dictionary<DialogueSequenceSO, Label> _statusLabels = new();
-    private Dictionary<DialogueSequenceSO, VisualElement> _rows = new();
-    private ScrollView _scrollView;
+    private bool _isUpdatingSelection;
+
+    private MultiColumnListView _listView;
+    private List<SequenceItem> _items = new();
 
     [MenuItem("Shape the State/Dialogue Outliner")]
     public static void ShowWindow()
@@ -63,19 +71,43 @@ public class DialogueOutlinerWindow : EditorWindow
 
     private void OnSelectionChanged()
     {
+        if (_isUpdatingSelection)
+            return;
+
         if (Selection.activeObject is DialogueSequenceSO seq)
         {
             if (_selectedSequence != seq)
             {
                 _selectedSequence = seq;
+                SelectItemForSequence(seq);
                 UpdateStatuses();
             }
         }
         else if (_selectedSequence != null)
         {
             _selectedSequence = null;
+            if (_listView != null)
+            {
+                _isUpdatingSelection = true;
+                _listView.ClearSelection();
+                _isUpdatingSelection = false;
+            }
             UpdateStatuses();
         }
+    }
+
+    private void SelectItemForSequence(DialogueSequenceSO seq)
+    {
+        if (_listView == null)
+            return;
+
+        int index = _items.FindIndex(i => i.Sequence == seq);
+        if (index < 0)
+            return;
+
+        _isUpdatingSelection = true;
+        _listView.SetSelection(index);
+        _isUpdatingSelection = false;
     }
 
     private void OnPlayModeStateChanged(PlayModeStateChange state)
@@ -91,97 +123,50 @@ public class DialogueOutlinerWindow : EditorWindow
     private void BuildUI()
     {
         _uiBuilt = true;
-        _sequences.Clear();
-        _statusLabels.Clear();
-        _rows.Clear();
+        _items.Clear();
         rootVisualElement.Clear();
 
         var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/ShapeTheState/GameplayEditor/DialogueOutliner/DialogueOutliner.uss");
         Debug.Assert(styleSheet);
         rootVisualElement.styleSheets.Add(styleSheet);
 
-        var listContainer = new VisualElement { name = "list-container", style = { flexGrow = 1 } };
-        rootVisualElement.Add(listContainer);
+        var container = new VisualElement { name = "list-container", style = { flexGrow = 1 } };
+        rootVisualElement.Add(container);
 
-        _scrollView = new ScrollView(ScrollViewMode.Vertical);
-        listContainer.Add(_scrollView);
+        _listView = new MultiColumnListView
+        {
+            reorderable = false
+        };
+        _listView.AddToClassList("sequences-table");
+        
+        _listView.columns.Add(new Column { name = "Sequence", title = "Sequence", width = 200, makeCell = MakeNameCell, bindCell = BindNameCell });
+        _listView.columns.Add(new Column { name = "Status", title = "Is Possible?", width = 0, stretchable = true, makeCell = MakeStatusCell, bindCell = BindStatusCell });
+        _listView.columns.Add(new Column { name = "Force", title = "Force", width = 50, makeCell = MakeForceCell, bindCell = BindForceCell });
 
-        var header = new VisualElement();
-        header.AddToClassList("outliner-header");
-
-        header.Add(new Label("Sequence") { style = { width = 200 } });
-        header.Q<Label>().AddToClassList("outliner-header-label");
-
-        var possibleLabel = new Label("Is Possible?") { style = { flexGrow = 1, width = 150, marginLeft = 5 } };
-        possibleLabel.AddToClassList("outliner-header-label");
-        header.Add(possibleLabel);
-
-        var forceLabel = new Label("Force") { style = { width = 60, marginLeft = 5, unityTextAlign = TextAnchor.MiddleCenter } };
-        forceLabel.AddToClassList("outliner-header-label");
-        header.Add(forceLabel);
-
-        _scrollView.Add(header);
+        _listView.selectionChanged += OnListViewSelectionChanged;
+        _listView.selectionType = SelectionType.Single;
 
         var sequenceGuids = AssetDatabase.FindAssets("t:DialogueSequenceSO");
-        _sequences = sequenceGuids
+        var sequences = sequenceGuids
             .Select(guid => AssetDatabase.LoadAssetAtPath<DialogueSequenceSO>(AssetDatabase.GUIDToAssetPath(guid)))
             .Where(seq => seq != null)
             .OrderBy(seq => seq.name)
             .ToList();
 
-        foreach (var seq in _sequences)
+        foreach (var seq in sequences)
         {
-            var row = new VisualElement();
-            row.AddToClassList("outliner-row");
-
-            if (_selectedSequence == seq)
+            _items.Add(new SequenceItem
             {
-                row.AddToClassList("outliner-row-selected");
-            }
-
-            row.RegisterCallback<PointerDownEvent>(evt =>
-            {
-                if (evt.clickCount == 1)
-                {
-                    Selection.activeObject = seq;
-                    EditorGUIUtility.PingObject(seq);
-                    EditorUtility.FocusProjectWindow();
-                }
-            });
-
-            var linkBtn = new Label(seq.name) { style = { width = 200 } };
-            linkBtn.AddToClassList("ellipsis-text");
-            row.Add(linkBtn);
-
-            var statusContainer = new VisualElement { style = { flexGrow = 1, width = 150, marginLeft = 5, flexDirection = FlexDirection.Row, alignItems = Align.Center } };
-            var statusLabel = new Label();
-            statusLabel.style.unityTextAlign = TextAnchor.MiddleLeft;
-            statusLabel.style.whiteSpace = WhiteSpace.Normal;
-            statusLabel.style.flexShrink = 1;
-            statusContainer.Add(statusLabel);
-            row.Add(statusContainer);
-
-            _statusLabels[seq] = statusLabel;
-
-            var toggleContainer = new VisualElement { style = { width = 60, marginLeft = 5, alignItems = Align.Center, justifyContent = Justify.Center } };
-            var toggle = new Toggle();
+                Sequence = seq,
 #if UNITY_EDITOR
-            toggle.value = SequencePoolService.DebugOverrideSequences.Contains(seq);
-            toggle.RegisterValueChangedCallback(evt =>
-            {
-                if (evt.newValue)
-                    SequencePoolService.DebugOverrideSequences.Add(seq);
-                else
-                    SequencePoolService.DebugOverrideSequences.Remove(seq);
-            });
+                ForceEnabled = SequencePoolService.DebugOverrideSequences.Contains(seq)
 #endif
-            
-            toggleContainer.Add(toggle);
-            row.Add(toggleContainer);
-
-            _scrollView.Add(row);
-            _rows[seq] = row;
+            });
         }
+
+        _listView.itemsSource = _items;
+
+        container.Add(_listView);
 
         var footer = new VisualElement();
         footer.AddToClassList("outliner-footer");
@@ -189,9 +174,28 @@ public class DialogueOutlinerWindow : EditorWindow
         addButton.text = "+ New Sequence";
         addButton.AddToClassList("outliner-add-button");
         footer.Add(addButton);
-        listContainer.Add(footer);
+        container.Add(footer);
+
+        if (_selectedSequence != null)
+            SelectItemForSequence(_selectedSequence);
 
         UpdateStatuses();
+    }
+
+    private void OnListViewSelectionChanged(IEnumerable<object> selectedItems)
+    {
+        if (_isUpdatingSelection)
+            return;
+
+        var item = selectedItems.FirstOrDefault() as SequenceItem;
+        if (item == null)
+            return;
+
+        _isUpdatingSelection = true;
+        _selectedSequence = item.Sequence;
+        Selection.activeObject = item.Sequence;
+        EditorGUIUtility.PingObject(item.Sequence);
+        _isUpdatingSelection = false;
     }
 
     private static void CreateNewSequence()
@@ -230,8 +234,9 @@ public class DialogueOutlinerWindow : EditorWindow
             }
         }
 
-        foreach (var seq in _sequences)
+        foreach (var item in _items)
         {
+            var seq = item.Sequence;
             bool allPassed = true;
             var failedReasons = new List<string>();
 
@@ -257,63 +262,115 @@ public class DialogueOutlinerWindow : EditorWindow
                 failedReasons.Add("already played (non-repeatable)");
             }
 
-            if (_statusLabels.TryGetValue(seq, out var statusLabel))
+            if (conditionsService == null)
             {
-                if (conditionsService == null)
+                if (seq.Conditions?.Conditions != null && seq.Conditions.Conditions.Count > 0)
                 {
-                    if (seq.Conditions?.Conditions != null && seq.Conditions.Conditions.Count > 0)
-                    {
-                        var names = seq.Conditions.Conditions.Select(c => c.GetType().Name);
-                        statusLabel.text = "Conditions: " + string.Join(", ", names);
-                    }
-                    else
-                    {
-                        statusLabel.text = "Edit Mode";
-                    }
-
-                    statusLabel.style.color = new Color(0.6f, 0.6f, 0.6f);
-                }
-                else if (!allPassed)
-                {
-                    statusLabel.text = "No" + (failedReasons.Count > 0 ? ", " + string.Join(", ", failedReasons) : "");
-                    statusLabel.style.color = new Color(0.8f, 0.2f, 0.2f);
+                    var names = seq.Conditions.Conditions.Select(c => c.GetType().Name);
+                    item.StatusText = "Conditions: " + string.Join(", ", names);
                 }
                 else
                 {
-                    int scheduledDay = scheduler?.GetScheduledDay(seq) ?? -1;
-                    int reEnableDay = scheduler?.GetReEnableDay(seq) ?? -1;
-                    bool available = poolService?.IsAvailable(seq) ?? false;
-
-                    if (scheduledDay >= 0)
-                    {
-                        statusLabel.text = available ? $"Yes, Day {scheduledDay}" : $"Scheduled Day {scheduledDay}";
-                        statusLabel.style.color = new Color(0.8f, 0.8f, 0.2f);
-                    }
-                    else if (reEnableDay >= 0)
-                    {
-                        statusLabel.text = $"Re-enables Day {reEnableDay}";
-                        statusLabel.style.color = new Color(0.8f, 0.8f, 0.2f);
-                    }
-                    else if (available)
-                    {
-                        statusLabel.text = "Yes";
-                        statusLabel.style.color = new Color(0.2f, 0.8f, 0.2f);
-                    }
-                    else
-                    {
-                        statusLabel.text = "No, not in pool";
-                        statusLabel.style.color = new Color(0.8f, 0.2f, 0.2f);
-                    }
+                    item.StatusText = "Edit Mode";
                 }
+
+                item.StatusColor = new Color(0.6f, 0.6f, 0.6f);
             }
-
-            if (_rows.TryGetValue(seq, out var row))
+            else if (!allPassed)
             {
-                if (_selectedSequence == seq)
-                    row.AddToClassList("outliner-row-selected");
+                item.StatusText = "No" + (failedReasons.Count > 0 ? ", " + string.Join(", ", failedReasons) : "");
+                item.StatusColor = new Color(0.8f, 0.2f, 0.2f);
+            }
+            else
+            {
+                int scheduledDay = scheduler?.GetScheduledDay(seq) ?? -1;
+                int reEnableDay = scheduler?.GetReEnableDay(seq) ?? -1;
+                bool available = poolService?.IsAvailable(seq) ?? false;
+
+                if (scheduledDay >= 0)
+                {
+                    item.StatusText = available ? $"Yes, Day {scheduledDay}" : $"Scheduled Day {scheduledDay}";
+                    item.StatusColor = new Color(0.8f, 0.8f, 0.2f);
+                }
+                else if (reEnableDay >= 0)
+                {
+                    item.StatusText = $"Re-enables Day {reEnableDay}";
+                    item.StatusColor = new Color(0.8f, 0.8f, 0.2f);
+                }
+                else if (available)
+                {
+                    item.StatusText = "Yes";
+                    item.StatusColor = new Color(0.2f, 0.8f, 0.2f);
+                }
                 else
-                    row.RemoveFromClassList("outliner-row-selected");
+                {
+                    item.StatusText = "No, not in pool";
+                    item.StatusColor = new Color(0.8f, 0.2f, 0.2f);
+                }
             }
         }
+
+        _listView.RefreshItems();
+    }
+
+    // Cell factories
+
+    private static VisualElement MakeNameCell()
+    {
+        var label = new Label();
+        label.AddToClassList("cell-contents");
+        return label;
+    }
+
+    private void BindNameCell(VisualElement element, int index)
+    {
+        ((Label)element).text = _items[index].Sequence.name;
+    }
+
+    private static VisualElement MakeStatusCell()
+    {
+        var label = new Label();
+        label.AddToClassList("cell-contents");
+        return label;
+    }
+
+    private void BindStatusCell(VisualElement element, int index)
+    {
+        var label = (Label)element;
+        var item = _items[index];
+        label.text = item.StatusText;
+        label.style.color = new StyleColor(item.StatusColor);
+    }
+
+    private VisualElement MakeForceCell()
+    {
+        var toggle = new Toggle();
+        toggle.AddToClassList("cell-contents");
+        toggle.AddToClassList("force-toggle");
+        return toggle;
+    }
+
+    private void BindForceCell(VisualElement element, int index)
+    {
+        var toggle = (Toggle)element;
+        var item = _items[index];
+        toggle.userData = item;
+        toggle.SetValueWithoutNotify(item.ForceEnabled);
+        toggle.UnregisterValueChangedCallback(OnForceToggleChanged);
+        toggle.RegisterValueChangedCallback(OnForceToggleChanged);
+    }
+
+    private static void OnForceToggleChanged(ChangeEvent<bool> evt)
+    {
+        var toggle = (Toggle)evt.currentTarget;
+        var item = (SequenceItem)toggle.userData;
+        item.ForceEnabled = evt.newValue;
+
+#if UNITY_EDITOR
+        if (evt.newValue)
+            SequencePoolService.DebugOverrideSequences.Add(item.Sequence);
+        else
+            SequencePoolService.DebugOverrideSequences.Remove(item.Sequence);
+#endif
     }
 }
