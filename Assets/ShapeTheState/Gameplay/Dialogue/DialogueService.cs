@@ -71,7 +71,6 @@ public class DialogueService(
             if (choice.FollowUpLines is { Count: > 0 })
             {
                 await ProcessLinesAsync(speaker, choice.FollowUpLines);
-                return;
             }
         }
     }
