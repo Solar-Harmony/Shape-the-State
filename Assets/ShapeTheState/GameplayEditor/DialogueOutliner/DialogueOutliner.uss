@@ -61,3 +61,98 @@
 .outliner-add-button:hover {
     background-color: rgb(60, 85, 60);
 }
+
+/* ── Status cell ────────────────────────────────────── */
+
+.status-cell {
+    flex-direction: row;
+    align-items: center;
+    overflow: hidden;
+}
+
+.details-button {
+    width: 18px;
+    height: 16px;
+    margin-left: 4px;
+    font-size: 9px;
+    padding: 0;
+    border-width: 1px;
+    border-color: rgb(100, 100, 100);
+    background-color: rgb(55, 55, 55);
+    color: rgb(180, 180, 180);
+    flex-shrink: 0;
+}
+
+.details-button:hover {
+    background-color: rgb(75, 75, 75);
+    border-color: rgb(140, 140, 140);
+}
+
+/* ── Condition details panel ────────────────────────── */
+
+.condition-details-panel {
+    padding: 8px 12px;
+    border-top-width: 1px;
+    border-top-color: rgb(80, 80, 80);
+    background-color: rgb(45, 45, 45);
+    max-height: 180px;
+}
+
+.condition-details-header {
+    -unity-font-style: bold;
+    font-size: 12px;
+    color: rgb(200, 200, 200);
+    margin-bottom: 6px;
+}
+
+.condition-details-content {
+    max-height: 140px;
+}
+
+/* ── Condition rows ─────────────────────────────────── */
+
+.condition-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 3px 0;
+}
+
+.condition-icon {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.condition-icon-pass {
+    background-color: rgb(50, 200, 50);
+}
+
+.condition-icon-fail {
+    background-color: rgb(220, 50, 50);
+}
+
+.condition-icon-unknown {
+    background-color: rgb(120, 120, 120);
+}
+
+.condition-row-label {
+    flex-grow: 1;
+    font-size: 12px;
+    color: rgb(200, 200, 200);
+}
+
+.condition-result {
+    font-size: 11px;
+    margin-left: 12px;
+    -unity-font-style: bold;
+}
+
+.condition-result-pass {
+    color: rgb(50, 200, 50);
+}
+
+.condition-result-fail {
+    color: rgb(220, 50, 50);
+}

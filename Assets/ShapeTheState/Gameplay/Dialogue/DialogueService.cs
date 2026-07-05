@@ -20,12 +20,21 @@ public class DialogueService(
 ) 
 {
     public event Action<int> OnChoiceMade;
+    public DialogueSequenceSO CurrentSequence { get; private set; }
         
     public async UniTask PlayDialogueAsync(DialogueSequenceSO sequence)
     {
         Debug.Assert(sequence is { SpeakerSO: not null, Lines.Count: > 0 }, "Dialogue sequence is invalid.");
         
-        await ProcessLinesAsync(sequence.SpeakerSO, sequence.Lines);
+        CurrentSequence = sequence;
+        try
+        {
+            await ProcessLinesAsync(sequence.SpeakerSO, sequence.Lines);
+        }
+        finally
+        {
+            CurrentSequence = null;
+        }
             
         historyService.RecordPlayed(sequence);
         presenter.HideMessage();

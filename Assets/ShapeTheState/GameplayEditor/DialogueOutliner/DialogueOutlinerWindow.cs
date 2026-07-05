@@ -13,21 +13,135 @@ namespace ShapeTheState.GameplayEditor.DialogueOutliner;
 
 public class DialogueOutlinerWindow : EditorWindow
 {
+    // ── Status system ────────────────────────────────────────────────
+
+    public enum OutlinerStatus
+    {
+        EditMode,
+        Playing,
+        Available,
+        Scheduled,
+        FailedOnSchedule,
+        ConditionsUnmet,
+        PendingEnable,
+        Disabled
+    }
+
+    public sealed class SequenceStatus(OutlinerStatus type, string text, Color color, int? day = null, bool hasConditionDetails = false)
+    {
+        public OutlinerStatus Type => type;
+        public string Text => text;
+        public Color Color => color;
+        public int? Day => day;
+        public bool HasConditionDetails => hasConditionDetails;
+
+        private static readonly Color Green    = new(0.25f, 0.80f, 0.25f);
+        private static readonly Color Cyan     = new(0.25f, 0.80f, 0.85f);
+        private static readonly Color Amber    = new(0.85f, 0.75f, 0.20f);
+        private static readonly Color Red      = new(0.85f, 0.20f, 0.20f);
+        private static readonly Color Gray     = new(0.50f, 0.50f, 0.50f);
+        private static readonly Color EditGray = new(0.55f, 0.55f, 0.55f);
+
+        public static SequenceStatus EditMode(string hint) => new(OutlinerStatus.EditMode, hint, EditGray);
+        public static SequenceStatus Playing()          => new(OutlinerStatus.Playing, "Playing", Cyan);
+        public static SequenceStatus Available()        => new(OutlinerStatus.Available, "Available", Green);
+        public static SequenceStatus Scheduled(int d)   => new(OutlinerStatus.Scheduled, $"Day {d}", Amber, day: d);
+        public static SequenceStatus FailedOnSchedule() => new(OutlinerStatus.FailedOnSchedule, "Blocked (schedule)", Red, hasConditionDetails: true);
+        public static SequenceStatus ConditionsUnmet()  => new(OutlinerStatus.ConditionsUnmet, "Unmet", Red, hasConditionDetails: true);
+        public static SequenceStatus PendingEnable(int d) => new(OutlinerStatus.PendingEnable, $"Re-enables Day {d}", Amber, day: d);
+        public static SequenceStatus Disabled()         => new(OutlinerStatus.Disabled, "Disabled", Gray);
+    }
+
+    private static SequenceStatus ComputeStatus(
+        DialogueSequenceSO seq,
+        WorldConditionsService conditions,
+        DialogueHistoryService history,
+        SequencePoolService pool,
+        SequenceScheduler scheduler,
+        DialogueService dialogue,
+        DayNightCycleController calendar)
+    {
+        if (conditions == null)
+        {
+            bool hasConds = seq.Conditions?.Conditions is { Count: > 0 };
+            string hint = hasConds
+                ? "Edit Mode  ·  " + string.Join(", ", seq.Conditions.Conditions.Select(c => c.GetType().Name))
+                : "Edit Mode";
+            return SequenceStatus.EditMode(hint);
+        }
+
+        int today = calendar.CurrentDay;
+        int scheduledDay = scheduler.GetScheduledDay(seq);
+        int reEnableDay = scheduler.GetReEnableDay(seq);
+        bool inPool = pool.IsAvailable(seq);
+        bool anyConditions = seq.Conditions?.Conditions is { Count: > 0 };
+        bool condPass = anyConditions ? conditions.Evaluate(seq.Conditions) : true;
+        bool playedToday = history.GetLastPlayedDay(seq) == today && history.GetPlayCount(seq) > 0;
+
+        if (dialogue.CurrentSequence == seq)
+            return SequenceStatus.Playing();
+
+        if (playedToday)
+        {
+            if (!seq.Repeatable)
+                return SequenceStatus.Disabled();
+
+            if (reEnableDay > today)
+                return SequenceStatus.PendingEnable(reEnableDay);
+
+            if (inPool)
+                return SequenceStatus.Available();
+
+            // Repeatable but not in pool and not scheduled to re-enable - unexpected
+            return SequenceStatus.Disabled();
+        }
+
+        if (scheduledDay == today)
+        {
+            if (condPass && inPool)   return SequenceStatus.Available();
+            if (!condPass)            return SequenceStatus.FailedOnSchedule();
+            return SequenceStatus.Scheduled(today);
+        }
+
+        if (scheduledDay > today)
+            return SequenceStatus.Scheduled(scheduledDay);
+
+        if (reEnableDay > today)
+            return SequenceStatus.PendingEnable(reEnableDay);
+
+        if (!seq.Repeatable && history.GetPlayCount(seq) > 0)
+            return SequenceStatus.Disabled();
+
+        if (!condPass)
+            return SequenceStatus.ConditionsUnmet();
+
+        if (inPool)
+            return SequenceStatus.Available();
+
+        return SequenceStatus.Disabled();
+    }
+
+    // ── Data model ────────────────────────────────────────────────────
+
     private class SequenceItem
     {
         public DialogueSequenceSO Sequence;
-        public string StatusText = "Edit Mode";
-        public Color StatusColor = new(0.6f, 0.6f, 0.6f);
+        public SequenceStatus Status = SequenceStatus.EditMode("Edit Mode");
         public bool ForceEnabled;
     }
+
+    // ── Window state ──────────────────────────────────────────────────
 
     private DialogueSequenceSO _selectedSequence;
     private double _lastRefreshTime;
     private bool _uiBuilt;
     private bool _isUpdatingSelection;
+    private SequenceItem _detailsItem;
 
     private MultiColumnListView _listView;
     private List<SequenceItem> _items = new();
+    private VisualElement _conditionDetailsPanel;
+    private ScrollView _conditionDetailsContent;
 
     [MenuItem("Shape the State/Dialogue Outliner")]
     public static void ShowWindow()
@@ -44,7 +158,6 @@ public class DialogueOutlinerWindow : EditorWindow
         Undo.undoRedoPerformed += UpdateStatuses;
         EditorApplication.projectChanged += BuildUI;
         Selection.selectionChanged += OnSelectionChanged;
-
         OnSelectionChanged();
     }
 
@@ -59,20 +172,15 @@ public class DialogueOutlinerWindow : EditorWindow
 
     private void OnEditorUpdate()
     {
-        if (!Application.isPlaying)
-            return;
-
-        if (EditorApplication.timeSinceStartup - _lastRefreshTime < 0.5)
-            return;
-
+        if (!Application.isPlaying) return;
+        if (EditorApplication.timeSinceStartup - _lastRefreshTime < 0.5) return;
         _lastRefreshTime = EditorApplication.timeSinceStartup;
         UpdateStatuses();
     }
 
     private void OnSelectionChanged()
     {
-        if (_isUpdatingSelection)
-            return;
+        if (_isUpdatingSelection) return;
 
         if (Selection.activeObject is DialogueSequenceSO seq)
         {
@@ -98,27 +206,18 @@ public class DialogueOutlinerWindow : EditorWindow
 
     private void SelectItemForSequence(DialogueSequenceSO seq)
     {
-        if (_listView == null)
-            return;
-
+        if (_listView == null) return;
         int index = _items.FindIndex(i => i.Sequence == seq);
-        if (index < 0)
-            return;
-
+        if (index < 0) return;
         _isUpdatingSelection = true;
         _listView.SetSelection(index);
         _isUpdatingSelection = false;
     }
 
-    private void OnPlayModeStateChanged(PlayModeStateChange state)
-    {
-        UpdateStatuses();
-    }
+    private void OnPlayModeStateChanged(PlayModeStateChange state) => UpdateStatuses();
+    private void CreateGUI() => BuildUI();
 
-    private void CreateGUI()
-    {
-        BuildUI();
-    }
+    // ── Build UI ──────────────────────────────────────────────────────
 
     private void BuildUI()
     {
@@ -130,18 +229,16 @@ public class DialogueOutlinerWindow : EditorWindow
         Debug.Assert(styleSheet);
         rootVisualElement.styleSheets.Add(styleSheet);
 
-        var container = new VisualElement { name = "list-container", style = { flexGrow = 1 } };
+        var container = new VisualElement { name = "container", style = { flexGrow = 1 } };
         rootVisualElement.Add(container);
 
-        _listView = new MultiColumnListView
-        {
-            reorderable = false
-        };
+        // List view
+        _listView = new MultiColumnListView { reorderable = false };
         _listView.AddToClassList("sequences-table");
-        
+
         _listView.columns.Add(new Column { name = "Sequence", title = "Sequence", width = 200, makeCell = MakeNameCell, bindCell = BindNameCell });
-        _listView.columns.Add(new Column { name = "Status", title = "Is Possible?", width = 0, stretchable = true, makeCell = MakeStatusCell, bindCell = BindStatusCell });
-        _listView.columns.Add(new Column { name = "Force", title = "Force", width = 50, makeCell = MakeForceCell, bindCell = BindForceCell });
+        _listView.columns.Add(new Column { name = "Status",   title = "Status",   width = 0, stretchable = true, makeCell = MakeStatusCell, bindCell = BindStatusCell });
+        _listView.columns.Add(new Column { name = "Force",    title = "Force",    width = 50, makeCell = MakeForceCell, bindCell = BindForceCell });
 
         _listView.selectionChanged += OnListViewSelectionChanged;
         _listView.selectionType = SelectionType.Single;
@@ -165,9 +262,23 @@ public class DialogueOutlinerWindow : EditorWindow
         }
 
         _listView.itemsSource = _items;
-
         container.Add(_listView);
 
+        // Condition details panel (collapsed by default)
+        _conditionDetailsPanel = new VisualElement { name = "condition-details" };
+        _conditionDetailsPanel.AddToClassList("condition-details-panel");
+        _conditionDetailsPanel.style.display = DisplayStyle.None;
+
+        var detailsHeader = new Label("Condition Details");
+        detailsHeader.AddToClassList("condition-details-header");
+        _conditionDetailsPanel.Add(detailsHeader);
+
+        _conditionDetailsContent = new ScrollView { name = "condition-details-content" };
+        _conditionDetailsContent.AddToClassList("condition-details-content");
+        _conditionDetailsPanel.Add(_conditionDetailsContent);
+        container.Add(_conditionDetailsPanel);
+
+        // Footer
         var footer = new VisualElement();
         footer.AddToClassList("outliner-footer");
         var addButton = new Button(() => CreateNewSequence());
@@ -184,12 +295,9 @@ public class DialogueOutlinerWindow : EditorWindow
 
     private void OnListViewSelectionChanged(IEnumerable<object> selectedItems)
     {
-        if (_isUpdatingSelection)
-            return;
-
+        if (_isUpdatingSelection) return;
         var item = selectedItems.FirstOrDefault() as SequenceItem;
-        if (item == null)
-            return;
+        if (item == null) return;
 
         _isUpdatingSelection = true;
         _selectedSequence = item.Sequence;
@@ -210,110 +318,112 @@ public class DialogueOutlinerWindow : EditorWindow
         GetWindow<DialogueOutlinerWindow>().BuildUI();
     }
 
+    // ── Status update ─────────────────────────────────────────────────
+
     public void UpdateStatuses()
     {
-        if (!_uiBuilt)
-        {
-            BuildUI();
-            return;
-        }
+        if (!_uiBuilt) { BuildUI(); return; }
 
         WorldConditionsService conditionsService = null;
         DialogueHistoryService historyService = null;
         SequencePoolService poolService = null;
         SequenceScheduler scheduler = null;
+        DialogueService dialogueService = null;
+        DayNightCycleController calendar = null;
+
         if (Application.isPlaying)
         {
             var sceneContext = FindFirstObjectByType<SceneContext>();
             if (sceneContext != null)
             {
                 conditionsService = sceneContext.Container.TryResolve<WorldConditionsService>();
-                historyService = sceneContext.Container.TryResolve<DialogueHistoryService>();
-                poolService = sceneContext.Container.TryResolve<SequencePoolService>();
-                scheduler = sceneContext.Container.TryResolve<SequenceScheduler>();
+                historyService     = sceneContext.Container.TryResolve<DialogueHistoryService>();
+                poolService        = sceneContext.Container.TryResolve<SequencePoolService>();
+                scheduler          = sceneContext.Container.TryResolve<SequenceScheduler>();
+                dialogueService    = sceneContext.Container.TryResolve<DialogueService>();
+                calendar           = sceneContext.Container.TryResolve<DayNightCycleController>();
             }
         }
 
         foreach (var item in _items)
         {
-            var seq = item.Sequence;
-            bool allPassed = true;
-            var failedReasons = new List<string>();
-
-            if (seq.Conditions?.Conditions != null && seq.Conditions.Conditions.Count > 0)
-            {
-                if (conditionsService != null)
-                {
-                    allPassed = conditionsService.Evaluate(seq.Conditions);
-
-                    if (!allPassed)
-                    {
-                        foreach (var condition in seq.Conditions.Conditions)
-                        {
-                            failedReasons.Add(condition.GetType().Name);
-                        }
-                    }
-                }
-            }
-
-            if (!seq.Repeatable && historyService != null && historyService.GetPlayCount(seq) > 0)
-            {
-                allPassed = false;
-                failedReasons.Add("already played (non-repeatable)");
-            }
-
-            if (conditionsService == null)
-            {
-                if (seq.Conditions?.Conditions != null && seq.Conditions.Conditions.Count > 0)
-                {
-                    var names = seq.Conditions.Conditions.Select(c => c.GetType().Name);
-                    item.StatusText = "Conditions: " + string.Join(", ", names);
-                }
-                else
-                {
-                    item.StatusText = "Edit Mode";
-                }
-
-                item.StatusColor = new Color(0.6f, 0.6f, 0.6f);
-            }
-            else if (!allPassed)
-            {
-                item.StatusText = "No" + (failedReasons.Count > 0 ? ", " + string.Join(", ", failedReasons) : "");
-                item.StatusColor = new Color(0.8f, 0.2f, 0.2f);
-            }
-            else
-            {
-                int scheduledDay = scheduler?.GetScheduledDay(seq) ?? -1;
-                int reEnableDay = scheduler?.GetReEnableDay(seq) ?? -1;
-                bool available = poolService?.IsAvailable(seq) ?? false;
-
-                if (scheduledDay >= 0)
-                {
-                    item.StatusText = available ? $"Yes, Day {scheduledDay}" : $"Scheduled Day {scheduledDay}";
-                    item.StatusColor = new Color(0.8f, 0.8f, 0.2f);
-                }
-                else if (reEnableDay >= 0)
-                {
-                    item.StatusText = $"Re-enables Day {reEnableDay}";
-                    item.StatusColor = new Color(0.8f, 0.8f, 0.2f);
-                }
-                else if (available)
-                {
-                    item.StatusText = "Yes";
-                    item.StatusColor = new Color(0.2f, 0.8f, 0.2f);
-                }
-                else
-                {
-                    item.StatusText = "No, not in pool";
-                    item.StatusColor = new Color(0.8f, 0.2f, 0.2f);
-                }
-            }
+            item.Status = ComputeStatus(item.Sequence, conditionsService, historyService, poolService, scheduler, dialogueService, calendar);
         }
 
         _listView.RefreshItems();
+
+        // Refresh the details panel if it's open
+        if (_detailsItem != null && _conditionDetailsPanel.style.display != DisplayStyle.None)
+            ShowConditionDetails(_detailsItem);
     }
 
-    // Cell factories
+    // ── Condition details panel ───────────────────────────────────────
+
+    private void ShowConditionDetails(SequenceItem item)
+    {
+        _detailsItem = item;
+        _conditionDetailsContent.Clear();
+
+        var seq = item.Sequence;
+        if (seq.Conditions?.Conditions == null || seq.Conditions.Conditions.Count == 0)
+        {
+            var empty = new Label("No conditions defined on this sequence.");
+            empty.AddToClassList("condition-row-label");
+            _conditionDetailsContent.Add(empty);
+            _conditionDetailsPanel.style.display = DisplayStyle.Flex;
+            return;
+        }
+
+        WorldConditionsService conditionsService = null;
+        if (Application.isPlaying)
+        {
+            var sceneContext = FindFirstObjectByType<SceneContext>();
+            conditionsService = sceneContext?.Container.TryResolve<WorldConditionsService>();
+        }
+
+        foreach (var cond in seq.Conditions.Conditions)
+        {
+            bool? passed = conditionsService != null ? conditionsService.EvaluateCondition(cond) : null;
+            var row = BuildConditionRow(cond, passed);
+            _conditionDetailsContent.Add(row);
+        }
+
+        _conditionDetailsPanel.style.display = DisplayStyle.Flex;
+    }
+
+    private static VisualElement BuildConditionRow(IWorldConditionSpec condition, bool? passed)
+    {
+        var row = new VisualElement();
+        row.AddToClassList("condition-row");
+
+        var icon = new VisualElement();
+        icon.AddToClassList("condition-icon");
+        if (passed.HasValue)
+        {
+            icon.AddToClassList(passed.Value ? "condition-icon-pass" : "condition-icon-fail");
+        }
+        else
+        {
+            icon.AddToClassList("condition-icon-unknown");
+        }
+        row.Add(icon);
+
+        var label = new Label(condition.GetType().Name);
+        label.AddToClassList("condition-row-label");
+        row.Add(label);
+
+        if (passed.HasValue)
+        {
+            var result = new Label(passed.Value ? "Passed" : "Failed");
+            result.AddToClassList("condition-result");
+            result.AddToClassList(passed.Value ? "condition-result-pass" : "condition-result-fail");
+            row.Add(result);
+        }
+
+        return row;
+    }
+
+    // ── Cell factories ────────────────────────────────────────────────
 
     private static VisualElement MakeNameCell()
     {
@@ -327,19 +437,45 @@ public class DialogueOutlinerWindow : EditorWindow
         ((Label)element).text = _items[index].Sequence.name;
     }
 
-    private static VisualElement MakeStatusCell()
+    private VisualElement MakeStatusCell()
     {
-        var label = new Label();
-        label.AddToClassList("cell-contents");
-        return label;
+        var container = new VisualElement();
+        container.AddToClassList("status-cell");
+        container.AddToClassList("cell-contents");
+        container.style.flexDirection = FlexDirection.Row;
+        container.style.alignItems = Align.Center;
+        container.style.overflow = Overflow.Hidden;
+
+        var label = new Label { name = "status-label" };
+        container.Add(label);
+
+        var detailsBtn = new Button { name = "details-btn", text = "?" };
+        detailsBtn.AddToClassList("details-button");
+        detailsBtn.RegisterCallback<ClickEvent>(OnDetailsButtonClicked);
+        container.Add(detailsBtn);
+
+        return container;
     }
 
     private void BindStatusCell(VisualElement element, int index)
     {
-        var label = (Label)element;
         var item = _items[index];
-        label.text = item.StatusText;
-        label.style.color = new StyleColor(item.StatusColor);
+        var status = item.Status;
+
+        var label = element.Q<Label>("status-label");
+        label.text = status.Text;
+        label.style.color = new StyleColor(status.Color);
+
+        var btn = element.Q<Button>("details-btn");
+        btn.style.display = status.HasConditionDetails ? DisplayStyle.Flex : DisplayStyle.None;
+        btn.userData = item;
+    }
+
+    private void OnDetailsButtonClicked(ClickEvent evt)
+    {
+        var btn = (Button)evt.currentTarget;
+        var item = (SequenceItem)btn.userData;
+        ShowConditionDetails(item);
     }
 
     private VisualElement MakeForceCell()

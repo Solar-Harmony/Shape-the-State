@@ -27,7 +27,7 @@ public class WorldConditionsService
             : set.Conditions.Any(Evaluate);
     }
 
-    private bool Evaluate(IWorldConditionSpec condition)
+    public bool EvaluateCondition(IWorldConditionSpec condition)
     {
         if (condition == null)
             throw new ArgumentNullException(nameof(condition));
@@ -39,4 +39,6 @@ public class WorldConditionsService
         
         return evaluator.IsTrue(condition);
     }
+
+    private bool Evaluate(IWorldConditionSpec condition) => EvaluateCondition(condition);
 }
