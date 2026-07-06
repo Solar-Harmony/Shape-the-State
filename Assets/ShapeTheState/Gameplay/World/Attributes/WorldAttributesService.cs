@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using UnityEngine;
 using UnityEngine.AddressableAssets;
 using Zenject;
 
@@ -18,18 +19,22 @@ public class WorldAttributesService : IInitializable
         LoadAttributesAsync().Forget();
     }
         
-    public int GetAttribute(WorldAttributeSO aspect) => Attributes[aspect].Value;
-    public int ModifyAttribute(WorldAttributeSO aspect, int delta)
+    public int GetAttribute(WorldAttributeSO attribute)
     {
-        ref int value = ref Attributes[aspect].Value;
+        return Attributes[attribute].Value;
+    }
+
+    public int ModifyAttribute(WorldAttributeSO attribute, int delta)
+    {
+        ref int value = ref Attributes[attribute].Value;
         value += delta;
-        OnAttributeModified?.Invoke(aspect, value);
+        OnAttributeModified?.Invoke(attribute, value);
         return value;
     }
 
     private async UniTaskVoid LoadAttributesAsync()
     {
-        IList<WorldAttributeSO> aspects = await Addressables.LoadAssetsAsync<WorldAttributeSO>("KingdomAspect");
+        IList<WorldAttributeSO> aspects = await Addressables.LoadAssetsAsync<WorldAttributeSO>("WorldAttribute");
         foreach (WorldAttributeSO aspect in aspects)
         {
             Attributes.Add(aspect, new WorldAttribute(aspect));

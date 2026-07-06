@@ -12,10 +12,10 @@ public class DialogueChoice
     [NotEmpty]
     public string Prompt;
     
-    [SerializeReference, ForceArtifice] [Required]
+    [SerializeReference, ForceArtifice]
     public List<ISideEffectDefinition> SideEffects;
 
-    [SerializeReference, ForceArtifice] 
+    [SerializeReference, ForceArtifice]
     public List<DialogueLine> FollowUpLines;
 }
 

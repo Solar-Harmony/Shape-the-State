@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 07f7b1fe26736f5408b9bd96500e2ecd
   m_currentHash:
     serializedVersion: 2
-    Hash: 00000000000000000000000000000000
+    Hash: 422d13302a7a74a52d537147ba76fa76
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -101,6 +101,7 @@ MonoBehaviour:
     m_LabelNames:
     - KingdomAspect
     - DialogueSequence
+    - WorldAttribute
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: e352079045a71a84ea870267507bf7dc, type: 2}

@@ -19,13 +19,13 @@ MonoBehaviour:
     m_Address: Assets/_ShapeTheStateAssets/Kingdom/Aspects/Population.asset
     m_ReadOnly: 0
     m_SerializedLabels:
-    - KingdomAspect
+    - WorldAttribute
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 64cac51af363f7143aa3d90cebef469e
     m_Address: Assets/_ShapeTheStateAssets/Kingdom/Aspects/Happiness.asset
     m_ReadOnly: 0
     m_SerializedLabels:
-    - KingdomAspect
+    - WorldAttribute
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c1e0c9737beec0a4fa4c258bdeff38e4
     m_Address: Assets/_ShapeTheStateAssets/Dialogue/Sequences
@@ -33,11 +33,17 @@ MonoBehaviour:
     m_SerializedLabels:
     - DialogueSequence
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dd714366f2457754e9c14e453f3522b1
+    m_Address: Assets/_ShapeTheStateAssets/World/Attributes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - WorldAttribute
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f79ee41e809139e4a9520e66399f38d9
     m_Address: Assets/_ShapeTheStateAssets/Kingdom/Aspects/Gold.asset
     m_ReadOnly: 0
     m_SerializedLabels:
-    - KingdomAspect
+    - WorldAttribute
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 33470eebfd440034982f6ab4071faa52, type: 2}
