@@ -43,13 +43,15 @@ MonoBehaviour:
     - rid: 6591873604845044058
       type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
       data:
-        Aspect: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
-        Delta: -5
+        Attribute: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Operator: 1
+        Value: -5
     - rid: 6591873604845044060
       type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
       data:
-        Aspect: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
-        Delta: -1
+        Attribute: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+        Operator: 1
+        Value: -1
     - rid: 9013098205766746190
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:

@@ -13,3 +13,12 @@ MonoBehaviour:
   m_Name: Serge
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.SpeakerSO
   Avatar: {fileID: 2960445778578631552, guid: 560001efb0ce3f045bf1dd59e98d9b59, type: 3}
+  AvatarSpeak: {fileID: 0}
+  PositionOffset: {x: 0, y: 0, z: 0}
+  SpeechBubblePositionOffset: {x: 0, y: 0, z: 0}
+  FloatingConfig:
+    Enabled: 0
+    Amplitude: 0.2
+    Frequency: 1.2
+    SwayAngle: 2
+    SwayFrequency: 0.6

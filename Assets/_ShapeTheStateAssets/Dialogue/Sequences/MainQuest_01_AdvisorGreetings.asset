@@ -22,21 +22,33 @@ MonoBehaviour:
   - Prompt: Good morning, milord. I see you are already on duty. As diligent as your
       father, indeed.
     SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
     SideEffects: []
     Choices: []
   - Prompt: 'Though his loss is fresh in our memories, we must not fail to our duty.
       The people of Arwindale demand their Monarch! '
     SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
     SideEffects: []
     Choices: []
   - Prompt: I was by your father's side on the day he first gave audience. To be
       called upon to serve you, after all those years, is an utmost honor I am thrilled
       to live.
     SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
     SideEffects: []
     Choices: []
   - Prompt: Shall I open the gates for your first audience, Your Majesty?
     SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
     SideEffects: []
     Choices:
     - Prompt: Yes
@@ -55,6 +67,9 @@ MonoBehaviour:
       data:
         Prompt: Presently, sire. Good luck!
         SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
         SideEffects: []
         Choices: []
     - rid: 9013098226039914582

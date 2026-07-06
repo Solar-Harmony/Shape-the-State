@@ -21,6 +21,9 @@ MonoBehaviour:
   Lines:
   - Prompt: What is your favorite color, milord?
     SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
     SideEffects: []
     Choices:
     - Prompt: Blue

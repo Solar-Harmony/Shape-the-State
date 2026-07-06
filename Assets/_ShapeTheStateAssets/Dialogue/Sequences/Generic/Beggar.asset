@@ -13,3 +13,12 @@ MonoBehaviour:
   m_Name: Beggar
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.SpeakerSO
   Avatar: {fileID: -2034698323350995513, guid: 3a1dc48ef80c0374d9a92f79c6191246, type: 3}
+  AvatarSpeak: {fileID: 0}
+  PositionOffset: {x: 0, y: 0, z: 0}
+  SpeechBubblePositionOffset: {x: 0, y: 0, z: 0}
+  FloatingConfig:
+    Enabled: 0
+    Amplitude: 0.2
+    Frequency: 1.2
+    SwayAngle: 2
+    SwayFrequency: 0.6

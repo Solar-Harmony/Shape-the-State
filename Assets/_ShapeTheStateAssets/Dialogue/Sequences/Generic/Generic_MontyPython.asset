@@ -21,6 +21,9 @@ MonoBehaviour:
   Lines:
   - Prompt: So you're the king? Well I didn't vote for you!
     SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
     SideEffects: []
     Choices: []
   references:

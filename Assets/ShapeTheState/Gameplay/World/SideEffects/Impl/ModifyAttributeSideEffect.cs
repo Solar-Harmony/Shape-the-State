@@ -10,12 +10,9 @@ namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
 [Serializable]
 public class ModifyAttributeSideEffectSpec : ISideEffectDefinition
 {
-    [Required] [FormerlySerializedAs("Aspect")]
+    [Required]
     public WorldAttributeSO Attribute;
-
     public ArithmeticOperator Operator = ArithmeticOperator.Add;
-    
-    [FormerlySerializedAs("Delta")]
     public int Value;
 }
 
