@@ -13,9 +13,9 @@ public class DialogueChoice
     public string Prompt;
     
     [SerializeReference, ForceArtifice]
-    public List<ISideEffectDefinition> SideEffects;
+    public List<ISideEffectDefinition> SideEffects = [];
 
     [SerializeReference, ForceArtifice]
-    public List<DialogueLine> FollowUpLines;
+    public List<DialogueLine> FollowUpLines = [];
 }
 

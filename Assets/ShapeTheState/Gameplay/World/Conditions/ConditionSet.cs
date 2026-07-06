@@ -11,5 +11,5 @@ public class ConditionSet
     public WorldConditionType Type = WorldConditionType.All;
     
     [SerializeReference, ForceArtifice]
-    public List<IWorldConditionSpec> Conditions;
+    public List<IWorldConditionSpec> Conditions = [];
 }

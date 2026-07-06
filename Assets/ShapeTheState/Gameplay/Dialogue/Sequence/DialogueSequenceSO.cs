@@ -32,5 +32,5 @@ public class DialogueSequenceSO : ScriptableObject
     public ConditionSet Conditions;
 
     [NotEmpty]
-    public List<DialogueLine> Lines;
+    public List<DialogueLine> Lines = [];
 }

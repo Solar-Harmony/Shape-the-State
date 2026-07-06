@@ -14,13 +14,13 @@ public class DialogueLine
     public string Prompt;
     
     // Conditional prompts. If none matches, the default prompt is used. If multiple match, the first is taken.
-    public List<DialoguePromptCandidate> SpecialPrompts;
+    public List<DialoguePromptCandidate> SpecialPrompts = [];
     
     [InlineProperty(InlinePropertyStyle.WithoutTitle)]
     public ConditionSet Conditions;
     
     [SerializeReference, ForceArtifice]
-    public List<ISideEffectDefinition> SideEffects;
+    public List<ISideEffectDefinition> SideEffects = [];
     
-    public List<DialogueChoice> Choices;
+    public List<DialogueChoice> Choices = [];
 }
