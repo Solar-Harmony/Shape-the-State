@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using ShapeTheState.Gameplay.GameplayLoop;
 using ShapeTheState.Gameplay.World.Attributes;
-using ShapeTheState.Gameplay.World.SideEffects;
-using ShapeTheState.Gameplay.World.SideEffects.Impl;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Zenject;
@@ -18,7 +16,9 @@ namespace ShapeTheState.UI.World
         private VisualTreeAsset _aspectItemWidget;
 
         [Inject] private GameplayLoopController _dayCycleController;
+        [Inject] private WorldAttributesService _attributesService;
 
+        private readonly Dictionary<WorldAttributeSO, int> _dayStartSnapshot = new();
         private VisualElement _root;
         private Label _dayCount;
         private Label _summary;
@@ -35,45 +35,47 @@ namespace ShapeTheState.UI.World
             
             _panel.AddToClassList("hidden");
 
-            _dayCycleController.OnDayOver += HandleDayOver;
+            _dayCycleController.OnDayStart += SnapshotAttributes;
+            _dayCycleController.OnDayEnd += HandleDayEnd;
             _dayCycleController.OnHideDayRundown += Hide;
         }
 
         private void OnDestroy()
         {
-            _dayCycleController.OnDayOver -= HandleDayOver;
+            _dayCycleController.OnDayStart -= SnapshotAttributes;
+            _dayCycleController.OnDayEnd -= HandleDayEnd;
             _dayCycleController.OnHideDayRundown -= Hide;
         }
 
-        private void HandleDayOver(int day, IReadOnlyList<ISideEffectDefinition> effects)
+        private void SnapshotAttributes(int day)
+        {
+            _dayStartSnapshot.Clear();
+            foreach (var pair in _attributesService.Attributes)
+            {
+                _dayStartSnapshot[pair.Key] = pair.Value.Value;
+            }
+        }
+
+        private void HandleDayEnd(int day)
         {
             _dayCount.text = $"Day {day}";
             _rundown.Clear();
 
-            var summedEffects = new Dictionary<WorldAttributeSO, int>();
-            foreach (var fx in effects)
+            foreach (var pair in _attributesService.Attributes)
             {
-                if (fx is ModifyAttributeSideEffectSpec cks)
-                {
-                    summedEffects.TryAdd(cks.Aspect, 0);
-                    summedEffects[cks.Aspect] += cks.Delta;
-                }
-            }
-
-            _summary.text = summedEffects.Count == 0 ? "Nothing happened today..." : "Today's rundown:";
-
-            foreach (var kvp in summedEffects)
-            {
-                if (kvp.Value == 0) continue;
+                int delta = pair.Value.Value - _dayStartSnapshot.GetValueOrDefault(pair.Key, pair.Value.Value);
+                if (delta == 0) 
+                    continue;
 
                 TemplateContainer widget = _aspectItemWidget.Instantiate();
-                widget.Q<Image>("icon").image = kvp.Key.Icon;
-                widget.Q<Label>("name").text = kvp.Key.Name;
-                widget.Q<Label>("value").text = (kvp.Value > 0 ? "+" : "") + kvp.Value;
+                widget.Q<Image>("icon").image = pair.Key.Icon;
+                widget.Q<Label>("name").text = pair.Key.Name;
+                widget.Q<Label>("value").text = (delta > 0 ? "+" : "") + delta;
                 
                 _rundown.Add(widget);
             }
 
+            _summary.text = _rundown.childCount == 0 ? "Nothing happened today..." : "Today's rundown:";
             _panel.RemoveFromClassList("hidden");
         }
 

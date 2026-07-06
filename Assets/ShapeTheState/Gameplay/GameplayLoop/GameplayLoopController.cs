@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Threading;
 using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
@@ -8,7 +7,6 @@ using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.Input;
 using ShapeTheState.Gameplay.World.Attributes;
-using ShapeTheState.Gameplay.World.SideEffects;
 using SolarHarmony.Config;
 using Zenject;
 
@@ -22,13 +20,11 @@ public class GameplayLoopController(
     GameplayLoopController.Config config,
     SequencePoolService sequencePool,
     SpeakerMovement speakerMovement,
-    WorldAttributesService attributesService,
-    WorldSideEffectsService sideEffects
+    WorldAttributesService attributesService
 ) : IInitializable
 {
-    private readonly List<ISideEffectDefinition> _dailyEffects = [];
-
-    public event Action<int, IReadOnlyList<ISideEffectDefinition>> OnDayOver;
+    public event Action<int> OnDayStart;
+    public event Action<int> OnDayEnd;
     public event Action OnHideDayRundown;
 
     [Serializable, GameConfig]
@@ -40,7 +36,6 @@ public class GameplayLoopController(
 
     public void Initialize()
     {
-        sideEffects.OnSideEffectExecuted += effect => _dailyEffects.Add(effect);
         EventLoop().Forget();
     }
 
@@ -51,6 +46,8 @@ public class GameplayLoopController(
 
         while (true)
         {
+            OnDayStart?.Invoke(dayNightCycle.CurrentDay);
+
             foreach (var seq in sequencePool.ConsumeDailySequences())
             {
                 await PlayDialogueSequence(seq);
@@ -61,11 +58,10 @@ public class GameplayLoopController(
             if (outcome.IsGameOver)
                 return;
 
-            OnDayOver?.Invoke(dayNightCycle.CurrentDay, _dailyEffects);
+            OnDayEnd?.Invoke(dayNightCycle.CurrentDay);
             await dialogueInput.WaitForConfirmAsync();
             OnHideDayRundown?.Invoke();
 
-            _dailyEffects.Clear();
             dayNightCycle.AdvanceDay();
         }
     }

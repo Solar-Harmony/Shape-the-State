@@ -24,12 +24,10 @@ public class WorldAttributesService : IInitializable
         return Attributes[attribute].Value;
     }
 
-    public int ModifyAttribute(WorldAttributeSO attribute, int delta)
+    public void SetAttribute(WorldAttributeSO attribute, int value)
     {
-        ref int value = ref Attributes[attribute].Value;
-        value += delta;
+        Attributes[attribute].Value = value;
         OnAttributeModified?.Invoke(attribute, value);
-        return value;
     }
 
     private async UniTaskVoid LoadAttributesAsync()

@@ -3,12 +3,9 @@ using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.GameplayLoop;
 using ShapeTheState.Gameplay.Input;
-using ShapeTheState.Gameplay.World;
 using ShapeTheState.Gameplay.World.Attributes;
 using ShapeTheState.Gameplay.World.Conditions;
-using ShapeTheState.Gameplay.World.Conditions.Impl;
 using ShapeTheState.Gameplay.World.SideEffects;
-using ShapeTheState.Gameplay.World.SideEffects.Impl;
 using ShapeTheState.Gameplay.World.Utils;
 using UnityEditor;
 using Zenject;
@@ -45,6 +42,7 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         Container.BindInterfacesAndSelfTo<WorldTagsService>().AsSingle();
 
         Container.Bind<Comparator>().AsSingle();
+        Container.Bind<ArithmeticService>().AsSingle();
         
         PolymorphicBind<IWorldCondition>();
         PolymorphicBind<ISideEffect>();

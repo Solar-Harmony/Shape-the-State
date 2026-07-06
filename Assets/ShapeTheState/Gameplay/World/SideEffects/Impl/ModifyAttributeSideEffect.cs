@@ -1,21 +1,32 @@
 ﻿using System;
 using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.World.Attributes;
+using ShapeTheState.Gameplay.World.Utils;
+using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
 
 [Serializable]
 public class ModifyAttributeSideEffectSpec : ISideEffectDefinition
 {
-    [Required]
-    public WorldAttributeSO Aspect;
-    public int Delta;
+    [Required] [FormerlySerializedAs("Aspect")]
+    public WorldAttributeSO Attribute;
+
+    public ArithmeticOperator Operator = ArithmeticOperator.Add;
+    
+    [FormerlySerializedAs("Delta")]
+    public int Value;
 }
 
-public class ModifyAttributeSideEffect(WorldAttributesService attributesService) : SideEffect<ModifyAttributeSideEffectSpec>
+public class ModifyAttributeSideEffect(
+    WorldAttributesService attributesService,
+    ArithmeticService arithmeticService
+) : SideEffect<ModifyAttributeSideEffectSpec>
 {
     protected override void Execute(ModifyAttributeSideEffectSpec spec)
     {
-        attributesService.ModifyAttribute(spec.Aspect, spec.Delta);
+        int currentValue = attributesService.GetAttribute(spec.Attribute);
+        attributesService.SetAttribute(spec.Attribute, arithmeticService.Compute(currentValue, spec.Operator, spec.Value));
     }
 }
