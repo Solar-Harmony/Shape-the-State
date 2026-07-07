@@ -23,11 +23,10 @@ public class WorldAttributesTrendBonusService(
 
         public int HighThreshold = 50;
         public int FlatSlopeThreshold = 1;
-        public int FlatMultiplier = 5;
         public int HighRisingBonus = 1;
         public int HighFallingPenalty = 2;
-        public int LowRisingBonus = 3;
-        public int LowFallingPenalty = 5;
+        public int LowRisingBonus = 2;
+        public int LowFallingPenalty = 1;
     }
 
     public void ApplyDailyBonuses()
@@ -38,31 +37,32 @@ public class WorldAttributesTrendBonusService(
 
     private void ApplyBonus(WorldAttributeSO source, WorldAttributeSO target)
     {
-        int targetValue = attributes.GetAttribute(target);
-        int delta = ComputeBonus(source, targetValue);
+        int population = attributes.GetAttribute(target);
+        int delta = ComputePopulationBonus(source, population);
         if (delta == 0)
             return;
 
         _lastBonuses[target] = delta;
-        attributes.SetAttribute(target, targetValue + delta);
+        attributes.SetAttribute(target, population + delta);
     }
     
-    private int ComputeBonus(WorldAttributeSO source, int targetValue)
+    private int ComputePopulationBonus(WorldAttributeSO source, int population)
     {
+        int happiness = attributes.GetAttribute(source);
         int slope = ComputeWeeklyAttributeTrend(source);
         bool isFlat = Math.Abs(slope) < config.FlatSlopeThreshold;
         bool isRising = slope > 0;
-        bool isHigh = targetValue > config.HighThreshold;
-
+        bool isHigh = happiness > config.HighThreshold;
+        
         if (isFlat)
-            return targetValue * config.FlatMultiplier / 100;
+            return 0;
 
         return (isHigh, isRising) switch
         {
             (true, true)   => config.HighRisingBonus,
             (true, false)  => config.HighFallingPenalty,
             (false, true)  => config.LowRisingBonus,
-            _ => -config.LowFallingPenalty
+            (false, false) => -config.LowFallingPenalty
         };
     }
 
