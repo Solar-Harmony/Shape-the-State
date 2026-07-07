@@ -37,6 +37,7 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         Container.BindInterfacesAndSelfTo<DialogueInputController>().AsSingle();
         
         Container.BindInterfacesAndSelfTo<WorldAttributesService>().AsSingle().NonLazy();
+        Container.BindInterfacesAndSelfTo<WorldAttributesTrendBonusService>().AsSingle();
         Container.BindInterfacesAndSelfTo<WorldConditionsService>().AsSingle();
         Container.BindInterfacesAndSelfTo<WorldSideEffectsService>().AsSingle();
         Container.BindInterfacesAndSelfTo<WorldTagsService>().AsSingle();

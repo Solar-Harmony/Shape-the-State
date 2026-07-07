@@ -1,19 +1,28 @@
 ﻿using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using SolarHarmony.Config;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using Zenject;
 
 namespace ShapeTheState.Gameplay.World.Attributes;
 
-public class WorldAttributesService : IInitializable
+public class WorldAttributesService(
+    WorldAttributesService.Config config
+) : IInitializable
 {
+    [Serializable, GameConfig]
+    public class Config
+    {
+        // Size of the circular buffer for the attribute history.
+        public int HistorySize = 7;
+    }
+    
     public Dictionary<WorldAttributeSO, WorldAttribute> Attributes { get; } = new();
-
     public UniTaskCompletionSource AttributesLoaded { get; } = new();
     public event Action<WorldAttributeSO, int> OnAttributeModified;
-
+    
     public void Initialize()
     {
         LoadAttributesAsync().Forget();
@@ -24,9 +33,19 @@ public class WorldAttributesService : IInitializable
         return Attributes[attribute].Value;
     }
 
+    public IReadOnlyList<int> GetAttributeHistory(WorldAttributeSO attribute)
+    {
+        return Attributes[attribute].ValueHistory;
+    }
+
     public void SetAttribute(WorldAttributeSO attribute, int value)
     {
-        Attributes[attribute].Value = value;
+        var history = Attributes[attribute].ValueHistory;
+        if (history.Count == config.HistorySize)
+            history.RemoveAt(0);
+
+        history.Add(value);
+        
         OnAttributeModified?.Invoke(attribute, value);
     }
 
@@ -35,7 +54,7 @@ public class WorldAttributesService : IInitializable
         IList<WorldAttributeSO> aspects = await Addressables.LoadAssetsAsync<WorldAttributeSO>("WorldAttribute");
         foreach (WorldAttributeSO aspect in aspects)
         {
-            Attributes.Add(aspect, new WorldAttribute(aspect));
+            Attributes.Add(aspect, new WorldAttribute(aspect, config.HistorySize));
         }
             
         AttributesLoaded.TrySetResult();

@@ -20,7 +20,8 @@ public class GameplayLoopController(
     GameplayLoopController.Config config,
     SequencePoolService sequencePool,
     SpeakerMovement speakerMovement,
-    WorldAttributesService attributesService
+    WorldAttributesService attributesService,
+    WorldAttributesTrendBonusService happinessBonus
 ) : IInitializable
 {
     public event Action<int> OnDayStart;
@@ -52,17 +53,10 @@ public class GameplayLoopController(
             {
                 await PlayDialogueSequence(seq);
                 if (outcome.IsGameOver)
-                    break;
+                    return;
             }
 
-            if (outcome.IsGameOver)
-                return;
-
-            OnDayEnd?.Invoke(dayNightCycle.CurrentDay);
-            await dialogueInput.WaitForConfirmAsync();
-            OnHideDayRundown?.Invoke();
-
-            dayNightCycle.AdvanceDay();
+            await NextDay();
         }
     }
 
@@ -82,10 +76,21 @@ public class GameplayLoopController(
 
         if (config.DoSpeakerAnimation && !outcome.IsGameOver)
         {
-            using var walkCts = new CancellationTokenSource();
-            dialogueInput.WaitForConfirmAndCancelAsync(walkCts).Forget();
-            await speakerMovement.WalkOffScreen(walkCts.Token);
-            walkCts.Cancel();
+            using var animationCts = new CancellationTokenSource();
+            dialogueInput.WaitForConfirmAndCancelAsync(animationCts).Forget();
+            await speakerMovement.WalkOffScreen(animationCts.Token);
+            animationCts.Cancel();
         }
+    }
+
+    private async UniTask NextDay()
+    {
+        happinessBonus.ApplyDailyBonuses();
+        
+        OnDayEnd?.Invoke(dayNightCycle.CurrentDay);
+        await dialogueInput.WaitForConfirmAsync();
+        OnHideDayRundown?.Invoke();
+        
+        dayNightCycle.AdvanceDay();
     }
 }

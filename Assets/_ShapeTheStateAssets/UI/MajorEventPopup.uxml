@@ -5,6 +5,7 @@
             <engine:Label text="Day 67" name="dayCounter" style="-unity-text-align: upper-center; -unity-font-style: bold; font-size: 69px; -unity-text-outline-width: 0; -unity-text-outline-color: rgb(140, 138, 137); flex-grow: 0; flex-direction: column-reverse; justify-content: center; align-self: stretch; margin-top: 0; margin-right: 0; margin-bottom: 8px; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; color: rgb(23, 33, 116); text-shadow: -0.2px 0.4px 23.4px rgba(0, 0, 0, 0.5);"/>
             <engine:Label text="Nothing happened today..." name="summary" style="color: rgb(36, 36, 36); font-size: 28px; -unity-font-style: bold; letter-spacing: 0; word-spacing: 0; -unity-text-outline-width: 0; padding-top: 8px; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 0; margin-bottom: 8px; margin-left: 0;"/>
             <engine:VisualElement name="rundown" style="flex-grow: 1; margin-bottom: 0; margin-top: 8px;"/>
+            <engine:Label name="bonus" style="color: rgb(36, 36, 36); font-size: 22px; -unity-font-style: italic; padding-top: 8px;"/>
         </engine:VisualElement>
     </engine:VisualElement>
 </engine:UXML>

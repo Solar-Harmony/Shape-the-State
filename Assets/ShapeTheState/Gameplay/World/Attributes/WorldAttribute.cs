@@ -1,7 +1,10 @@
-﻿namespace ShapeTheState.Gameplay.World.Attributes;
+﻿using System.Collections.Generic;
 
-public class WorldAttribute(WorldAttributeSO config)
+namespace ShapeTheState.Gameplay.World.Attributes;
+
+public class WorldAttribute(WorldAttributeSO config, int historySize)
 {
-    public WorldAttributeSO Config = config;
-    public int Value = config.StartingValue;
+    public WorldAttributeSO Config { get; } = config;
+    public int Value => ValueHistory[^1];
+    public readonly List<int> ValueHistory = new(historySize) { config.StartingValue };
 }

@@ -17,12 +17,14 @@ namespace ShapeTheState.UI.World
 
         [Inject] private GameplayLoopController _dayCycleController;
         [Inject] private WorldAttributesService _attributesService;
+        [Inject] private WorldAttributesTrendBonusService _trendBonusService;
 
         private readonly Dictionary<WorldAttributeSO, int> _dayStartSnapshot = new();
         private VisualElement _root;
         private Label _dayCount;
         private Label _summary;
         private VisualElement _rundown;
+        private Label _bonus;
         private VisualElement _panel;
 
         private void Start()
@@ -32,6 +34,7 @@ namespace ShapeTheState.UI.World
             _dayCount = _root.Q<Label>("dayCounter");
             _summary = _root.Q<Label>("summary");
             _rundown = _root.Q<VisualElement>("rundown");
+            _bonus = _root.Q<Label>("bonus");
             
             _panel.AddToClassList("hidden");
 
@@ -75,8 +78,26 @@ namespace ShapeTheState.UI.World
                 _rundown.Add(widget);
             }
 
-            _summary.text = _rundown.childCount == 0 ? "Nothing happened today..." : "Today's rundown:";
+            _bonus.text = FormatDailyBonuses();
+            _summary.text = _rundown.childCount == 0 && _bonus.text.Length == 0
+                ? "Nothing happened today..."
+                : "Today's rundown:";
             _panel.RemoveFromClassList("hidden");
+        }
+
+        private string FormatDailyBonuses()
+        {
+            var bonuses = _trendBonusService.LastBonuses;
+            if (bonuses.Count == 0)
+                return "";
+
+            var parts = new List<string>(bonuses.Count);
+            foreach (var kvp in bonuses)
+            {
+                string sign = kvp.Value > 0 ? "+" : "";
+                parts.Add($"{kvp.Key.Name} {sign}{kvp.Value}");
+            }
+            return "Daily trend bonus: " + string.Join(", ", parts);
         }
 
         private void Hide()
