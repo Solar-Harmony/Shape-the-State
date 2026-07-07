@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
+  m_Name: Chickenfarmer_2_1
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  SpeakerSO: {fileID: 11400000, guid: 5adeaa84c001ffe499f2db7534056d8a, type: 2}
+  Repeatable: 0
+  MinDaysBeforeRepeat: 0
+  Conditions:
+    Type: 0
+    Conditions:
+    - rid: 2898975805842653471
+  Lines:
+  - Prompt: H-hey my liege, t-the chicken has been found. But it -um- d-defecated
+      on the heirloom royal tapestry. Paying for a replacement would ruin m-me
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt: W-would you p-please forgive me and wave my debts? I-I've been saving
+      the money for a bigger c-chicken business
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices:
+    - Prompt: Yes
+      SideEffects:
+      - rid: 2898975805842653472
+      - rid: 2898975805842653473
+      - rid: 2898975805842653474
+      FollowUpLines:
+      - rid: 2898975805842653475
+    - Prompt: No
+      SideEffects:
+      - rid: 2898975805842653476
+      - rid: 2898975805842653477
+      FollowUpLines:
+      - rid: 2898975805842653478
+  references:
+    version: 2
+    RefIds:
+    - rid: 2898975805842653471
+      type: {class: SequencePlayCountConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
+      data:
+        Sequence: {fileID: 11400000, guid: 54a00bcf37730ae4492a423931140554, type: 2}
+        Operator: 0
+        Value: 1
+        DaysSincePlayed: 0
+    - rid: 2898975805842653472
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+        Operator: 1
+        Value: 2
+    - rid: 2898975805842653473
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Operator: 1
+        Value: -20
+    - rid: 2898975805842653474
+      type: {class: SetTagEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Tag:
+          m_Name: chickenfarmer_debt_forgiven
+    - rid: 2898975805842653475
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Ah t-thank you. I-i will not forget this
+        SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
+    - rid: 2898975805842653476
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+        Operator: 1
+        Value: -2
+    - rid: 2898975805842653477
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Operator: 1
+        Value: 40
+    - rid: 2898975805842653478
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: I-I'm s-sorry. Here's the money... I'm ruined
+        SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []

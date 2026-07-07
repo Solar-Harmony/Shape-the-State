@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
+  m_Name: Baddie_1
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  SpeakerSO: {fileID: 11400000, guid: f708932380b7b9243a120676b82a3c4b, type: 2}
+  Repeatable: 1
+  MinDaysBeforeRepeat: 5
+  Conditions:
+    Type: 0
+    Conditions: []
+  Lines:
+  - Prompt: Hey handsome. Help me...
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt: My new boyfriend left me.........
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt: Could you please give me a flower to cheer me up.......
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices:
+    - Prompt: Yes
+      SideEffects:
+      - rid: 2898975805842653381
+      - rid: 2898975805842653382
+      FollowUpLines: []
+    - Prompt: No
+      SideEffects:
+      - rid: 2898975805842653383
+      FollowUpLines: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 2898975805842653381
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Operator: 1
+        Value: -50
+    - rid: 2898975805842653382
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+        Operator: 1
+        Value: 30
+    - rid: 2898975805842653383
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+        Operator: 1
+        Value: -5

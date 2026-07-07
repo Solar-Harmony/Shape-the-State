@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
+  m_Name: Rakrak_2
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  SpeakerSO: {fileID: 11400000, guid: 5d267a5ce33e39347a103f169b0ba071, type: 2}
+  Repeatable: 1
+  MinDaysBeforeRepeat: 7
+  Conditions:
+    Type: 0
+    Conditions: []
+  Lines:
+  - Prompt: Rak rak, baaa pla pla. Rak rak, rak rak!!! (Is he saying his name is
+      Rak rak?)
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt: Rak ra va tak tak? (He seems to be trying to give me something. Should
+      I take it?)
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices:
+    - Prompt: Yes
+      SideEffects:
+      - rid: 2898975805842653408
+      FollowUpLines:
+      - rid: 2898975805842653409
+    - Prompt: No
+      SideEffects: []
+      FollowUpLines:
+      - rid: 2898975805842653410
+  references:
+    version: 2
+    RefIds:
+    - rid: 2898975805842653408
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+        Operator: 1
+        Value: 3
+    - rid: 2898975805842653409
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Flo flo fa ho ho! (He gives me a dead mouse as a sort of tribute,
+          I think. The palace cats will be happy)
+        SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
+    - rid: 2898975805842653410
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Fahh... (He seems disappointed)
+        SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []

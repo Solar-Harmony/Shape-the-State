@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
+  m_Name: Advisor_2
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
+  Repeatable: 1
+  MinDaysBeforeRepeat: 20
+  Conditions:
+    Type: 0
+    Conditions: []
+  Lines:
+  - Prompt: My dear king, the villagers have petitioned to welcome the Amazing Wolf
+      Circus into our village.
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt: Their shows would bring joy and festivities while they're here, but we
+      need some gold to set it up. Should we accept it?
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices:
+    - Prompt: Yes
+      SideEffects:
+      - rid: 2898975805842653396
+      - rid: 2898975805842653397
+      - rid: 2898975805842653398
+      FollowUpLines:
+      - rid: 2898975805842653399
+    - Prompt: No
+      SideEffects: []
+      FollowUpLines:
+      - rid: 2898975805842653400
+  references:
+    version: 2
+    RefIds:
+    - rid: 2898975805842653396
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Operator: 1
+        Value: -100
+    - rid: 2898975805842653397
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+        Operator: 1
+        Value: 5
+    - rid: 2898975805842653398
+      type: {class: ScheduleSequenceEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Sequence: {fileID: 11400000, guid: 5777aca9b300de34ca0bde8688caf130, type: 2}
+        DaysFromNow: 0
+    - rid: 2898975805842653399
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Very well, all the kids will be happy
+        SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
+    - rid: 2898975805842653400
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Very well
+        SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []

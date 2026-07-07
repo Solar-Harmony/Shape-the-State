@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
+  m_Name: Chickenfarmer_1
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  SpeakerSO: {fileID: 11400000, guid: 5adeaa84c001ffe499f2db7534056d8a, type: 2}
+  Repeatable: 0
+  MinDaysBeforeRepeat: 0
+  Conditions:
+    Type: 0
+    Conditions: []
+  Lines:
+  - Prompt: Hi my liege. Oh no no no no oooh no, big boss charlie is gonna kill me.
+      Bok Bok the 3rd escaped the chicken coop! Have you seen him?
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices:
+    - Prompt: Yes
+      SideEffects: []
+      FollowUpLines:
+      - rid: 2898975805842653426
+    - Prompt: No
+      SideEffects: []
+      FollowUpLines:
+      - rid: 2898975805842653427
+  references:
+    version: 2
+    RefIds:
+    - rid: 2898975805842653426
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Oh goodness, come back!!
+        SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
+    - rid: 2898975805842653427
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Oh goodness, come back!!
+        SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
