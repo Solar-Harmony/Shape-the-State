@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Gameplay.Dialogue;
@@ -7,7 +9,6 @@ using ShapeTheState.Gameplay.World.Attributes;
 using ShapeTheState.Gameplay.World.Conditions;
 using ShapeTheState.Gameplay.World.SideEffects;
 using ShapeTheState.Gameplay.World.Utils;
-using UnityEditor;
 using Zenject;
 using Object = UnityEngine.Object;
 
@@ -51,9 +52,12 @@ public class GameplayInstaller : Installer<GameplayInstaller>
 
     private void PolymorphicBind<T>()
     {
-        var conditionTypes = TypeCache.GetTypesDerivedFrom<T>();
+        IEnumerable<Type> typesToBind = AppDomain.CurrentDomain
+            .GetAssemblies()
+            .SelectMany(asm => asm.GetTypes())
+            .Where(t => typeof(T).IsAssignableFrom(t) && !t.IsAbstract);
 
-        foreach (var type in conditionTypes.Where(t => !t.IsAbstract))
+        foreach (var type in typesToBind)
         {
             Container.Bind<T>().To(type).AsSingle();
         }
