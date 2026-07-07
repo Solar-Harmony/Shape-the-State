@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
+  m_Name: Madam_2_1
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  SpeakerSO: {fileID: 11400000, guid: 85a2530148acfc349aeead7de45e875e, type: 2}
+  Repeatable: 1
+  MinDaysBeforeRepeat: 7
+  Conditions:
+    Type: 0
+    Conditions:
+    - rid: 2898975805842653464
+  Lines:
+  - Prompt: Hey boy, in uncertain times, indulgences thrive in the shadows. Business
+      is booming, our girls are in demand.
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt: We need funds to expand the red light district and build new buildings.
+      Will you help out?
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices:
+    - Prompt: Yes
+      SideEffects:
+      - rid: 2898975805842653465
+      - rid: 2898975805842653466
+      FollowUpLines:
+      - rid: 2898975805842653467
+    - Prompt: No
+      SideEffects: []
+      FollowUpLines:
+      - rid: 2898975805842653468
+  references:
+    version: 2
+    RefIds:
+    - rid: 2898975805842653464
+      type: {class: TagsConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
+      data:
+        IncludedTags:
+          m_SerializedExplicitTags: []
+        ExcludedTags:
+          m_SerializedExplicitTags:
+          - madam_expanded
+    - rid: 2898975805842653465
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Operator: 1
+        Value: -300
+    - rid: 2898975805842653466
+      type: {class: SetTagEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Tag:
+          m_Name: madam_expanded
+    - rid: 2898975805842653467
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Thanks boy, we'll begin posthaste
+        SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
+    - rid: 2898975805842653468
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: That's unfortunate boy.
+        SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []

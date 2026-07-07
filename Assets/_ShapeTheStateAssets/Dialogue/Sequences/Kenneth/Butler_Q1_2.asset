@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
+  m_Name: Butler_Q1_2
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  SpeakerSO: {fileID: 11400000, guid: 997bdf3918026024393f8a3fd31227f9, type: 2}
+  Repeatable: 0
+  MinDaysBeforeRepeat: 0
+  Conditions:
+    Type: 0
+    Conditions:
+    - rid: 2898975805842653455
+  Lines:
+  - Prompt: Amazing, my liege, I have come back from the toilet hole. Turns out,
+      there was a teleportation circle that immediately sent me to the North continent.
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt: It dropped me 2 m from the air right onto an archmage's lap. My hand
+      grabbed a coin pouch by accident. He cursed me and sent me teleporting back
+      on the toilet seat.
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects:
+    - rid: 2898975805842653456
+    Choices: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 2898975805842653455
+      type: {class: TagsConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
+      data:
+        IncludedTags:
+          m_SerializedExplicitTags:
+          - butler_toilet_quest
+        ExcludedTags:
+          m_SerializedExplicitTags: []
+    - rid: 2898975805842653456
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Operator: 1
+        Value: 100

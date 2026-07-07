@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
+  m_Name: Generic Gooner 1
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  SpeakerSO: {fileID: 11400000, guid: f07d886c87ff6c543ab9fb756defb94c, type: 2}
+  Repeatable: 1
+  MinDaysBeforeRepeat: 0
+  Conditions:
+    Type: 0
+    Conditions: []
+  Lines:
+  - Prompt: 'Hi I''m horny, my husband is not home for 1 year. '
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt: Will you save me ?
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices:
+    - Prompt: Yes
+      SideEffects:
+      - rid: 2898975805842653258
+      FollowUpLines:
+      - rid: 2898975772466741445
+    - Prompt: No
+      SideEffects:
+      - rid: 2898975805842653259
+      FollowUpLines:
+      - rid: 2898975772466741444
+  - Prompt: Bye
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 2898975772466741444
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: Boohoohoo
+        SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
+    - rid: 2898975772466741445
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt: You make me very happy <3
+        SpecialPrompts: []
+        Conditions:
+          Type: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
+    - rid: 2898975805842653258
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+        Operator: 1
+        Value: 5
+    - rid: 2898975805842653259
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+        Operator: 1
+        Value: -5

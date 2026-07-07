@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c060a318e74f40dd8646acca39740bba, type: 3}
+  m_Name: Baddie Musketeer
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Events.SpeakerSO
+  Avatar: {fileID: 1868241851272740732, guid: 88d4223df2fb724468e09b42ff509759, type: 3}
+  AvatarSpeak: {fileID: -3005126591836175852, guid: 1f07507cfc2350846bba73e5e74cef87, type: 3}
+  PositionOffset: {x: 0, y: 0, z: 0}
+  SpeechBubblePositionOffset: {x: 0.2, y: -0.43, z: 0}
+  FloatingConfig:
+    Enabled: 0
+    Amplitude: 0
+    Frequency: 0.01
+    SwayAngle: 1
+    SwayFrequency: 0.1

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
+  m_Name: Soldier_1_2_WIN
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  SpeakerSO: {fileID: 11400000, guid: 3ca2870a5326ac3478de0f286c57c201, type: 2}
+  Repeatable: 1
+  MinDaysBeforeRepeat: 0
+  Conditions:
+    Type: 0
+    Conditions: []
+  Lines:
+  - Prompt: I'm back from my quest. Yo you won't believe bro-king. I found the fattest
+      stash no cap. I got the SSS tier loot box. It wasn't the grail, but it's fire.
+    SpecialPrompts: []
+    Conditions:
+      Type: 0
+      Conditions: []
+    SideEffects:
+    - rid: 2898975805842653443
+    Choices: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 2898975805842653443
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Operator: 1
+        Value: 500
