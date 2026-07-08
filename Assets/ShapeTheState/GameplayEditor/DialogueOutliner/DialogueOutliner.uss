@@ -37,6 +37,7 @@
 }
 
 .outliner-footer {
+    flex-shrink: 0;
     flex-direction: row;
     padding: 8px;
     justify-content: center;
@@ -91,6 +92,7 @@
 /* ── Condition details panel ────────────────────────── */
 
 .condition-details-panel {
+    flex-shrink: 0;
     padding: 8px 12px;
     border-top-width: 1px;
     border-top-color: rgb(80, 80, 80);
@@ -164,6 +166,7 @@
 /* ── Search bar ──────────────────────────────────────── */
 
 .search-bar {
+    flex-shrink: 0;
     flex-direction: row;
     align-items: center;
     padding: 5px 8px;
