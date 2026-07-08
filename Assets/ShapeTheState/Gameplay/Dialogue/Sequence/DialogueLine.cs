@@ -19,7 +19,7 @@ public class DialogueLine
     [InlineProperty(InlinePropertyStyle.WithoutTitle)]
     public ConditionSet Conditions;
     
-    [SerializeReference, ForceArtifice, Required]
+    [SerializeReference, ForceArtifice, Required("Invalid side effect type.")]
     public List<ISideEffectDefinition> SideEffects = [];
     
     public List<DialogueChoice> Choices = [];

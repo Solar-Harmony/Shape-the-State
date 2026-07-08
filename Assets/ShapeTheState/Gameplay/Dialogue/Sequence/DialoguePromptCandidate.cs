@@ -11,7 +11,7 @@ public class DialoguePromptCandidate
     [NotEmpty] [MaxLength(175)] [TextArea]
     public string Prompt;
     
-    [ValidateInput(nameof(ValidateConditions), "Conditional prompt requires at least one condition")]
+    [ValidateInput(nameof(ValidateConditions), "Provide at least one condition.")]
     [InlineProperty(InlinePropertyStyle.WithoutTitleBorderless)]
     public ConditionSet ConditionSet;
     public bool ValidateConditions => ConditionSet?.Conditions?.Count > 0;

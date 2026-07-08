@@ -12,7 +12,7 @@ public class DialogueChoice
     [NotEmpty]
     public string Prompt;
     
-    [SerializeReference, Required, ForceArtifice]
+    [SerializeReference, ForceArtifice, Required("Invalid side effect type.")]
     public List<ISideEffectDefinition> SideEffects = [];
 
     [SerializeReference, ForceArtifice]

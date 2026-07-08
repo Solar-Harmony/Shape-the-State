@@ -1,6 +1,6 @@
 using System;
-using System.Collections.Generic;
 using System.Text;
+using ArtificeToolkit.Attributes;
 using BandoWare.GameplayTags;
 using ShapeTheState.Gameplay.Dialogue;
 
@@ -9,8 +9,14 @@ namespace ShapeTheState.Gameplay.World.Conditions.Impl;
 [Serializable]
 public class TagsConditionSpec : IWorldConditionSpec
 {
+    [ValidateInput(nameof(IsValid), "Need at least one tag to include or exclude!")]
     public GameplayTagContainer IncludedTags;
     public GameplayTagContainer ExcludedTags;
+
+    private bool IsValid()
+    {
+        return IncludedTags.TagCount > 0 || ExcludedTags.TagCount > 0;
+    }
 
     public string Describe()
     {
@@ -39,7 +45,6 @@ public class TagsConditionSpec : IWorldConditionSpec
     }
 }
 
-[Serializable]
 public class TagsCondition(WorldTagsService tagsService) : WorldCondition<TagsConditionSpec>
 {
     protected override bool IsTrue(TagsConditionSpec condition)

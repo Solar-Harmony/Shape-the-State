@@ -8,8 +8,13 @@ namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
 [Serializable]
 public class SetTagEffectSpec : ISideEffectDefinition
 {
-    [Required]
+    [ValidateInput(nameof(IsValid), "Provide a valid tag.")]
     public GameplayTag Tag;
+
+    private bool IsValid()
+    {
+        return Tag is { IsNone: false, IsValid: true };
+    }
 }
 
 public class SetTagEffect(WorldTagsService tags) : SideEffect<SetTagEffectSpec>
