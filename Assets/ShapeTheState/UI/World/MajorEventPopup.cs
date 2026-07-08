@@ -17,7 +17,7 @@ namespace ShapeTheState.UI.World
 
         [Inject] private GameplayLoopController _dayCycleController;
         [Inject] private WorldAttributesService _attributesService;
-        [Inject] private WorldAttributesTrendBonusService _trendBonusService;
+        [Inject] private DailyPopulationBonusService _trendBonusService;
 
         private readonly Dictionary<WorldAttributeSO, int> _dayStartSnapshot = new();
         private VisualElement _root;
@@ -87,17 +87,14 @@ namespace ShapeTheState.UI.World
 
         private string FormatDailyBonuses()
         {
-            var bonuses = _trendBonusService.LastBonuses;
-            if (bonuses.Count == 0)
+            var bonus = _trendBonusService.LastBonus;
+            if (bonus == 0)
                 return "";
 
-            var parts = new List<string>(bonuses.Count);
-            foreach (var kvp in bonuses)
-            {
-                string sign = kvp.Value > 0 ? "+" : "";
-                parts.Add($"{kvp.Key.Name} {sign}{kvp.Value}");
-            }
-            return "Daily trend bonus: " + string.Join(", ", parts);
+            if (bonus > 0)
+                return $"Drawn in by the happy lifestyle, more people move in.";
+            
+            return $"Disenchanted by the recent drama, some people leave town.";
         }
 
         private void Hide()

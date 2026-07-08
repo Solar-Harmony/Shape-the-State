@@ -178,8 +178,9 @@ public class DialogueOutlinerWindow : EditorWindow
         });
         _listView.columns.Add(new Column
         {
-            name = "Status", title = "Status", width = 0, stretchable = true, sortable = false,
-            makeCell = MakeStatusCell, bindCell = BindStatusCell
+            name = "Status", title = "Status", width = 0, stretchable = true,
+            makeCell = MakeStatusCell, bindCell = BindStatusCell,
+            comparison = (i1, i2) => _items[i1].Status.Type.CompareTo(_items[i2].Status.Type)
         });
         _listView.columns.Add(new Column
         {
@@ -301,9 +302,9 @@ public class DialogueOutlinerWindow : EditorWindow
             item.Status = StatusComputer.Compute(item.Sequence, svc.Conditions, svc.History, svc.Pool, svc.Scheduler, svc.Dialogue, svc.Calendar);
         }
 
-        _dayLabel.text = svc.Calendar != null ? $"Day {svc.Calendar.CurrentDay}" : "Day ---";
+        _dayLabel?.text = svc.Calendar != null ? $"Day {svc.Calendar.CurrentDay}" : "Day ---";
 
-        _listView.RefreshItems();
+        _listView?.RefreshItems();
 
         if (_detailsItem != null && _conditionDetailsPanel.style.display != DisplayStyle.None)
             ShowConditionDetails(_detailsItem);

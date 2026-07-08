@@ -19,7 +19,7 @@ MonoBehaviour:
   - rid: 9013098226039914573
   - rid: 9013098226039914574
   - rid: 9013098307670245450
-  - rid: 9013098307670245451
+  - rid: 9013098315968151631
   references:
     version: 2
     RefIds:
@@ -64,15 +64,14 @@ MonoBehaviour:
       type: {class: WorldAttributesService/Config, ns: ShapeTheState.Gameplay.World.Attributes, asm: Gameplay}
       data:
         HistorySize: 7
-    - rid: 9013098307670245451
-      type: {class: WorldAttributesTrendBonusService/Config, ns: ShapeTheState.Gameplay.World.Attributes, asm: Gameplay}
+    - rid: 9013098315968151631
+      type: {class: DailyPopulationBonusService/Config, ns: ShapeTheState.Gameplay.World.Attributes, asm: Gameplay}
       data:
         Happiness: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
         Population: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
-        HighThreshold: 50
-        FlatSlopeThreshold: 1
-        FlatMultiplier: 5
-        HighRisingBonus: 1
-        HighFallingPenalty: 2
-        LowRisingBonus: 3
-        LowFallingPenalty: 5
+        HappyThreshold: 50
+        HighRisingRatio: 0.01
+        HighFallingRatio: 0.02
+        LowRisingRatio: 0.02
+        LowFallingRatio: 0.01
+        MinPopulationBonus: 1

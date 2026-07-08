@@ -21,7 +21,7 @@ public class GameplayLoopController(
     SequencePoolService sequencePool,
     SpeakerMovement speakerMovement,
     WorldAttributesService attributesService,
-    WorldAttributesTrendBonusService happinessBonus
+    DailyPopulationBonusService happinessBonus
 ) : IInitializable
 {
     public event Action<int> OnDayStart;
@@ -85,7 +85,7 @@ public class GameplayLoopController(
 
     private async UniTask NextDay()
     {
-        happinessBonus.ApplyDailyBonuses();
+        happinessBonus.ApplyDailyPopulationBonus();
         
         OnDayEnd?.Invoke(dayNightCycle.CurrentDay);
         await dialogueInput.WaitForConfirmAsync();
