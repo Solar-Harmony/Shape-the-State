@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.GameplayLoop;
@@ -377,6 +378,7 @@ public class DialogueOutlinerWindow : EditorWindow
     {
         if (!_uiBuilt) { BuildUI(); return; }
 
+        WorldAttributesService attributesService = null;
         WorldConditionsService conditionsService = null;
         DialogueHistoryService historyService = null;
         SequencePoolService poolService = null;
@@ -389,6 +391,7 @@ public class DialogueOutlinerWindow : EditorWindow
             var sceneContext = FindFirstObjectByType<SceneContext>();
             if (sceneContext != null)
             {
+                attributesService = sceneContext.Container.TryResolve<WorldAttributesService>();
                 conditionsService = sceneContext.Container.TryResolve<WorldConditionsService>();
                 historyService     = sceneContext.Container.TryResolve<DialogueHistoryService>();
                 poolService        = sceneContext.Container.TryResolve<SequencePoolService>();
@@ -400,7 +403,10 @@ public class DialogueOutlinerWindow : EditorWindow
 
         foreach (var item in _allItems)
         {
-            item.Status = ComputeStatus(item.Sequence, conditionsService, historyService, poolService, scheduler, dialogueService, calendar);
+            if (attributesService?.AttributesLoaded.Task.Status != UniTaskStatus.Succeeded)
+                item.Status = SequenceStatus.NotApplicable();
+            else
+                item.Status = ComputeStatus(item.Sequence, conditionsService, historyService, poolService, scheduler, dialogueService, calendar);
         }
 
         _dayLabel.text = calendar != null ? $"Day {calendar.CurrentDay}" : "Day ---";
