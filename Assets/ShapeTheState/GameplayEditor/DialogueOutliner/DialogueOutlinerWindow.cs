@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.GameplayLoop;
@@ -17,114 +15,35 @@ namespace ShapeTheState.GameplayEditor.DialogueOutliner;
 
 public class DialogueOutlinerWindow : EditorWindow
 {
-    // ── Status system ────────────────────────────────────────────────
+    // ── Runtime service resolution ─────────────────────────────────────
 
-    public enum OutlinerStatus
+    private struct RuntimeServices
     {
-        NotApplicable,
-        Playing,
-        Available,
-        Scheduled,
-        FailedOnSchedule,
-        ConditionsUnmet,
-        PendingEnable,
-        Disabled
+        public WorldConditionsService Conditions;
+        public DialogueHistoryService History;
+        public SequencePoolService Pool;
+        public SequenceScheduler Scheduler;
+        public DialogueService Dialogue;
+        public DayNightCycleController Calendar;
     }
 
-    public sealed class SequenceStatus(OutlinerStatus type, string text, Color color, int? day = null, bool hasConditionDetails = false)
+    private static RuntimeServices ResolveRuntimeServices()
     {
-        public OutlinerStatus Type => type;
-        public string Text => text;
-        public Color Color => color;
-        public int? Day => day;
-        public bool HasConditionDetails => hasConditionDetails;
-
-        private static readonly Color Green = new(0.25f, 0.80f, 0.25f);
-        private static readonly Color Cyan  = new(0.25f, 0.80f, 0.85f);
-        private static readonly Color Amber = new(0.85f, 0.75f, 0.20f);
-        private static readonly Color Red   = new(0.85f, 0.20f, 0.20f);
-        private static readonly Color Gray  = new(0.50f, 0.50f, 0.50f);
-
-        public static SequenceStatus Invalid()    => new(OutlinerStatus.NotApplicable, "Invalid", Red);
-        public static SequenceStatus NotApplicable()    => new(OutlinerStatus.NotApplicable, "N/A", Gray);
-        public static SequenceStatus Playing()          => new(OutlinerStatus.Playing, "Playing", Cyan);
-        public static SequenceStatus Available()        => new(OutlinerStatus.Available, "Available", Green);
-        public static SequenceStatus Scheduled(int d)   => new(OutlinerStatus.Scheduled, $"Day {d}", Amber, day: d);
-        public static SequenceStatus FailedOnSchedule() => new(OutlinerStatus.FailedOnSchedule, "Blocked (schedule)", Red, hasConditionDetails: true);
-        public static SequenceStatus ConditionsUnmet()  => new(OutlinerStatus.ConditionsUnmet, "Unmet", Red, hasConditionDetails: true);
-        public static SequenceStatus PendingEnable(int d) => new(OutlinerStatus.PendingEnable, $"Re-enables Day {d}", Amber, day: d);
-        public static SequenceStatus Disabled()         => new(OutlinerStatus.Disabled, "Disabled", Gray);
-    }
-
-    private static SequenceStatus ComputeStatus(
-        DialogueSequenceSO seq,
-        WorldConditionsService conditions,
-        DialogueHistoryService history,
-        SequencePoolService pool,
-        SequenceScheduler scheduler,
-        DialogueService dialogue,
-        DayNightCycleController calendar)
-    {
-        if (conditions == null)
-            return SequenceStatus.NotApplicable();
-
-        int today = calendar.CurrentDay;
-        int scheduledDay = scheduler.GetScheduledDay(seq);
-        int reEnableDay = scheduler.GetReEnableDay(seq);
-        bool inPool = pool.IsAvailable(seq);
-        bool anyConditions = seq.Conditions?.Conditions is { Count: > 0 };
-        bool condPass = !anyConditions || conditions.Evaluate(seq.Conditions);
-        bool playedToday = history.GetLastPlayedDay(seq) == today && history.GetPlayCount(seq) > 0;
-        
-        if (dialogue.CurrentSequence == seq)
-            return SequenceStatus.Playing();
-
-        if (playedToday)
+        var result = new RuntimeServices();
+        if (Application.isPlaying)
         {
-            if (!seq.Repeatable)
-                return SequenceStatus.Disabled();
-
-            if (reEnableDay > today)
-                return SequenceStatus.PendingEnable(reEnableDay);
-
-            if (inPool)
-                return SequenceStatus.Available();
-
-            return SequenceStatus.Disabled();
+            var sceneContext = FindFirstObjectByType<SceneContext>();
+            if (sceneContext != null)
+            {
+                result.Conditions = sceneContext.Container.TryResolve<WorldConditionsService>();
+                result.History    = sceneContext.Container.TryResolve<DialogueHistoryService>();
+                result.Pool       = sceneContext.Container.TryResolve<SequencePoolService>();
+                result.Scheduler  = sceneContext.Container.TryResolve<SequenceScheduler>();
+                result.Dialogue   = sceneContext.Container.TryResolve<DialogueService>();
+                result.Calendar   = sceneContext.Container.TryResolve<DayNightCycleController>();
+            }
         }
-
-        if (scheduledDay == today)
-        {
-            if (condPass && inPool)   return SequenceStatus.Available();
-            if (!condPass)            return SequenceStatus.FailedOnSchedule();
-            return SequenceStatus.Scheduled(today);
-        }
-
-        if (scheduledDay > today)
-            return SequenceStatus.Scheduled(scheduledDay);
-
-        if (reEnableDay > today)
-            return SequenceStatus.PendingEnable(reEnableDay);
-
-        if (!seq.Repeatable && history.GetPlayCount(seq) > 0)
-            return SequenceStatus.Disabled();
-
-        if (!condPass)
-            return SequenceStatus.ConditionsUnmet();
-
-        if (inPool)
-            return SequenceStatus.Available();
-
-        return SequenceStatus.Disabled();
-    }
-
-    // ── Data model ────────────────────────────────────────────────────
-
-    private class SequenceItem
-    {
-        public DialogueSequenceSO Sequence;
-        public SequenceStatus Status = SequenceStatus.NotApplicable();
-        public bool ForceEnabled;
+        return result;
     }
 
     // ── Window state ──────────────────────────────────────────────────
@@ -136,8 +55,8 @@ public class DialogueOutlinerWindow : EditorWindow
     private SequenceItem _detailsItem;
 
     private MultiColumnListView _listView;
-    private List<SequenceItem> _allItems = new();     // master list (never filtered out)
-    private List<SequenceItem> _items = new();        // displayed list (filtered)
+    private List<SequenceItem> _allItems = new();
+    private List<SequenceItem> _items = new();
     private ToolbarSearchField _searchField;
 
     private Label _dayLabel;
@@ -174,7 +93,7 @@ public class DialogueOutlinerWindow : EditorWindow
     private void OnEditorUpdate()
     {
         if (!Application.isPlaying) return;
-        if (EditorApplication.timeSinceStartup - _lastRefreshTime < 0.5) return;
+        if (EditorApplication.timeSinceStartup - _lastRefreshTime < 1.5) return;
         _lastRefreshTime = EditorApplication.timeSinceStartup;
         UpdateStatuses();
     }
@@ -234,7 +153,6 @@ public class DialogueOutlinerWindow : EditorWindow
         var container = new VisualElement { name = "container", style = { flexGrow = 1 } };
         rootVisualElement.Add(container);
 
-        // Search bar
         var searchBar = new VisualElement();
         searchBar.AddToClassList("search-bar");
         _searchField = new ToolbarSearchField();
@@ -285,9 +203,7 @@ public class DialogueOutlinerWindow : EditorWindow
             _allItems.Add(new SequenceItem
             {
                 Sequence = seq,
-#if UNITY_EDITOR
                 ForceEnabled = SequencePoolService.DebugOverrideSequences.Contains(seq)
-#endif
             });
         }
 
@@ -378,38 +294,14 @@ public class DialogueOutlinerWindow : EditorWindow
     {
         if (!_uiBuilt) { BuildUI(); return; }
 
-        WorldAttributesService attributesService = null;
-        WorldConditionsService conditionsService = null;
-        DialogueHistoryService historyService = null;
-        SequencePoolService poolService = null;
-        SequenceScheduler scheduler = null;
-        DialogueService dialogueService = null;
-        DayNightCycleController calendar = null;
-
-        if (Application.isPlaying)
-        {
-            var sceneContext = FindFirstObjectByType<SceneContext>();
-            if (sceneContext != null)
-            {
-                attributesService = sceneContext.Container.TryResolve<WorldAttributesService>();
-                conditionsService = sceneContext.Container.TryResolve<WorldConditionsService>();
-                historyService     = sceneContext.Container.TryResolve<DialogueHistoryService>();
-                poolService        = sceneContext.Container.TryResolve<SequencePoolService>();
-                scheduler          = sceneContext.Container.TryResolve<SequenceScheduler>();
-                dialogueService    = sceneContext.Container.TryResolve<DialogueService>();
-                calendar           = sceneContext.Container.TryResolve<DayNightCycleController>();
-            }
-        }
+        var svc = ResolveRuntimeServices();
 
         foreach (var item in _allItems)
         {
-            if (attributesService?.AttributesLoaded.Task.Status != UniTaskStatus.Succeeded)
-                item.Status = SequenceStatus.NotApplicable();
-            else
-                item.Status = ComputeStatus(item.Sequence, conditionsService, historyService, poolService, scheduler, dialogueService, calendar);
+            item.Status = StatusComputer.Compute(item.Sequence, svc.Conditions, svc.History, svc.Pool, svc.Scheduler, svc.Dialogue, svc.Calendar);
         }
 
-        _dayLabel.text = calendar != null ? $"Day {calendar.CurrentDay}" : "Day ---";
+        _dayLabel.text = svc.Calendar != null ? $"Day {svc.Calendar.CurrentDay}" : "Day ---";
 
         _listView.RefreshItems();
 
@@ -431,12 +323,7 @@ public class DialogueOutlinerWindow : EditorWindow
             return;
         }
 
-        WorldConditionsService conditionsService = null;
-        if (Application.isPlaying)
-        {
-            var sceneContext = FindFirstObjectByType<SceneContext>();
-            conditionsService = sceneContext?.Container.TryResolve<WorldConditionsService>();
-        }
+        var conditionsService = ResolveRuntimeServices().Conditions;
 
         foreach (var condSpec in seq.Conditions.Conditions)
         {
@@ -592,11 +479,9 @@ public class DialogueOutlinerWindow : EditorWindow
         var item = (SequenceItem)toggle.userData;
         item.ForceEnabled = evt.newValue;
 
-#if UNITY_EDITOR
         if (evt.newValue)
             SequencePoolService.DebugOverrideSequences.Add(item.Sequence);
         else
             SequencePoolService.DebugOverrideSequences.Remove(item.Sequence);
-#endif
     }
 }
