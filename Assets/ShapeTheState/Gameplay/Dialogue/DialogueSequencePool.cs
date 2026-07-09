@@ -106,6 +106,9 @@ public class DialogueSequencePool(
         var scheduled = scheduleScheduler.ConsumeDailySchedule();
         foreach (var seq in scheduled)
         {
+            if (!seq.Repeatable && history.GetPlayCount(seq) > 0)
+                continue;
+
             foreach (var result in RecursiveYieldSequence(seq))
             {
                 yield return result;
@@ -175,16 +178,29 @@ public class DialogueSequencePool(
 
     private void TryConsumeSequence(DialogueSequenceSO sequence)
     {
+        if (sequence.ConditionPolicy == DialogueConditionPolicy.Ignore)
+        {
+            if (sequence.Repeatable && sequence.MinDaysBeforeRepeat > 0)
+            {
+                sequenceRepeatCooldownScheduler.ScheduleIn(
+                    sequence,
+                    sequence.MinDaysBeforeRepeat,
+                    seq => scheduleScheduler.ScheduleIn(seq, 0));
+            }
+
+            return;
+        }
+
         if (sequence.ConditionPolicy == DialogueConditionPolicy.Force)
         {
             if (sequence.Repeatable && sequence.MinDaysBeforeRepeat > 0)
             {
                 sequenceRepeatCooldownScheduler.ScheduleIn(sequence, sequence.MinDaysBeforeRepeat);
-            }                                                                                      
-            
+            }
+
             return;    
         }
-        
+
         if (sequence.Repeatable)
         {
             if (sequence.MinDaysBeforeRepeat == 0)
