@@ -109,6 +109,13 @@ public class DialogueSequencePool(
             if (!seq.Repeatable && history.GetPlayCount(seq) > 0)
                 continue;
 
+            int cooldownDueDay = sequenceRepeatCooldownScheduler.GetDueDay(seq);
+            if (cooldownDueDay != -1)
+            {
+                scheduleScheduler.ScheduleFor(cooldownDueDay, seq);
+                continue;
+            }
+
             foreach (var result in RecursiveYieldSequence(seq))
             {
                 yield return result;
@@ -182,10 +189,7 @@ public class DialogueSequencePool(
         {
             if (sequence.Repeatable && sequence.MinDaysBeforeRepeat > 0)
             {
-                sequenceRepeatCooldownScheduler.ScheduleIn(
-                    sequence,
-                    sequence.MinDaysBeforeRepeat,
-                    seq => scheduleScheduler.ScheduleIn(seq, 0));
+                sequenceRepeatCooldownScheduler.ScheduleIn(sequence, sequence.MinDaysBeforeRepeat);
             }
 
             return;
