@@ -2,26 +2,28 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
+using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
 using ShapeTheState.Gameplay.World.Conditions;
 using SolarHarmony.Config;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using Zenject;
 
-namespace ShapeTheState.Gameplay.GameplayLoop;
+namespace ShapeTheState.Gameplay.Dialogue;
 
-public class SequencePoolService(
+public class DialogueSequencePool(
     WorldConditionsService conditions,
-    SequenceScheduler scheduler,
-    SequencePoolService.Config config
+    SequenceDayScheduler scheduleScheduler,
+    SequenceRepeatCooldownScheduler sequenceRepeatCooldownScheduler,
+    DialogueSequencePool.Config config
 ) : IInitializable
 {
     [Serializable, GameConfig]
     public class Config
     {
         public int MinSequencesPerDay = 5;
+        public List<ScheduledSequence> ScheduledSequences = [];
     }
     
     public UniTask LoadTask { get; private set; }
@@ -38,11 +40,20 @@ public class SequencePoolService(
     public void Initialize()
     {
         LoadTask = LoadSequencesAsync();
+        LoadScheduledSequences();
 
         OnNoSequenceAvailable += () =>
         {
             Debug.LogWarning($"No random dialogue sequence available.");
         };
+    }
+
+    private void LoadScheduledSequences()
+    {
+        foreach (var entry in config.ScheduledSequences)
+        {
+            scheduleScheduler.ScheduleFor(entry.Day, entry.Sequence);
+        }
     }
 
     private async UniTask LoadSequencesAsync()
@@ -70,11 +81,6 @@ public class SequencePoolService(
     /// </summary>
     public IEnumerable<DialogueSequenceSO> ConsumeDailySequences()
     {
-        foreach (var seq in scheduler.SequencesToEnableToday)
-        {
-            _randomSequencesPool.Add(seq);
-        }
-        
 #if UNITY_EDITOR
         if (DebugOverrideSequences.Count > 0)
         {
@@ -85,10 +91,10 @@ public class SequencePoolService(
             yield break;
         }
 #endif
-
+        sequenceRepeatCooldownScheduler.ConsumeDailySchedule();
         _playedToday = 0;
         
-        var scheduled = scheduler.ConsumeDailySequences();
+        var scheduled = scheduleScheduler.ConsumeDailySchedule();
         foreach (var seq in scheduled)
         {
             foreach (var result in RecursiveYieldSequence(seq))
@@ -100,6 +106,10 @@ public class SequencePoolService(
         foreach (var seq in _conditionalSequences)
         {
             if (!conditions.Evaluate(seq.Conditions))
+                continue;
+
+            bool bInCooldown = sequenceRepeatCooldownScheduler.GetDueDay(seq) != -1;
+            if (bInCooldown)
                 continue;
 
             foreach (var result in RecursiveYieldSequence(seq))
@@ -136,34 +146,48 @@ public class SequencePoolService(
 
         while (true)
         {
-            var immediates = scheduler.ConsumeDailySequences();
-            if (immediates.Count == 0)
+            var subScheduledSequences = scheduleScheduler.ConsumeDailySchedule();
+            if (subScheduledSequences.Count == 0)
                 yield break;
             
-            foreach (var sub in immediates)
+            foreach (var sub in subScheduledSequences)
             {
-                _playedToday++;
+                // note that we don't increment _playedToday here. immediately scheduled sequences don't count towards the min
+                // since they're usually "reactions" by another character
                 TryConsumeSequence(sub);
                 yield return sub;
             }
         }
     }
 
-    public void TryConsumeSequence(DialogueSequenceSO seq)
+    private void TryConsumeSequence(DialogueSequenceSO sequence)
     {
-        if (seq.Repeatable)
+        if (sequence.ConditionPolicy == DialogueConditionPolicy.Force)
         {
-            if (seq.MinDaysBeforeRepeat == 0)
+            if (sequence.Repeatable && sequence.MinDaysBeforeRepeat > 0)
+            {
+                sequenceRepeatCooldownScheduler.ScheduleIn(sequence, sequence.MinDaysBeforeRepeat);
+            }                                                                                      
+            
+            return;    
+        }
+        
+        if (sequence.Repeatable)
+        {
+            if (sequence.MinDaysBeforeRepeat == 0)
                 return;
 
-            if (_randomSequencesPool.Contains(seq)) 
-                _randomSequencesPool.Remove(seq);
+            if (_randomSequencesPool.Contains(sequence)) 
+                _randomSequencesPool.Remove(sequence);
             
-            scheduler.ScheduleToEnable(seq, seq.MinDaysBeforeRepeat);
+            sequenceRepeatCooldownScheduler.ScheduleIn(
+                sequence, 
+                sequence.MinDaysBeforeRepeat, 
+                seq => _randomSequencesPool.Add(seq));
         }
-        else if (_randomSequencesPool.Contains(seq))
+        else if (_randomSequencesPool.Contains(sequence))
         {
-            _randomSequencesPool.Remove(seq);
+            _randomSequencesPool.Remove(sequence);
         }
     }
 

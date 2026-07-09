@@ -15,10 +15,10 @@ namespace ShapeTheState.Gameplay.GameplayLoop;
 public class GameplayLoopController(
     DayNightCycleController dayNightCycle,
     DialogueInputController dialogueInput,
-    DialogueService dialogues,
+    DialoguePlayer dialogues,
     GameOutcomeManager outcome,
     GameplayLoopController.Config config,
-    SequencePoolService sequencePool,
+    DialogueSequencePool sequenceses,
     SpeakerMovement speakerMovement,
     WorldAttributesService attributesService,
     DailyPopulationBonusService happinessBonus
@@ -42,14 +42,14 @@ public class GameplayLoopController(
 
     public async UniTaskVoid EventLoop()
     {
-        await sequencePool.LoadTask;
+        await sequenceses.LoadTask;
         await attributesService.AttributesLoaded.Task;
 
         while (true)
         {
             OnDayStart?.Invoke(dayNightCycle.CurrentDay);
 
-            foreach (var seq in sequencePool.ConsumeDailySequences())
+            foreach (var seq in sequenceses.ConsumeDailySequences())
             {
                 await PlayDialogueSequence(seq);
                 if (outcome.IsGameOver)

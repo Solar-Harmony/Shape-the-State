@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace ShapeTheState.Gameplay.World.Utils;
+namespace ShapeTheState.Utils.Maths;
 
 public class ArithmeticService
 {

@@ -3,7 +3,7 @@ using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.GameplayLoop;
-using ShapeTheState.Gameplay.World.Utils;
+using ShapeTheState.Utils.Maths;
 
 namespace ShapeTheState.Gameplay.World.Conditions.Impl;
 
@@ -35,19 +35,19 @@ public class SequencePlayCountConditionSpec : IWorldConditionSpec
 }
 
 public class SequencePlayCountCondition(
-    DialogueHistoryService historyService,
+    DialogueHistory history,
     DayNightCycleController calendar,
     Comparator comparator
 ) : WorldCondition<SequencePlayCountConditionSpec>
 {
     protected override bool IsTrue(SequencePlayCountConditionSpec condition)
     {
-        int count = historyService.GetPlayCount(condition.Sequence);
+        int count = history.GetPlayCount(condition.Sequence);
         bool playedEnoughTimes = comparator.Compare(count, condition.Operator, condition.Value);
         if (!playedEnoughTimes) 
             return false;
         
-        int lastPlayedDay = historyService.GetLastPlayedDay(condition.Sequence);
+        int lastPlayedDay = history.GetLastPlayedDay(condition.Sequence);
         bool beenLongEnough = calendar.CurrentDay - lastPlayedDay >= condition.DaysSincePlayed;
         return beenLongEnough;
     }

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.World.Attributes;
-using ShapeTheState.Gameplay.World.Utils;
+using ShapeTheState.Utils.Maths;
 using SolarHarmony.Config;
 using Zenject;
 

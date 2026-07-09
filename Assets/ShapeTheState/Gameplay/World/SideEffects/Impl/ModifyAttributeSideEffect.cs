@@ -1,7 +1,7 @@
 ﻿using System;
 using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.World.Attributes;
-using ShapeTheState.Gameplay.World.Utils;
+using ShapeTheState.Utils.Maths;
 using UnityEngine;
 using UnityEngine.Serialization;
 

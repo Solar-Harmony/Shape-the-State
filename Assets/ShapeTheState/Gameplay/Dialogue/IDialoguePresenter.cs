@@ -5,6 +5,6 @@ namespace ShapeTheState.Gameplay.Dialogue;
 
 public interface IDialoguePresenter
 {
-    UniTask ShowMessageAsync(MessageInfo info, CancellationToken skipAnimationToken);                                                                                                                                                                                                                                          
+    UniTask ShowMessageAsync(DialogueLineVM info, CancellationToken skipAnimationToken);                                                                                                                                                                                                                                          
     void HideMessage();       
 }

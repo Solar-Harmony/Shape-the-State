@@ -11,10 +11,10 @@ using UnityEngine;
 
 namespace ShapeTheState.Gameplay.Dialogue;
 
-public class DialogueService(
+public class DialoguePlayer(
     DialogueInputController dialogueInput,
     WorldSideEffectsService sideEffects,
-    DialogueHistoryService historyService,
+    DialogueHistory history,
     WorldConditionsService conditionService,
     IDialoguePresenter presenter
 ) 
@@ -36,7 +36,7 @@ public class DialogueService(
             CurrentSequence = null;
         }
             
-        historyService.RecordPlayed(sequence);
+        history.RecordPlayed(sequence);
         presenter.HideMessage();
     }
 
@@ -101,7 +101,7 @@ public class DialogueService(
     {
         using var skipAnimationCts = new CancellationTokenSource();
         dialogueInput.WaitForConfirmAndCancelAsync(skipAnimationCts).Forget();
-        MessageInfo info = new(speaker.Name, SelectPrompt(line), GetChoiceNames(line));
+        DialogueLineVM info = new(speaker.Name, SelectPrompt(line), GetChoiceNames(line));
         await presenter.ShowMessageAsync(info, skipAnimationCts.Token);
         skipAnimationCts.Cancel();
     }

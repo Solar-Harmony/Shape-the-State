@@ -14,18 +14,18 @@ public class KingReaction : MonoBehaviour
     [SerializeField] private Sprite _disapproveSprite;
     [SerializeField] private float _reactionDuration = 0.5f;
     
-    [Inject] private DialogueService _dialogueService;
+    [Inject] private DialoguePlayer _dialoguePlayer;
     
     private CancellationTokenSource _reactionCts;
     
     private void Start()
     {
-        _dialogueService.OnChoiceMade += OnChoiceMade;
+        _dialoguePlayer.OnChoiceMade += OnChoiceMade;
     }
     
     private void OnDestroy()
     {
-        _dialogueService.OnChoiceMade -= OnChoiceMade;
+        _dialoguePlayer.OnChoiceMade -= OnChoiceMade;
     }
     
     private void OnChoiceMade(int choiceIndex)

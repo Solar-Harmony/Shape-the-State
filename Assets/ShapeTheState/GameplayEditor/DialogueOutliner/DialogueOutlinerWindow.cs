@@ -3,8 +3,8 @@ using System.Linq;
 using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.GameplayLoop;
+using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
 using ShapeTheState.Gameplay.World.Conditions;
-using ShapeTheState.Gameplay.World.Attributes;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -20,10 +20,11 @@ public class DialogueOutlinerWindow : EditorWindow
     private struct RuntimeServices
     {
         public WorldConditionsService Conditions;
-        public DialogueHistoryService History;
-        public SequencePoolService Pool;
-        public SequenceScheduler Scheduler;
-        public DialogueService Dialogue;
+        public DialogueHistory History;
+        public DialogueSequencePool Sequenceses;
+        public SequenceDayScheduler ScheduleScheduler;
+        public SequenceRepeatCooldownScheduler SequenceRepeatCooldownScheduler;
+        public DialoguePlayer Dialogue;
         public DayNightCycleController Calendar;
     }
 
@@ -35,12 +36,13 @@ public class DialogueOutlinerWindow : EditorWindow
             var sceneContext = FindFirstObjectByType<SceneContext>();
             if (sceneContext != null)
             {
-                result.Conditions = sceneContext.Container.TryResolve<WorldConditionsService>();
-                result.History    = sceneContext.Container.TryResolve<DialogueHistoryService>();
-                result.Pool       = sceneContext.Container.TryResolve<SequencePoolService>();
-                result.Scheduler  = sceneContext.Container.TryResolve<SequenceScheduler>();
-                result.Dialogue   = sceneContext.Container.TryResolve<DialogueService>();
-                result.Calendar   = sceneContext.Container.TryResolve<DayNightCycleController>();
+                result.Conditions        = sceneContext.Container.TryResolve<WorldConditionsService>();
+                result.History           = sceneContext.Container.TryResolve<DialogueHistory>();
+                result.Sequenceses              = sceneContext.Container.TryResolve<DialogueSequencePool>();
+                result.ScheduleScheduler = sceneContext.Container.TryResolve<SequenceDayScheduler>();
+                result.SequenceRepeatCooldownScheduler = sceneContext.Container.TryResolve<SequenceRepeatCooldownScheduler>();
+                result.Dialogue          = sceneContext.Container.TryResolve<DialoguePlayer>();
+                result.Calendar          = sceneContext.Container.TryResolve<DayNightCycleController>();
             }
         }
         return result;
@@ -204,7 +206,7 @@ public class DialogueOutlinerWindow : EditorWindow
             _allItems.Add(new SequenceItem
             {
                 Sequence = seq,
-                ForceEnabled = SequencePoolService.DebugOverrideSequences.Contains(seq)
+                ForceEnabled = DialogueSequencePool.DebugOverrideSequences.Contains(seq)
             });
         }
 
@@ -299,7 +301,7 @@ public class DialogueOutlinerWindow : EditorWindow
 
         foreach (var item in _allItems)
         {
-            item.Status = StatusComputer.Compute(item.Sequence, svc.Conditions, svc.History, svc.Pool, svc.Scheduler, svc.Dialogue, svc.Calendar);
+            item.Status = StatusComputer.Compute(item.Sequence, svc.Conditions, svc.History, svc.Sequenceses, svc.ScheduleScheduler, svc.SequenceRepeatCooldownScheduler, svc.Dialogue, svc.Calendar);
         }
 
         _dayLabel?.text = svc.Calendar != null ? $"Day {svc.Calendar.CurrentDay}" : "Day ---";
@@ -481,8 +483,8 @@ public class DialogueOutlinerWindow : EditorWindow
         item.ForceEnabled = evt.newValue;
 
         if (evt.newValue)
-            SequencePoolService.DebugOverrideSequences.Add(item.Sequence);
+            DialogueSequencePool.DebugOverrideSequences.Add(item.Sequence);
         else
-            SequencePoolService.DebugOverrideSequences.Remove(item.Sequence);
+            DialogueSequencePool.DebugOverrideSequences.Remove(item.Sequence);
     }
 }

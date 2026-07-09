@@ -2,7 +2,7 @@
 using ShapeTheState.Gameplay.World;
 using ShapeTheState.Gameplay.World.Attributes;
 using ShapeTheState.Gameplay.World.Conditions;
-using ShapeTheState.Gameplay.World.Utils;
+using ShapeTheState.Utils.Maths;
 
 namespace ShapeTheState.Gameplay.GameplayLoop;
 

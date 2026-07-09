@@ -75,7 +75,7 @@ public class SpeechBubble : MonoBehaviour, IDialoguePresenter
         _main.AddToClassList("hidden");
     }
 
-    public async UniTask ShowMessageAsync(MessageInfo info, CancellationToken skipAnimationToken)
+    public async UniTask ShowMessageAsync(DialogueLineVM info, CancellationToken skipAnimationToken)
     {
         Init();
 

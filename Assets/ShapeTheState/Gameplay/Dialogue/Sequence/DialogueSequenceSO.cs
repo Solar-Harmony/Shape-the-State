@@ -28,7 +28,9 @@ public class DialogueSequenceSO : ScriptableObject
     [BoxGroup("Scheduling")]
     [InlineProperty(InlinePropertyStyle.WithoutTitleBorderless)] 
     [EnableIf(nameof(ConditionPolicy), DialogueConditionPolicy.Filter, DialogueConditionPolicy.Force)]
+    [ValidateInput(nameof(ValidateConditions), "Provide at least one condition.")]
     public ConditionSet Conditions;
+    private bool ValidateConditions() => ConditionPolicy != DialogueConditionPolicy.Force || Conditions?.Conditions?.Count != 0;
 
     [NotEmpty]
     public List<DialogueLine> Lines = [];

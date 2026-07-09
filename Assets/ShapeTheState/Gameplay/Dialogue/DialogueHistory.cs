@@ -6,7 +6,7 @@ namespace ShapeTheState.Gameplay.Dialogue;
 
 public record DialogueHistoryEntry(int PlayCount, int LastPlayedDay);
 
-public class DialogueHistoryService(DayNightCycleController calendar)
+public class DialogueHistory(DayNightCycleController calendar)
 {
     private readonly Dictionary<DialogueSequenceSO, DialogueHistoryEntry> _playedSequences = new();
 

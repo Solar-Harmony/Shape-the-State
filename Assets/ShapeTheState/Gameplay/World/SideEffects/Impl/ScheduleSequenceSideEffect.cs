@@ -2,6 +2,7 @@
 using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.GameplayLoop;
+using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
 
 namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
 
@@ -13,7 +14,7 @@ public class ScheduleSequenceEffectSpec : ISideEffectDefinition
     public int DaysFromNow;
 }
 
-public class ScheduleSequenceEffect(SequenceScheduler scheduler) : SideEffect<ScheduleSequenceEffectSpec>
+public class ScheduleSequenceEffect(SequenceDayScheduler scheduler) : SideEffect<ScheduleSequenceEffectSpec>
 {
     protected override void Execute(ScheduleSequenceEffectSpec spec)
     {

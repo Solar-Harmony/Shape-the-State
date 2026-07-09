@@ -1,6 +1,7 @@
 using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.GameplayLoop;
+using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
 using ShapeTheState.Gameplay.World.Conditions;
 
 namespace ShapeTheState.GameplayEditor.DialogueOutliner;
@@ -10,10 +11,11 @@ internal static class StatusComputer
     public static SequenceStatus Compute(
         DialogueSequenceSO seq,
         WorldConditionsService conditions,
-        DialogueHistoryService history,
-        SequencePoolService pool,
-        SequenceScheduler scheduler,
-        DialogueService dialogue,
+        DialogueHistory history,
+        DialogueSequencePool sequenceses,
+        SequenceDayScheduler scheduleScheduler,
+        SequenceRepeatCooldownScheduler sequenceRepeatCooldownScheduler,
+        DialoguePlayer dialogue,
         DayNightCycleController calendar)
     {
         bool anyConditions = seq.Conditions?.Conditions is { Count: > 0 };
@@ -51,9 +53,9 @@ internal static class StatusComputer
         }
 
         int today = calendar.CurrentDay;
-        int scheduledDay = scheduler.GetScheduledDay(seq);
-        int reEnableDay = scheduler.GetReEnableDay(seq);
-        bool inPool = pool.IsAvailable(seq);
+        int scheduledDay = scheduleScheduler.GetDueDay(seq);
+        int reEnableDay = sequenceRepeatCooldownScheduler.GetDueDay(seq);
+        bool inPool = sequenceses.IsAvailable(seq);
         bool playedToday = history.GetLastPlayedDay(seq) == today && history.GetPlayCount(seq) > 0;
 
         if (dialogue.CurrentSequence == seq)
