@@ -16,6 +16,7 @@ public class DialogueSequencePool(
     WorldConditionsService conditions,
     SequenceDayScheduler scheduleScheduler,
     SequenceRepeatCooldownScheduler sequenceRepeatCooldownScheduler,
+    DialogueHistory history,
     DialogueSequencePool.Config config
 ) : IInitializable
 {
@@ -113,6 +114,9 @@ public class DialogueSequencePool(
 
         foreach (var seq in _conditionalSequences)
         {
+            if (!seq.Repeatable && history.GetPlayCount(seq) > 0)
+                continue;
+
             if (!conditions.Evaluate(seq.Conditions))
                 continue;
 
