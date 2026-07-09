@@ -14,7 +14,8 @@ namespace ShapeTheState.Gameplay.GameplayLoop;
 
 public class SequencePoolService(
     WorldConditionsService conditions,
-    SequenceScheduler scheduler
+    SequenceScheduler scheduler,
+    SequencePoolService.Config config
 ) : IInitializable
 {
     [Serializable, GameConfig]
@@ -22,11 +23,12 @@ public class SequencePoolService(
     {
         public int MinSequencesPerDay = 5;
     }
-    [Inject] private Config _config;
     
     public UniTask LoadTask { get; private set; }
     private IReadOnlyList<DialogueSequenceSO> _allSequences = [];
-    private IndexedSet<DialogueSequenceSO> _availableSequences = [];
+    private IReadOnlyList<DialogueSequenceSO> _conditionalSequences = [];
+    private IndexedSet<DialogueSequenceSO> _randomSequencesPool = [];
+    private int _playedToday;
     public event Action OnNoSequenceAvailable;
 
 #if UNITY_EDITOR
@@ -39,41 +41,39 @@ public class SequencePoolService(
 
         OnNoSequenceAvailable += () =>
         {
-            Debug.LogWarning($"No dialogue sequence available.");
+            Debug.LogWarning($"No random dialogue sequence available.");
         };
     }
 
     private async UniTask LoadSequencesAsync()
     {
-        _allSequences = (await Addressables.LoadAssetsAsync<DialogueSequenceSO>("DialogueSequence")).ToList();
-        _availableSequences = new IndexedSet<DialogueSequenceSO>(_allSequences);
+        var sequences = await Addressables.LoadAssetsAsync<DialogueSequenceSO>("DialogueSequence");
+        _allSequences = sequences.ToList();
+        _randomSequencesPool = sequences
+            .Where(seq => seq.ConditionPolicy == DialogueConditionPolicy.Filter)
+            .ToIndexedSet();
+        _conditionalSequences = sequences
+            .Where(seq => seq.ConditionPolicy == DialogueConditionPolicy.Force)
+            .ToList();
         
         Debug.Assert(_allSequences.Count > 0);
     }
-
-    // TODO: What do we do with scheduled sequences when their conditions don't match?
-    private IReadOnlyList<DialogueSequenceSO> GetScheduledSequences()
-    {
-        return scheduler.DailySequences
-            .Where(seq => conditions.Evaluate(seq.Conditions))
-            .ToList();
-    }
-    
     
     /// <summary>
     /// Builds the list of sequences that should be played today.
-    /// Starts with scheduled sequences, then adds random ones if needed.
-    /// Chosen sequences will be excluded from future generations (permanently or temporarily depending on their repeat policy). 
-    /// Sequences scheduled with DaysFromNow=0 via side effects are played immediately after the current sequence.
+    /// 1. Checks if repeatable sequences on cooldown can now be played again 
+    /// 2. Plays today's scheduled sequences, with recursive side-effect drain
+    /// 3. Plays force-policy sequences whose conditions are met
+    /// 4. If we still have time, fills remaining from random pool
+    /// Sequences scheduled with DaysFromNow=0 via side effects play immediately
+    /// after the triggering sequence (recursively).
     /// </summary>
     public IEnumerable<DialogueSequenceSO> ConsumeDailySequences()
     {
         foreach (var seq in scheduler.SequencesToEnableToday)
         {
-            _availableSequences.Add(seq);
+            _randomSequencesPool.Add(seq);
         }
-        
-        int numSequences = 0;
         
 #if UNITY_EDITOR
         if (DebugOverrideSequences.Count > 0)
@@ -85,60 +85,87 @@ public class SequencePoolService(
             yield break;
         }
 #endif
-        
-        var queue = new Queue<DialogueSequenceSO>(GetScheduledSequences());
-        
-        while (queue.Count > 0 || numSequences < _config.MinSequencesPerDay)
-        {
-            if (queue.Count == 0)
-            {
-                if (_availableSequences.Count == 0)
-                {
-                    OnNoSequenceAvailable?.Invoke();
-                    yield break;
-                }
 
-                var seq = _availableSequences.GetRandom();
-                if (!conditions.Evaluate(seq.Conditions))
-                {
-                    _availableSequences.Remove(seq);
-                    continue;
-                }
-                
-                queue.Enqueue(seq);
+        _playedToday = 0;
+        
+        var scheduled = scheduler.ConsumeDailySequences();
+        foreach (var seq in scheduled)
+        {
+            foreach (var result in RecursiveYieldSequence(seq))
+            {
+                yield return result;
+            }
+        }
+
+        foreach (var seq in _conditionalSequences)
+        {
+            if (!conditions.Evaluate(seq.Conditions))
+                continue;
+
+            foreach (var result in RecursiveYieldSequence(seq))
+            {
+                yield return result;
+            }
+        }
+
+        while (_playedToday < config.MinSequencesPerDay)
+        {
+            if (_randomSequencesPool.Count == 0)
+            {
+                OnNoSequenceAvailable?.Invoke();
+                yield break;
+            }
+
+            var seq = _randomSequencesPool.GetRandom();
+            if (!conditions.Evaluate(seq.Conditions))
+            {
+                _randomSequencesPool.Remove(seq);
+                continue;
             }
             
-            var current = queue.Dequeue();
-            numSequences++;
-            TryConsumeSequence(current);
-            yield return current;
+            foreach (var result in RecursiveYieldSequence(seq))
+                yield return result;
+        }
+    }
+
+    private IEnumerable<DialogueSequenceSO> RecursiveYieldSequence(DialogueSequenceSO sequence)
+    {
+        _playedToday++;
+        TryConsumeSequence(sequence);
+        yield return sequence;
+
+        while (true)
+        {
+            var immediates = scheduler.ConsumeDailySequences();
+            if (immediates.Count == 0)
+                yield break;
             
-            foreach (var immediate in scheduler.ConsumeImmediateQueue())
+            foreach (var sub in immediates)
             {
-                queue.Enqueue(immediate);
+                _playedToday++;
+                TryConsumeSequence(sub);
+                yield return sub;
             }
         }
     }
-    
+
     public void TryConsumeSequence(DialogueSequenceSO seq)
     {
         if (seq.Repeatable)
         {
             if (seq.MinDaysBeforeRepeat == 0)
-            {
                 return;
-            }
+
+            if (_randomSequencesPool.Contains(seq)) 
+                _randomSequencesPool.Remove(seq);
             
-            if (_availableSequences.Contains(seq))
-                _availableSequences.Remove(seq);
             scheduler.ScheduleToEnable(seq, seq.MinDaysBeforeRepeat);
         }
-        else
+        else if (_randomSequencesPool.Contains(seq))
         {
-            if (_availableSequences.Contains(seq))
-                _availableSequences.Remove(seq);
+            _randomSequencesPool.Remove(seq);
         }
     }
 
-    public bool IsAvailable(DialogueSequenceSO seq) => _availableSequences.Contains(seq);
+    public bool IsAvailable(DialogueSequenceSO seq) => _randomSequencesPool.Contains(seq);
 }

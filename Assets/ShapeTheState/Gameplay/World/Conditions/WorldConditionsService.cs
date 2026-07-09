@@ -22,7 +22,7 @@ public class WorldConditionsService
         if (set.Conditions.Count == 0)
             return true;
         
-        return set.Type == WorldConditionType.All 
+        return set.ConditionsMetWhen == WorldConditionType.AllMatch 
             ? set.Conditions.All(Evaluate)
             : set.Conditions.Any(Evaluate);
     }

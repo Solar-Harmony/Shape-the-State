@@ -1,11 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Utils;
 using SolarHarmony.Config;
-using UnityEngine;
 using Zenject;
 
 namespace ShapeTheState.Gameplay.GameplayLoop;
@@ -30,9 +28,6 @@ public class SequenceScheduler(DayNightCycleController calendar) : IInitializabl
     // FIXME: This probably shouldn't be here. Maybe we could have a generic schedule with callbacks?
     private readonly Dictionary<int, List<DialogueSequenceSO>> _disabledSequencesSchedule = [];
     
-    // Sequences scheduled to play immediately after the current sequence (DaysFromNow = 0).
-    private readonly List<DialogueSequenceSO> _immediateQueue = [];
-    
     [Serializable, GameConfig]
     public class Config
     {
@@ -50,13 +45,11 @@ public class SequenceScheduler(DayNightCycleController calendar) : IInitializabl
         }
     }
 
-    public IReadOnlyList<DialogueSequenceSO> DailySequences
+    public IReadOnlyList<DialogueSequenceSO> ConsumeDailySequences()
     {
-        get
-        {
-            _schedule.TryGetValue(calendar.CurrentDay, out var sequences);
-            return sequences ?? [];
-        }
+        return _schedule.Remove(calendar.CurrentDay, out var sequences) 
+            ? sequences 
+            : [];
     }
     
     public IReadOnlyList<DialogueSequenceSO> SequencesToEnableToday
@@ -76,21 +69,8 @@ public class SequenceScheduler(DayNightCycleController calendar) : IInitializabl
         if (daysFromNow < 0)
             throw new ArgumentOutOfRangeException(nameof(daysFromNow), "Cannot schedule a sequence in the past.");
 
-        if (daysFromNow == 0)
-        {
-            _immediateQueue.Add(sequence);
-            return;
-        }
-        
         int key = calendar.CurrentDay + daysFromNow;
         _schedule.MultimapAdd(key, sequence);
-    }
-
-    public IReadOnlyList<DialogueSequenceSO> ConsumeImmediateQueue()
-    {
-        var items = _immediateQueue.ToList();
-        _immediateQueue.Clear();
-        return items;
     }
 
     public void ScheduleToEnable(DialogueSequenceSO sequence, int daysFromNow)

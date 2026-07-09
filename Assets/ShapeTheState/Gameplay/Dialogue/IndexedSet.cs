@@ -73,3 +73,11 @@ public class IndexedSet<T> : IEnumerable<T> where T : class
     public IEnumerator<T> GetEnumerator() => _elements.GetEnumerator();
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
+
+public static class EnumerableExtensions
+{
+    public static IndexedSet<T> ToIndexedSet<T>(this IEnumerable<T> source) where T : class
+    {
+        return new IndexedSet<T>(source);
+    }
+}

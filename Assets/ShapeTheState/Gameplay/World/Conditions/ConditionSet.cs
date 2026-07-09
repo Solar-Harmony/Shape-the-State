@@ -8,7 +8,7 @@ namespace ShapeTheState.Gameplay.World.Conditions;
 [Serializable]
 public class ConditionSet
 {
-    public WorldConditionType Type = WorldConditionType.All;
+    public WorldConditionType ConditionsMetWhen = WorldConditionType.AllMatch;
     
     [SerializeReference, ForceArtifice]
     public List<IWorldConditionSpec> Conditions = [];

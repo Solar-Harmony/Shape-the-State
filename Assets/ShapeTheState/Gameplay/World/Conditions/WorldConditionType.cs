@@ -5,6 +5,6 @@ namespace ShapeTheState.Gameplay.World.Conditions;
 [Serializable]
 public enum WorldConditionType
 {
-    All,
-    Any
+    AllMatch,
+    AnyMatch
 }
