@@ -30,6 +30,7 @@ public class DialogueSequencePool(
     private IReadOnlyList<DialogueSequenceSO> _allSequences = [];
     private IReadOnlyList<DialogueSequenceSO> _conditionalSequences = [];
     private IndexedSet<DialogueSequenceSO> _randomSequencesPool = [];
+    private readonly List<DialogueSequenceSO> _quarantinedPool = [];
     private int _playedToday;
     public event Action OnNoSequenceAvailable;
 
@@ -93,7 +94,14 @@ public class DialogueSequencePool(
 #endif
         sequenceRepeatCooldownScheduler.ConsumeDailySchedule();
         _playedToday = 0;
-        
+
+        foreach (var seq in _quarantinedPool)
+        {
+            if (!_randomSequencesPool.Contains(seq))
+                _randomSequencesPool.Add(seq);
+        }
+        _quarantinedPool.Clear();
+
         var scheduled = scheduleScheduler.ConsumeDailySchedule();
         foreach (var seq in scheduled)
         {
@@ -130,6 +138,7 @@ public class DialogueSequencePool(
             if (!conditions.Evaluate(seq.Conditions))
             {
                 _randomSequencesPool.Remove(seq);
+                _quarantinedPool.Add(seq);
                 continue;
             }
             
