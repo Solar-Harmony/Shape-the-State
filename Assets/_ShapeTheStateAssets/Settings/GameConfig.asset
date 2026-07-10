@@ -17,8 +17,8 @@ MonoBehaviour:
   - rid: 9013098226039914571
   - rid: 9013098226039914573
   - rid: 9013098307670245450
-  - rid: 9013098315968151631
   - rid: 9013098334185324619
+  - rid: 9013098359080616010
   references:
     version: 2
     RefIds:
@@ -53,17 +53,6 @@ MonoBehaviour:
       type: {class: WorldAttributesService/Config, ns: ShapeTheState.Gameplay.World.Attributes, asm: Gameplay}
       data:
         HistorySize: 7
-    - rid: 9013098315968151631
-      type: {class: DailyPopulationBonusService/Config, ns: ShapeTheState.Gameplay.World.Attributes, asm: Gameplay}
-      data:
-        Happiness: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
-        Population: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
-        HappyThreshold: 50
-        HighRisingRatio: 0.01
-        HighFallingRatio: 0.02
-        LowRisingRatio: 0.02
-        LowFallingRatio: 0.01
-        MinPopulationBonus: 1
     - rid: 9013098334185324619
       type: {class: DialogueSequencePool/Config, ns: ShapeTheState.Gameplay.Dialogue, asm: Gameplay}
       data:
@@ -71,3 +60,17 @@ MonoBehaviour:
         ScheduledSequences:
         - Sequence: {fileID: 11400000, guid: 1456d1981de18b74ca231c989d33dbc4, type: 2}
           Day: 1
+    - rid: 9013098359080616010
+      type: {class: DailyAttributeBonusService/Config, ns: ShapeTheState.Gameplay.World.Attributes, asm: Gameplay}
+      data:
+        Rules:
+        - Source: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
+          Target: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
+          HighThreshold: 50
+          HighRisingRatio: 0.01
+          HighFallingRatio: 0.03
+          LowRisingRatio: 0.02
+          LowFallingRatio: 0.015
+          MinBonus: 1
+          RisingMessage: Drawn in by the happy lifestyle, more people move in.
+          FallingMessage: Disenchanted by the recent drama, some people leave town.

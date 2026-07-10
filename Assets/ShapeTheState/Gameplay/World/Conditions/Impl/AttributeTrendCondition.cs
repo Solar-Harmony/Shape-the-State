@@ -11,7 +11,7 @@ public class AttributeTrendConditionSpec : IWorldConditionSpec
     public WorldAttributeSO Attribute;
     
     [HideLabel] [HorizontalGroup]
-    public DailyPopulationBonusService.TrendDirection TrendDirection = DailyPopulationBonusService.TrendDirection.Rising;
+    public AttributeTrendService.TrendDirection TrendDirection = AttributeTrendService.TrendDirection.Rising;
     
     [HorizontalGroup] [Range(1, 100)] [HideLabel] [MeasureUnit("%")]
     public int ByPercent = 5;
@@ -24,7 +24,7 @@ public class AttributeTrendConditionSpec : IWorldConditionSpec
 }
 
 public class AttributeTrendCondition(
-    DailyPopulationBonusService trendService
+    AttributeTrendService trendService
 ) : WorldCondition<AttributeTrendConditionSpec>
 {
     protected override bool IsTrue(AttributeTrendConditionSpec condition)
