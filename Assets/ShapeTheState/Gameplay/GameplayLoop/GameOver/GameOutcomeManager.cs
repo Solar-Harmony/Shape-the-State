@@ -4,6 +4,7 @@ using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.World.Attributes;
 using ShapeTheState.Utils.Maths;
 using SolarHarmony.Config;
+using UnityEngine;
 using Zenject;
 
 namespace ShapeTheState.Gameplay.GameplayLoop;
@@ -18,7 +19,7 @@ public class GameOutcomeManager(
     public class Config
     {
         [ForceArtifice]
-        public List<GameOverCondition> GameOverConditions;
+        public List<GameOverCondition> GameOverConditions = [];
     }
 
     public bool IsGameOver { get; private set; } = false;
@@ -36,6 +37,11 @@ public class GameOutcomeManager(
 
     public void Initialize()
     {
+        if (config.GameOverConditions.Count == 0)
+        {
+            Debug.LogWarning("No game over conditions defined in config!");
+        }
+        
         foreach (var condition in config.GameOverConditions)
         {
             if (_gameOverConditions.ContainsKey(condition.Aspect))
