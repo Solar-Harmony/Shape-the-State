@@ -46,9 +46,13 @@ public class KingdomViewModeController : MonoBehaviour
 
         float logStart = Mathf.Log(_startOrthoSize);
         float logTarget = Mathf.Log(_targetOrthoSize);
-        _cam.orthographicSize = Mathf.Exp(Mathf.Lerp(logStart, logTarget, t));
+        float size = Mathf.Exp(Mathf.Lerp(logStart, logTarget, t));
+        _cam.orthographicSize = size;
 
-        SetCameraPosition(Vector2.Lerp(_startPosition, _targetPosition, t));
+        float sizeWeight = Mathf.Approximately(_startOrthoSize, _targetOrthoSize)
+            ? 1f
+            : (size - _targetOrthoSize) / (_startOrthoSize - _targetOrthoSize);
+        SetCameraPosition(Vector2.Lerp(_targetPosition, _startPosition, sizeWeight));
 
         if (rawT >= 1f)
         {

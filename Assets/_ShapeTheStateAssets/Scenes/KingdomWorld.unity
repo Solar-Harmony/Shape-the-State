@@ -2230,7 +2230,7 @@ MonoBehaviour:
   _kingdomViewOrthoSize: 98
   _throneRoomPosition: {x: 0, y: 0}
   _kingdomViewPosition: {x: 0, y: 48.7}
-  _transitionDuration: 0.5
+  _transitionDuration: 0.25
 --- !u!1 &1981782855
 GameObject:
   m_ObjectHideFlags: 0
