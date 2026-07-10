@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using ShapeTheState.Gameplay.Character;
 using Zenject;
 
 namespace ShapeTheState.Gameplay.Input;
@@ -11,10 +12,15 @@ public class KingdomViewModeController : MonoBehaviour
     [SerializeField] private Vector2 _throneRoomPosition;
     [SerializeField] private Vector2 _kingdomViewPosition;
     [SerializeField] private float _transitionDuration = 0.5f;
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioClip _enterThroneSound;
+    [SerializeField] private AudioClip _exitThroneSound;
 
     [Inject] private InputRouter _input;
 
     private Camera _cam;
+    private KingdomGuard[] _guards;
+    private float _maxGuardDelay;
     private bool _isInThroneRoom;
     private bool _isTransitioning;
     private float _transitionStartTime;
@@ -26,8 +32,13 @@ public class KingdomViewModeController : MonoBehaviour
     private void Start()
     {
         _cam = Camera.main;
+        _guards = FindObjectsByType<KingdomGuard>(FindObjectsSortMode.None);
+        foreach (var guard in _guards)
+            _maxGuardDelay = Mathf.Max(_maxGuardDelay, guard.Delay);
         _cam.orthographicSize = _kingdomViewOrthoSize;
         SetCameraPosition(_kingdomViewPosition);
+        foreach (var guard in _guards)
+            guard.SetPosition(guard.OutsidePosition);
         _input.Actions.Player.ToggleKingdomView.performed += OnToggleKingdomView;
     }
 
@@ -41,7 +52,8 @@ public class KingdomViewModeController : MonoBehaviour
         if (!_isTransitioning)
             return;
 
-        float rawT = (Time.time - _transitionStartTime) / _transitionDuration;
+        float elapsed = Time.time - _transitionStartTime;
+        float rawT = Mathf.Clamp01(elapsed / _transitionDuration);
         float t = EaseInOutCubic(rawT);
 
         float logStart = Mathf.Log(_startOrthoSize);
@@ -54,10 +66,20 @@ public class KingdomViewModeController : MonoBehaviour
             : (size - _targetOrthoSize) / (_startOrthoSize - _targetOrthoSize);
         SetCameraPosition(Vector2.Lerp(_targetPosition, _startPosition, sizeWeight));
 
-        if (rawT >= 1f)
+        foreach (var guard in _guards)
+        {
+            Vector2 from = _isInThroneRoom ? guard.OutsidePosition : guard.ThronePosition;
+            Vector2 to = _isInThroneRoom ? guard.ThronePosition : guard.OutsidePosition;
+            float guardT = EaseInOutCubic(Mathf.Clamp01((elapsed - guard.Delay) / _transitionDuration));
+            guard.SetPosition(Vector2.Lerp(from, to, guardT));
+        }
+
+        if (elapsed >= _transitionDuration + _maxGuardDelay)
         {
             _cam.orthographicSize = _targetOrthoSize;
             SetCameraPosition(_targetPosition);
+            foreach (var guard in _guards)
+                guard.SetPosition(_isInThroneRoom ? guard.ThronePosition : guard.OutsidePosition);
             _isTransitioning = false;
         }
     }
@@ -77,13 +99,23 @@ public class KingdomViewModeController : MonoBehaviour
         if (scroll.y > 0f && !_isInThroneRoom)
         {
             StartTransition(_throneRoomOrthoSize, _throneRoomPosition);
+            PlayTransitionSound(_enterThroneSound);
             _isInThroneRoom = true;
         }
         else if (scroll.y < 0f && _isInThroneRoom)
         {
             StartTransition(_kingdomViewOrthoSize, _kingdomViewPosition);
+            PlayTransitionSound(_exitThroneSound);
             _isInThroneRoom = false;
         }
+    }
+
+    private void PlayTransitionSound(AudioClip clip)
+    {
+        if (_audioSource == null || clip == null)
+            return;
+
+        _audioSource.PlayOneShot(clip);
     }
 
     private void StartTransition(float targetSize, Vector2 targetPosition)
