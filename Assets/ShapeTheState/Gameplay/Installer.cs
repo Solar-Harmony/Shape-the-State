@@ -39,6 +39,7 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         
         Container.BindInterfacesAndSelfTo<InputRouter>().FromNewComponentOnRoot().AsSingle();
         Container.BindInterfacesAndSelfTo<DialogueInputController>().AsSingle();
+        Container.BindInterfacesAndSelfTo<KingdomViewModeController>().FromComponentInHierarchy().AsSingle().NonLazy();
         
         Container.BindInterfacesAndSelfTo<WorldAttributesService>().AsSingle().NonLazy();
         Container.BindInterfacesAndSelfTo<AttributeTrendService>().AsSingle();

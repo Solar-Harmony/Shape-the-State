@@ -23,6 +23,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "ToggleKingdomView",
+                    "type": "Value",
+                    "id": "c2094427-189b-4265-aa6a-aef0705814a7",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
                 }
             ],
             "bindings": [
@@ -111,6 +120,17 @@
                     "processors": "Index(IndexValue=1)",
                     "groups": ";Keyboard&Mouse",
                     "action": "MakeChoice",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "82640f72-cec5-4379-8a58-1e1095199c12",
+                    "path": "<Mouse>/scroll",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ToggleKingdomView",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
