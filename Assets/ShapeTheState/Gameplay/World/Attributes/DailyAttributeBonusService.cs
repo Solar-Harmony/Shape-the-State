@@ -85,13 +85,13 @@ public class DailyAttributeBonusService(
     private int ComputeBonus(BonusRule rule, int targetValue)
     {
         int sourceValue = attributes.GetAttribute(rule.Source);
-        int slope = trends.GetTrendSlope(rule.Source);
-        bool isFlat = slope == 0;
-        bool isRising = slope > 0;
+        var direction = trends.GetTrendDirection(rule.Source);
         bool isHigh = sourceValue > rule.HighThreshold;
 
-        if (isFlat)
+        if (direction == AttributeTrendService.TrendDirection.Stable)
             return 0;
+
+        bool isRising = direction == AttributeTrendService.TrendDirection.Rising;
 
         float ratio = (isHigh, isRising) switch
         {

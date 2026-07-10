@@ -74,3 +74,13 @@ MonoBehaviour:
           MinBonus: 1
           RisingMessage: Drawn in by the happy lifestyle, more people move in.
           FallingMessage: Disenchanted by the recent drama, some people leave town.
+        - Source: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
+          Target: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+          HighThreshold: 50
+          HighRisingRatio: 0
+          HighFallingRatio: 0
+          LowRisingRatio: 0
+          LowFallingRatio: 0
+          MinBonus: 1
+          RisingMessage: You receive taxes.
+          FallingMessage: You receive taxes.

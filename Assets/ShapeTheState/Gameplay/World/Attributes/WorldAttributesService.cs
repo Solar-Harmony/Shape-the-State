@@ -38,6 +38,25 @@ public class WorldAttributesService(
         return Attributes[attribute].ValueHistory;
     }
 
+    public IReadOnlyList<int> GetDailyHistory(WorldAttributeSO attribute)
+    {
+        return Attributes[attribute].DailyHistory;
+    }
+
+    // Captures the current value of every attribute into its daily history buffer.
+    // Should be called once per day so trend analysis reflects day-over-day change.
+    public void CaptureDailySnapshot()
+    {
+        foreach (var attribute in Attributes.Values)
+        {
+            var daily = attribute.DailyHistory;
+            if (daily.Count == config.HistorySize)
+                daily.RemoveAt(0);
+
+            daily.Add(attribute.Value);
+        }
+    }
+
     public void SetAttribute(WorldAttributeSO attribute, int value)
     {
         var history = Attributes[attribute].ValueHistory;

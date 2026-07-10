@@ -11,22 +11,25 @@ public class AttributeTrendService(
     [Serializable]
     public enum TrendDirection { Rising, Falling, Stable }
 
-    public int GetTrendSlope(WorldAttributeSO attribute)
+    // Slopes with a magnitude below this (points per day) are treated as flat.
+    private const double FlatEpsilon = 0.05;
+
+    public double GetTrendSlope(WorldAttributeSO attribute)
     {
-        return ComputeSmoothedSlope(attributes.GetAttributeHistory(attribute));
+        return ComputeSmoothedSlope(attributes.GetDailyHistory(attribute));
     }
 
     public TrendDirection GetTrendDirection(WorldAttributeSO attribute)
     {
-        int slope = GetTrendSlope(attribute);
-        if (slope == 0)
+        double slope = GetTrendSlope(attribute);
+        if (Math.Abs(slope) < FlatEpsilon)
             return TrendDirection.Stable;
         return slope > 0 ? TrendDirection.Rising : TrendDirection.Falling;
     }
 
     public float GetWeeklyPercentChange(WorldAttributeSO attribute)
     {
-        var history = attributes.GetAttributeHistory(attribute);
+        var history = attributes.GetDailyHistory(attribute);
         if (history.Count < 2)
             return 0f;
 
@@ -37,10 +40,10 @@ public class AttributeTrendService(
         return (last - first) / first * 100f;
     }
 
-    private static int ComputeSmoothedSlope(IReadOnlyList<int> history)
+    private static double ComputeSmoothedSlope(IReadOnlyList<int> history)
     {
         if (history.Count < 2)
-            return 0;
+            return 0.0;
 
         const int minPoints = 4;
         IReadOnlyList<int> effective = history;
@@ -54,8 +57,7 @@ public class AttributeTrendService(
             effective = padded;
         }
 
-        double slope = ComputeLinearRegressionSlope(effective);
-        return (int)Math.Round(slope, MidpointRounding.AwayFromZero);
+        return ComputeLinearRegressionSlope(effective);
     }
 
     private static double ComputeLinearRegressionSlope(IReadOnlyList<int> valuesY)

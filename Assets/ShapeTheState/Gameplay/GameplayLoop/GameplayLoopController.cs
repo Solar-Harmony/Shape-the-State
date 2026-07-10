@@ -85,6 +85,7 @@ public class GameplayLoopController(
 
     private async UniTask NextDay()
     {
+        attributesService.CaptureDailySnapshot();
         dailyBonus.ApplyDailyBonuses();
         
         OnDayEnd?.Invoke(dayNightCycle.CurrentDay);

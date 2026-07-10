@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
   SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
   Repeatable: 1
-  MinDaysBeforeRepeat: 0
+  MinDaysBeforeRepeat: 7
   ConditionPolicy: 2
   Conditions:
     ConditionsMetWhen: 0
