@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using ShapeTheState.Gameplay.Character;
@@ -7,38 +8,35 @@ namespace ShapeTheState.Gameplay.Input;
 
 public class KingdomViewModeController : MonoBehaviour
 {
-    [SerializeField] private float _throneRoomOrthoSize = 3f;
-    [SerializeField] private float _kingdomViewOrthoSize = 8f;
-    [SerializeField] private Vector2 _throneRoomPosition;
-    [SerializeField] private Vector2 _kingdomViewPosition;
+    [SerializeField] private GameObject _throneRoom;
+    [SerializeField] private GameObject _kingdomVisuals;
+    [SerializeField] private GameObject _throne;
+    [SerializeField] private float _throneRoomScaleFactor = 10f;
+    [SerializeField] private float _kingdomScaleFactor = 1.1f;
     [SerializeField] private float _transitionDuration = 0.5f;
-    [SerializeField] private AudioSource _audioSource;
-    [SerializeField] private AudioClip _enterThroneSound;
-    [SerializeField] private AudioClip _exitThroneSound;
-
     [Inject] private InputRouter _input;
 
-    private Camera _cam;
     private KingdomGuard[] _guards;
+    private SpeakerMovement[] _speakers;
+    private SpriteRenderer[] _throneRenderers;
     private float _maxGuardDelay;
     private bool _isInThroneRoom;
     private bool _isTransitioning;
     private float _transitionStartTime;
-    private float _startOrthoSize;
-    private float _targetOrthoSize;
-    private Vector2 _startPosition;
-    private Vector2 _targetPosition;
+    private Vector3 _throneRoomStartScale;
+    private Vector3 _throneRoomTargetScale;
+    private Vector3 _kingdomStartScale;
+    private Vector3 _kingdomTargetScale;
+    private float _fadeStartAlpha;
+    private float _fadeTargetAlpha;
 
     private void Start()
     {
-        _cam = Camera.main;
         _guards = FindObjectsByType<KingdomGuard>(FindObjectsSortMode.None);
-        // foreach (var guard in _guards)
-        //     _maxGuardDelay = Mathf.Max(_maxGuardDelay, guard.Delay);
-        // _cam.orthographicSize = _kingdomViewOrthoSize;
-        // SetCameraPosition(_kingdomViewPosition);
-        // foreach (var guard in _guards)
-        //     guard.SetPosition(guard.OutsidePosition);
+        _speakers = FindObjectsByType<SpeakerMovement>(FindObjectsSortMode.None);
+        _throneRenderers = _throne != null ? _throne.GetComponentsInChildren<SpriteRenderer>() : Array.Empty<SpriteRenderer>();
+        _fadeStartAlpha = 1f;
+        _fadeTargetAlpha = 1f;
         _input.Actions.Player.ToggleKingdomView.performed += OnToggleKingdomView;
     }
 
@@ -56,15 +54,13 @@ public class KingdomViewModeController : MonoBehaviour
         float rawT = Mathf.Clamp01(elapsed / _transitionDuration);
         float t = EaseInOutCubic(rawT);
 
-        float logStart = Mathf.Log(_startOrthoSize);
-        float logTarget = Mathf.Log(_targetOrthoSize);
-        float size = Mathf.Exp(Mathf.Lerp(logStart, logTarget, t));
-        _cam.orthographicSize = size;
+        _throneRoom.transform.localScale = Vector3.Lerp(_throneRoomStartScale, _throneRoomTargetScale, t);
+        _kingdomVisuals.transform.localScale = Vector3.Lerp(_kingdomStartScale, _kingdomTargetScale, t);
 
-        float sizeWeight = Mathf.Approximately(_startOrthoSize, _targetOrthoSize)
-            ? 1f
-            : (size - _targetOrthoSize) / (_startOrthoSize - _targetOrthoSize);
-        SetCameraPosition(Vector2.Lerp(_targetPosition, _startPosition, sizeWeight));
+        SetPositionScale(_throneRoom.transform.localScale.x);
+
+        float fadeAlpha = Mathf.Lerp(_fadeStartAlpha, _fadeTargetAlpha, t);
+        ApplyFade(fadeAlpha);
 
         foreach (var guard in _guards)
         {
@@ -76,10 +72,12 @@ public class KingdomViewModeController : MonoBehaviour
 
         if (elapsed >= _transitionDuration + _maxGuardDelay)
         {
-            _cam.orthographicSize = _targetOrthoSize;
-            SetCameraPosition(_targetPosition);
+            _throneRoom.transform.localScale = _throneRoomTargetScale;
+            _kingdomVisuals.transform.localScale = _kingdomTargetScale;
             foreach (var guard in _guards)
                 guard.SetPosition(_isInThroneRoom ? guard.ThronePosition : guard.OutsidePosition);
+
+            SetPositionScale(1f);
             _isTransitioning = false;
         }
     }
@@ -98,38 +96,67 @@ public class KingdomViewModeController : MonoBehaviour
 
         if (scroll.y > 0f && !_isInThroneRoom)
         {
-            StartTransition(_throneRoomOrthoSize, _throneRoomPosition);
-            PlayTransitionSound(_enterThroneSound);
+            StartTransition(Vector3.one * _throneRoomScaleFactor, Vector3.one * _kingdomScaleFactor);
+            StartFadeOut();
             _isInThroneRoom = true;
         }
         else if (scroll.y < 0f && _isInThroneRoom)
         {
-            StartTransition(_kingdomViewOrthoSize, _kingdomViewPosition);
-            PlayTransitionSound(_exitThroneSound);
+            StartTransition(Vector3.one, Vector3.one);
+            StartFadeIn();
             _isInThroneRoom = false;
         }
     }
 
-    private void PlayTransitionSound(AudioClip clip)
-    {
-        if (_audioSource == null || clip == null)
-            return;
-
-        _audioSource.PlayOneShot(clip);
-    }
-
-    private void StartTransition(float targetSize, Vector2 targetPosition)
+    private void StartTransition(Vector3 throneRoomTargetScale, Vector3 kingdomTargetScale)
     {
         _isTransitioning = true;
         _transitionStartTime = Time.time;
-        _startOrthoSize = _cam.orthographicSize;
-        _targetOrthoSize = targetSize;
-        _startPosition = _cam.transform.position;
-        _targetPosition = targetPosition;
+        _throneRoomStartScale = _throneRoom.transform.localScale;
+        _throneRoomTargetScale = throneRoomTargetScale;
+        _kingdomStartScale = _kingdomVisuals.transform.localScale;
+        _kingdomTargetScale = kingdomTargetScale;
     }
 
-    private void SetCameraPosition(Vector2 position)
+    private void SetPositionScale(float scale)
     {
-        _cam.transform.position = new Vector3(position.x, position.y, _cam.transform.position.z);
+        foreach (var speaker in _speakers)
+        {
+            var snapper = speaker.GetComponent<ThroneRoomEdgeSnapper>();
+            if (snapper != null)
+                snapper.PositionScale = scale;
+        }
+
+        if (_throne != null)
+        {
+            var throneSnapper = _throne.GetComponent<ThroneRoomEdgeSnapper>();
+            if (throneSnapper != null)
+                throneSnapper.PositionScale = scale;
+        }
+    }
+
+    private void StartFadeOut()
+    {
+        _fadeStartAlpha = _fadeTargetAlpha;
+        _fadeTargetAlpha = 0f;
+    }
+
+    private void StartFadeIn()
+    {
+        _fadeStartAlpha = _fadeTargetAlpha;
+        _fadeTargetAlpha = 1f;
+    }
+
+    private void ApplyFade(float alpha)
+    {
+        foreach (var speaker in _speakers)
+            speaker.SetOpacity(alpha);
+
+        foreach (var renderer in _throneRenderers)
+        {
+            Color c = renderer.color;
+            c.a = alpha;
+            renderer.color = c;
+        }
     }
 }
