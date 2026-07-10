@@ -22,7 +22,7 @@ public class DialogueSequenceSO : ScriptableObject
     [BoxGroup("Scheduling")] [MinValue(0)] [EnableIf(nameof(Repeatable))]
     public int MinDaysBeforeRepeat = 0;
     
-    [BoxGroup("Scheduling")] [ShowEnumInfo]
+    [BoxGroup("Scheduling")] //[ShowEnumInfo]
     public DialogueConditionPolicy ConditionPolicy = DialogueConditionPolicy.Filter;
     
     [BoxGroup("Scheduling")]

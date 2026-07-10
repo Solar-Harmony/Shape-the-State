@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: aca8327beb0720944a848bb1e62301be
+guid: dc6fbd248f346cf35a532ede3bdc761a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4026725411107485124
-    second: tempbackground_0
+      213: -2688654409496429362
+    second: ThroneRoom_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: tempbackground_0
+      name: ThroneRoom_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 5504
-        height: 3072
+        width: 2868
+        height: 1472
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c3a46e6b2923e18c0800000000000000
-      internalID: -4026725411107485124
+      spriteID: ecc7d264f0bffaad0800000000000000
+      internalID: -2688654409496429362
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      tempbackground_0: -4026725411107485124
+      ThroneRoom_0: -2688654409496429362
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

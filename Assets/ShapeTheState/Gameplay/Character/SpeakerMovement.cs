@@ -11,10 +11,16 @@ public class SpeakerMovement : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer _spriteRenderer;
     [SerializeField] private SpriteRenderer _reflectionRenderer;
-    [SerializeField] private Transform _onScreenPosition;
-    [SerializeField] private Transform _offScreenPosition;
     [SerializeField] private Transform _speechBubble;
-    
+
+    [BoxGroup("Placement")]
+    [SerializeField] [MeasureUnit("u")]
+    private float _onScreenEdgeOffset;
+
+    [BoxGroup("Placement")]
+    [SerializeField] [MeasureUnit("u")]
+    private float _offScreenMargin = 1f;
+
     [SerializeField] 
     [MeasureUnit("s")] private float _moveDurationSecs;
         
@@ -46,17 +52,22 @@ public class SpeakerMovement : MonoBehaviour
     private bool _floatFadingOut;
     private bool _isOnScreen;
 
+    private Camera _camera;
+    private Vector3 _onScreenPosition;
+    private Vector3 _offScreenPosition;
+
     private void Update()
     {
         if (_isOnScreen)
         {
-            transform.position = _onScreenPosition.position + _speakerSO.PositionOffset;
+            transform.position = _onScreenPosition;
             _speechBubble.localPosition = _bubbleRestPosition + _speakerSO.SpeechBubblePositionOffset;
         }
     }
 
     private void Awake()
     {
+        _camera = Camera.main;
         _spriteRestPosition = _spriteRenderer.transform.localPosition;
         _spriteRestRotation = _spriteRenderer.transform.localRotation;
         _reflectionRestPosition = _reflectionRenderer.transform.localPosition;
@@ -77,6 +88,25 @@ public class SpeakerMovement : MonoBehaviour
         _spriteRenderer.sprite = speaker.Avatar;
         _reflectionRenderer.sprite = speaker.Avatar;
         ApplySpriteScale(speaker.Avatar);
+        RecalculatePositions();
+    }
+
+    private void RecalculatePositions()
+    {
+        float rightEdgeX = _camera.transform.position.x + _camera.orthographicSize * _camera.aspect;
+
+        Bounds bounds = _spriteRenderer.bounds;
+        float halfWidth = bounds.extents.x;
+        float localOffsetX = bounds.center.x - transform.position.x;
+
+        float baseY = transform.position.y;
+        Vector3 offset = _speakerSO.PositionOffset;
+
+        float onScreenX = rightEdgeX - halfWidth - localOffsetX - _onScreenEdgeOffset;
+        float offScreenX = rightEdgeX + halfWidth - localOffsetX + _offScreenMargin;
+
+        _onScreenPosition = new Vector3(onScreenX + offset.x, baseY + offset.y, transform.position.z + offset.z);
+        _offScreenPosition = new Vector3(offScreenX, baseY, transform.position.z);
     }
 
     private void ApplySpriteScale(Sprite sprite)
@@ -108,7 +138,7 @@ public class SpeakerMovement : MonoBehaviour
     public async UniTask WalkOnScreen(CancellationToken ct = default)
     {
         _spriteRenderer.flipX = false;
-        await WalkToPositionAsync(_offScreenPosition.position, _onScreenPosition.position + _speakerSO.PositionOffset, ct);
+        await WalkToPositionAsync(_offScreenPosition, _onScreenPosition, ct);
         _isOnScreen = true;
         
         if (_speakerSO.FloatingConfig is { Enabled: true })
@@ -120,7 +150,7 @@ public class SpeakerMovement : MonoBehaviour
         await StopFloatingAsync();
         _isOnScreen = false;
         _spriteRenderer.flipX = true;
-        await WalkToPositionAsync(transform.position, _offScreenPosition.position, ct);
+        await WalkToPositionAsync(transform.position, _offScreenPosition, ct);
     }
 
     private void StartFloating()

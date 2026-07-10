@@ -33,12 +33,12 @@ public class KingdomViewModeController : MonoBehaviour
     {
         _cam = Camera.main;
         _guards = FindObjectsByType<KingdomGuard>(FindObjectsSortMode.None);
-        foreach (var guard in _guards)
-            _maxGuardDelay = Mathf.Max(_maxGuardDelay, guard.Delay);
-        _cam.orthographicSize = _kingdomViewOrthoSize;
-        SetCameraPosition(_kingdomViewPosition);
-        foreach (var guard in _guards)
-            guard.SetPosition(guard.OutsidePosition);
+        // foreach (var guard in _guards)
+        //     _maxGuardDelay = Mathf.Max(_maxGuardDelay, guard.Delay);
+        // _cam.orthographicSize = _kingdomViewOrthoSize;
+        // SetCameraPosition(_kingdomViewPosition);
+        // foreach (var guard in _guards)
+        //     guard.SetPosition(guard.OutsidePosition);
         _input.Actions.Player.ToggleKingdomView.performed += OnToggleKingdomView;
     }
 
