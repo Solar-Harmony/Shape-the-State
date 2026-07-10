@@ -1077,7 +1077,7 @@ GameObject:
   - component: {fileID: 958545877}
   - component: {fileID: 958545876}
   m_Layer: 0
-  m_Name: Freeform Light 2D
+  m_Name: windowLeft
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1363,7 +1363,7 @@ GameObject:
   - component: {fileID: 1394548481}
   - component: {fileID: 1394548482}
   m_Layer: 0
-  m_Name: w (4)
+  m_Name: outdoor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1447,7 +1447,7 @@ GameObject:
   - component: {fileID: 1406621816}
   - component: {fileID: 1406621815}
   m_Layer: 0
-  m_Name: Freeform Light 2D (1)
+  m_Name: windowRight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

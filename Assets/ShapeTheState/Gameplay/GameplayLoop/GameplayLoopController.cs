@@ -18,14 +18,13 @@ public class GameplayLoopController(
     DialoguePlayer dialogues,
     GameOutcomeManager outcome,
     GameplayLoopController.Config config,
-    DialogueSequencePool sequenceses,
+    DialogueSequencePool sequences,
     SpeakerMovement speakerMovement,
     WorldAttributesService attributesService,
     DailyAttributeBonusService dailyBonus
 ) : IInitializable
 {
-    public event Action<int> OnDayStart;
-    public event Action<int> OnDayEnd;
+    public event DayNightCycleController.DayDelegate OnDayEnd;
     public event Action OnHideDayRundown;
 
     [Serializable, GameConfig]
@@ -42,14 +41,12 @@ public class GameplayLoopController(
 
     public async UniTaskVoid EventLoop()
     {
-        await sequenceses.LoadTask;
+        await sequences.LoadTask;
         await attributesService.AttributesLoaded.Task;
 
         while (true)
         {
-            OnDayStart?.Invoke(dayNightCycle.CurrentDay);
-
-            foreach (var seq in sequenceses.ConsumeDailySequences())
+            foreach (var seq in sequences.ConsumeDailySequences())
             {
                 await PlayDialogueSequence(seq);
                 if (outcome.IsGameOver)

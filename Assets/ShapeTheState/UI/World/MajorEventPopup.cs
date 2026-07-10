@@ -15,7 +15,8 @@ namespace ShapeTheState.UI.World
         [SerializeField]
         private VisualTreeAsset _aspectItemWidget;
 
-        [Inject] private GameplayLoopController _dayCycleController;
+        [Inject] private GameplayLoopController _gameplayController;
+        [Inject] private DayNightCycleController  _dayNightCycle;
         [Inject] private WorldAttributesService _attributesService;
         [Inject] private DailyAttributeBonusService _bonusService;
 
@@ -38,16 +39,16 @@ namespace ShapeTheState.UI.World
             
             _panel.AddToClassList("hidden");
 
-            _dayCycleController.OnDayStart += SnapshotAttributes;
-            _dayCycleController.OnDayEnd += HandleDayEnd;
-            _dayCycleController.OnHideDayRundown += Hide;
+            _dayNightCycle.OnDayStart += SnapshotAttributes;
+            _gameplayController.OnDayEnd += HandleDayEnd;
+            _gameplayController.OnHideDayRundown += Hide;
         }
 
         private void OnDestroy()
         {
-            _dayCycleController.OnDayStart -= SnapshotAttributes;
-            _dayCycleController.OnDayEnd -= HandleDayEnd;
-            _dayCycleController.OnHideDayRundown -= Hide;
+            _dayNightCycle.OnDayStart -= SnapshotAttributes;
+            _gameplayController.OnDayEnd -= HandleDayEnd;
+            _gameplayController.OnHideDayRundown -= Hide;
         }
 
         private void SnapshotAttributes(int day)
