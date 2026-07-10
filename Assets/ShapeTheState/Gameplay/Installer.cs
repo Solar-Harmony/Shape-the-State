@@ -9,6 +9,7 @@ using ShapeTheState.Gameplay.Input;
 using ShapeTheState.Gameplay.World;
 using ShapeTheState.Gameplay.World.Attributes;
 using ShapeTheState.Gameplay.World.Conditions;
+using ShapeTheState.Gameplay.World.Crowd;
 using ShapeTheState.Gameplay.World.SideEffects;
 using ShapeTheState.Utils.Maths;
 using Zenject;
@@ -40,6 +41,7 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         Container.BindInterfacesAndSelfTo<InputRouter>().FromNewComponentOnRoot().AsSingle();
         Container.BindInterfacesAndSelfTo<DialogueInputController>().AsSingle();
         Container.BindInterfacesAndSelfTo<KingdomViewModeController>().FromComponentInHierarchy().AsSingle().NonLazy();
+        Container.BindInterfacesAndSelfTo<PopulationCrowdRenderer>().FromComponentInHierarchy().AsSingle().NonLazy();
         
         Container.BindInterfacesAndSelfTo<WorldAttributesService>().AsSingle().NonLazy();
         Container.BindInterfacesAndSelfTo<AttributeTrendService>().AsSingle();
