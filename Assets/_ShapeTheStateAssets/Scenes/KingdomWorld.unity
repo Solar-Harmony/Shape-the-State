@@ -365,7 +365,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.World.Crowd.PopulationCrowdRenderer
   _populationAttribute: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
-  _populationPerSprite: 2
+  _populationPerSprite: 1
   _maxInstances: 1024
   _boundsSpline: {fileID: 1009774106}
   _splineSampleCount: 64
