@@ -301,7 +301,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2024549678}
   - {fileID: 647203712}
@@ -2061,7 +2061,7 @@ MonoBehaviour:
   _throneRoom: {fileID: 428478790}
   _kingdomVisuals: {fileID: 452478093}
   _throne: {fileID: 647203710}
-  _throneRoomScaleFactor: 10
+  _throneRoomScaleFactor: 2
   _kingdomScaleFactor: 1.2
   _transitionDuration: 0.5
 --- !u!1 &1981782855
