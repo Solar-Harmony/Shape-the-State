@@ -14,6 +14,7 @@ namespace ShapeTheState.Gameplay.GameplayLoop;
 
 public class GameplayLoopController(
     DayNightCycleController dayNightCycle,
+    TimeOfDayService timeOfDayService,
     DialogueInputController dialogueInput,
     DialoguePlayer dialogues,
     GameOutcomeManager outcome,
@@ -24,7 +25,7 @@ public class GameplayLoopController(
     DailyAttributeBonusService dailyBonus
 ) : IInitializable
 {
-    public event DayNightCycleController.DayDelegate OnDayEnd;
+    public event Action<int> OnDayEnd;
     public event Action OnHideDayRundown;
 
     [Serializable, GameConfig]
@@ -49,7 +50,7 @@ public class GameplayLoopController(
             foreach (var seq in sequences.ConsumeDailySequences())
             {
                 await PlayDialogueSequence(seq);
-                dayNightCycle.AdvanceTime(1);
+                timeOfDayService.AdvanceHour().Forget();
                 if (outcome.IsGameOver)
                     return;
             }
@@ -85,11 +86,14 @@ public class GameplayLoopController(
     {
         attributesService.CaptureDailySnapshot();
         dailyBonus.ApplyDailyBonuses();
-        
+
+        timeOfDayService.TransitionToDusk().Forget();
+
         OnDayEnd?.Invoke(dayNightCycle.CurrentDay);
         await dialogueInput.WaitForConfirmAsync();
         OnHideDayRundown?.Invoke();
-        
+
+        timeOfDayService.RolloverToMorning().Forget();
         dayNightCycle.AdvanceDay();
     }
 }
