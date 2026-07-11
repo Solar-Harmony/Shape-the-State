@@ -49,6 +49,7 @@ public class GameplayLoopController(
             foreach (var seq in sequences.ConsumeDailySequences())
             {
                 await PlayDialogueSequence(seq);
+                dayNightCycle.AdvanceTime(1);
                 if (outcome.IsGameOver)
                     return;
             }

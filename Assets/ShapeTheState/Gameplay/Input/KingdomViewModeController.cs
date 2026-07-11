@@ -1,10 +1,10 @@
-using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using ShapeTheState.Gameplay.Character;
+using ShapeTheState.Utils;
 using Zenject;
 
 namespace ShapeTheState.Gameplay.Input;
@@ -67,35 +67,15 @@ public class KingdomViewModeController : MonoBehaviour
         Vector3 kingdomStart = _kingdomVisuals.transform.localScale;
         Vector3 kingdomTarget = Vector3.one * kingdomScale;
 
-        await TweenAsync(t =>
+        await TweenUtils.TweenAsync(_transitionDuration, t =>
         {
             _throneRoom.transform.localScale = Vector3.Lerp(throneRoomStart, throneRoomTarget, t);
             _kingdomVisuals.transform.localScale = Vector3.Lerp(kingdomStart, kingdomTarget, t);
             SetPositionScale(Mathf.Lerp(throneRoomStart.x, throneRoomTarget.x, t));
             ApplyFade(Mathf.Lerp(startAlpha, targetAlpha, t));
-        });
+        }, this.GetCancellationTokenOnDestroy());
 
         _isTransitioning = false;
-    }
-
-    private async UniTask TweenAsync(Action<float> onUpdate)
-    {
-        CancellationToken ct = this.GetCancellationTokenOnDestroy();
-        float elapsed = 0f;
-
-        while (elapsed < _transitionDuration)
-        {
-            elapsed += Time.deltaTime;
-            onUpdate(EaseInOutCubic(Mathf.Clamp01(elapsed / _transitionDuration)));
-            await UniTask.Yield(PlayerLoopTiming.Update, ct);
-        }
-
-        onUpdate(1f);
-    }
-
-    private static float EaseInOutCubic(float t)
-    {
-        return t < 0.5f ? 4f * t * t * t : 1f - Mathf.Pow(-2f * t + 2f, 3f) / 2f;
     }
 
     private void SetPositionScale(float scale)
