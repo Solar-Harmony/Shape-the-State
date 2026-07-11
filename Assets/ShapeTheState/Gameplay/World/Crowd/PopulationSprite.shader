@@ -23,31 +23,38 @@ Shader "ShapeTheState/PopulationSprite"
 
         Pass
         {
-            Name "Forward"
+            Name "ShapeLit"
+            Tags { "LightMode" = "Universal2D" }
 
             HLSLPROGRAM
-            #pragma vertex vert
-            #pragma fragment frag
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl"
+
+            #pragma vertex ShapeLitVertex
+            #pragma fragment ShapeLitFragment
+
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/ShapeLightShared.hlsl"
+
             #pragma multi_compile_instancing
 
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            TEXTURE2D(_MainTex);
+            SAMPLER(sampler_MainTex);
+
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/CombinedShapeLightShared.hlsl"
 
             struct Attributes
             {
-                float4 positionOS : POSITION;
+                float3 positionOS : POSITION;
                 float2 uv : TEXCOORD0;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             struct Varyings
             {
-                float4 positionHCS : SV_POSITION;
+                float4 positionCS : SV_POSITION;
                 float2 uv : TEXCOORD0;
+                half2 lightingUV : TEXCOORD1;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
-
-            TEXTURE2D(_MainTex);
-            SAMPLER(sampler_MainTex);
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
@@ -55,22 +62,33 @@ Shader "ShapeTheState/PopulationSprite"
                 half _Cutoff;
             CBUFFER_END
 
-            Varyings vert(Attributes IN)
+            Varyings ShapeLitVertex(Attributes input)
             {
-                Varyings OUT;
-                UNITY_SETUP_INSTANCE_ID(IN);
-                UNITY_TRANSFER_INSTANCE_ID(IN, OUT);
-                OUT.positionHCS = TransformObjectToHClip(IN.positionOS.xyz);
-                OUT.uv = TRANSFORM_TEX(IN.uv, _MainTex);
-                return OUT;
+                Varyings output = (Varyings)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, output);
+
+                output.positionCS = TransformObjectToHClip(input.positionOS);
+                output.uv = TRANSFORM_TEX(input.uv, _MainTex);
+                output.lightingUV = half2(ComputeScreenPos(output.positionCS / output.positionCS.w).xy);
+                return output;
             }
 
-            half4 frag(Varyings IN) : SV_Target
+            half4 ShapeLitFragment(Varyings input) : SV_Target
             {
-                UNITY_SETUP_INSTANCE_ID(IN);
-                half4 c = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv) * _Color;
-                clip(c.a - _Cutoff);
-                return c;
+                UNITY_SETUP_INSTANCE_ID(input);
+
+                half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
+                half4 color = tex * _Color;
+                clip(color.a - _Cutoff);
+
+                SurfaceData2D surfaceData;
+                InitializeSurfaceData(color.rgb, color.a, surfaceData);
+
+                InputData2D inputData;
+                InitializeInputData(input.uv, input.lightingUV, inputData);
+
+                return CombinedShapeLightShared(surfaceData, inputData);
             }
             ENDHLSL
         }
