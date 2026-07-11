@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
@@ -33,6 +34,8 @@ public class GameplayLoopController(
     {
         [BoxGroup("Debug")]
         public bool DoSpeakerAnimation = true;
+        [BoxGroup("Timing")]
+        public float CycleToDayDuration = 4f;
     }
 
     public void Initialize()
@@ -47,10 +50,13 @@ public class GameplayLoopController(
 
         while (true)
         {
-            foreach (var seq in sequences.ConsumeDailySequences())
+            var dailySequences = new List<DialogueSequenceSO>(sequences.ConsumeDailySequences());
+            for (int i = 0; i < dailySequences.Count; i++)
             {
-                await PlayDialogueSequence(seq);
-                timeOfDayService.AdvanceHour().Forget();
+                if (i == dailySequences.Count - 1)
+                    timeOfDayService.SetPhase(TimeOfDayPhase.Sunset);
+
+                await PlayDialogueSequence(dailySequences[i]);
                 if (outcome.IsGameOver)
                     return;
             }
@@ -87,13 +93,13 @@ public class GameplayLoopController(
         attributesService.CaptureDailySnapshot();
         dailyBonus.ApplyDailyBonuses();
 
-        timeOfDayService.TransitionToDusk().Forget();
+        timeOfDayService.SetPhase(TimeOfDayPhase.Twilight);
 
         OnDayEnd?.Invoke(dayNightCycle.CurrentDay);
         await dialogueInput.WaitForConfirmAsync();
         OnHideDayRundown?.Invoke();
 
-        timeOfDayService.RolloverToMorning().Forget();
+        await timeOfDayService.CycleToDay(config.CycleToDayDuration);
         dayNightCycle.AdvanceDay();
     }
 }

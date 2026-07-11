@@ -15,7 +15,7 @@ MonoBehaviour:
   Avatar: {fileID: 7806903185615573512, guid: 26f31b16afa10b243b11b1b8e74d0996, type: 3}
   AvatarSpeak: {fileID: 1893276273518535577, guid: e8c2f8f2b5c2490499978dcae6eac320, type: 3}
   PositionOffset: {x: 0, y: 1.75, z: 0}
-  SpeechBubblePositionOffset: {x: 0.2, y: -0.74, z: 0}
+  SpeechBubblePositionOffset: {x: -4.15, y: -2.38, z: 0}
   FloatingConfig:
     Enabled: 1
     Amplitude: 0.3
