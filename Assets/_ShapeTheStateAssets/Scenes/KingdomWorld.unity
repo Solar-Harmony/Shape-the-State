@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!212 &199028146 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 3856053478628138984, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+  m_PrefabInstance: {fileID: 6359524053446674955}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &226883690
 GameObject:
   m_ObjectHideFlags: 0
@@ -756,7 +761,7 @@ GameObject:
   - component: {fileID: 647203714}
   - component: {fileID: 647203715}
   m_Layer: 0
-  m_Name: throne
+  m_Name: Player Throne
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1725,6 +1730,17 @@ SortingGroup:
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
+--- !u!114 &1531465535 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4239817885290321012, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+  m_PrefabInstance: {fileID: 6359524053446674955}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1388005118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
 --- !u!1 &1583987123
 GameObject:
   m_ObjectHideFlags: 0
@@ -1737,7 +1753,7 @@ GameObject:
   - component: {fileID: 1583987125}
   - component: {fileID: 1583987124}
   m_Layer: 0
-  m_Name: throne (1)
+  m_Name: Player Throne Reflection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2060,8 +2076,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Input.KingdomViewModeController
   _throneRoom: {fileID: 428478790}
   _kingdomVisuals: {fileID: 452478093}
-  _throne: {fileID: 647203710}
-  _throneRoomScaleFactor: 2
+  _sprites:
+  - {fileID: 1438410223}
+  - {fileID: 199028146}
+  - {fileID: 647203711}
+  - {fileID: 1583987125}
+  _worldUI:
+  - {fileID: 1450104919}
+  - {fileID: 1531465535}
+  _throneRoomScaleFactor: 3
   _kingdomScaleFactor: 1.2
   _transitionDuration: 0.5
 --- !u!1 &1981782855
