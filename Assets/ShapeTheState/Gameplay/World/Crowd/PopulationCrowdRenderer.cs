@@ -51,12 +51,23 @@ public class PopulationCrowdRenderer : MonoBehaviour
              "there is more visual space. 0 = uniform.")]
     [SerializeField, Min(0f)] private float _topBias = 1.5f;
 
+    [Header("Shadow Impostors")]
+    [Tooltip("Emits a procedural blob shadow quad per citizen into the same mesh (one draw call). Disable for the original zero-shadow cost.")]
+    [SerializeField] private bool _castShadows = true;
+    [SerializeField] private Color _shadowColor = new(0f, 0f, 0f, 0.35f);
+    [Tooltip("Ellipse size relative to the sprite width (x) and a flattened height (y).")]
+    [SerializeField] private Vector2 _shadowSize = new(1.1f, 0.4f);
+    [Tooltip("Shadow offset from the unit's feet in sprite-scale units. The direction implies the light angle.")]
+    [SerializeField] private Vector2 _shadowOffset = new(0.15f, -0.05f);
+
     [Header("Debug")]
     [SerializeField] private bool _drawBoundsGizmo = true;
     [Tooltip("Used when no attribute/service is available (editor preview).")]
     [SerializeField] private int _previewCount = 200;
 
     [Inject] private WorldAttributesService _attributes;
+
+    private static readonly int ShadowColorId = Shader.PropertyToID("_ShadowColor");
 
     private CrowdSplineArea _area;
     private Material _runtimeMaterial;
@@ -76,6 +87,7 @@ public class PopulationCrowdRenderer : MonoBehaviour
 
     private Vector3[] _vertices;
     private Vector2[] _uvs;
+    private Vector2[] _flags;
     private int[] _indices;
 
     private Vector2[] _spriteUvMin;
@@ -96,9 +108,11 @@ public class PopulationCrowdRenderer : MonoBehaviour
         _order = new int[_maxInstances];
         _depthComparer = new DepthComparer(this);
 
-        _vertices = new Vector3[_maxInstances * 4];
-        _uvs = new Vector2[_maxInstances * 4];
-        _indices = new int[_maxInstances * 6];
+        // Two quads per instance at most: one sprite plus one shadow blob.
+        _vertices = new Vector3[_maxInstances * 8];
+        _uvs = new Vector2[_maxInstances * 8];
+        _flags = new Vector2[_maxInstances * 8];
+        _indices = new int[_maxInstances * 12];
 
         _area = new CrowdSplineArea(_boundsSpline, _splineSampleCount);
 
@@ -120,6 +134,9 @@ public class PopulationCrowdRenderer : MonoBehaviour
 
         _meshRenderer.sortingLayerID = _sortingLayerID;
         _meshRenderer.sortingOrder = _orderInLayer;
+
+        if (_runtimeMaterial != null)
+            _runtimeMaterial.SetColor(ShadowColorId, _shadowColor);
     }
 
     private void Update()
@@ -203,6 +220,47 @@ public class PopulationCrowdRenderer : MonoBehaviour
         Rect bounds = _area.Bounds;
         float ySpan = Mathf.Max(0.0001f, bounds.height);
 
+        // Shadow blobs are emitted first (as one back-to-front group) so every sprite body
+        // draws on top of every ground shadow within the single sorting-layer draw.
+        int shadowCount = _castShadows ? _activeCount : 0;
+
+        for (int slot = 0; slot < shadowCount; slot++)
+        {
+            int i = _order[slot];
+            Vector2 pos = _positions[i];
+            int si = _spriteIndex[i];
+
+            float yNorm = Mathf.Clamp01((pos.y - bounds.yMin) / ySpan);
+            float scale = Mathf.Lerp(_scaleAtBottom, _scaleAtTop, yNorm);
+            float halfH = 0.5f * scale;
+
+            float cx = pos.x + _shadowOffset.x * scale;
+            float cy = (pos.y - halfH) + _shadowOffset.y * scale;
+            float halfSW = 0.5f * scale * _spriteAspects[si] * _shadowSize.x;
+            float halfSH = 0.5f * scale * _shadowSize.y;
+
+            int v = slot * 4;
+            _vertices[v + 0] = new Vector3(cx - halfSW, cy - halfSH, 0f);
+            _vertices[v + 1] = new Vector3(cx + halfSW, cy - halfSH, 0f);
+            _vertices[v + 2] = new Vector3(cx + halfSW, cy + halfSH, 0f);
+            _vertices[v + 3] = new Vector3(cx - halfSW, cy + halfSH, 0f);
+
+            _uvs[v + 0] = new Vector2(0f, 0f);
+            _uvs[v + 1] = new Vector2(1f, 0f);
+            _uvs[v + 2] = new Vector2(1f, 1f);
+            _uvs[v + 3] = new Vector2(0f, 1f);
+
+            _flags[v + 0] = _flags[v + 1] = _flags[v + 2] = _flags[v + 3] = new Vector2(1f, 0f);
+
+            int t = slot * 6;
+            _indices[t + 0] = v + 0;
+            _indices[t + 1] = v + 2;
+            _indices[t + 2] = v + 1;
+            _indices[t + 3] = v + 0;
+            _indices[t + 4] = v + 3;
+            _indices[t + 5] = v + 2;
+        }
+
         for (int slot = 0; slot < _activeCount; slot++)
         {
             int i = _order[slot];
@@ -221,7 +279,7 @@ public class PopulationCrowdRenderer : MonoBehaviour
             float halfW = 0.5f * scale * _spriteAspects[si];
             float halfH = 0.5f * scale;
 
-            int v = slot * 4;
+            int v = (shadowCount + slot) * 4;
             _vertices[v + 0] = new Vector3(pos.x - halfW, pos.y - halfH, 0f);
             _vertices[v + 1] = new Vector3(pos.x + halfW, pos.y - halfH, 0f);
             _vertices[v + 2] = new Vector3(pos.x + halfW, pos.y + halfH, 0f);
@@ -232,7 +290,9 @@ public class PopulationCrowdRenderer : MonoBehaviour
             _uvs[v + 2] = new Vector2(uRight, uvMax.y);
             _uvs[v + 3] = new Vector2(uLeft, uvMax.y);
 
-            int t = slot * 6;
+            _flags[v + 0] = _flags[v + 1] = _flags[v + 2] = _flags[v + 3] = Vector2.zero;
+
+            int t = (shadowCount + slot) * 6;
             _indices[t + 0] = v + 0;
             _indices[t + 1] = v + 2;
             _indices[t + 2] = v + 1;
@@ -241,12 +301,14 @@ public class PopulationCrowdRenderer : MonoBehaviour
             _indices[t + 5] = v + 2;
         }
 
-        int vertexCount = _activeCount * 4;
-        int indexCount = _activeCount * 6;
+        int totalQuads = _activeCount + shadowCount;
+        int vertexCount = totalQuads * 4;
+        int indexCount = totalQuads * 6;
 
         _mesh.Clear();
         _mesh.SetVertices(_vertices, 0, vertexCount);
         _mesh.SetUVs(0, _uvs, 0, vertexCount);
+        _mesh.SetUVs(1, _flags, 0, vertexCount);
         _mesh.SetIndices(_indices, 0, indexCount, MeshTopology.Triangles, 0);
         _mesh.bounds = AreaBounds();
     }
@@ -302,6 +364,7 @@ public class PopulationCrowdRenderer : MonoBehaviour
         if (_material != null)
         {
             _runtimeMaterial = new Material(_material);
+            _runtimeMaterial.SetColor(ShadowColorId, _shadowColor);
             BuildSpriteTable();
             _meshRenderer.sharedMaterial = _runtimeMaterial;
         }
