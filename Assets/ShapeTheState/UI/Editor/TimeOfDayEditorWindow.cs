@@ -1,6 +1,5 @@
-using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.GameplayLoop;
-using ShapeTheState.UI.Visuals;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -13,13 +12,12 @@ public class TimeOfDayEditorWindow : EditorWindow
     private const float RefreshInterval = 1f;
 
     private TimeOfDayService _timeOfDayService;
-    private readonly List<TimeOfDayEffector> _effectors = new();
 
     private Button _dayButton;
     private Button _sunsetButton;
     private Button _twilightButton;
     private Button _nightButton;
-    private VisualElement _effectorList;
+    private Button _cycleToDayButton;
     private Label _statusLabel;
 
     private float _lastRefreshTime;
@@ -73,16 +71,15 @@ public class TimeOfDayEditorWindow : EditorWindow
         toggleBar.Add(_nightButton);
         root.Add(toggleBar);
 
-        var header = new Label("Effectors in Scene");
-        header.style.unityFontStyleAndWeight = FontStyle.Bold;
-        header.style.marginBottom = 6;
-        root.Add(header);
-
-        _effectorList = new VisualElement();
-        root.Add(_effectorList);
+        _cycleToDayButton = new Button(OnCycleToDayClicked);
+        _cycleToDayButton.text = "Cycle to Day";
+        _cycleToDayButton.style.height = 24;
+        _cycleToDayButton.style.fontSize = 12;
+        _cycleToDayButton.style.unityTextAlign = TextAnchor.MiddleCenter;
+        _cycleToDayButton.style.marginBottom = 12;
+        root.Add(_cycleToDayButton);
 
         UpdateToggleState();
-        BuildEffectorList();
     }
 
     private Button CreatePhaseButton(string label, TimeOfDayPhase phase)
@@ -105,6 +102,15 @@ public class TimeOfDayEditorWindow : EditorWindow
         UpdateToggleState();
     }
 
+    private void OnCycleToDayClicked()
+    {
+        if (!Application.isPlaying || _timeOfDayService == null)
+            return;
+
+        _timeOfDayService.CycleToDay().Forget();
+        UpdateToggleState();
+    }
+
     private void UpdateToggleState()
     {
         if (_dayButton == null)
@@ -116,6 +122,7 @@ public class TimeOfDayEditorWindow : EditorWindow
         _sunsetButton.SetEnabled(playing);
         _twilightButton.SetEnabled(playing);
         _nightButton.SetEnabled(playing);
+        _cycleToDayButton.SetEnabled(playing);
 
         if (_statusLabel != null)
             _statusLabel.text = playing ? string.Empty : "Enter Play Mode to control time of day.";
@@ -146,42 +153,6 @@ public class TimeOfDayEditorWindow : EditorWindow
             : new Color(0.7f, 0.7f, 0.7f);
     }
 
-    private void BuildEffectorList()
-    {
-        _effectorList.Clear();
-
-        if (_effectors.Count == 0)
-        {
-            var emptyLabel = new Label("No effectors found in scene.");
-            emptyLabel.style.color = new Color(0.5f, 0.5f, 0.5f);
-            emptyLabel.style.unityFontStyleAndWeight = FontStyle.Italic;
-            _effectorList.Add(emptyLabel);
-            return;
-        }
-
-        foreach (var effector in _effectors)
-        {
-            if (effector == null)
-                continue;
-
-            var row = new VisualElement();
-            row.style.flexDirection = FlexDirection.Row;
-            row.style.alignItems = Align.Center;
-            row.style.marginBottom = 3;
-
-            var dot = new Label("●");
-            dot.style.marginRight = 6;
-            dot.style.fontSize = 10;
-            row.Add(dot);
-
-            var label = new Label($"{effector.GetType().Name}  \u2014  {effector.gameObject.name}");
-            label.style.fontSize = 11;
-            row.Add(label);
-
-            _effectorList.Add(row);
-        }
-    }
-
     private void OnEditorUpdate()
     {
         if (Time.realtimeSinceStartup - _lastRefreshTime < RefreshInterval)
@@ -205,11 +176,6 @@ public class TimeOfDayEditorWindow : EditorWindow
                 _timeOfDayService = sceneContext.Container.TryResolve<TimeOfDayService>();
         }
 
-        _effectors.Clear();
-        _effectors.AddRange(Object.FindObjectsByType<TimeOfDayEffector>(FindObjectsSortMode.None));
-
-        if (_effectorList != null)
-            BuildEffectorList();
         UpdateToggleState();
     }
 }

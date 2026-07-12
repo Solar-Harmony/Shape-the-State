@@ -19,6 +19,8 @@ MonoBehaviour:
   - rid: 9013098307670245450
   - rid: 9013098334185324619
   - rid: 9013098359080616010
+  - rid: 9013098401584382028
+  - rid: 9013098401584382029
   references:
     version: 2
     RefIds:
@@ -74,3 +76,14 @@ MonoBehaviour:
           MinBonus: 1
           RisingMessage: Drawn in by the happy lifestyle, more people move in.
           FallingMessage: Disenchanted by the recent drama, some people leave town.
+    - rid: 9013098401584382028
+      type: {class: TimeOfDayService/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
+      data:
+        CycleToDayDuration: 4
+    - rid: 9013098401584382029
+      type: {class: TimeOfDayTweenService/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
+      data:
+        TransitionDuration: 1.5
+        TwilightToNightEnd: 0.18
+        NightHoldEnd: 0.55
+        NightToSunriseEnd: 0.78

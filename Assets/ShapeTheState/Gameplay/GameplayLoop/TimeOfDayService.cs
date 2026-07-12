@@ -1,7 +1,6 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Utils;
 using Zenject;
 
 namespace ShapeTheState.Gameplay.GameplayLoop;
@@ -18,9 +17,14 @@ public class TimeOfDayService : IInitializable
 {
     public TimeOfDayPhase CurrentPhase { get; private set; } = TimeOfDayPhase.Day;
     public event Action<TimeOfDayPhase> OnPhaseChanged;
-    public event Action<float> OnCycleToDayProgress;
 
+    private readonly TimeOfDayTweenService _tweenService;
     private CancellationTokenSource _cts;
+
+    public TimeOfDayService(TimeOfDayTweenService tweenService)
+    {
+        _tweenService = tweenService;
+    }
 
     public void Initialize()
     {
@@ -35,18 +39,30 @@ public class TimeOfDayService : IInitializable
         OnPhaseChanged?.Invoke(phase);
     }
 
-    public async UniTask CycleToDay(float totalDuration = 4f)
+    public async UniTask CycleToDay()
     {
         CancelAndRenewCts();
         var ct = _cts.Token;
 
-        await TweenUtils.TweenAsync(totalDuration, t =>
+        var phases = GetPhasesToDay(CurrentPhase);
+        foreach (var phase in phases)
         {
-            OnCycleToDayProgress?.Invoke(t);
-        }, ct, ease: false);
+            SetPhase(phase);
+            await UniTask.Delay(TimeSpan.FromSeconds(_tweenService.Settings.TransitionDuration), cancellationToken: ct);
+        }
 
-        SetPhase(TimeOfDayPhase.Day);
+        CurrentPhase = TimeOfDayPhase.Day;
+        OnPhaseChanged?.Invoke(TimeOfDayPhase.Day);
     }
+
+    private static TimeOfDayPhase[] GetPhasesToDay(TimeOfDayPhase current) => current switch
+    {
+        TimeOfDayPhase.Day => new[] { TimeOfDayPhase.Sunset, TimeOfDayPhase.Twilight, TimeOfDayPhase.Night },
+        TimeOfDayPhase.Sunset => new[] { TimeOfDayPhase.Twilight, TimeOfDayPhase.Night },
+        TimeOfDayPhase.Twilight => new[] { TimeOfDayPhase.Night },
+        TimeOfDayPhase.Night => Array.Empty<TimeOfDayPhase>(),
+        _ => Array.Empty<TimeOfDayPhase>()
+    };
 
     private void CancelAndRenewCts()
     {

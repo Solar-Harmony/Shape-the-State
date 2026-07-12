@@ -33,6 +33,7 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         Container.BindInterfacesAndSelfTo<GameOutcomeManager>().AsSingle();
         Container.BindInterfacesAndSelfTo<DayNightCycleController>().AsSingle();
         Container.BindInterfacesAndSelfTo<TimeOfDayService>().AsSingle();
+        Container.BindInterfacesAndSelfTo<TimeOfDayTweenService>().AsSingle();
         
         Container.BindInterfacesAndSelfTo<DialoguePlayer>().AsSingle();
         Container.BindInterfacesAndSelfTo<DialogueHistory>().AsSingle();

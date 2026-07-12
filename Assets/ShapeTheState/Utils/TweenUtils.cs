@@ -5,9 +5,15 @@ using UnityEngine;
 
 namespace ShapeTheState.Utils;
 
+public enum TweenEase
+{
+    Linear,
+    EaseInOutCubic
+}
+
 public static class TweenUtils
 {
-    public static async UniTask TweenAsync(float duration, Action<float> onUpdate, CancellationToken ct, bool ease = true)
+    public static async UniTask TweenAsync(float duration, Action<float> onUpdate, CancellationToken ct, TweenEase ease = TweenEase.EaseInOutCubic)
     {
         float elapsed = 0f;
 
@@ -15,7 +21,7 @@ public static class TweenUtils
         {
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
-            onUpdate(ease ? EaseInOutCubic(t) : t);
+            onUpdate(ease == TweenEase.EaseInOutCubic ? EaseInOutCubic(t) : t);
             await UniTask.Yield(PlayerLoopTiming.Update, ct);
         }
 

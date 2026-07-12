@@ -6,6 +6,7 @@ using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
+using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
 using ShapeTheState.Gameplay.Input;
 using ShapeTheState.Gameplay.World.Attributes;
 using SolarHarmony.Config;
@@ -23,7 +24,8 @@ public class GameplayLoopController(
     DialogueSequencePool sequences,
     SpeakerMovement speakerMovement,
     WorldAttributesService attributesService,
-    DailyAttributeBonusService dailyBonus
+    DailyAttributeBonusService dailyBonus,
+    SequenceDayScheduler scheduler
 ) : IInitializable
 {
     public event Action<int> OnDayEnd;
@@ -34,8 +36,6 @@ public class GameplayLoopController(
     {
         [BoxGroup("Debug")]
         public bool DoSpeakerAnimation = true;
-        [BoxGroup("Timing")]
-        public float CycleToDayDuration = 4f;
     }
 
     public void Initialize()
@@ -50,15 +50,27 @@ public class GameplayLoopController(
 
         while (true)
         {
-            var dailySequences = new List<DialogueSequenceSO>(sequences.ConsumeDailySequences());
-            for (int i = 0; i < dailySequences.Count; i++)
+            var sequencesToProcess = new Queue<DialogueSequenceSO>(sequences.ConsumeDailySequences());
+            while (sequencesToProcess.Count > 0)
             {
-                if (i == dailySequences.Count - 1)
-                    timeOfDayService.SetPhase(TimeOfDayPhase.Sunset);
+                var sequence = sequencesToProcess.Dequeue();
+                
+                // only relevant for visual feedback
+                if (sequencesToProcess.Count == 0)
+                    timeOfDayService.SetPhase(TimeOfDayPhase.Twilight);
+                else if (sequencesToProcess.Count == 1 && timeOfDayService.CurrentPhase != TimeOfDayPhase.Twilight)
+                    timeOfDayService.SetPhase(TimeOfDayPhase.Twilight);
 
-                await PlayDialogueSequence(dailySequences[i]);
+                await PlayDialogueSequence(sequence);
                 if (outcome.IsGameOver)
                     return;
+                
+                // the played sequence might have side effects that scheduled sequences for the same day
+                // see ScheduleSequenceEffect
+                foreach (var subSequence in scheduler.ConsumeDailySchedule())
+                {
+                    sequencesToProcess.Enqueue(subSequence);
+                }
             }
 
             await NextDay();
@@ -93,13 +105,13 @@ public class GameplayLoopController(
         attributesService.CaptureDailySnapshot();
         dailyBonus.ApplyDailyBonuses();
 
-        timeOfDayService.SetPhase(TimeOfDayPhase.Twilight);
+        timeOfDayService.SetPhase(TimeOfDayPhase.Night);
 
         OnDayEnd?.Invoke(dayNightCycle.CurrentDay);
         await dialogueInput.WaitForConfirmAsync();
         OnHideDayRundown?.Invoke();
 
-        await timeOfDayService.CycleToDay(config.CycleToDayDuration);
+        await timeOfDayService.CycleToDay();
         dayNightCycle.AdvanceDay();
     }
 }
