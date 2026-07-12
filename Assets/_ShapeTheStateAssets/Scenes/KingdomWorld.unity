@@ -287,12 +287,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 384549270}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 2.3, z: 0}
   m_LocalScale: {x: 0.1911381, y: 0.1911381, z: 0.1911381}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 968629944}
+  m_Father: {fileID: 1199081287}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &384549272
 SpriteRenderer:
@@ -440,7 +440,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 567153508}
-  - {fileID: 968629944}
+  - {fileID: 1777784659}
+  - {fileID: 988504104}
   - {fileID: 1923953913}
   - {fileID: 226883692}
   m_Father: {fileID: 0}
@@ -1379,61 +1380,6 @@ MonoBehaviour:
   _twilightIntensity: 0.5
   _nightColor: {r: 0.1, g: 0.1, b: 0.3, a: 1}
   _nightIntensity: 0.2
---- !u!1 &968629943
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 968629944}
-  - component: {fileID: 968629945}
-  m_Layer: 0
-  m_Name: Sky
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &968629944
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 968629943}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 988504104}
-  - {fileID: 384549271}
-  - {fileID: 1613033323}
-  m_Father: {fileID: 452478094}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &968629945
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 968629943}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: db8905e3aaee6454d9da79bb732ea2fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Astral
-  _sun: {fileID: 384549271}
-  _moon: {fileID: 1613033323}
-  _sunsetSunY: -0.5
-  _twilightSunY: -1
-  _nightSunY: -1
-  _sunsetMoonY: -1
-  _twilightMoonY: 2.3
-  _nightMoonY: 2.3
 --- !u!1 &988504103
 GameObject:
   m_ObjectHideFlags: 0
@@ -1464,7 +1410,7 @@ Transform:
   m_LocalScale: {x: 36.043, y: 21.029, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 968629944}
+  m_Father: {fileID: 452478094}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &988504105
 SpriteRenderer:
@@ -1603,6 +1549,61 @@ MonoBehaviour:
   _parentNewObjectsUnderSceneContext: 0
   _contractNames: []
   _parentContractNames: []
+--- !u!1 &1199081285
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1199081287}
+  - component: {fileID: 1199081286}
+  m_Layer: 0
+  m_Name: Sky
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1199081286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1199081285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db8905e3aaee6454d9da79bb732ea2fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Astral
+  _sun: {fileID: 384549271}
+  _moon: {fileID: 1613033323}
+  _sunsetSunY: -0.5
+  _twilightSunY: -1
+  _nightSunY: -1
+  _sunsetMoonY: -1
+  _twilightMoonY: 2.3
+  _nightMoonY: 2.3
+  _wrapMargin: 500
+--- !u!4 &1199081287
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1199081285}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 384549271}
+  - {fileID: 1613033323}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1305001757
 GameObject:
   m_ObjectHideFlags: 0
@@ -2541,12 +2542,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1613033322}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: -1.13, z: 0}
   m_LocalScale: {x: 0.1650726, y: 0.1650726, z: 0.1650726}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 968629944}
+  m_Father: {fileID: 1199081287}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1613033324
 SpriteRenderer:
@@ -2751,7 +2752,7 @@ GameObject:
   - component: {fileID: 1777784658}
   - component: {fileID: 1777784657}
   m_Layer: 0
-  m_Name: Particle System
+  m_Name: Clouds
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2912,7 +2913,7 @@ ParticleSystem:
       m_RotationOrder: 4
   moveWithTransform: 0
   moveWithCustomTransform: {fileID: 0}
-  scalingMode: 1
+  scalingMode: 0
   randomSeed: 0
   InitialModule:
     serializedVersion: 3
@@ -7628,13 +7629,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1777784656}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.50000393, y: 0.49999604, z: -0.49999616, w: 0.50000393}
-  m_LocalPosition: {x: -11.7, y: 3.34, z: -0}
+  m_LocalRotation: {x: -0.5, y: 0.5, z: -0.5, w: 0.5}
+  m_LocalPosition: {x: -11.7, y: 3.34, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: -0.001, y: 90, z: -90}
+  m_Father: {fileID: 452478094}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: -90}
 --- !u!1 &1923953912
 GameObject:
   m_ObjectHideFlags: 0
@@ -8534,4 +8535,4 @@ SceneRoots:
   - {fileID: 2033205337}
   - {fileID: 428478791}
   - {fileID: 452478094}
-  - {fileID: 1777784659}
+  - {fileID: 1199081287}
