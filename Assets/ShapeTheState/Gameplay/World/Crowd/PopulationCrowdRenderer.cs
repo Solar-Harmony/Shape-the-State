@@ -1,5 +1,9 @@
 using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using ShapeTheState.Gameplay.GameplayLoop;
 using ShapeTheState.Gameplay.World.Attributes;
+using ShapeTheState.Utils;
 using UnityEngine;
 using UnityEngine.Splines;
 using Zenject;
@@ -66,8 +70,13 @@ public class PopulationCrowdRenderer : MonoBehaviour
     [SerializeField] private int _previewCount = 200;
 
     [Inject] private WorldAttributesService _attributes;
+    [Inject] private TimeOfDayService _timeOfDay;
+    [Inject] private TimeOfDayTweenService _tweenService;
 
     private static readonly int ShadowColorId = Shader.PropertyToID("_ShadowColor");
+    private static readonly int NightGlowColorId = Shader.PropertyToID("_NightGlowColor");
+    private static readonly int NightGlowAmountId = Shader.PropertyToID("_NightGlowAmount");
+    private static readonly int NightGlowRadiusId = Shader.PropertyToID("_NightGlowRadius");
 
     private CrowdSplineArea _area;
     private Material _runtimeMaterial;
@@ -75,6 +84,7 @@ public class PopulationCrowdRenderer : MonoBehaviour
     private MeshFilter _meshFilter;
     private MeshRenderer _meshRenderer;
     private Camera _camera;
+    private CancellationTokenSource _cts;
     private readonly Plane[] _frustumPlanes = new Plane[6];
 
     private Vector2[] _positions;
@@ -82,12 +92,14 @@ public class PopulationCrowdRenderer : MonoBehaviour
     private float[] _speeds;
     private int[] _spriteIndex;
     private bool[] _facingLeft;
+    private bool[] _hasNightLight;
     private int[] _order;
     private DepthComparer _depthComparer;
 
     private Vector3[] _vertices;
     private Vector2[] _uvs;
     private Vector2[] _flags;
+    private Vector2[] _localUvs;
     private int[] _indices;
 
     private Vector2[] _spriteUvMin;
@@ -105,6 +117,7 @@ public class PopulationCrowdRenderer : MonoBehaviour
         _speeds = new float[_maxInstances];
         _spriteIndex = new int[_maxInstances];
         _facingLeft = new bool[_maxInstances];
+        _hasNightLight = new bool[_maxInstances];
         _order = new int[_maxInstances];
         _depthComparer = new DepthComparer(this);
 
@@ -112,19 +125,49 @@ public class PopulationCrowdRenderer : MonoBehaviour
         _vertices = new Vector3[_maxInstances * 8];
         _uvs = new Vector2[_maxInstances * 8];
         _flags = new Vector2[_maxInstances * 8];
+        _localUvs = new Vector2[_maxInstances * 8];
         _indices = new int[_maxInstances * 12];
 
         _area = new CrowdSplineArea(_boundsSpline, _splineSampleCount);
 
         SetupRendering();
+
+        _timeOfDay.OnPhaseChanged += OnPhaseChanged;
     }
 
     private void OnDestroy()
     {
+        _timeOfDay.OnPhaseChanged -= OnPhaseChanged;
+        _cts?.Cancel();
+        _cts?.Dispose();
+
         if (_runtimeMaterial != null)
             Destroy(_runtimeMaterial);
         if (_mesh != null)
             Destroy(_mesh);
+    }
+
+    private void OnPhaseChanged(TimeOfDayPhase phase)
+    {
+        TweenToPhase(phase).Forget();
+    }
+
+    private async UniTaskVoid TweenToPhase(TimeOfDayPhase phase)
+    {
+        if (_runtimeMaterial == null)
+            return;
+
+        var ct = _tweenService.CancelAndRenew(ref _cts).Token;
+
+        float target = phase == TimeOfDayPhase.Night ? 1f : 0f;
+        float start = _runtimeMaterial.GetFloat(NightGlowAmountId);
+
+        await TweenUtils.TweenAsync(_tweenService.Settings.TransitionDuration, t =>
+        {
+            _runtimeMaterial.SetFloat(NightGlowAmountId, Mathf.Lerp(start, target, t));
+        }, ct);
+
+        _runtimeMaterial.SetFloat(NightGlowAmountId, target);
     }
 
     private void OnValidate()
@@ -252,6 +295,11 @@ public class PopulationCrowdRenderer : MonoBehaviour
 
             _flags[v + 0] = _flags[v + 1] = _flags[v + 2] = _flags[v + 3] = new Vector2(1f, 0f);
 
+            _localUvs[v + 0] = new Vector2(0f, 0f);
+            _localUvs[v + 1] = new Vector2(1f, 0f);
+            _localUvs[v + 2] = new Vector2(1f, 1f);
+            _localUvs[v + 3] = new Vector2(0f, 1f);
+
             int t = slot * 6;
             _indices[t + 0] = v + 0;
             _indices[t + 1] = v + 2;
@@ -290,7 +338,13 @@ public class PopulationCrowdRenderer : MonoBehaviour
             _uvs[v + 2] = new Vector2(uRight, uvMax.y);
             _uvs[v + 3] = new Vector2(uLeft, uvMax.y);
 
-            _flags[v + 0] = _flags[v + 1] = _flags[v + 2] = _flags[v + 3] = Vector2.zero;
+            _flags[v + 0] = _flags[v + 1] = _flags[v + 2] = _flags[v + 3] =
+                new Vector2(0f, _hasNightLight[i] ? 1f : 0f);
+
+            _localUvs[v + 0] = new Vector2(0f, 0f);
+            _localUvs[v + 1] = new Vector2(1f, 0f);
+            _localUvs[v + 2] = new Vector2(1f, 1f);
+            _localUvs[v + 3] = new Vector2(0f, 1f);
 
             int t = (shadowCount + slot) * 6;
             _indices[t + 0] = v + 0;
@@ -309,6 +363,7 @@ public class PopulationCrowdRenderer : MonoBehaviour
         _mesh.SetVertices(_vertices, 0, vertexCount);
         _mesh.SetUVs(0, _uvs, 0, vertexCount);
         _mesh.SetUVs(1, _flags, 0, vertexCount);
+        _mesh.SetUVs(2, _localUvs, 0, vertexCount);
         _mesh.SetIndices(_indices, 0, indexCount, MeshTopology.Triangles, 0);
         _mesh.bounds = AreaBounds();
     }
@@ -343,6 +398,7 @@ public class PopulationCrowdRenderer : MonoBehaviour
             _targets[_spawnedCount] = _area.RandomPointInside(_topBias);
             _speeds[_spawnedCount] = Random.Range(_minSpeed, _maxSpeed);
             _spriteIndex[_spawnedCount] = Random.Range(0, _spriteCount);
+            _hasNightLight[_spawnedCount] = Random.value < 0.5f;
             _spawnedCount++;
         }
 
@@ -365,6 +421,9 @@ public class PopulationCrowdRenderer : MonoBehaviour
         {
             _runtimeMaterial = new Material(_material);
             _runtimeMaterial.SetColor(ShadowColorId, _shadowColor);
+            _runtimeMaterial.SetColor(NightGlowColorId, new Color(1f, 0.85f, 0.5f, 1f));
+            _runtimeMaterial.SetFloat(NightGlowAmountId, 0f);
+            _runtimeMaterial.SetFloat(NightGlowRadiusId, 0.45f);
             BuildSpriteTable();
             _meshRenderer.sharedMaterial = _runtimeMaterial;
         }
