@@ -8,7 +8,7 @@ Shader "ShapeTheState/PopulationSprite"
         _ShadowColor ("Shadow Color", Color) = (0,0,0,0.35)
         _NightGlowColor ("Night Glow", Color) = (1, 0.85, 0.5, 1)
         _NightGlowAmount ("Night Glow Amount", Range(0,1)) = 0
-        _NightGlowRadius ("Night Glow Radius", Range(0.1, 2.0)) = 0.45
+        _NightGlowRadius ("Night Glow Radius", Range(0.1, 4.0)) = 0.45
     }
 
     SubShader
@@ -49,8 +49,8 @@ Shader "ShapeTheState/PopulationSprite"
             {
                 float3 positionOS : POSITION;
                 float2 uv : TEXCOORD0;
-                // .x carries the shadow flag: 0 = lit sprite quad, 1 = procedural shadow blob.
-                // .y carries the night-light flag: 0 = dark, 1 = emits warm glow at night.
+                // .x carries the quad type: 0 = lit sprite, 1 = shadow blob, 2 = torch glow.
+                // .y carries the night-light flag for sprite quads (ignored by shadow/glow).
                 float2 data : TEXCOORD1;
                 float2 localUV : TEXCOORD2;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
@@ -96,11 +96,22 @@ Shader "ShapeTheState/PopulationSprite"
             {
                 UNITY_SETUP_INSTANCE_ID(input);
 
-                // Shadow blob: unlit, procedural soft ellipse built from the quad-local UV.
-                // Cheaper than a texture fetch + 2D light combine, and keeps a single draw call.
+                if (input.shadowFlag > 1.5)
+                {
+                    float2 d = input.localUV * 2.0 - 1.0;
+                    float dist = length(d);
+                    float distSq = dist * dist;
+                    float rSq = _NightGlowRadius * _NightGlowRadius;
+                    float falloff = exp(-distSq / max(0.0001, rSq));
+                    half4 glow = _NightGlowColor;
+                    glow.a *= falloff * _NightGlowAmount;
+                    clip(glow.a - 0.002);
+                    return glow;
+                }
+
                 if (input.shadowFlag > 0.5)
                 {
-                    float2 d = input.uv * 2.0 - 1.0;
+                    float2 d = input.localUV * 2.0 - 1.0;
                     half falloff = saturate(1.0 - dot(d, d));
                     half4 shadow = _ShadowColor;
                     shadow.a *= falloff;
@@ -118,20 +129,7 @@ Shader "ShapeTheState/PopulationSprite"
                 InputData2D inputData;
                 InitializeInputData(input.uv, input.lightingUV, inputData);
 
-                half4 lit = CombinedShapeLightShared(surfaceData, inputData);
-
-                half glowMask = input.nightLightFlag * _NightGlowAmount;
-                if (glowMask > 0.001)
-                {
-                    float2 torchPos = float2(0.5, 0.12);
-                    float d = distance(input.localUV, torchPos) / _NightGlowRadius;
-                    float falloff = saturate(1.0 - d);
-                    falloff = falloff * falloff;
-                    glowMask *= falloff;
-                    lit.rgb += _NightGlowColor.rgb * glowMask * lit.a;
-                }
-
-                return lit;
+                return CombinedShapeLightShared(surfaceData, inputData);
             }
             ENDHLSL
         }

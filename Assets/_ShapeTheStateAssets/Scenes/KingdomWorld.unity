@@ -182,6 +182,11 @@ MonoBehaviour:
   _shadowColor: {r: 0, g: 0, b: 0, a: 0.52156866}
   _shadowSize: {x: 1.2, y: 0.15}
   _shadowOffset: {x: 0.11, y: 0}
+  _enableNightGlow: 1
+  _nightGlowColor: {r: 0.88140154, g: 0.5813162, b: 0.17461717, a: 0.44705883}
+  _nightGlowScale: 0.75
+  _nightGlowRadius: 0.43
+  _nightGlowOffset: {x: -0.27, y: 0.18}
   _drawBoundsGizmo: 0
   _previewCount: 201
 --- !u!4 &226883692
@@ -288,7 +293,7 @@ Transform:
   m_GameObject: {fileID: 384549270}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.29, z: 0}
+  m_LocalPosition: {x: -0.3, y: 2.29, z: 0}
   m_LocalScale: {x: 0.1911381, y: 0.1911381, z: 0.1911381}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -2543,7 +2548,7 @@ Transform:
   m_GameObject: {fileID: 1613033322}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.9846029, z: 0}
+  m_LocalPosition: {x: -0.3, y: -0.9846029, z: 0}
   m_LocalScale: {x: 0.1650726, y: 0.1650726, z: 0.1650726}
   m_ConstrainProportionsScale: 1
   m_Children: []

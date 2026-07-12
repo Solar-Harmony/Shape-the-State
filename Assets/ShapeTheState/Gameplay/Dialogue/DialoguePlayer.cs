@@ -86,8 +86,6 @@ public class DialoguePlayer(
                 OnChoiceMade?.Invoke(choice);
                 return choice;
             }
-
-            OnInvalidChoiceMade?.Invoke();
         }
     }
 

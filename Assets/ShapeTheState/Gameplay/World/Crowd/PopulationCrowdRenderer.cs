@@ -64,6 +64,17 @@ public class PopulationCrowdRenderer : MonoBehaviour
     [Tooltip("Shadow offset from the unit's feet in sprite-scale units. The direction implies the light angle.")]
     [SerializeField] private Vector2 _shadowOffset = new(0.15f, -0.05f);
 
+    [Header("Night Glow")]
+    [Tooltip("When enabled, ~50% of citizens emit a torch glow at night.")]
+    [SerializeField] private bool _enableNightGlow = true;
+    [SerializeField] private Color _nightGlowColor = new(1f, 0.85f, 0.5f, 0.6f);
+    [Tooltip("How many times larger the glow quad is than the sprite.")]
+    [SerializeField, Range(0.5f, 5f)] private float _nightGlowScale = 3.5f;
+    [Tooltip("Controls the spread of the exponential glow (higher = softer, farther).")]
+    [SerializeField, Range(0.1f, 4f)] private float _nightGlowRadius = 0.8f;
+    [Tooltip("Glow quad offset from the unit's center in sprite-scale units.")]
+    [SerializeField] private Vector2 _nightGlowOffset = new(0f, -0.15f);
+
     [Header("Debug")]
     [SerializeField] private bool _drawBoundsGizmo = true;
     [Tooltip("Used when no attribute/service is available (editor preview).")]
@@ -121,12 +132,12 @@ public class PopulationCrowdRenderer : MonoBehaviour
         _order = new int[_maxInstances];
         _depthComparer = new DepthComparer(this);
 
-        // Two quads per instance at most: one sprite plus one shadow blob.
-        _vertices = new Vector3[_maxInstances * 8];
-        _uvs = new Vector2[_maxInstances * 8];
-        _flags = new Vector2[_maxInstances * 8];
-        _localUvs = new Vector2[_maxInstances * 8];
-        _indices = new int[_maxInstances * 12];
+        // Up to three quads per instance: sprite, shadow, and torch glow.
+        _vertices = new Vector3[_maxInstances * 12];
+        _uvs = new Vector2[_maxInstances * 12];
+        _flags = new Vector2[_maxInstances * 12];
+        _localUvs = new Vector2[_maxInstances * 12];
+        _indices = new int[_maxInstances * 18];
 
         _area = new CrowdSplineArea(_boundsSpline, _splineSampleCount);
 
@@ -179,7 +190,11 @@ public class PopulationCrowdRenderer : MonoBehaviour
         _meshRenderer.sortingOrder = _orderInLayer;
 
         if (_runtimeMaterial != null)
+        {
             _runtimeMaterial.SetColor(ShadowColorId, _shadowColor);
+            _runtimeMaterial.SetColor(NightGlowColorId, _nightGlowColor);
+            _runtimeMaterial.SetFloat(NightGlowRadiusId, _nightGlowRadius);
+        }
     }
 
     private void Update()
@@ -245,7 +260,8 @@ public class PopulationCrowdRenderer : MonoBehaviour
 
     // Builds the combined quad mesh. Quads are emitted back-to-front (highest Y first) so
     // that, within the single sorting-layer draw, closer sprites correctly overlap farther
-    // ones via painter's ordering.
+    // ones via painter's ordering. Shadow quads are in back, glow quads in the middle,
+    // sprites in front so the glow bleeds outward from behind the sprite.
     private void RebuildMesh()
     {
         if (_activeCount == 0)
@@ -263,10 +279,17 @@ public class PopulationCrowdRenderer : MonoBehaviour
         Rect bounds = _area.Bounds;
         float ySpan = Mathf.Max(0.0001f, bounds.height);
 
-        // Shadow blobs are emitted first (as one back-to-front group) so every sprite body
-        // draws on top of every ground shadow within the single sorting-layer draw.
         int shadowCount = _castShadows ? _activeCount : 0;
 
+        int litCount = 0;
+        if (_enableNightGlow)
+        {
+            for (int i = 0; i < _activeCount; i++)
+                if (_hasNightLight[i])
+                    litCount++;
+        }
+
+        // Shadow quads (back layer).
         for (int slot = 0; slot < shadowCount; slot++)
         {
             int i = _order[slot];
@@ -309,6 +332,56 @@ public class PopulationCrowdRenderer : MonoBehaviour
             _indices[t + 5] = v + 2;
         }
 
+        // Torch glow quads (middle layer, behind sprites).
+        int litIndex = 0;
+        for (int slot = 0; slot < _activeCount; slot++)
+        {
+            int i = _order[slot];
+            if (!_hasNightLight[i])
+                continue;
+
+            Vector2 pos = _positions[i];
+            int si = _spriteIndex[i];
+
+            float yNorm = Mathf.Clamp01((pos.y - bounds.yMin) / ySpan);
+            float scale = Mathf.Lerp(_scaleAtBottom, _scaleAtTop, yNorm);
+            float halfGW = 0.5f * scale * _spriteAspects[si] * _nightGlowScale;
+            float halfGH = 0.5f * scale * _nightGlowScale;
+
+            float cx = pos.x + _nightGlowOffset.x * scale;
+            float cy = pos.y + _nightGlowOffset.y * scale;
+
+            int v = (shadowCount + litIndex) * 4;
+            _vertices[v + 0] = new Vector3(cx - halfGW, cy - halfGH, 0f);
+            _vertices[v + 1] = new Vector3(cx + halfGW, cy - halfGH, 0f);
+            _vertices[v + 2] = new Vector3(cx + halfGW, cy + halfGH, 0f);
+            _vertices[v + 3] = new Vector3(cx - halfGW, cy + halfGH, 0f);
+
+            _uvs[v + 0] = new Vector2(0f, 0f);
+            _uvs[v + 1] = new Vector2(1f, 0f);
+            _uvs[v + 2] = new Vector2(1f, 1f);
+            _uvs[v + 3] = new Vector2(0f, 1f);
+
+            _flags[v + 0] = _flags[v + 1] = _flags[v + 2] = _flags[v + 3] = new Vector2(2f, 0f);
+
+            _localUvs[v + 0] = new Vector2(0f, 0f);
+            _localUvs[v + 1] = new Vector2(1f, 0f);
+            _localUvs[v + 2] = new Vector2(1f, 1f);
+            _localUvs[v + 3] = new Vector2(0f, 1f);
+
+            int t = (shadowCount + litIndex) * 6;
+            _indices[t + 0] = v + 0;
+            _indices[t + 1] = v + 2;
+            _indices[t + 2] = v + 1;
+            _indices[t + 3] = v + 0;
+            _indices[t + 4] = v + 3;
+            _indices[t + 5] = v + 2;
+
+            litIndex++;
+        }
+
+        // Sprite quads (front layer).
+        int glowCount = litIndex;
         for (int slot = 0; slot < _activeCount; slot++)
         {
             int i = _order[slot];
@@ -317,7 +390,6 @@ public class PopulationCrowdRenderer : MonoBehaviour
             Vector2 uvMin = _spriteUvMin[si];
             Vector2 uvMax = _spriteUvMax[si];
 
-            // Mirror horizontally so the sprite faces its movement direction.
             bool mirror = _facingLeft[i] != _spriteFacesRight;
             float uLeft = mirror ? uvMax.x : uvMin.x;
             float uRight = mirror ? uvMin.x : uvMax.x;
@@ -327,7 +399,7 @@ public class PopulationCrowdRenderer : MonoBehaviour
             float halfW = 0.5f * scale * _spriteAspects[si];
             float halfH = 0.5f * scale;
 
-            int v = (shadowCount + slot) * 4;
+            int v = (shadowCount + glowCount + slot) * 4;
             _vertices[v + 0] = new Vector3(pos.x - halfW, pos.y - halfH, 0f);
             _vertices[v + 1] = new Vector3(pos.x + halfW, pos.y - halfH, 0f);
             _vertices[v + 2] = new Vector3(pos.x + halfW, pos.y + halfH, 0f);
@@ -338,15 +410,14 @@ public class PopulationCrowdRenderer : MonoBehaviour
             _uvs[v + 2] = new Vector2(uRight, uvMax.y);
             _uvs[v + 3] = new Vector2(uLeft, uvMax.y);
 
-            _flags[v + 0] = _flags[v + 1] = _flags[v + 2] = _flags[v + 3] =
-                new Vector2(0f, _hasNightLight[i] ? 1f : 0f);
+            _flags[v + 0] = _flags[v + 1] = _flags[v + 2] = _flags[v + 3] = Vector2.zero;
 
             _localUvs[v + 0] = new Vector2(0f, 0f);
             _localUvs[v + 1] = new Vector2(1f, 0f);
             _localUvs[v + 2] = new Vector2(1f, 1f);
             _localUvs[v + 3] = new Vector2(0f, 1f);
 
-            int t = (shadowCount + slot) * 6;
+            int t = (shadowCount + glowCount + slot) * 6;
             _indices[t + 0] = v + 0;
             _indices[t + 1] = v + 2;
             _indices[t + 2] = v + 1;
@@ -355,7 +426,7 @@ public class PopulationCrowdRenderer : MonoBehaviour
             _indices[t + 5] = v + 2;
         }
 
-        int totalQuads = _activeCount + shadowCount;
+        int totalQuads = _activeCount + shadowCount + glowCount;
         int vertexCount = totalQuads * 4;
         int indexCount = totalQuads * 6;
 
@@ -421,9 +492,9 @@ public class PopulationCrowdRenderer : MonoBehaviour
         {
             _runtimeMaterial = new Material(_material);
             _runtimeMaterial.SetColor(ShadowColorId, _shadowColor);
-            _runtimeMaterial.SetColor(NightGlowColorId, new Color(1f, 0.85f, 0.5f, 1f));
+            _runtimeMaterial.SetColor(NightGlowColorId, _nightGlowColor);
             _runtimeMaterial.SetFloat(NightGlowAmountId, 0f);
-            _runtimeMaterial.SetFloat(NightGlowRadiusId, 0.45f);
+            _runtimeMaterial.SetFloat(NightGlowRadiusId, _nightGlowRadius);
             BuildSpriteTable();
             _meshRenderer.sharedMaterial = _runtimeMaterial;
         }
