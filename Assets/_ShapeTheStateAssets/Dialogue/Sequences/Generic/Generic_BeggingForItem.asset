@@ -15,24 +15,52 @@ MonoBehaviour:
   SpeakerSO: {fileID: 11400000, guid: 49e5c615d982b5547905a7c217276919, type: 2}
   Repeatable: 1
   MinDaysBeforeRepeat: 0
+  ConditionPolicy: 1
   Conditions:
-    Type: 0
+    ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt: Milord, I beg of you. I am poor and my family suffers. Will you grand
+  - Prompt_Old: Milord, I beg of you. I am poor and my family suffers. Will you grand
       me a bit of gold for me to buy a Tim Hortons Vanilla Iced Latte?
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: GENERIC_BEGGINGFORITEM_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt: Y
+    - Prompt_Old: Y
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogue
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: GENERIC_BEGGINGFORITEM_0_CHOICE_0
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       SideEffects:
       - rid: 6591873604845044058
       FollowUpLines:
       - rid: 9013098205766746191
-    - Prompt: N
+    - Prompt_Old: N
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogue
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: GENERIC_BEGGINGFORITEM_0_CHOICE_1
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       SideEffects:
       - rid: 6591873604845044060
       FollowUpLines:
@@ -55,20 +83,39 @@ MonoBehaviour:
     - rid: 9013098205766746190
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt: May you rot in oblivion, you and all of the other rich folks!
+        Prompt_Old: May you rot in oblivion, you and all of the other rich folks!
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogue
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: GENERIC_BEGGINGFORITEM_GENERIC_BEGGINGFORITEM_0_CHOICE_1_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
         SpecialPrompts: []
         Conditions:
-          Type: 0
+          ConditionsMetWhen: 0
           Conditions: []
         SideEffects: []
         Choices: []
     - rid: 9013098205766746191
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt: Many thanks, your highness! I shall tell all my friends about you.
+        Prompt_Old: Many thanks, your highness! I shall tell all my friends about
+          you.
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogue
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: GENERIC_BEGGINGFORITEM_GENERIC_BEGGINGFORITEM_0_CHOICE_0_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
         SpecialPrompts: []
         Conditions:
-          Type: 0
+          ConditionsMetWhen: 0
           Conditions: []
         SideEffects: []
         Choices: []

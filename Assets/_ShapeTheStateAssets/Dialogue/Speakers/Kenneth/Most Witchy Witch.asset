@@ -12,6 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c060a318e74f40dd8646acca39740bba, type: 3}
   m_Name: Most Witchy Witch
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.SpeakerSO
+  Name:
+    m_TableReference:
+      m_TableCollectionName: Dialogue
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: SPEAKER_MOST_WITCHY_WITCH
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   Avatar: {fileID: 21300000, guid: 448374eee664e2943b246cf22d5e3b4c, type: 3}
   AvatarSpeak: {fileID: 0}
   PositionOffset: {x: 0, y: 0, z: 0}
@@ -22,3 +31,6 @@ MonoBehaviour:
     Frequency: 1.2
     SwayAngle: 2
     SwayFrequency: 0.6
+  references:
+    version: 2
+    RefIds: []

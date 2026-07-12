@@ -15,38 +15,84 @@ MonoBehaviour:
   SpeakerSO: {fileID: 11400000, guid: f07d886c87ff6c543ab9fb756defb94c, type: 2}
   Repeatable: 1
   MinDaysBeforeRepeat: 0
+  ConditionPolicy: 1
   Conditions:
-    Type: 0
+    ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt: 'Hi I''m horny, my husband is not home for 1 year. '
+  - Prompt_Old: 'Hi I''m horny, my husband is not home for 1 year. '
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: GENERIC_GOONER_1_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt: Will you save me ?
+  - Prompt_Old: Will you save me ?
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: GENERIC_GOONER_1_1
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt: Yes
+    - Prompt_Old: Yes
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogue
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: GENERIC_GOONER_1_1_CHOICE_0
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       SideEffects:
       - rid: 2898975805842653258
       FollowUpLines:
       - rid: 2898975772466741445
-    - Prompt: No
+    - Prompt_Old: No
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogue
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: GENERIC_GOONER_1_1_CHOICE_1
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       SideEffects:
       - rid: 2898975805842653259
       FollowUpLines:
       - rid: 2898975772466741444
-  - Prompt: Bye
+  - Prompt_Old: Bye
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: GENERIC_GOONER_1_2
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices: []
@@ -56,20 +102,38 @@ MonoBehaviour:
     - rid: 2898975772466741444
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt: Boohoohoo
+        Prompt_Old: Boohoohoo
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogue
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: GENERIC_GOONER_1_GENERIC_GOONER_1_1_CHOICE_1_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
         SpecialPrompts: []
         Conditions:
-          Type: 0
+          ConditionsMetWhen: 0
           Conditions: []
         SideEffects: []
         Choices: []
     - rid: 2898975772466741445
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt: You make me very happy <3
+        Prompt_Old: You make me very happy <3
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogue
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: GENERIC_GOONER_1_GENERIC_GOONER_1_1_CHOICE_0_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
         SpecialPrompts: []
         Conditions:
-          Type: 0
+          ConditionsMetWhen: 0
           Conditions: []
         SideEffects: []
         Choices: []

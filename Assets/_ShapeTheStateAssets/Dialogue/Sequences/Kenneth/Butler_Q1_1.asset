@@ -15,24 +15,52 @@ MonoBehaviour:
   SpeakerSO: {fileID: 11400000, guid: 997bdf3918026024393f8a3fd31227f9, type: 2}
   Repeatable: 1
   MinDaysBeforeRepeat: 0
+  ConditionPolicy: 1
   Conditions:
-    Type: 0
+    ConditionsMetWhen: 0
     Conditions:
     - rid: 2898975805842653444
   Lines:
-  - Prompt: My liege, while cleaning the dungeon toilets, I found a trapdoor hiding
-      beneath a fossilized dump. Should I check it out?
+  - Prompt_Old: My liege, while cleaning the dungeon toilets, I found a trapdoor
+      hiding beneath a fossilized dump. Should I check it out?
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: BUTLER_Q1_1_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt: Yes
+    - Prompt_Old: Yes
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogue
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: BUTLER_Q1_1_0_CHOICE_0
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       SideEffects:
       - rid: 2898975805842653445
       FollowUpLines: []
-    - Prompt: No
+    - Prompt_Old: No
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogue
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: BUTLER_Q1_1_0_CHOICE_1
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       SideEffects: []
       FollowUpLines: []
   references:

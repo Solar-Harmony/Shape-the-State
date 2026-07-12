@@ -15,35 +15,72 @@ MonoBehaviour:
   SpeakerSO: {fileID: 11400000, guid: 5adeaa84c001ffe499f2db7534056d8a, type: 2}
   Repeatable: 0
   MinDaysBeforeRepeat: 0
+  ConditionPolicy: 1
   Conditions:
-    Type: 0
+    ConditionsMetWhen: 0
     Conditions:
     - rid: 2898975805842653471
   Lines:
-  - Prompt: H-hey my liege, t-the chicken has been found. But it -um- d-defecated
+  - Prompt_Old: H-hey my liege, t-the chicken has been found. But it -um- d-defecated
       on the heirloom royal tapestry. Paying for a replacement would ruin m-me
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: CHICKENFARMER_2_1_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt: W-would you p-please forgive me and wave my debts? I-I've been saving
+  - Prompt_Old: W-would you p-please forgive me and wave my debts? I-I've been saving
       the money for a bigger c-chicken business
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: CHICKENFARMER_2_1_1
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt: Yes
+    - Prompt_Old: Yes
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogue
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: CHICKENFARMER_2_1_1_CHOICE_0
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       SideEffects:
       - rid: 2898975805842653472
       - rid: 2898975805842653473
       - rid: 2898975805842653474
       FollowUpLines:
       - rid: 2898975805842653475
-    - Prompt: No
+    - Prompt_Old: No
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogue
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: CHICKENFARMER_2_1_1_CHOICE_1
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       SideEffects:
       - rid: 2898975805842653476
       - rid: 2898975805842653477
@@ -79,10 +116,19 @@ MonoBehaviour:
     - rid: 2898975805842653475
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt: Ah t-thank you. I-i will not forget this
+        Prompt_Old: Ah t-thank you. I-i will not forget this
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogue
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: CHICKENFARMER_2_1_CHICKENFARMER_2_1_1_CHOICE_0_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
         SpecialPrompts: []
         Conditions:
-          Type: 0
+          ConditionsMetWhen: 0
           Conditions: []
         SideEffects: []
         Choices: []
@@ -101,10 +147,19 @@ MonoBehaviour:
     - rid: 2898975805842653478
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt: I-I'm s-sorry. Here's the money... I'm ruined
+        Prompt_Old: I-I'm s-sorry. Here's the money... I'm ruined
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogue
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: CHICKENFARMER_2_1_CHICKENFARMER_2_1_1_CHOICE_1_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
         SpecialPrompts: []
         Conditions:
-          Type: 0
+          ConditionsMetWhen: 0
           Conditions: []
         SideEffects: []
         Choices: []

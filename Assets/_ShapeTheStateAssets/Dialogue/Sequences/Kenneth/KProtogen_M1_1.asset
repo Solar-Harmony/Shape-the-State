@@ -15,33 +15,61 @@ MonoBehaviour:
   SpeakerSO: {fileID: 11400000, guid: 4e0a37fce4407574c99fc274f15c3cda, type: 2}
   Repeatable: 0
   MinDaysBeforeRepeat: 0
+  ConditionPolicy: 1
   Conditions:
-    Type: 0
+    ConditionsMetWhen: 0
     Conditions:
     - rid: 2898975805842653395
   Lines:
-  - Prompt: BZZ-BZZ. AS YOU KNOW, IT IS TIME TO SET OUR DIFFERENCES ASIDE, HUMAN
+  - Prompt_Old: BZZ-BZZ. AS YOU KNOW, IT IS TIME TO SET OUR DIFFERENCES ASIDE, HUMAN
       OVERSEER. THE OSTEOSKELETAL BEINGS THREATEN US ALL. WE WAIT FOR YOUR MANPOWER
       TO BE READY. BZZ.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: KPROTOGEN_M1_1_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt: BZZ-BZZ. WE PLAN FOR THE MECHA-PRIMES TO STAND AT THE FRONTLINES. WE
-      WILL ALSO SUPPLY THE [ALLIANCE] WITH THE BEST NEO-ARMOR. BZZ.
+  - Prompt_Old: BZZ-BZZ. WE PLAN FOR THE MECHA-PRIMES TO STAND AT THE FRONTLINES.
+      WE WILL ALSO SUPPLY THE [ALLIANCE] WITH THE BEST NEO-ARMOR. BZZ.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: KPROTOGEN_M1_1_1
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt: BZZ-BZZ. GET YOUR POPULATION UP. FOR THE SURVIVAL OF THE FRUITS OF EVOLUTION!
-      BZZ.
+  - Prompt_Old: BZZ-BZZ. GET YOUR POPULATION UP. FOR THE SURVIVAL OF THE FRUITS OF
+      EVOLUTION! BZZ.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: KPROTOGEN_M1_1_2
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices: []

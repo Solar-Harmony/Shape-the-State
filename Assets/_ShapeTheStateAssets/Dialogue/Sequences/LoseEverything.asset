@@ -20,18 +20,45 @@ MonoBehaviour:
     ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt: Choose population op
+  - Prompt_Old: Choose population op
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: LOSEEVERYTHING_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
       ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt: Cut in half
+    - Prompt_Old: Cut in half
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogue
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: LOSEEVERYTHING_0_CHOICE_0
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       SideEffects:
       - rid: 9013098359080616014
       FollowUpLines: []
-    - Prompt: Multiply by 2
+    - Prompt_Old: Multiply by 2
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogue
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: LOSEEVERYTHING_0_CHOICE_1
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       SideEffects:
       - rid: 9013098359080616015
       FollowUpLines: []

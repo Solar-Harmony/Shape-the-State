@@ -15,26 +15,45 @@ MonoBehaviour:
   SpeakerSO: {fileID: 11400000, guid: 0b1bba7f7387df148a28e09c7fc709d2, type: 2}
   Repeatable: 0
   MinDaysBeforeRepeat: 0
+  ConditionPolicy: 1
   Conditions:
-    Type: 0
+    ConditionsMetWhen: 0
     Conditions:
     - rid: 2898975805842653435
     - rid: 2898975805842653436
   Lines:
-  - Prompt: Greetings, King of the Humans. Reports are of a newly discovered continent
-      across the Eastern Sea.
+  - Prompt_Old: Greetings, King of the Humans. Reports are of a newly discovered
+      continent across the Eastern Sea.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: KWITCH_M1_1_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt: We managed to capture a scout, but I've never seen anything like it.
-      It was a skeleton powered by some sort of magic I have never seen before. I
-      hope they don't attack us.
+  - Prompt_Old: We managed to capture a scout, but I've never seen anything like
+      it. It was a skeleton powered by some sort of magic I have never seen before.
+      I hope they don't attack us.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: KWITCH_M1_1_1
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices: []

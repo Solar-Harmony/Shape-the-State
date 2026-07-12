@@ -15,25 +15,44 @@ MonoBehaviour:
   SpeakerSO: {fileID: 11400000, guid: 997bdf3918026024393f8a3fd31227f9, type: 2}
   Repeatable: 0
   MinDaysBeforeRepeat: 0
+  ConditionPolicy: 1
   Conditions:
-    Type: 0
+    ConditionsMetWhen: 0
     Conditions:
     - rid: 2898975805842653455
   Lines:
-  - Prompt: Amazing, my liege, I have come back from the toilet hole. Turns out,
+  - Prompt_Old: Amazing, my liege, I have come back from the toilet hole. Turns out,
       there was a teleportation circle that immediately sent me to the North continent.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: BUTLER_Q1_2_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt: It dropped me 2 m from the air right onto an archmage's lap. My hand
+  - Prompt_Old: It dropped me 2 m from the air right onto an archmage's lap. My hand
       grabbed a coin pouch by accident. He cursed me and sent me teleporting back
       on the toilet seat.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: BUTLER_Q1_2_1
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects:
     - rid: 2898975805842653456

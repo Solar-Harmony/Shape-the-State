@@ -15,14 +15,24 @@ MonoBehaviour:
   SpeakerSO: {fileID: 11400000, guid: 6d34a056157ae8e42bc2e85f0abac97a, type: 2}
   Repeatable: 1
   MinDaysBeforeRepeat: 0
+  ConditionPolicy: 1
   Conditions:
-    Type: 0
+    ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt: An abundance of food! Population is exponentially growing.
+  - Prompt_Old: An abundance of food! Population is exponentially growing.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: GAMBLER_2_Y_WIN_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices: []

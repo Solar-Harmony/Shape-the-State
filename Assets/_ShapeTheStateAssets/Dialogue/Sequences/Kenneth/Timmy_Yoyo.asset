@@ -15,21 +15,40 @@ MonoBehaviour:
   SpeakerSO: {fileID: 11400000, guid: 7f36fb992086b0745b79f812549fc3e4, type: 2}
   Repeatable: 1
   MinDaysBeforeRepeat: 0
+  ConditionPolicy: 1
   Conditions:
-    Type: 0
+    ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt: Mr king!!! I loooove the yoyo mr blacksmith made me! Wheeeeeeeeeee
+  - Prompt_Old: Mr king!!! I loooove the yoyo mr blacksmith made me! Wheeeeeeeeeee
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: TIMMY_YOYO_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt: Wheeeeeeee
+  - Prompt_Old: Wheeeeeeee
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: TIMMY_YOYO_1
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects:
     - rid: 2898975805842653411

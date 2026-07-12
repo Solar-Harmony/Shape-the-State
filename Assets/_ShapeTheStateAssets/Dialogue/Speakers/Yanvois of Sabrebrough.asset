@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Events.SpeakerSO
   Name:
     m_TableReference:
-      m_TableCollectionName: 
+      m_TableCollectionName: Dialogue
     m_TableEntryReference:
       m_KeyId: 0
-      m_Key: 
+      m_Key: SPEAKER_YANVOIS_OF_SABREBROUGH
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []

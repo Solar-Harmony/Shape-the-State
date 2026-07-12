@@ -15,15 +15,25 @@ MonoBehaviour:
   SpeakerSO: {fileID: 11400000, guid: 443d4c33ce1785f4986d5a54613e8ba9, type: 2}
   Repeatable: 1
   MinDaysBeforeRepeat: 10
+  ConditionPolicy: 1
   Conditions:
-    Type: 0
+    ConditionsMetWhen: 0
     Conditions:
     - rid: 2898975805842653469
   Lines:
-  - Prompt: The commercial gym has many visitors. Here's your share.
+  - Prompt_Old: The commercial gym has many visitors. Here's your share.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: BANKER_2_2_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects:
     - rid: 2898975805842653470

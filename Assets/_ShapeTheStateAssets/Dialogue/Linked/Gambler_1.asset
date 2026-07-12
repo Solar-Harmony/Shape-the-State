@@ -15,22 +15,50 @@ MonoBehaviour:
   SpeakerSO: {fileID: 11400000, guid: 6d34a056157ae8e42bc2e85f0abac97a, type: 2}
   Repeatable: 1
   MinDaysBeforeRepeat: 0
+  ConditionPolicy: 1
   Conditions:
-    Type: 0
+    ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt: Heh heh. Want to roll a dice? Costs a fee of 100g though.
+  - Prompt_Old: Heh heh. Want to roll a dice? Costs a fee of 100g though.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogue
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: GAMBLER_1_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     SpecialPrompts: []
     Conditions:
-      Type: 0
+      ConditionsMetWhen: 0
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt: Yes
+    - Prompt_Old: Yes
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogue
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: GAMBLER_1_0_CHOICE_0
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       SideEffects:
       - rid: 2898975805842653433
       FollowUpLines: []
-    - Prompt: No
+    - Prompt_Old: No
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogue
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: GAMBLER_1_0_CHOICE_1
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
       SideEffects: []
       FollowUpLines:
       - rid: 2898975805842653434
@@ -46,10 +74,19 @@ MonoBehaviour:
     - rid: 2898975805842653434
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt: Heh. You miss everything shot you don't take.
+        Prompt_Old: Heh. You miss everything shot you don't take.
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogue
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: GAMBLER_1_GAMBLER_1_0_CHOICE_1_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
         SpecialPrompts: []
         Conditions:
-          Type: 0
+          ConditionsMetWhen: 0
           Conditions: []
         SideEffects: []
         Choices: []

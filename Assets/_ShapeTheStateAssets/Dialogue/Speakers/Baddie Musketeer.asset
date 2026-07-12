@@ -12,6 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c060a318e74f40dd8646acca39740bba, type: 3}
   m_Name: Baddie Musketeer
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Events.SpeakerSO
+  Name:
+    m_TableReference:
+      m_TableCollectionName: Dialogue
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: SPEAKER_BADDIE_MUSKETEER
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   Avatar: {fileID: 1868241851272740732, guid: 88d4223df2fb724468e09b42ff509759, type: 3}
   AvatarSpeak: {fileID: -3005126591836175852, guid: 1f07507cfc2350846bba73e5e74cef87, type: 3}
   PositionOffset: {x: 0, y: 0, z: 0}
@@ -22,3 +31,6 @@ MonoBehaviour:
     Frequency: 0.01
     SwayAngle: 1
     SwayFrequency: 0.1
+  references:
+    version: 2
+    RefIds: []
