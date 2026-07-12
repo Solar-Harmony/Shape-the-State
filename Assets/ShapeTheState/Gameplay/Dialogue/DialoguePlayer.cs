@@ -20,7 +20,6 @@ public class DialoguePlayer(
 ) 
 {
     public event Action<int> OnChoiceMade;
-    public event Action OnInvalidChoiceMade;
     public DialogueSequenceSO CurrentSequence { get; private set; }
         
     public async UniTask PlayDialogueAsync(DialogueSequenceSO sequence)

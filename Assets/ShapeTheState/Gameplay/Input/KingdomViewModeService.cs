@@ -29,7 +29,7 @@ public class KingdomViewModeService : MonoBehaviour
         for (int i = 0; i < _sprites.Length; i++)
             _spriteOriginalAlphas[i] = _sprites[i].color.a;
         
-        EnterThroneRoom();
+        _isInThroneRoom = true;
     }
 
     public void HandleScrollInput(Vector2 scroll)
