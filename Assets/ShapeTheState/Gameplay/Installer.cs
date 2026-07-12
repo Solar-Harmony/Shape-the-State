@@ -42,7 +42,8 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         
         Container.BindInterfacesAndSelfTo<InputRouter>().FromNewComponentOnRoot().AsSingle();
         Container.BindInterfacesAndSelfTo<DialogueInputController>().AsSingle();
-        Container.BindInterfacesAndSelfTo<KingdomViewModeController>().FromComponentInHierarchy().AsSingle().NonLazy();
+        Container.Bind<KingdomViewModeService>().FromComponentInHierarchy().AsSingle().NonLazy();
+        Container.BindInterfacesAndSelfTo<KingdomViewModeController>().AsSingle().NonLazy();
         Container.BindInterfacesAndSelfTo<PopulationCrowdRenderer>().FromComponentInHierarchy().AsSingle().NonLazy();
         
         Container.BindInterfacesAndSelfTo<WorldAttributesService>().AsSingle().NonLazy();

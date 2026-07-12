@@ -25,7 +25,8 @@ public class GameplayLoopController(
     SpeakerMovement speakerMovement,
     WorldAttributesService attributesService,
     DailyAttributeBonusService dailyBonus,
-    SequenceDayScheduler scheduler
+    SequenceDayScheduler scheduler,
+    KingdomViewModeService kingdomViewMode
 ) : IInitializable
 {
     public event Action<int> OnDayEnd;
@@ -59,7 +60,7 @@ public class GameplayLoopController(
                 if (sequencesToProcess.Count == 0)
                     timeOfDayService.SetPhase(TimeOfDayPhase.Twilight);
                 else if (sequencesToProcess.Count == 1 && timeOfDayService.CurrentPhase != TimeOfDayPhase.Twilight)
-                    timeOfDayService.SetPhase(TimeOfDayPhase.Twilight);
+                    timeOfDayService.SetPhase(TimeOfDayPhase.Sunset);
 
                 await PlayDialogueSequence(sequence);
                 if (outcome.IsGameOver)
@@ -107,9 +108,11 @@ public class GameplayLoopController(
 
         timeOfDayService.SetPhase(TimeOfDayPhase.Night);
 
+        await kingdomViewMode.EnterKingdomViewAsync();
         OnDayEnd?.Invoke(dayNightCycle.CurrentDay);
         await dialogueInput.WaitForConfirmAsync();
         OnHideDayRundown?.Invoke();
+        await kingdomViewMode.EnterThroneRoomAsync();
 
         await timeOfDayService.CycleToDay();
         dayNightCycle.AdvanceDay();

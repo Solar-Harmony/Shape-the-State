@@ -288,7 +288,7 @@ Transform:
   m_GameObject: {fileID: 384549270}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.3, z: 0}
+  m_LocalPosition: {x: 0, y: 2.29, z: 0}
   m_LocalScale: {x: 0.1911381, y: 0.1911381, z: 0.1911381}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -2543,7 +2543,7 @@ Transform:
   m_GameObject: {fileID: 1613033322}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.13, z: 0}
+  m_LocalPosition: {x: 0, y: -0.9846029, z: 0}
   m_LocalScale: {x: 0.1650726, y: 0.1650726, z: 0.1650726}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -7838,9 +7838,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1967788019}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fbeadb351ae2ded4fbe5c0b24e1ce6d5, type: 3}
+  m_Script: {fileID: 11500000, guid: 5ce1154984b187d4292ba3a39fd8bd17, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Input.KingdomViewModeController
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Input.KingdomViewModeService
   _throneRoom: {fileID: 428478790}
   _kingdomVisuals: {fileID: 452478093}
   _sprites:
