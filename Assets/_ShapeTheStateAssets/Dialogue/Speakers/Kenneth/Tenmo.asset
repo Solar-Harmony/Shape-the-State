@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.SpeakerSO
   Name:
     m_TableReference:
-      m_TableCollectionName: Dialogue
+      m_TableCollectionName: Dialogues
     m_TableEntryReference:
       m_KeyId: 0
       m_Key: SPEAKER_TENMO

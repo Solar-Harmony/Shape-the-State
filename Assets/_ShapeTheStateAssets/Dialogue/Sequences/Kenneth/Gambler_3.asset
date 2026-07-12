@@ -24,6 +24,51 @@ MonoBehaviour:
       big bucks. Do you want to allow it?
     Prompt:
       m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: GAMBLER_3_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices:
+    - Prompt_Old: Yes
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: GAMBLER_3_0_CHOICE_0
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects:
+      - rid: 2898975805842653459
+      - rid: 2898975805842653460
+      FollowUpLines:
+      - rid: 2898975805842653461
+    - Prompt_Old: No
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: GAMBLER_3_0_CHOICE_1
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects: []
+      FollowUpLines:
+      - rid: 2898975805842653462
+  - Prompt_Old: Some of my associates want harvest prisoners' organs. It would bring
+      big bucks. Do you want to allow it?
+    Prompt:
+      m_TableReference:
         m_TableCollectionName: Dialogue
       m_TableEntryReference:
         m_KeyId: 0
@@ -80,6 +125,44 @@ MonoBehaviour:
         Attribute: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
         Operator: 1
         Value: -30
+    - rid: 2898975805842653461
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt_Old: I knew you were smart
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogues
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: GAMBLER_3_GAMBLER_3_0_CHOICE_0_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        SpecialPrompts: []
+        Conditions:
+          ConditionsMetWhen: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
+    - rid: 2898975805842653462
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt_Old: Hmm.
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogues
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: GAMBLER_3_GAMBLER_3_0_CHOICE_1_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        SpecialPrompts: []
+        Conditions:
+          ConditionsMetWhen: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
     - rid: 2898975805842653461
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:

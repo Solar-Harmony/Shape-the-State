@@ -25,6 +25,25 @@ MonoBehaviour:
       egg as g-gratitude.
     Prompt:
       m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: CHICKENFARMER_2_2_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects:
+    - rid: 2898975805842653423
+    - rid: 2898975805842653424
+    Choices: []
+  - Prompt_Old: M-My liege, My chicken business is booming, P-Please accept t-this
+      egg as g-gratitude.
+    Prompt:
+      m_TableReference:
         m_TableCollectionName: Dialogue
       m_TableEntryReference:
         m_KeyId: 0

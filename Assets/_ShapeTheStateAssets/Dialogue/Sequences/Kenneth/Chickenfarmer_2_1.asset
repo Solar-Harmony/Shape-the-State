@@ -25,6 +25,71 @@ MonoBehaviour:
       on the heirloom royal tapestry. Paying for a replacement would ruin m-me
     Prompt:
       m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: CHICKENFARMER_2_1_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt_Old: W-would you p-please forgive me and wave my debts? I-I've been saving
+      the money for a bigger c-chicken business
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: CHICKENFARMER_2_1_1
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices:
+    - Prompt_Old: Yes
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: CHICKENFARMER_2_1_1_CHOICE_0
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects:
+      - rid: 2898975805842653472
+      - rid: 2898975805842653473
+      - rid: 2898975805842653474
+      FollowUpLines:
+      - rid: 2898975805842653475
+    - Prompt_Old: No
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: CHICKENFARMER_2_1_1_CHOICE_1
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects:
+      - rid: 2898975805842653476
+      - rid: 2898975805842653477
+      FollowUpLines:
+      - rid: 2898975805842653478
+  - Prompt_Old: H-hey my liege, t-the chicken has been found. But it -um- d-defecated
+      on the heirloom royal tapestry. Paying for a replacement would ruin m-me
+    Prompt:
+      m_TableReference:
         m_TableCollectionName: Dialogue
       m_TableEntryReference:
         m_KeyId: 0
@@ -119,6 +184,25 @@ MonoBehaviour:
         Prompt_Old: Ah t-thank you. I-i will not forget this
         Prompt:
           m_TableReference:
+            m_TableCollectionName: Dialogues
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: CHICKENFARMER_2_1_CHICKENFARMER_2_1_1_CHOICE_0_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        SpecialPrompts: []
+        Conditions:
+          ConditionsMetWhen: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
+    - rid: 2898975805842653475
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt_Old: Ah t-thank you. I-i will not forget this
+        Prompt:
+          m_TableReference:
             m_TableCollectionName: Dialogue
           m_TableEntryReference:
             m_KeyId: 0
@@ -144,6 +228,25 @@ MonoBehaviour:
         Attribute: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
         Operator: 1
         Value: 40
+    - rid: 2898975805842653478
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt_Old: I-I'm s-sorry. Here's the money... I'm ruined
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogues
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: CHICKENFARMER_2_1_CHICKENFARMER_2_1_1_CHOICE_1_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        SpecialPrompts: []
+        Conditions:
+          ConditionsMetWhen: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
     - rid: 2898975805842653478
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:

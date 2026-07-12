@@ -25,6 +25,42 @@ MonoBehaviour:
       there was a teleportation circle that immediately sent me to the North continent.
     Prompt:
       m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: BUTLER_Q1_2_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt_Old: It dropped me 2 m from the air right onto an archmage's lap. My hand
+      grabbed a coin pouch by accident. He cursed me and sent me teleporting back
+      on the toilet seat.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: BUTLER_Q1_2_1
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects:
+    - rid: 2898975805842653456
+    Choices: []
+  - Prompt_Old: Amazing, my liege, I have come back from the toilet hole. Turns out,
+      there was a teleportation circle that immediately sent me to the North continent.
+    Prompt:
+      m_TableReference:
         m_TableCollectionName: Dialogue
       m_TableEntryReference:
         m_KeyId: 0

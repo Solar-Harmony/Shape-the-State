@@ -25,6 +25,24 @@ MonoBehaviour:
       Here's a share.
     Prompt:
       m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: MADAM_2_2_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects:
+    - rid: 2898975805842653480
+    Choices: []
+  - Prompt_Old: Helloo boy, The expanded red light district is returning good profits.
+      Here's a share.
+    Prompt:
+      m_TableReference:
         m_TableCollectionName: Dialogue
       m_TableEntryReference:
         m_KeyId: 0

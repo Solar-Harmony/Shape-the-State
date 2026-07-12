@@ -25,6 +25,52 @@ MonoBehaviour:
       as the royal entertainer?
     Prompt:
       m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: FURRY_01_INTRO_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices:
+    - Prompt_Old: Yes
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: FURRY_01_INTRO_0_CHOICE_0
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects:
+      - rid: 6591873604845044051
+      - rid: 9013098205766746205
+      FollowUpLines:
+      - rid: 9013098205766746200
+    - Prompt_Old: No
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: FURRY_01_INTRO_0_CHOICE_1
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects: []
+      FollowUpLines:
+      - rid: 9013098205766746197
+  - Prompt_Old: My liege. I once was your father's personal assistant before he had
+      be rot in a closet. I am told you are a different man. May I resume my duties
+      as the royal entertainer?
+    Prompt:
+      m_TableReference:
         m_TableCollectionName: Dialogue
       m_TableEntryReference:
         m_KeyId: 0
@@ -81,6 +127,112 @@ MonoBehaviour:
         Attribute: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
         Operator: 1
         Value: -25
+    - rid: 9013098205766746197
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt_Old: Very well. I shall set for a course of my own.
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogues
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_1_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        SpecialPrompts: []
+        Conditions:
+          ConditionsMetWhen: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
+    - rid: 9013098205766746200
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt_Old: Formidable! I will be at your service as soon as I am properly
+          repaired. I trust you will see to that, milord? I am no use to you in this
+          derelict condition.
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogues
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_0_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        SpecialPrompts: []
+        Conditions:
+          ConditionsMetWhen: 0
+          Conditions: []
+        SideEffects: []
+        Choices:
+        - Prompt_Old: Yes
+          Prompt:
+            m_TableReference:
+              m_TableCollectionName: Dialogues
+            m_TableEntryReference:
+              m_KeyId: 0
+              m_Key: FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_0_FOLLOWUP_0_CHOICE_0
+            m_FallbackState: 0
+            m_WaitForCompletion: 0
+            m_LocalVariables: []
+          SideEffects:
+          - rid: 6591873604845044059
+          FollowUpLines:
+          - rid: 9013098205766746203
+        - Prompt_Old: No
+          Prompt:
+            m_TableReference:
+              m_TableCollectionName: Dialogues
+            m_TableEntryReference:
+              m_KeyId: 0
+              m_Key: FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_0_FOLLOWUP_0_CHOICE_1
+            m_FallbackState: 0
+            m_WaitForCompletion: 0
+            m_LocalVariables: []
+          SideEffects: []
+          FollowUpLines:
+          - rid: 9013098205766746202
+    - rid: 9013098205766746202
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt_Old: Unthinkable! You will have to do better.
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogues
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: FURRY_01_INTRO_FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_0_FOLLOWUP_0_CHOICE_1_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        SpecialPrompts: []
+        Conditions:
+          ConditionsMetWhen: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
+    - rid: 9013098205766746203
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt_Old: Thank you, milord! I shall be at your service once the repairs
+          are complete. Farewell!
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogues
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: FURRY_01_INTRO_FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_0_FOLLOWUP_0_CHOICE_0_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        SpecialPrompts: []
+        Conditions:
+          ConditionsMetWhen: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
     - rid: 9013098205766746197
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:

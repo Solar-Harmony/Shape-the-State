@@ -25,6 +25,68 @@ MonoBehaviour:
       is booming, our girls are in demand.
     Prompt:
       m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: MADAM_2_1_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt_Old: We need funds to expand the red light district and build new buildings.
+      Will you help out?
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: MADAM_2_1_1
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices:
+    - Prompt_Old: Yes
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: MADAM_2_1_1_CHOICE_0
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects:
+      - rid: 2898975805842653465
+      - rid: 2898975805842653466
+      FollowUpLines:
+      - rid: 2898975805842653467
+    - Prompt_Old: No
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: MADAM_2_1_1_CHOICE_1
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects: []
+      FollowUpLines:
+      - rid: 2898975805842653468
+  - Prompt_Old: Hey boy, in uncertain times, indulgences thrive in the shadows. Business
+      is booming, our girls are in demand.
+    Prompt:
+      m_TableReference:
         m_TableCollectionName: Dialogue
       m_TableEntryReference:
         m_KeyId: 0
@@ -105,6 +167,44 @@ MonoBehaviour:
       data:
         Tag:
           m_Name: madam_expanded
+    - rid: 2898975805842653467
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt_Old: Thanks boy, we'll begin posthaste
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogues
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: MADAM_2_1_MADAM_2_1_1_CHOICE_0_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        SpecialPrompts: []
+        Conditions:
+          ConditionsMetWhen: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
+    - rid: 2898975805842653468
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt_Old: That's unfortunate boy.
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogues
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: MADAM_2_1_MADAM_2_1_1_CHOICE_1_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        SpecialPrompts: []
+        Conditions:
+          ConditionsMetWhen: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
     - rid: 2898975805842653467
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:

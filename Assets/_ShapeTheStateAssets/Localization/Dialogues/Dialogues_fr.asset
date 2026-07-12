@@ -1,0 +1,1112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Dialogues_fr
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: 9f3d61bfce46bb7489e4092d590b406a, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 67119113822208
+    m_Localized: The kids love watching the wolf race and the wolf juggling demo.
+      The dress-up-as-wolf show is a hit and some adults tagging along feel something
+      awakening in them...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119164153856
+    m_Localized: Heh heh. Want to roll a dice? Costs a fee of 100g though.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119164153857
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119164153858
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348160
+    m_Localized: Heh. You miss everything shot you don't take.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348161
+    m_Localized: You lost, heh. Better luck next time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348162
+    m_Localized: You won! Do you want to double or nothing?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348163
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348164
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348165
+    m_Localized: Heh. Cash out while you're ahead, smart man.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348166
+    m_Localized: Heh, no crying in the casino. I'll see you at Wendy's, degen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348167
+    m_Localized: Wow! You're lucky. Good job.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348168
+    m_Localized: Want to see if your population will have a good harvest this week?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348169
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348170
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348171
+    m_Localized: Why no gamba?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348172
+    m_Localized: Pests and disease made the crops thin. Many died of starvation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348173
+    m_Localized: An abundance of food! Population is exponentially growing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348174
+    m_Localized: Bro, my king! I would like to go on a quest to find the long lost
+      grail fo real! I got a tip for treasure location.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348175
+    m_Localized: If you would permit me. I need some funds to start up though. You
+      got me, bro?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348176
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348177
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119168348178
+    m_Localized: I'm back from my quest. Fah. Turns out the tip was fake, there was
+      nothing at the location. Some lolcow must've baited me. I'll find them bands
+      next time., bruh.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542464
+    m_Localized: I'm back from my quest. Yo you won't believe bro-king. I found the
+      fattest stash no cap. I got the SSS tier loot box. It wasn't the grail, but
+      it's fire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542465
+    m_Localized: Milord, our gold reserves are emptying fast. You should consider
+      acquiring some more income.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542466
+    m_Localized: Well, well, a new king! Quite the interesting fellow, too.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542467
+    m_Localized: I must admit your father was a thorough bother. His stubborn principles
+      kept him blind to the worth of... certain opportunities.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542468
+    m_Localized: Yet you are not him. Perhaps you will prove more receptive?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542469
+    m_Localized: Speak your mind.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542470
+    m_Localized: Indeed? With pleasure. Let me preface with that, despite what you
+      may think, I do not feed on souls - it's a common misconception.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542471
+    m_Localized: What I demand, sire, is far more mundane. GOLD. What for? Shan't
+      tell. But for YOU, milord? Souls. Lots of souls to populate your budding kingdom.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542472
+    m_Localized: A fair warning, these souls will be a bit roughened up - fished
+      from various corners of hell - but with time under you care, I'm sure they
+      will wind up into honest people, eh?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542473
+    m_Localized: So, gold in exchange of strong, hard-working people. What say you?
+      Call it a deal, and I shall get to work post-haste.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542474
+    m_Localized: Accept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542475
+    m_Localized: Excellent! You are most unlike your father. Don't worry, I'll make
+      sure not to bring him back to you. Now, let me grab a few coins and get to
+      search. See you soon... milord.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542476
+    m_Localized: Refuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542477
+    m_Localized: Ah... so be it. Careful; you may yet hear of me in more desperate
+      times. We will see then if your resolve holds. Good luck!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542478
+    m_Localized: Begone, creature of evil!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542479
+    m_Localized: My liege. I once was your father's personal assistant before he
+      had be rot in a closet. I am told you are a different man. May I resume my
+      duties as the royal entertainer?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542480
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542481
+    m_Localized: Formidable! I will be at your service as soon as I am properly repaired.
+      I trust you will see to that, milord? I am no use to you in this derelict condition.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542482
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542483
+    m_Localized: Thank you, milord! I shall be at your service once the repairs are
+      complete. Farewell!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542484
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542485
+    m_Localized: Unthinkable! You will have to do better.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542486
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542487
+    m_Localized: Very well. I shall set for a course of my own.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542488
+    m_Localized: 'Sire, I must caution you that I have never heard of this strange
+      character. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542489
+    m_Localized: I would steal from you, but it looks like you are literally broke
+      af. How tf?!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542490
+    m_Localized: Ha! Good riddance.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542491
+    m_Localized: Give me all of your money. Now!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542492
+    m_Localized: Fine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119172542493
+    m_Localized: Never, rogue!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736768
+    m_Localized: Milord, I beg of you. I am poor and my family suffers. Will you
+      grand me a bit of gold for me to buy a Tim Hortons Vanilla Iced Latte?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736769
+    m_Localized: Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736770
+    m_Localized: Many thanks, your highness! I shall tell all my friends about you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736771
+    m_Localized: N
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736772
+    m_Localized: May you rot in oblivion, you and all of the other rich folks!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736773
+    m_Localized: So you're the king? Well I didn't vote for you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736774
+    m_Localized: What is your favorite color, milord?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736775
+    m_Localized: Blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736776
+    m_Localized: Yellow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736777
+    m_Localized: 'Hi I''m horny, my husband is not home for 1 year. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736778
+    m_Localized: Will you save me ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736779
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736780
+    m_Localized: You make me very happy <3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736781
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736782
+    m_Localized: Boohoohoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736783
+    m_Localized: Bye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736784
+    m_Localized: My dear king, the villagers are planning a party to commemorate
+      the eve of spring. Will you fund some of the Goblin beer?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736785
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736786
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736787
+    m_Localized: My dear king, the villagers have petitioned to welcome the Amazing
+      Wolf Circus into our village.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736788
+    m_Localized: Their shows would bring joy and festivities while they're here,
+      but we need some gold to set it up. Should we accept it?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736789
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736790
+    m_Localized: Very well, all the kids will be happy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736791
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736792
+    m_Localized: Very well
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736793
+    m_Localized: My liege, the Mirwyn Alliance has been formed between the four nations
+      of the continent of Mirwyn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736794
+    m_Localized: The Witch Nation, the Fat Dragon Federation, Cyberia and our Kingdom
+      of Humans have quarrelled in the past, but the help of everyone is needed for
+      this unprecedented calamity.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736795
+    m_Localized: We must get a population of 500 to have enough men to send to war.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736796
+    m_Localized: My liege. The Alliance of Mirwyn is ready to face the Eastern threat.
+      Stay safe out there, my king. For the glory of humans!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119176736797
+    m_Localized: My liege, there is a festival to celebrate our victory over the
+      mysterious undead fleet. Everyone is so happy and merry. Please enjoy the well
+      deserved festivities.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931072
+    m_Localized: Hey handsome. Help me...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931073
+    m_Localized: My new boyfriend left me.........
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931074
+    m_Localized: Could you please give me a flower to cheer me up.......
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931075
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931076
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931077
+    m_Localized: Hey boy.. You look so lonely today. Do you want to spend the night
+      exercising with me?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931078
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931079
+    m_Localized: I'll get my jogging pantaloons! It's important to keep your health
+      up, we'll do 5km around the nobles' quarter. Your subjects will be pleased
+      to see you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931080
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931081
+    m_Localized: Aw.. Next time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931082
+    m_Localized: Hiii. You wanna bang?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931083
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931084
+    m_Localized: Yay I love fireworks too! The village children will be so excited.
+      They always cheer after the bangs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931085
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931086
+    m_Localized: Aw.. Next time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931087
+    m_Localized: Would you like to fund the building of a commercial gymnasium? It
+      would make the populace more healthy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931088
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931089
+    m_Localized: The rich get richer!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931090
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931091
+    m_Localized: The rich stay rich!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931092
+    m_Localized: The commercial gym has many visitors. Here's your share.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931093
+    m_Localized: The sea traders are unsettled for some reason, It's hurting business!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931094
+    m_Localized: They speak of weird sightings of strange bony sillhouettes. But
+      there is no land beyond the Eastern Sea.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931095
+    m_Localized: Business is hurting. Those supersticious fools!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931096
+    m_Localized: Hmph! The church is not happy with the red light district's expanding!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931097
+    m_Localized: My liege, do you want me to prepare some tea?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931098
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931099
+    m_Localized: Yes my liege
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119180931100
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125376
+    m_Localized: My liege. While sweeping the queen's quarter, I found a cylindrical
+      gold ingot under her bed again. Must have rolled there by accident.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125377
+    m_Localized: It was kinda sticky.. I'll return it to the royal treasury, how
+      lucky we are
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125378
+    m_Localized: My liege, while cleaning the dungeon toilets, I found a trapdoor
+      hiding beneath a fossilized dump. Should I check it out?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125379
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125380
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125381
+    m_Localized: Amazing, my liege, I have come back from the toilet hole. Turns
+      out, there was a teleportation circle that immediately sent me to the North
+      continent.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125382
+    m_Localized: It dropped me 2 m from the air right onto an archmage's lap. My
+      hand grabbed a coin pouch by accident. He cursed me and sent me teleporting
+      back on the toilet seat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125383
+    m_Localized: Boook bok (What's a chicken doing here?)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125384
+    m_Localized: Boooook boook boook !!!!! (Woah, it's a feisty cock)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125385
+    m_Localized: Bok.. book... bok...... (It's sad now? Does it want a hug?)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125386
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125387
+    m_Localized: Bok! Bok! Bok! (Aw it looks happy now)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125388
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125389
+    m_Localized: Hi my liege. Oh no no no no oooh no, big boss charlie is gonna kill
+      me. Bok Bok the 3rd escaped the chicken coop! Have you seen him?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125390
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125391
+    m_Localized: Oh goodness, come back!!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125392
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125393
+    m_Localized: Oh goodness, come back!!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125394
+    m_Localized: H-hey my liege, t-the chicken has been found. But it -um- d-defecated
+      on the heirloom royal tapestry. Paying for a replacement would ruin m-me
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125395
+    m_Localized: W-would you p-please forgive me and wave my debts? I-I've been saving
+      the money for a bigger c-chicken business
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125396
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125397
+    m_Localized: Ah t-thank you. I-i will not forget this
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125398
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125399
+    m_Localized: I-I'm s-sorry. Here's the money... I'm ruined
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125400
+    m_Localized: M-My liege, My chicken business is booming, P-Please accept t-this
+      egg as g-gratitude.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125401
+    m_Localized: Some of my associates want harvest prisoners' organs. It would bring
+      big bucks. Do you want to allow it?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125402
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125403
+    m_Localized: I knew you were smart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125404
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125405
+    m_Localized: Hmm.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119185125406
+    m_Localized: Hohoho, it is good to see a bright mind in power, Boss of the Humans.
+      I was a good friend of the last king.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319680
+    m_Localized: Unlike you, I have been king for a long time! In the Fat Dragon
+      Federation, the leader is decided by who is fattest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319681
+    m_Localized: Our feasts are lavish and our snacks are measured in kilograms,
+      the food from the Fat Dragon Federation creates the strongest soldiers and
+      the smartest minds.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319682
+    m_Localized: Shall we continue our trade?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319683
+    m_Localized: Hohoho..... So you know, war is upon us young friend. The Boss of
+      the Humans is needed. Devastation is certain and misery will flood.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319684
+    m_Localized: But the Fat Dragon Kingdom will supply the food for the Mirwyn Alliance
+      against those spooky skellies. Let's win to have more days to enjoy ourselves!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319685
+    m_Localized: BZZ-BZZ. HELLO OVERSEER OF THE HUMANS. WE WELCOME THE NEW HUMAN
+      KING. BZZ.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319686
+    m_Localized: BZZ-BZZ. CYBERIA SPECIALIZES IN CHROME, CYBERBIOMECHANICAL APPARATUS
+      TO APPROACH TECH-OPTIMIZATION. BZZ.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319687
+    m_Localized: BZZ-BZZ. ALTHOUGH OUR COUNTRY ONLY NUMBER FEW, EACH OF US IS WORTH
+      HUNDREDS OF FLESH-BEINGS. OUR GRASP OVER TECHNOLOGY IS UNMATCHED. BZZ.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319688
+    m_Localized: BZZ-BZZ. EVEN THOUGH WE WERE AT WAR BEFORE, WE HOPE FOR BETTER SOCIAL
+      RELATIONS, HUMAN. GOODBYE. BZZ.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319689
+    m_Localized: BZZ-BZZ. AS YOU KNOW, IT IS TIME TO SET OUR DIFFERENCES ASIDE, HUMAN
+      OVERSEER. THE OSTEOSKELETAL BEINGS THREATEN US ALL. WE WAIT FOR YOUR MANPOWER
+      TO BE READY. BZZ.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319690
+    m_Localized: BZZ-BZZ. WE PLAN FOR THE MECHA-PRIMES TO STAND AT THE FRONTLINES.
+      WE WILL ALSO SUPPLY THE [ALLIANCE] WITH THE BEST NEO-ARMOR. BZZ.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319691
+    m_Localized: BZZ-BZZ. GET YOUR POPULATION UP. FOR THE SURVIVAL OF THE FRUITS
+      OF EVOLUTION! BZZ.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319692
+    m_Localized: Greetings, King of the Humans. Our kingdoms were at war before,
+      but peace is upon us now. I hope to continue good relations from henceforth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319693
+    m_Localized: Greetings, King of the Humans. Reports are of a newly discovered
+      continent across the Eastern Sea.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319694
+    m_Localized: We managed to capture a scout, but I've never seen anything like
+      it. It was a skeleton powered by some sort of magic I have never seen before.
+      I hope they don't attack us.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319695
+    m_Localized: Greetings, King of the Humans. War is incoming. We must prepare
+      as much as possible. As soon as you assemble 500 population, we'll have enough
+      soldiers to draft for the war.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319696
+    m_Localized: The council of high witches are currently unearthing ancient books
+      of arcane used for war. We kept them sealed, but I guess war is inevitable.
+      For the hope of peace!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319697
+    m_Localized: Greetings, King of the Humans. We've won! the Mirwyn Continent has
+      felt united after facing calamity together, I hope. this continues.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319698
+    m_Localized: Hellooo dear.. It's been a while since you've visited our establishment,
+      your absence is felt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319699
+    m_Localized: Some men caused trouble and hurt our girls. They fled before we
+      could catch them. Could you dispatch some guards to catch them?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319700
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319701
+    m_Localized: Thank you dear... I'll give you a discount your next visit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319702
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319703
+    m_Localized: Oh you've changed dear. Goodbye.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319704
+    m_Localized: Hey boy, in uncertain times, indulgences thrive in the shadows.
+      Business is booming, our girls are in demand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319705
+    m_Localized: We need funds to expand the red light district and build new buildings.
+      Will you help out?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319706
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319707
+    m_Localized: Thanks boy, we'll begin posthaste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319708
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119189319709
+    m_Localized: That's unfortunate boy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513984
+    m_Localized: Helloo boy, The expanded red light district is returning good profits.
+      Here's a share.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513985
+    m_Localized: ALLAHU AKBAR!!!! (A feral child. They're rare these days, but becoming
+      more and more common. I wonder what he wants.)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513986
+    m_Localized: Pipipooopooo!!!!! (Does this mean he's needs the bathroom?)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513987
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513988
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513989
+    m_Localized: Rak rak, baaa pla pla. Rak rak, rak rak!!! (Is he saying his name
+      is Rak rak?)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513990
+    m_Localized: Rak ra va tak tak? (He seems to be trying to give me something.
+      Should I take it?)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513991
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513992
+    m_Localized: Flo flo fa ho ho! (He gives me a dead mouse as a sort of tribute,
+      I think. The palace cats will be happy)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513993
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513994
+    m_Localized: Fahh... (He seems disappointed)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513995
+    m_Localized: Yo wassup bro. My sword is not shiny is enough. Can you give me
+      some gold so I can keep my reputation as the Human Knight of Bright Light (self
+      described).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513996
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513997
+    m_Localized: Hell yeah.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513998
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193513999
+    m_Localized: That's sadge.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514000
+    m_Localized: Hey bro. There is this cute waitress at the bar. I've been trying
+      to woo her, to not avail. Can you give me enough gold to buy a bouquet? Help
+      a guy out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514001
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514002
+    m_Localized: Thanks bro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514003
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514004
+    m_Localized: Ah that's unfortunate.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514005
+    m_Localized: Hi!! I found a nut. For you! Do you like it?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514006
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514007
+    m_Localized: I'll find more, scout's honor !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514008
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514009
+    m_Localized: Aww...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514010
+    m_Localized: Hop hop hop!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514011
+    m_Localized: Hi mr king!!! Do you like my pet turtle?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514012
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514013
+    m_Localized: Yay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514014
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119193514015
+    m_Localized: Aw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708288
+    m_Localized: Hi mr king!!!! When I grow up, I wanna become a dragon knight and
+      fight the big bad eastern empire. Do you believe in me?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708289
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708290
+    m_Localized: Yay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708291
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708292
+    m_Localized: AW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708293
+    m_Localized: Hi mr king!!!! do you want to buy one of my pinecones?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708294
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708295
+    m_Localized: Yay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708296
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708297
+    m_Localized: Aw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708298
+    m_Localized: Mr king!!! I loooove the yoyo mr blacksmith made me! Wheeeeeeeeeee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708299
+    m_Localized: Wheeeeeeee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708300
+    m_Localized: Choose population op
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708301
+    m_Localized: Cut in half
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708302
+    m_Localized: Multiply by 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708303
+    m_Localized: Good morning, milord. I see you are already on duty. As diligent
+      as your father, indeed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708304
+    m_Localized: 'Though his loss is fresh in our memories, we must not fail to our
+      duty. The people of Arwindale demand their Monarch! '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708305
+    m_Localized: I was by your father's side on the day he first gave audience. To
+      be called upon to serve you, after all those years, is an utmost honor I am
+      thrilled to live.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708306
+    m_Localized: Shall I open the gates for your first audience, Your Majesty?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708307
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708308
+    m_Localized: Presently, sire. Good luck!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708309
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708310
+    m_Localized: Narrator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708311
+    m_Localized: Casino Owner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708312
+    m_Localized: soldier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708313
+    m_Localized: Yanvois of Sabrebrough
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708314
+    m_Localized: Albert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708315
+    m_Localized: Serge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708316
+    m_Localized: Boss Bandit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708317
+    m_Localized: Beggar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708318
+    m_Localized: Baddie Musketeer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708319
+    m_Localized: Baddie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708320
+    m_Localized: Banker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708321
+    m_Localized: Bishop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119197708322
+    m_Localized: Really versatile butler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119201902592
+    m_Localized: chicken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119201902593
+    m_Localized: chicken farmer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119201902594
+    m_Localized: Fattest Dragon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119201902595
+    m_Localized: Cyber Queen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119201902596
+    m_Localized: Most Witchy Witch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119201902597
+    m_Localized: madam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119201902598
+    m_Localized: Rakrak the feral child
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119201902599
+    m_Localized: Tenmo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 67119201902600
+    m_Localized: Lil timmy
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

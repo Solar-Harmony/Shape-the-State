@@ -25,6 +25,57 @@ MonoBehaviour:
       of the continent of Mirwyn.
     Prompt:
       m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: ADVISOR_M1_1_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt_Old: The Witch Nation, the Fat Dragon Federation, Cyberia and our Kingdom
+      of Humans have quarrelled in the past, but the help of everyone is needed for
+      this unprecedented calamity.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: ADVISOR_M1_1_1
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt_Old: We must get a population of 500 to have enough men to send to war.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: ADVISOR_M1_1_2
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt_Old: My liege, the Mirwyn Alliance has been formed between the four nations
+      of the continent of Mirwyn.
+    Prompt:
+      m_TableReference:
         m_TableCollectionName: Dialogue
       m_TableEntryReference:
         m_KeyId: 0

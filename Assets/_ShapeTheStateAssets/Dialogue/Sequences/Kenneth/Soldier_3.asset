@@ -25,6 +25,53 @@ MonoBehaviour:
       a guy out
     Prompt:
       m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: SOLDIER_3_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices:
+    - Prompt_Old: Yes
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: SOLDIER_3_0_CHOICE_0
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects:
+      - rid: 2898975805842653417
+      - rid: 2898975805842653418
+      FollowUpLines:
+      - rid: 2898975805842653419
+    - Prompt_Old: No
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: SOLDIER_3_0_CHOICE_1
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects:
+      - rid: 2898975805842653420
+      FollowUpLines:
+      - rid: 2898975805842653421
+  - Prompt_Old: Hey bro. There is this cute waitress at the bar. I've been trying
+      to woo her, to not avail. Can you give me enough gold to buy a bouquet? Help
+      a guy out
+    Prompt:
+      m_TableReference:
         m_TableCollectionName: Dialogue
       m_TableEntryReference:
         m_KeyId: 0
@@ -88,6 +135,25 @@ MonoBehaviour:
         Prompt_Old: Thanks bro
         Prompt:
           m_TableReference:
+            m_TableCollectionName: Dialogues
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: SOLDIER_3_SOLDIER_3_0_CHOICE_0_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        SpecialPrompts: []
+        Conditions:
+          ConditionsMetWhen: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
+    - rid: 2898975805842653419
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt_Old: Thanks bro
+        Prompt:
+          m_TableReference:
             m_TableCollectionName: Dialogue
           m_TableEntryReference:
             m_KeyId: 0
@@ -107,6 +173,25 @@ MonoBehaviour:
         Attribute: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
         Operator: 1
         Value: -2
+    - rid: 2898975805842653421
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt_Old: Ah that's unfortunate.
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: Dialogues
+          m_TableEntryReference:
+            m_KeyId: 0
+            m_Key: SOLDIER_3_SOLDIER_3_0_CHOICE_1_FOLLOWUP_0
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        SpecialPrompts: []
+        Conditions:
+          ConditionsMetWhen: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
     - rid: 2898975805842653421
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:

@@ -24,6 +24,74 @@ MonoBehaviour:
       I was a good friend of the last king.
     Prompt:
       m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: KDRAGON_1_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt_Old: Unlike you, I have been king for a long time! In the Fat Dragon Federation,
+      the leader is decided by who is fattest.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: KDRAGON_1_1
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt_Old: Our feasts are lavish and our snacks are measured in kilograms, the
+      food from the Fat Dragon Federation creates the strongest soldiers and the smartest
+      minds.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: KDRAGON_1_2
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt_Old: Shall we continue our trade?
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: KDRAGON_1_3
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt_Old: Hohoho, it is good to see a bright mind in power, Boss of the Humans.
+      I was a good friend of the last king.
+    Prompt:
+      m_TableReference:
         m_TableCollectionName: Dialogue
       m_TableEntryReference:
         m_KeyId: 0
@@ -55,8 +123,8 @@ MonoBehaviour:
     SideEffects: []
     Choices: []
   - Prompt_Old: Our feasts are lavish and our snacks are measured in kilograms, the
-      food from the Fat Dragon Federation creates the strongest soldiers and the
-      smartest minds.
+      food from the Fat Dragon Federation creates the strongest soldiers and the smartest
+      minds.
     Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogue

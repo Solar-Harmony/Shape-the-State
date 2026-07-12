@@ -22,8 +22,43 @@ MonoBehaviour:
     - rid: 2898975805842653435
     - rid: 2898975805842653436
   Lines:
-  - Prompt_Old: Greetings, King of the Humans. Reports are of a newly discovered
-      continent across the Eastern Sea.
+  - Prompt_Old: Greetings, King of the Humans. Reports are of a newly discovered continent
+      across the Eastern Sea.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: KWITCH_M1_1_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt_Old: We managed to capture a scout, but I've never seen anything like it.
+      It was a skeleton powered by some sort of magic I have never seen before. I
+      hope they don't attack us.
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: KWITCH_M1_1_1
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt_Old: Greetings, King of the Humans. Reports are of a newly discovered continent
+      across the Eastern Sea.
     Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogue
@@ -39,9 +74,9 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: We managed to capture a scout, but I've never seen anything like
-      it. It was a skeleton powered by some sort of magic I have never seen before.
-      I hope they don't attack us.
+  - Prompt_Old: We managed to capture a scout, but I've never seen anything like it.
+      It was a skeleton powered by some sort of magic I have never seen before. I
+      hope they don't attack us.
     Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogue

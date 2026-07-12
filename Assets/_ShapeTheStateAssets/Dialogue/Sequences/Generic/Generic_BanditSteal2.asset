@@ -24,6 +24,80 @@ MonoBehaviour:
       af. How tf?!
     Prompt:
       m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: GENERIC_BANDITSTEAL2_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions:
+      - rid: 6591873604845044053
+    SideEffects: []
+    Choices:
+    - Prompt_Old: Ha! Good riddance.
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: GENERIC_BANDITSTEAL2_0_CHOICE_0
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects: []
+      FollowUpLines: []
+  - Prompt_Old: Give me all of your money. Now!
+    Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: GENERIC_BANDITSTEAL2_1
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions:
+      - rid: 6591873604845044054
+    SideEffects: []
+    Choices:
+    - Prompt_Old: Fine.
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: GENERIC_BANDITSTEAL2_1_CHOICE_0
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects:
+      - rid: 6591873604845044055
+      FollowUpLines: []
+    - Prompt_Old: Never, rogue!
+      Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: GENERIC_BANDITSTEAL2_1_CHOICE_1
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects:
+      - rid: 6591873604845044056
+      - rid: 6591873604845044057
+      FollowUpLines: []
+  - Prompt_Old: I would steal from you, but it looks like you are literally broke
+      af. How tf?!
+    Prompt:
+      m_TableReference:
         m_TableCollectionName: Dialogue
       m_TableEntryReference:
         m_KeyId: 0
