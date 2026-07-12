@@ -4,14 +4,18 @@ using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.World.Conditions;
 using ShapeTheState.Gameplay.World.SideEffects;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Serialization;
 
 namespace ShapeTheState.Gameplay.Dialogue.Sequence;
 
 [Serializable]
 public class DialogueLine
 {
-    [NotEmpty] [TextArea] [MaxLength(175)]
-    public string Prompt;
+    [FormerlySerializedAs("Prompt")]
+    public string Prompt_Old;
+    
+    public LocalizedString Prompt;
     
     // Conditional prompts. If none matches, the default prompt is used. If multiple match, the first is taken.
     public List<DialoguePromptCandidate> SpecialPrompts = [];

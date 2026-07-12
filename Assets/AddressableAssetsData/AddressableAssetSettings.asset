@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 07f7b1fe26736f5408b9bd96500e2ecd
   m_currentHash:
     serializedVersion: 2
-    Hash: 422d13302a7a74a52d537147ba76fa76
+    Hash: 11463ae681eb113d74244341cd07996b
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -61,6 +61,10 @@ MonoBehaviour:
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
   - {fileID: 11400000, guid: 6463340a5af22784eae59b40c3cf4e1b, type: 2}
+  - {fileID: 11400000, guid: 9b95a362b7c2c1b4cba402721d8aa715, type: 2}
+  - {fileID: 11400000, guid: f0b99d0f3cae9e24f915332293649948, type: 2}
+  - {fileID: 11400000, guid: e78f3ac0083bd734e9164bcd11d4ead0, type: 2}
+  - {fileID: 11400000, guid: 235db0c4e54d071468dbce4c43f797ac, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles
@@ -102,6 +106,9 @@ MonoBehaviour:
     - KingdomAspect
     - DialogueSequence
     - WorldAttribute
+    - Locale
+    - Locale-en
+    - Locale-fr
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: e352079045a71a84ea870267507bf7dc, type: 2}

@@ -2,14 +2,18 @@ using System;
 using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.World.Conditions;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Serialization;
 
 namespace ShapeTheState.Gameplay.Dialogue.Sequence;
 
 [Serializable]
 public class DialoguePromptCandidate
 {
-    [NotEmpty] [MaxLength(175)] [TextArea]
-    public string Prompt;
+    [FormerlySerializedAs("Prompt")]
+    public string Prompt_Old;
+    
+    public LocalizedString Prompt;
     
     [ValidateInput(nameof(ValidateConditions), "Provide at least one condition.")]
     [InlineProperty(InlinePropertyStyle.WithoutTitleBorderless)]

@@ -1,12 +1,14 @@
 ﻿using ArtificeToolkit.Attributes;
+using ShapeTheState.Gameplay.Dialogue;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace ShapeTheState.Gameplay.Dialogue.Sequence;
 
 [CreateAssetMenu(menuName = "Shape the State/Dialogue/Speaker")]
 public class SpeakerSO : ScriptableObject
 {
-    public string Name => name;
+    public LocalizedString Name;
         
     [Required]
     public Sprite Avatar;

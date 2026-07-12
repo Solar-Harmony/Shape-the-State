@@ -3,14 +3,18 @@ using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.World.SideEffects;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Serialization;
 
 namespace ShapeTheState.Gameplay.Dialogue.Sequence;
 
 [Serializable]
 public class DialogueChoice
 {
-    [NotEmpty]
-    public string Prompt;
+    [FormerlySerializedAs("Prompt")]
+    public string Prompt_Old;
+    
+    public LocalizedString Prompt;
     
     [SerializeReference, ForceArtifice, Required("Invalid side effect type.")]
     public List<ISideEffectDefinition> SideEffects = [];
