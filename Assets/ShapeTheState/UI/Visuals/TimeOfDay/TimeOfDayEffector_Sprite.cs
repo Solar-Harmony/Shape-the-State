@@ -22,22 +22,17 @@ public class TimeOfDayEffector_Sprite : TimeOfDayEffector
 
     protected override void Awake()
     {
-        if (_target != null)
-            _dayColor = _target.color;
+        _dayColor = _target.color;
         base.Awake();
     }
 
     protected override void ApplyImmediate(TimeOfDayPhase phase)
     {
-        if (_target == null)
-            return;
         _target.color = GetPhaseTarget(phase);
     }
 
     protected override void OnPhaseChanged(TimeOfDayPhase phase)
     {
-        if (_target == null)
-            return;
         TweenToPhase(phase).Forget();
     }
 

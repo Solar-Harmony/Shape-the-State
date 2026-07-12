@@ -13,18 +13,12 @@ public enum TimeOfDayPhase
     Night
 }
 
-public class TimeOfDayService : IInitializable
+public class TimeOfDayService(TimeOfDayTweenService tweenService) : IInitializable
 {
     public TimeOfDayPhase CurrentPhase { get; private set; } = TimeOfDayPhase.Day;
     public event Action<TimeOfDayPhase> OnPhaseChanged;
 
-    private readonly TimeOfDayTweenService _tweenService;
     private CancellationTokenSource _cts;
-
-    public TimeOfDayService(TimeOfDayTweenService tweenService)
-    {
-        _tweenService = tweenService;
-    }
 
     public void Initialize()
     {
@@ -48,7 +42,7 @@ public class TimeOfDayService : IInitializable
         foreach (var phase in phases)
         {
             SetPhase(phase);
-            await UniTask.Delay(TimeSpan.FromSeconds(_tweenService.Settings.TransitionDuration), cancellationToken: ct);
+            await UniTask.Delay(TimeSpan.FromSeconds(tweenService.Settings.TransitionDuration), cancellationToken: ct);
         }
 
         CurrentPhase = TimeOfDayPhase.Day;
