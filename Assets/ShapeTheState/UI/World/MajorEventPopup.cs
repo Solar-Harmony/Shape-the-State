@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.GameplayLoop;
 using ShapeTheState.Gameplay.World.Attributes;
 using UnityEngine;
@@ -42,6 +43,14 @@ namespace ShapeTheState.UI.World
             _dayNightCycle.OnDayStart += SnapshotAttributes;
             _gameplayController.OnDayEnd += HandleDayEnd;
             _gameplayController.OnHideDayRundown += Hide;
+
+            InitializeSnapshotAsync().Forget();
+        }
+
+        private async UniTaskVoid InitializeSnapshotAsync()
+        {
+            await _attributesService.AttributesLoaded.Task;
+            SnapshotAttributes(_dayNightCycle.CurrentDay);
         }
 
         private void OnDestroy()
