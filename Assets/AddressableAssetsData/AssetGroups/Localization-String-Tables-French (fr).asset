@@ -21,12 +21,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-fr
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7f1a5ea759ef03e42aaf94f546e21433
-    m_Address: Dialogue_fr
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-fr
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cb84770d57af67c43a0718f14aaf9c8d
     m_Address: Dialogues_fr
     m_ReadOnly: 1
