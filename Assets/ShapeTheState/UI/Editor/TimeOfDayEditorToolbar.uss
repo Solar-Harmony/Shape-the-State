@@ -1,0 +1,48 @@
+.time-of-day-toolbar {
+    flex-direction: row;
+}
+
+.time-of-day-toolbar .unity-editor-toolbar-element {
+    margin-left: 0;
+    margin-right: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.time-of-day-toolbar .unity-editor-toolbar__button-strip-element--left {
+    border-left-width: 1px;
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+}
+
+.time-of-day-toolbar .unity-editor-toolbar__button-strip-element--right {
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+}
+
+.time-of-day-toolbar .unity-editor-toolbar__button-strip-element--middle {
+    border-left-width: 1px;
+}
+
+.time-of-day-toolbar .unity-editor-toolbar__button-strip-element--alone {
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+}
+
+.time-of-day-toolbar .unity-editor-toolbar-toggle:checked {
+    background-color: rgb(70, 96, 124);
+}
+
+.time-of-day-toolbar .unity-editor-toolbar-toggle:checked .unity-editor-toolbar-element__label {
+    color: rgb(255, 255, 255);
+}
