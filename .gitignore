@@ -108,3 +108,4 @@ InitTestScene*.unity*
 
 .idea/
 .opencode/index/
+/Assets/Plugins/Roslyn*
