@@ -39,25 +39,6 @@ MonoBehaviour:
     SideEffects:
     - rid: 2898975805842653416
     Choices: []
-  - Prompt_Old: I'm back from my quest. Fah. Turns out the tip was fake, there was
-      nothing at the location. Some lolcow must've baited me. I'll find them bands
-      next time., bruh.
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: SOLDIER_1_2_LOSS_0
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects:
-    - rid: 2898975805842653416
-    Choices: []
   references:
     version: 2
     RefIds:

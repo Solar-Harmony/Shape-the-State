@@ -15,999 +15,1019 @@ MonoBehaviour:
   m_TableCollectionName: Dialogues
   m_TableCollectionNameGuidString: 9f3d61bfce46bb7489e4092d590b406a
   m_Entries:
-  - m_Id: 67119113822208
-    m_Key: ENDTEXT_1_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119164153856
-    m_Key: GAMBLER_1_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119164153857
-    m_Key: GAMBLER_1_0_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119164153858
-    m_Key: GAMBLER_1_0_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348160
-    m_Key: GAMBLER_1_GAMBLER_1_0_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348161
-    m_Key: GAMBLER_1_Y_LOSS_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348162
-    m_Key: GAMBLER_1_Y_WIN_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348163
-    m_Key: GAMBLER_1_Y_WIN_0_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348164
-    m_Key: GAMBLER_1_Y_WIN_0_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348165
-    m_Key: GAMBLER_1_Y_WIN_GAMBLER_1_Y_WIN_0_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348166
-    m_Key: GAMBLER_1_Y_WIN_Y_LOSS_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348167
-    m_Key: GAMBLER_1_Y_WIN_Y_WIN_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348168
-    m_Key: GAMBLER_2_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348169
-    m_Key: GAMBLER_2_0_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348170
-    m_Key: GAMBLER_2_0_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348171
-    m_Key: GAMBLER_2_GAMBLER_2_0_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348172
-    m_Key: GAMBLER_2_Y_LOSS_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348173
-    m_Key: GAMBLER_2_Y_WIN_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348174
-    m_Key: SOLDIER_1_1_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348175
-    m_Key: SOLDIER_1_1_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348176
-    m_Key: SOLDIER_1_1_1_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348177
-    m_Key: SOLDIER_1_1_1_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119168348178
-    m_Key: SOLDIER_1_2_LOSS_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542464
-    m_Key: SOLDIER_1_2_WIN_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542465
-    m_Key: ADVISOR_WARNING_LOSINGGOLD_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542466
-    m_Key: DEMON_01_INTRO_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542467
-    m_Key: DEMON_01_INTRO_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542468
-    m_Key: DEMON_01_INTRO_2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542469
-    m_Key: DEMON_01_INTRO_2_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542470
-    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542471
-    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542472
-    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542473
-    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542474
-    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_3_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542475
-    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_3_CHOICE_0_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542476
-    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_3_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542477
-    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_3_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542478
-    m_Key: DEMON_01_INTRO_2_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542479
-    m_Key: FURRY_01_INTRO_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542480
-    m_Key: FURRY_01_INTRO_0_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542481
-    m_Key: FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_0_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542482
-    m_Key: FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_0_FOLLOWUP_0_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542483
-    m_Key: FURRY_01_INTRO_FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_0_FOLLOWUP_0_CHOICE_0_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542484
-    m_Key: FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_0_FOLLOWUP_0_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542485
-    m_Key: FURRY_01_INTRO_FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_0_FOLLOWUP_0_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542486
-    m_Key: FURRY_01_INTRO_0_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542487
-    m_Key: FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542488
-    m_Key: FURRY_02_ADVISORWARNING_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542489
-    m_Key: GENERIC_BANDITSTEAL2_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542490
-    m_Key: GENERIC_BANDITSTEAL2_0_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542491
-    m_Key: GENERIC_BANDITSTEAL2_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542492
-    m_Key: GENERIC_BANDITSTEAL2_1_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119172542493
-    m_Key: GENERIC_BANDITSTEAL2_1_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736768
-    m_Key: GENERIC_BEGGINGFORITEM_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736769
-    m_Key: GENERIC_BEGGINGFORITEM_0_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736770
-    m_Key: GENERIC_BEGGINGFORITEM_GENERIC_BEGGINGFORITEM_0_CHOICE_0_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736771
-    m_Key: GENERIC_BEGGINGFORITEM_0_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736772
-    m_Key: GENERIC_BEGGINGFORITEM_GENERIC_BEGGINGFORITEM_0_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736773
-    m_Key: GENERIC_MONTYPYTHON_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736774
-    m_Key: GENERIC_MONTYPYTHON2_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736775
-    m_Key: GENERIC_MONTYPYTHON2_0_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736776
-    m_Key: GENERIC_MONTYPYTHON2_0_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736777
-    m_Key: GENERIC_GOONER_1_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736778
-    m_Key: GENERIC_GOONER_1_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736779
-    m_Key: GENERIC_GOONER_1_1_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736780
-    m_Key: GENERIC_GOONER_1_GENERIC_GOONER_1_1_CHOICE_0_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736781
-    m_Key: GENERIC_GOONER_1_1_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736782
-    m_Key: GENERIC_GOONER_1_GENERIC_GOONER_1_1_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736783
-    m_Key: GENERIC_GOONER_1_2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119176736784
+  - m_Id: 83535284133888
     m_Key: ADVISOR_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119176736785
+  - m_Id: 83535321882624
     m_Key: ADVISOR_1_0_CHOICE_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119176736786
+  - m_Id: 83535321882625
     m_Key: ADVISOR_1_0_CHOICE_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119176736787
+  - m_Id: 83535326076928
     m_Key: ADVISOR_2_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119176736788
+  - m_Id: 83535326076929
     m_Key: ADVISOR_2_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119176736789
+  - m_Id: 83535326076930
     m_Key: ADVISOR_2_1_CHOICE_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119176736790
+  - m_Id: 83535326076931
     m_Key: ADVISOR_2_ADVISOR_2_1_CHOICE_0_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119176736791
+  - m_Id: 83535326076932
     m_Key: ADVISOR_2_1_CHOICE_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119176736792
+  - m_Id: 83535326076933
     m_Key: ADVISOR_2_ADVISOR_2_1_CHOICE_1_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119176736793
+  - m_Id: 83535326076934
     m_Key: ADVISOR_M1_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119176736794
+  - m_Id: 83535326076935
     m_Key: ADVISOR_M1_1_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119176736795
+  - m_Id: 83535326076936
     m_Key: ADVISOR_M1_1_2
     m_Metadata:
       m_Items: []
-  - m_Id: 67119176736796
+  - m_Id: 83535326076937
     m_Key: ADVISOR_M1_2_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119176736797
+  - m_Id: 83535326076938
     m_Key: ADVISOR_M1_3_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931072
+  - m_Id: 83535326076939
+    m_Key: ADVISOR_WARNING_LOSINGGOLD_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535330271232
     m_Key: BADDIE_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931073
+  - m_Id: 83535330271233
     m_Key: BADDIE_1_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931074
+  - m_Id: 83535330271234
     m_Key: BADDIE_1_2
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931075
+  - m_Id: 83535330271235
     m_Key: BADDIE_1_2_CHOICE_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931076
+  - m_Id: 83535330271236
     m_Key: BADDIE_1_2_CHOICE_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931077
+  - m_Id: 83535330271237
+    m_Key: BADDIE_1_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535330271238
+    m_Key: BADDIE_1_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535330271239
+    m_Key: BADDIE_1_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535330271240
+    m_Key: BADDIE_1_5_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535330271241
+    m_Key: BADDIE_1_5_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535330271242
     m_Key: BADDIE_2_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931078
+  - m_Id: 83535330271243
     m_Key: BADDIE_2_0_CHOICE_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931079
+  - m_Id: 83535330271244
     m_Key: BADDIE_2_BADDIE_2_0_CHOICE_0_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931080
+  - m_Id: 83535330271245
     m_Key: BADDIE_2_0_CHOICE_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931081
+  - m_Id: 83535330271246
     m_Key: BADDIE_2_BADDIE_2_0_CHOICE_1_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931082
+  - m_Id: 83535330271247
     m_Key: BADDIE_3_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931083
+  - m_Id: 83535330271248
     m_Key: BADDIE_3_0_CHOICE_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931084
+  - m_Id: 83535330271249
     m_Key: BADDIE_3_BADDIE_3_0_CHOICE_0_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931085
+  - m_Id: 83535330271250
     m_Key: BADDIE_3_0_CHOICE_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931086
+  - m_Id: 83535330271251
     m_Key: BADDIE_3_BADDIE_3_0_CHOICE_1_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931087
+  - m_Id: 83535330271252
     m_Key: BANKER_2_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931088
+  - m_Id: 83535330271253
     m_Key: BANKER_2_1_0_CHOICE_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931089
+  - m_Id: 83535330271254
     m_Key: BANKER_2_1_BANKER_2_1_0_CHOICE_0_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931090
+  - m_Id: 83535330271255
     m_Key: BANKER_2_1_0_CHOICE_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931091
+  - m_Id: 83535330271256
     m_Key: BANKER_2_1_BANKER_2_1_0_CHOICE_1_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931092
+  - m_Id: 83535330271257
     m_Key: BANKER_2_2_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931093
+  - m_Id: 83535330271258
     m_Key: BANKER_M1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931094
+  - m_Id: 83535330271259
     m_Key: BANKER_M1_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931095
+  - m_Id: 83535330271260
     m_Key: BANKER_M1_2
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931096
+  - m_Id: 83535330271261
     m_Key: BISHOP_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931097
+  - m_Id: 83535334465536
     m_Key: BUTLER_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931098
+  - m_Id: 83535334465537
     m_Key: BUTLER_1_0_CHOICE_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931099
+  - m_Id: 83535334465538
     m_Key: BUTLER_1_BUTLER_1_0_CHOICE_0_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119180931100
+  - m_Id: 83535334465539
     m_Key: BUTLER_1_0_CHOICE_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125376
+  - m_Id: 83535334465540
     m_Key: BUTLER_2_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125377
+  - m_Id: 83535334465541
     m_Key: BUTLER_2_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125378
+  - m_Id: 83535334465542
     m_Key: BUTLER_Q1_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125379
+  - m_Id: 83535334465543
     m_Key: BUTLER_Q1_1_0_CHOICE_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125380
+  - m_Id: 83535334465544
     m_Key: BUTLER_Q1_1_0_CHOICE_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125381
+  - m_Id: 83535334465545
     m_Key: BUTLER_Q1_2_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125382
+  - m_Id: 83535334465546
     m_Key: BUTLER_Q1_2_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125383
+  - m_Id: 83535334465547
     m_Key: CHICKEN_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125384
+  - m_Id: 83535334465548
     m_Key: CHICKEN_1_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125385
+  - m_Id: 83535334465549
     m_Key: CHICKEN_1_2
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125386
+  - m_Id: 83535334465550
     m_Key: CHICKEN_1_2_CHOICE_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125387
+  - m_Id: 83535338659840
     m_Key: CHICKEN_1_CHICKEN_1_2_CHOICE_0_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125388
+  - m_Id: 83535338659841
     m_Key: CHICKEN_1_2_CHOICE_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125389
+  - m_Id: 83535338659842
     m_Key: CHICKENFARMER_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125390
+  - m_Id: 83535338659843
     m_Key: CHICKENFARMER_1_0_CHOICE_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125391
+  - m_Id: 83535338659844
     m_Key: CHICKENFARMER_1_CHICKENFARMER_1_0_CHOICE_0_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125392
+  - m_Id: 83535338659845
     m_Key: CHICKENFARMER_1_0_CHOICE_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125393
+  - m_Id: 83535338659846
     m_Key: CHICKENFARMER_1_CHICKENFARMER_1_0_CHOICE_1_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125394
+  - m_Id: 83535338659847
     m_Key: CHICKENFARMER_2_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125395
+  - m_Id: 83535338659848
     m_Key: CHICKENFARMER_2_1_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125396
+  - m_Id: 83535338659849
     m_Key: CHICKENFARMER_2_1_1_CHOICE_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125397
+  - m_Id: 83535338659850
     m_Key: CHICKENFARMER_2_1_CHICKENFARMER_2_1_1_CHOICE_0_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125398
+  - m_Id: 83535338659851
     m_Key: CHICKENFARMER_2_1_1_CHOICE_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125399
+  - m_Id: 83535338659852
     m_Key: CHICKENFARMER_2_1_CHICKENFARMER_2_1_1_CHOICE_1_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125400
+  - m_Id: 83535338659853
     m_Key: CHICKENFARMER_2_2_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125401
+  - m_Id: 83535338659854
+    m_Key: DEMON_01_INTRO_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659855
+    m_Key: DEMON_01_INTRO_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659856
+    m_Key: DEMON_01_INTRO_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659857
+    m_Key: DEMON_01_INTRO_2_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659858
+    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659859
+    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659860
+    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659861
+    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659862
+    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_3_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659863
+    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_3_CHOICE_0_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659864
+    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_3_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659865
+    m_Key: DEMON_01_INTRO_DEMON_01_INTRO_DEMON_01_INTRO_2_CHOICE_0_FOLLOWUP_3_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659866
+    m_Key: DEMON_01_INTRO_2_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659867
+    m_Key: ENDTEXT_1_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659868
+    m_Key: FURRY_01_INTRO_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659869
+    m_Key: FURRY_01_INTRO_0_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659870
+    m_Key: FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_0_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659871
+    m_Key: FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_0_FOLLOWUP_0_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659872
+    m_Key: FURRY_01_INTRO_FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_0_FOLLOWUP_0_CHOICE_0_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659873
+    m_Key: FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_0_FOLLOWUP_0_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659874
+    m_Key: FURRY_01_INTRO_FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_0_FOLLOWUP_0_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659875
+    m_Key: FURRY_01_INTRO_0_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535338659876
+    m_Key: FURRY_01_INTRO_FURRY_01_INTRO_0_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854144
+    m_Key: FURRY_02_ADVISORWARNING_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854145
+    m_Key: GAMBLER_1_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854146
+    m_Key: GAMBLER_1_0_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854147
+    m_Key: GAMBLER_1_0_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854148
+    m_Key: GAMBLER_1_GAMBLER_1_0_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854149
+    m_Key: GAMBLER_1_Y_LOSS_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854150
+    m_Key: GAMBLER_1_Y_WIN_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854151
+    m_Key: GAMBLER_1_Y_WIN_0_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854152
+    m_Key: GAMBLER_1_Y_WIN_0_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854153
+    m_Key: GAMBLER_1_Y_WIN_GAMBLER_1_Y_WIN_0_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854154
+    m_Key: GAMBLER_1_Y_WIN_Y_LOSS_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854155
+    m_Key: GAMBLER_1_Y_WIN_Y_WIN_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854156
+    m_Key: GAMBLER_2_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854157
+    m_Key: GAMBLER_2_0_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854158
+    m_Key: GAMBLER_2_0_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854159
+    m_Key: GAMBLER_2_GAMBLER_2_0_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854160
+    m_Key: GAMBLER_2_Y_LOSS_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854161
+    m_Key: GAMBLER_2_Y_WIN_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854162
     m_Key: GAMBLER_3_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125402
+  - m_Id: 83535342854163
     m_Key: GAMBLER_3_0_CHOICE_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125403
+  - m_Id: 83535342854164
     m_Key: GAMBLER_3_GAMBLER_3_0_CHOICE_0_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125404
+  - m_Id: 83535342854165
     m_Key: GAMBLER_3_0_CHOICE_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125405
+  - m_Id: 83535342854166
     m_Key: GAMBLER_3_GAMBLER_3_0_CHOICE_1_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119185125406
+  - m_Id: 83535342854167
+    m_Key: GENERIC_GOONER_1_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854168
+    m_Key: GENERIC_GOONER_1_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854169
+    m_Key: GENERIC_GOONER_1_1_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854170
+    m_Key: GENERIC_GOONER_1_GENERIC_GOONER_1_1_CHOICE_0_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854171
+    m_Key: GENERIC_GOONER_1_1_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854172
+    m_Key: GENERIC_GOONER_1_GENERIC_GOONER_1_1_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535342854173
+    m_Key: GENERIC_GOONER_1_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048448
+    m_Key: GENERIC_BANDITSTEAL2_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048449
+    m_Key: GENERIC_BANDITSTEAL2_0_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048450
+    m_Key: GENERIC_BANDITSTEAL2_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048451
+    m_Key: GENERIC_BANDITSTEAL2_1_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048452
+    m_Key: GENERIC_BANDITSTEAL2_1_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048453
+    m_Key: GENERIC_BEGGINGFORITEM_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048454
+    m_Key: GENERIC_BEGGINGFORITEM_0_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048455
+    m_Key: GENERIC_BEGGINGFORITEM_GENERIC_BEGGINGFORITEM_0_CHOICE_0_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048456
+    m_Key: GENERIC_BEGGINGFORITEM_0_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048457
+    m_Key: GENERIC_BEGGINGFORITEM_GENERIC_BEGGINGFORITEM_0_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048458
+    m_Key: GENERIC_MONTYPYTHON_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048459
+    m_Key: GENERIC_MONTYPYTHON2_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048460
+    m_Key: GENERIC_MONTYPYTHON2_0_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048461
+    m_Key: GENERIC_MONTYPYTHON2_0_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048462
     m_Key: KDRAGON_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319680
+  - m_Id: 83535347048463
     m_Key: KDRAGON_1_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319681
+  - m_Id: 83535347048464
     m_Key: KDRAGON_1_2
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319682
+  - m_Id: 83535347048465
     m_Key: KDRAGON_1_3
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319683
+  - m_Id: 83535347048466
     m_Key: KDRAGON_M1_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319684
+  - m_Id: 83535347048467
     m_Key: KDRAGON_M1_1_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319685
+  - m_Id: 83535347048468
     m_Key: KPROTOGEN_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319686
+  - m_Id: 83535347048469
     m_Key: KPROTOGEN_1_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319687
+  - m_Id: 83535347048470
     m_Key: KPROTOGEN_1_2
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319688
+  - m_Id: 83535347048471
     m_Key: KPROTOGEN_1_3
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319689
+  - m_Id: 83535347048472
     m_Key: KPROTOGEN_M1_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319690
+  - m_Id: 83535347048473
     m_Key: KPROTOGEN_M1_1_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319691
+  - m_Id: 83535347048474
     m_Key: KPROTOGEN_M1_1_2
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319692
+  - m_Id: 83535347048475
     m_Key: KWITCH_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319693
+  - m_Id: 83535347048476
     m_Key: KWITCH_M1_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319694
+  - m_Id: 83535347048477
     m_Key: KWITCH_M1_1_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319695
+  - m_Id: 83535347048478
     m_Key: KWITCH_M1_2_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319696
+  - m_Id: 83535347048479
     m_Key: KWITCH_M1_2_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319697
+  - m_Id: 83535347048480
     m_Key: KWITCH_M1_3_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119189319698
-    m_Key: MADAM_1_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119189319699
-    m_Key: MADAM_1_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119189319700
-    m_Key: MADAM_1_1_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119189319701
-    m_Key: MADAM_1_MADAM_1_1_CHOICE_0_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119189319702
-    m_Key: MADAM_1_1_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119189319703
-    m_Key: MADAM_1_MADAM_1_1_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119189319704
-    m_Key: MADAM_2_1_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119189319705
-    m_Key: MADAM_2_1_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119189319706
-    m_Key: MADAM_2_1_1_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119189319707
-    m_Key: MADAM_2_1_MADAM_2_1_1_CHOICE_0_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119189319708
-    m_Key: MADAM_2_1_1_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119189319709
-    m_Key: MADAM_2_1_MADAM_2_1_1_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513984
-    m_Key: MADAM_2_2_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513985
-    m_Key: RAKRAK_1_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513986
-    m_Key: RAKRAK_1_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513987
-    m_Key: RAKRAK_1_1_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513988
-    m_Key: RAKRAK_1_1_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513989
-    m_Key: RAKRAK_2_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513990
-    m_Key: RAKRAK_2_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513991
-    m_Key: RAKRAK_2_1_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513992
-    m_Key: RAKRAK_2_RAKRAK_2_1_CHOICE_0_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513993
-    m_Key: RAKRAK_2_1_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513994
-    m_Key: RAKRAK_2_RAKRAK_2_1_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513995
-    m_Key: SOLDIER_2_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513996
-    m_Key: SOLDIER_2_0_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513997
-    m_Key: SOLDIER_2_SOLDIER_2_0_CHOICE_0_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513998
-    m_Key: SOLDIER_2_0_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193513999
-    m_Key: SOLDIER_2_SOLDIER_2_0_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514000
-    m_Key: SOLDIER_3_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514001
-    m_Key: SOLDIER_3_0_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514002
-    m_Key: SOLDIER_3_SOLDIER_3_0_CHOICE_0_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514003
-    m_Key: SOLDIER_3_0_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514004
-    m_Key: SOLDIER_3_SOLDIER_3_0_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514005
-    m_Key: TENMO_1_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514006
-    m_Key: TENMO_1_0_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514007
-    m_Key: TENMO_1_TENMO_1_0_CHOICE_0_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514008
-    m_Key: TENMO_1_0_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514009
-    m_Key: TENMO_1_TENMO_1_0_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514010
-    m_Key: TENMO_2_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514011
-    m_Key: TIMMY_1_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514012
-    m_Key: TIMMY_1_0_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514013
-    m_Key: TIMMY_1_TIMMY_1_0_CHOICE_0_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514014
-    m_Key: TIMMY_1_0_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119193514015
-    m_Key: TIMMY_1_TIMMY_1_0_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708288
-    m_Key: TIMMY_2_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708289
-    m_Key: TIMMY_2_0_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708290
-    m_Key: TIMMY_2_TIMMY_2_0_CHOICE_0_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708291
-    m_Key: TIMMY_2_0_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708292
-    m_Key: TIMMY_2_TIMMY_2_0_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708293
-    m_Key: TIMMY_3_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708294
-    m_Key: TIMMY_3_0_CHOICE_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708295
-    m_Key: TIMMY_3_TIMMY_3_0_CHOICE_0_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708296
-    m_Key: TIMMY_3_0_CHOICE_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708297
-    m_Key: TIMMY_3_TIMMY_3_0_CHOICE_1_FOLLOWUP_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708298
-    m_Key: TIMMY_YOYO_0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708299
-    m_Key: TIMMY_YOYO_1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708300
+  - m_Id: 83535347048481
     m_Key: LOSEEVERYTHING_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708301
+  - m_Id: 83535347048482
     m_Key: LOSEEVERYTHING_0_CHOICE_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708302
+  - m_Id: 83535347048483
     m_Key: LOSEEVERYTHING_0_CHOICE_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708303
+  - m_Id: 83535347048484
+    m_Key: MADAM_1_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048485
+    m_Key: MADAM_1_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048486
+    m_Key: MADAM_1_1_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048487
+    m_Key: MADAM_1_MADAM_1_1_CHOICE_0_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048488
+    m_Key: MADAM_1_1_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535347048489
+    m_Key: MADAM_1_MADAM_1_1_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535351242752
+    m_Key: MADAM_2_1_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535351242753
+    m_Key: MADAM_2_1_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535351242754
+    m_Key: MADAM_2_1_1_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535351242755
+    m_Key: MADAM_2_1_MADAM_2_1_1_CHOICE_0_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535351242756
+    m_Key: MADAM_2_1_1_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535351242757
+    m_Key: MADAM_2_1_MADAM_2_1_1_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535351242758
+    m_Key: MADAM_2_2_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535351242759
     m_Key: MAINQUEST_01_ADVISORGREETINGS_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708304
+  - m_Id: 83535351242760
     m_Key: MAINQUEST_01_ADVISORGREETINGS_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708305
+  - m_Id: 83535351242761
     m_Key: MAINQUEST_01_ADVISORGREETINGS_2
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708306
+  - m_Id: 83535351242762
     m_Key: MAINQUEST_01_ADVISORGREETINGS_3
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708307
+  - m_Id: 83535351242763
     m_Key: MAINQUEST_01_ADVISORGREETINGS_3_CHOICE_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708308
+  - m_Id: 83535351242764
     m_Key: MAINQUEST_01_ADVISORGREETINGS_MAINQUEST_01_ADVISORGREETINGS_3_CHOICE_0_FOLLOWUP_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708309
+  - m_Id: 83535351242765
     m_Key: MAINQUEST_01_ADVISORGREETINGS_3_CHOICE_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708310
-    m_Key: SPEAKER_NARRATOR
+  - m_Id: 83535351242766
+    m_Key: RAKRAK_1_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708311
-    m_Key: SPEAKER_CASINO_OWNER
+  - m_Id: 83535351242767
+    m_Key: RAKRAK_1_1
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708312
-    m_Key: SPEAKER_SOLDIER
+  - m_Id: 83535351242768
+    m_Key: RAKRAK_1_1_CHOICE_0
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708313
+  - m_Id: 83535351242769
+    m_Key: RAKRAK_1_1_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437056
+    m_Key: RAKRAK_2_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437057
+    m_Key: RAKRAK_2_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437058
+    m_Key: RAKRAK_2_1_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437059
+    m_Key: RAKRAK_2_RAKRAK_2_1_CHOICE_0_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437060
+    m_Key: RAKRAK_2_1_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437061
+    m_Key: RAKRAK_2_RAKRAK_2_1_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437062
+    m_Key: SOLDIER_1_1_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437063
+    m_Key: SOLDIER_1_1_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437064
+    m_Key: SOLDIER_1_1_1_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437065
+    m_Key: SOLDIER_1_1_1_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437066
+    m_Key: SOLDIER_1_2_LOSS_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437067
+    m_Key: SOLDIER_1_2_WIN_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437068
+    m_Key: SOLDIER_2_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437069
+    m_Key: SOLDIER_2_0_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437070
+    m_Key: SOLDIER_2_SOLDIER_2_0_CHOICE_0_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437071
+    m_Key: SOLDIER_2_0_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437072
+    m_Key: SOLDIER_2_SOLDIER_2_0_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437073
+    m_Key: SOLDIER_3_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437074
+    m_Key: SOLDIER_3_0_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437075
+    m_Key: SOLDIER_3_SOLDIER_3_0_CHOICE_0_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437076
+    m_Key: SOLDIER_3_0_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437077
+    m_Key: SOLDIER_3_SOLDIER_3_0_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437078
+    m_Key: TENMO_1_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437079
+    m_Key: TENMO_1_0_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437080
+    m_Key: TENMO_1_TENMO_1_0_CHOICE_0_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437081
+    m_Key: TENMO_1_0_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437082
+    m_Key: TENMO_1_TENMO_1_0_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437083
+    m_Key: TENMO_2_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437084
+    m_Key: TIMMY_1_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437085
+    m_Key: TIMMY_1_0_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437086
+    m_Key: TIMMY_1_TIMMY_1_0_CHOICE_0_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437087
+    m_Key: TIMMY_1_0_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437088
+    m_Key: TIMMY_1_TIMMY_1_0_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437089
+    m_Key: TIMMY_2_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437090
+    m_Key: TIMMY_2_0_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437091
+    m_Key: TIMMY_2_TIMMY_2_0_CHOICE_0_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437092
+    m_Key: TIMMY_2_0_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535355437093
+    m_Key: TIMMY_2_TIMMY_2_0_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631360
+    m_Key: TIMMY_3_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631361
+    m_Key: TIMMY_3_0_CHOICE_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631362
+    m_Key: TIMMY_3_TIMMY_3_0_CHOICE_0_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631363
+    m_Key: TIMMY_3_0_CHOICE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631364
+    m_Key: TIMMY_3_TIMMY_3_0_CHOICE_1_FOLLOWUP_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631365
+    m_Key: TIMMY_YOYO_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631366
+    m_Key: TIMMY_YOYO_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631367
     m_Key: SPEAKER_YANVOIS_OF_SABREBROUGH
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708314
-    m_Key: SPEAKER_ALBERT
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708315
-    m_Key: SPEAKER_SERGE
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708316
-    m_Key: SPEAKER_BOSS_BANDIT
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708317
-    m_Key: SPEAKER_BEGGAR
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708318
-    m_Key: SPEAKER_BADDIE_MUSKETEER
-    m_Metadata:
-      m_Items: []
-  - m_Id: 67119197708319
+  - m_Id: 83535359631368
     m_Key: SPEAKER_BADDIE
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708320
+  - m_Id: 83535359631369
     m_Key: SPEAKER_BANKER
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708321
+  - m_Id: 83535359631370
     m_Key: SPEAKER_BISHOP
     m_Metadata:
       m_Items: []
-  - m_Id: 67119197708322
+  - m_Id: 83535359631371
     m_Key: SPEAKER_REALLY_VERSATILE_BUTLER
     m_Metadata:
       m_Items: []
-  - m_Id: 67119201902592
+  - m_Id: 83535359631372
     m_Key: SPEAKER_CHICKEN
     m_Metadata:
       m_Items: []
-  - m_Id: 67119201902593
+  - m_Id: 83535359631373
     m_Key: SPEAKER_CHICKEN_FARMER
     m_Metadata:
       m_Items: []
-  - m_Id: 67119201902594
+  - m_Id: 83535359631374
+    m_Key: SPEAKER_ALBERT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631375
+    m_Key: SPEAKER_NARRATOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631376
+    m_Key: SPEAKER_SERGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631377
+    m_Key: SPEAKER_CASINO_OWNER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631378
+    m_Key: SPEAKER_BADDIE_MUSKETEER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631379
+    m_Key: SPEAKER_BOSS_BANDIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631380
+    m_Key: SPEAKER_BEGGAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631381
     m_Key: SPEAKER_FATTEST_DRAGON
     m_Metadata:
       m_Items: []
-  - m_Id: 67119201902595
+  - m_Id: 83535359631382
     m_Key: SPEAKER_CYBER_QUEEN
     m_Metadata:
       m_Items: []
-  - m_Id: 67119201902596
+  - m_Id: 83535359631383
     m_Key: SPEAKER_MOST_WITCHY_WITCH
     m_Metadata:
       m_Items: []
-  - m_Id: 67119201902597
+  - m_Id: 83535359631384
     m_Key: SPEAKER_MADAM
     m_Metadata:
       m_Items: []
-  - m_Id: 67119201902598
+  - m_Id: 83535359631385
     m_Key: SPEAKER_RAKRAK_THE_FERAL_CHILD
     m_Metadata:
       m_Items: []
-  - m_Id: 67119201902599
+  - m_Id: 83535359631386
+    m_Key: SPEAKER_SOLDIER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631387
     m_Key: SPEAKER_TENMO
     m_Metadata:
       m_Items: []
-  - m_Id: 67119201902600
+  - m_Id: 83535359631388
     m_Key: SPEAKER_LIL_TIMMY
     m_Metadata:
       m_Items: []

@@ -21,28 +21,11 @@ MonoBehaviour:
     Conditions:
     - rid: 9013098315968151668
   Lines:
-  - Prompt_Old: Milord, our gold reserves are emptying fast. You should consider acquiring
-      some more income.
+  - Prompt_Old: Milord, our gold reserves are emptying fast. You should consider
+      acquiring some more income.
     Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: ADVISOR_WARNING_LOSINGGOLD_0
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices: []
-  - Prompt_Old: Milord, our gold reserves are emptying fast. You should consider acquiring
-      some more income.
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
       m_TableEntryReference:
         m_KeyId: 0
         m_Key: ADVISOR_WARNING_LOSINGGOLD_0

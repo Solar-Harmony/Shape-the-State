@@ -20,8 +20,8 @@ MonoBehaviour:
     ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt_Old: Good morning, milord. I see you are already on duty. As diligent as
-      your father, indeed.
+  - Prompt_Old: Good morning, milord. I see you are already on duty. As diligent
+      as your father, indeed.
     Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
@@ -105,100 +105,6 @@ MonoBehaviour:
       Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
-        m_TableEntryReference:
-          m_KeyId: 0
-          m_Key: MAINQUEST_01_ADVISORGREETINGS_3_CHOICE_1
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      SideEffects:
-      - rid: 9013098226039914582
-      FollowUpLines: []
-  - Prompt_Old: Good morning, milord. I see you are already on duty. As diligent as
-      your father, indeed.
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: MAINQUEST_01_ADVISORGREETINGS_0
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices: []
-  - Prompt_Old: 'Though his loss is fresh in our memories, we must not fail to our
-      duty. The people of Arwindale demand their Monarch! '
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: MAINQUEST_01_ADVISORGREETINGS_1
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices: []
-  - Prompt_Old: I was by your father's side on the day he first gave audience. To
-      be called upon to serve you, after all those years, is an utmost honor I am
-      thrilled to live.
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: MAINQUEST_01_ADVISORGREETINGS_2
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices: []
-  - Prompt_Old: Shall I open the gates for your first audience, Your Majesty?
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: MAINQUEST_01_ADVISORGREETINGS_3
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices:
-    - Prompt_Old: Yes
-      Prompt:
-        m_TableReference:
-          m_TableCollectionName: Dialogue
-        m_TableEntryReference:
-          m_KeyId: 0
-          m_Key: MAINQUEST_01_ADVISORGREETINGS_3_CHOICE_0
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      SideEffects: []
-      FollowUpLines:
-      - rid: 3782067795074220111
-    - Prompt_Old: No
-      Prompt:
-        m_TableReference:
-          m_TableCollectionName: Dialogue
         m_TableEntryReference:
           m_KeyId: 0
           m_Key: MAINQUEST_01_ADVISORGREETINGS_3_CHOICE_1
@@ -218,25 +124,6 @@ MonoBehaviour:
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
-          m_TableEntryReference:
-            m_KeyId: 0
-            m_Key: MAINQUEST_01_ADVISORGREETINGS_MAINQUEST_01_ADVISORGREETINGS_3_CHOICE_0_FOLLOWUP_0
-          m_FallbackState: 0
-          m_WaitForCompletion: 0
-          m_LocalVariables: []
-        SpecialPrompts: []
-        Conditions:
-          ConditionsMetWhen: 0
-          Conditions: []
-        SideEffects: []
-        Choices: []
-    - rid: 3782067795074220111
-      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
-      data:
-        Prompt_Old: Presently, sire. Good luck!
-        Prompt:
-          m_TableReference:
-            m_TableCollectionName: Dialogue
           m_TableEntryReference:
             m_KeyId: 0
             m_Key: MAINQUEST_01_ADVISORGREETINGS_MAINQUEST_01_ADVISORGREETINGS_3_CHOICE_0_FOLLOWUP_0

@@ -63,49 +63,6 @@ MonoBehaviour:
       SideEffects: []
       FollowUpLines:
       - rid: 2898975805842653427
-  - Prompt_Old: Hi my liege. Oh no no no no oooh no, big boss charlie is gonna kill
-      me. Bok Bok the 3rd escaped the chicken coop! Have you seen him?
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: CHICKENFARMER_1_0
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices:
-    - Prompt_Old: Yes
-      Prompt:
-        m_TableReference:
-          m_TableCollectionName: Dialogue
-        m_TableEntryReference:
-          m_KeyId: 0
-          m_Key: CHICKENFARMER_1_0_CHOICE_0
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      SideEffects: []
-      FollowUpLines:
-      - rid: 2898975805842653426
-    - Prompt_Old: No
-      Prompt:
-        m_TableReference:
-          m_TableCollectionName: Dialogue
-        m_TableEntryReference:
-          m_KeyId: 0
-          m_Key: CHICKENFARMER_1_0_CHOICE_1
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      SideEffects: []
-      FollowUpLines:
-      - rid: 2898975805842653427
   references:
     version: 2
     RefIds:
@@ -135,44 +92,6 @@ MonoBehaviour:
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
-          m_TableEntryReference:
-            m_KeyId: 0
-            m_Key: CHICKENFARMER_1_CHICKENFARMER_1_0_CHOICE_1_FOLLOWUP_0
-          m_FallbackState: 0
-          m_WaitForCompletion: 0
-          m_LocalVariables: []
-        SpecialPrompts: []
-        Conditions:
-          ConditionsMetWhen: 0
-          Conditions: []
-        SideEffects: []
-        Choices: []
-    - rid: 2898975805842653426
-      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
-      data:
-        Prompt_Old: Oh goodness, come back!!
-        Prompt:
-          m_TableReference:
-            m_TableCollectionName: Dialogue
-          m_TableEntryReference:
-            m_KeyId: 0
-            m_Key: CHICKENFARMER_1_CHICKENFARMER_1_0_CHOICE_0_FOLLOWUP_0
-          m_FallbackState: 0
-          m_WaitForCompletion: 0
-          m_LocalVariables: []
-        SpecialPrompts: []
-        Conditions:
-          ConditionsMetWhen: 0
-          Conditions: []
-        SideEffects: []
-        Choices: []
-    - rid: 2898975805842653427
-      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
-      data:
-        Prompt_Old: Oh goodness, come back!!
-        Prompt:
-          m_TableReference:
-            m_TableCollectionName: Dialogue
           m_TableEntryReference:
             m_KeyId: 0
             m_Key: CHICKENFARMER_1_CHICKENFARMER_1_0_CHOICE_1_FOLLOWUP_0

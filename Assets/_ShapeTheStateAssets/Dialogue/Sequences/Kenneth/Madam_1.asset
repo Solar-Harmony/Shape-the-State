@@ -83,69 +83,6 @@ MonoBehaviour:
       - rid: 2898975805842653440
       FollowUpLines:
       - rid: 2898975805842653441
-  - Prompt_Old: Hellooo dear.. It's been a while since you've visited our establishment,
-      your absence is felt.
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: MADAM_1_0
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices: []
-  - Prompt_Old: Some men caused trouble and hurt our girls. They fled before we could
-      catch them. Could you dispatch some guards to catch them?
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: MADAM_1_1
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices:
-    - Prompt_Old: Yes
-      Prompt:
-        m_TableReference:
-          m_TableCollectionName: Dialogue
-        m_TableEntryReference:
-          m_KeyId: 0
-          m_Key: MADAM_1_1_CHOICE_0
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      SideEffects:
-      - rid: 2898975805842653437
-      - rid: 2898975805842653438
-      FollowUpLines:
-      - rid: 2898975805842653439
-    - Prompt_Old: No
-      Prompt:
-        m_TableReference:
-          m_TableCollectionName: Dialogue
-        m_TableEntryReference:
-          m_KeyId: 0
-          m_Key: MADAM_1_1_CHOICE_1
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      SideEffects:
-      - rid: 2898975805842653440
-      FollowUpLines:
-      - rid: 2898975805842653441
   references:
     version: 2
     RefIds:
@@ -180,25 +117,6 @@ MonoBehaviour:
           Conditions: []
         SideEffects: []
         Choices: []
-    - rid: 2898975805842653439
-      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
-      data:
-        Prompt_Old: Thank you dear... I'll give you a discount your next visit
-        Prompt:
-          m_TableReference:
-            m_TableCollectionName: Dialogue
-          m_TableEntryReference:
-            m_KeyId: 0
-            m_Key: MADAM_1_MADAM_1_1_CHOICE_0_FOLLOWUP_0
-          m_FallbackState: 0
-          m_WaitForCompletion: 0
-          m_LocalVariables: []
-        SpecialPrompts: []
-        Conditions:
-          ConditionsMetWhen: 0
-          Conditions: []
-        SideEffects: []
-        Choices: []
     - rid: 2898975805842653440
       type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
       data:
@@ -212,25 +130,6 @@ MonoBehaviour:
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
-          m_TableEntryReference:
-            m_KeyId: 0
-            m_Key: MADAM_1_MADAM_1_1_CHOICE_1_FOLLOWUP_0
-          m_FallbackState: 0
-          m_WaitForCompletion: 0
-          m_LocalVariables: []
-        SpecialPrompts: []
-        Conditions:
-          ConditionsMetWhen: 0
-          Conditions: []
-        SideEffects: []
-        Choices: []
-    - rid: 2898975805842653441
-      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
-      data:
-        Prompt_Old: Oh you've changed dear. Goodbye.
-        Prompt:
-          m_TableReference:
-            m_TableCollectionName: Dialogue
           m_TableEntryReference:
             m_KeyId: 0
             m_Key: MADAM_1_MADAM_1_1_CHOICE_1_FOLLOWUP_0

@@ -55,41 +55,6 @@ MonoBehaviour:
     SideEffects:
     - rid: 2898975805842653442
     Choices: []
-  - Prompt_Old: My liege. While sweeping the queen's quarter, I found a cylindrical
-      gold ingot under her bed again. Must have rolled there by accident.
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: BUTLER_2_0
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices: []
-  - Prompt_Old: It was kinda sticky.. I'll return it to the royal treasury, how lucky
-      we are
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: BUTLER_2_1
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects:
-    - rid: 2898975805842653442
-    Choices: []
   references:
     version: 2
     RefIds:

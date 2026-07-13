@@ -55,40 +55,6 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: Hohoho..... So you know, war is upon us young friend. The Boss of
-      the Humans is needed. Devastation is certain and misery will flood.
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: KDRAGON_M1_1_0
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices: []
-  - Prompt_Old: But the Fat Dragon Kingdom will supply the food for the Mirwyn Alliance
-      against those spooky skellies. Let's win to have more days to enjoy ourselves!
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: KDRAGON_M1_1_1
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices: []
   references:
     version: 2
     RefIds:

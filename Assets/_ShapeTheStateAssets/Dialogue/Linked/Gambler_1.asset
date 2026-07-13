@@ -62,48 +62,6 @@ MonoBehaviour:
       SideEffects: []
       FollowUpLines:
       - rid: 2898975805842653434
-  - Prompt_Old: Heh heh. Want to roll a dice? Costs a fee of 100g though.
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: GAMBLER_1_0
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices:
-    - Prompt_Old: Yes
-      Prompt:
-        m_TableReference:
-          m_TableCollectionName: Dialogue
-        m_TableEntryReference:
-          m_KeyId: 0
-          m_Key: GAMBLER_1_0_CHOICE_0
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      SideEffects:
-      - rid: 2898975805842653433
-      FollowUpLines: []
-    - Prompt_Old: No
-      Prompt:
-        m_TableReference:
-          m_TableCollectionName: Dialogue
-        m_TableEntryReference:
-          m_KeyId: 0
-          m_Key: GAMBLER_1_0_CHOICE_1
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      SideEffects: []
-      FollowUpLines:
-      - rid: 2898975805842653434
   references:
     version: 2
     RefIds:
@@ -120,25 +78,6 @@ MonoBehaviour:
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
-          m_TableEntryReference:
-            m_KeyId: 0
-            m_Key: GAMBLER_1_GAMBLER_1_0_CHOICE_1_FOLLOWUP_0
-          m_FallbackState: 0
-          m_WaitForCompletion: 0
-          m_LocalVariables: []
-        SpecialPrompts: []
-        Conditions:
-          ConditionsMetWhen: 0
-          Conditions: []
-        SideEffects: []
-        Choices: []
-    - rid: 2898975805842653434
-      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
-      data:
-        Prompt_Old: Heh. You miss everything shot you don't take.
-        Prompt:
-          m_TableReference:
-            m_TableCollectionName: Dialogue
           m_TableEntryReference:
             m_KeyId: 0
             m_Key: GAMBLER_1_GAMBLER_1_0_CHOICE_1_FOLLOWUP_0

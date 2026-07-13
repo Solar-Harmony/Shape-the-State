@@ -81,67 +81,6 @@ MonoBehaviour:
       SideEffects: []
       FollowUpLines:
       - rid: 2898975805842653410
-  - Prompt_Old: Rak rak, baaa pla pla. Rak rak, rak rak!!! (Is he saying his name
-      is Rak rak?)
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: RAKRAK_2_0
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices: []
-  - Prompt_Old: Rak ra va tak tak? (He seems to be trying to give me something. Should
-      I take it?)
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: RAKRAK_2_1
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices:
-    - Prompt_Old: Yes
-      Prompt:
-        m_TableReference:
-          m_TableCollectionName: Dialogue
-        m_TableEntryReference:
-          m_KeyId: 0
-          m_Key: RAKRAK_2_1_CHOICE_0
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      SideEffects:
-      - rid: 2898975805842653408
-      FollowUpLines:
-      - rid: 2898975805842653409
-    - Prompt_Old: No
-      Prompt:
-        m_TableReference:
-          m_TableCollectionName: Dialogue
-        m_TableEntryReference:
-          m_KeyId: 0
-          m_Key: RAKRAK_2_1_CHOICE_1
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      SideEffects: []
-      FollowUpLines:
-      - rid: 2898975805842653410
   references:
     version: 2
     RefIds:
@@ -178,45 +117,6 @@ MonoBehaviour:
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
-          m_TableEntryReference:
-            m_KeyId: 0
-            m_Key: RAKRAK_2_RAKRAK_2_1_CHOICE_1_FOLLOWUP_0
-          m_FallbackState: 0
-          m_WaitForCompletion: 0
-          m_LocalVariables: []
-        SpecialPrompts: []
-        Conditions:
-          ConditionsMetWhen: 0
-          Conditions: []
-        SideEffects: []
-        Choices: []
-    - rid: 2898975805842653409
-      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
-      data:
-        Prompt_Old: Flo flo fa ho ho! (He gives me a dead mouse as a sort of tribute,
-          I think. The palace cats will be happy)
-        Prompt:
-          m_TableReference:
-            m_TableCollectionName: Dialogue
-          m_TableEntryReference:
-            m_KeyId: 0
-            m_Key: RAKRAK_2_RAKRAK_2_1_CHOICE_0_FOLLOWUP_0
-          m_FallbackState: 0
-          m_WaitForCompletion: 0
-          m_LocalVariables: []
-        SpecialPrompts: []
-        Conditions:
-          ConditionsMetWhen: 0
-          Conditions: []
-        SideEffects: []
-        Choices: []
-    - rid: 2898975805842653410
-      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
-      data:
-        Prompt_Old: Fahh... (He seems disappointed)
-        Prompt:
-          m_TableReference:
-            m_TableCollectionName: Dialogue
           m_TableEntryReference:
             m_KeyId: 0
             m_Key: RAKRAK_2_RAKRAK_2_1_CHOICE_1_FOLLOWUP_0

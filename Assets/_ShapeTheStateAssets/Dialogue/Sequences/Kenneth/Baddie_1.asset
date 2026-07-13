@@ -98,10 +98,10 @@ MonoBehaviour:
   - Prompt_Old: Hey handsome. Help me...
     Prompt:
       m_TableReference:
-        m_TableCollectionName: Dialogue
+        m_TableCollectionName: Dialogues
       m_TableEntryReference:
         m_KeyId: 0
-        m_Key: BADDIE_1_0
+        m_Key: BADDIE_1_3
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
@@ -114,10 +114,10 @@ MonoBehaviour:
   - Prompt_Old: My new boyfriend left me.........
     Prompt:
       m_TableReference:
-        m_TableCollectionName: Dialogue
+        m_TableCollectionName: Dialogues
       m_TableEntryReference:
         m_KeyId: 0
-        m_Key: BADDIE_1_1
+        m_Key: BADDIE_1_4
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
@@ -130,10 +130,10 @@ MonoBehaviour:
   - Prompt_Old: Could you please give me a flower to cheer me up.......
     Prompt:
       m_TableReference:
-        m_TableCollectionName: Dialogue
+        m_TableCollectionName: Dialogues
       m_TableEntryReference:
         m_KeyId: 0
-        m_Key: BADDIE_1_2
+        m_Key: BADDIE_1_5
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
@@ -146,10 +146,10 @@ MonoBehaviour:
     - Prompt_Old: Yes
       Prompt:
         m_TableReference:
-          m_TableCollectionName: Dialogue
+          m_TableCollectionName: Dialogues
         m_TableEntryReference:
           m_KeyId: 0
-          m_Key: BADDIE_1_2_CHOICE_0
+          m_Key: BADDIE_1_5_CHOICE_0
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
@@ -160,10 +160,10 @@ MonoBehaviour:
     - Prompt_Old: No
       Prompt:
         m_TableReference:
-          m_TableCollectionName: Dialogue
+          m_TableCollectionName: Dialogues
         m_TableEntryReference:
           m_KeyId: 0
-          m_Key: BADDIE_1_2_CHOICE_1
+          m_Key: BADDIE_1_5_CHOICE_1
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []

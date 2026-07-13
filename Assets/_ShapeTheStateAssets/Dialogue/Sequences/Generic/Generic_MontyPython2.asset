@@ -60,46 +60,6 @@ MonoBehaviour:
         m_LocalVariables: []
       SideEffects: []
       FollowUpLines: []
-  - Prompt_Old: What is your favorite color, milord?
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: GENERIC_MONTYPYTHON2_0
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices:
-    - Prompt_Old: Blue
-      Prompt:
-        m_TableReference:
-          m_TableCollectionName: Dialogue
-        m_TableEntryReference:
-          m_KeyId: 0
-          m_Key: GENERIC_MONTYPYTHON2_0_CHOICE_0
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      SideEffects: []
-      FollowUpLines: []
-    - Prompt_Old: Yellow
-      Prompt:
-        m_TableReference:
-          m_TableCollectionName: Dialogue
-        m_TableEntryReference:
-          m_KeyId: 0
-          m_Key: GENERIC_MONTYPYTHON2_0_CHOICE_1
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
-      SideEffects: []
-      FollowUpLines: []
   references:
     version: 2
     RefIds: []

@@ -1,5 +1,6 @@
 using System;
 using ArtificeToolkit.Attributes;
+using ShapeTheState.Gameplay.Dialogue.Localization;
 using ShapeTheState.Gameplay.World.Conditions;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -13,6 +14,7 @@ public class DialoguePromptCandidate
     [FormerlySerializedAs("Prompt")]
     public string Prompt_Old;
     
+    [ValidLocalizedString("Dialogues")]
     public LocalizedString Prompt;
     
     [ValidateInput(nameof(ValidateConditions), "Provide at least one condition.")]

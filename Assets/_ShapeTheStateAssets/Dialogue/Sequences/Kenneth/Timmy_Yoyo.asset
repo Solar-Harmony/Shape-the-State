@@ -53,39 +53,6 @@ MonoBehaviour:
     SideEffects:
     - rid: 2898975805842653411
     Choices: []
-  - Prompt_Old: Mr king!!! I loooove the yoyo mr blacksmith made me! Wheeeeeeeeeee
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: TIMMY_YOYO_0
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects: []
-    Choices: []
-  - Prompt_Old: Wheeeeeeee
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: TIMMY_YOYO_1
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects:
-    - rid: 2898975805842653411
-    Choices: []
   references:
     version: 2
     RefIds:

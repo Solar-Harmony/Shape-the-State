@@ -1,8 +1,7 @@
 ﻿using System;
-using ShapeTheState.Gameplay.World;
 using ShapeTheState.Gameplay.World.Attributes;
-using ShapeTheState.Gameplay.World.Conditions;
 using ShapeTheState.Utils.Maths;
+using UnityEngine.Localization;
 
 namespace ShapeTheState.Gameplay.GameplayLoop;
 
@@ -13,5 +12,5 @@ public class GameOverCondition
     public WorldAttributeSO Aspect;
     public ComparisonOperator Operator;
     public int TargetValue;
-    public string Reason;
+    public LocalizedString Reason;
 }

@@ -21,6 +21,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c7af86f2d04fb6b47bf411e52bf59269
+    m_Address: GeneralGameplay_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ebf7fbee5e1ddb047935d298752bdc7d
     m_Address: Dialogues_en
     m_ReadOnly: 1

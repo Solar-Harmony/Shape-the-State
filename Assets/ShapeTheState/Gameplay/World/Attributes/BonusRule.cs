@@ -1,5 +1,6 @@
 using System;
 using ArtificeToolkit.Attributes;
+using UnityEngine.Localization;
 
 namespace ShapeTheState.Gameplay.World.Attributes;
 
@@ -18,7 +19,7 @@ public class BonusRule
     public float LowRisingRatio = 0.02f;
     public float LowFallingRatio = 0.01f;
     public int MinBonus = 1;
-
-    public string RisingMessage;
-    public string FallingMessage;
+    
+    public LocalizedString RisingMessage;
+    public LocalizedString FallingMessage;
 }

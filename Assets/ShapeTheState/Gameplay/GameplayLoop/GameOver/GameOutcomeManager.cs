@@ -68,7 +68,7 @@ public class GameOutcomeManager(
             bool isGameOver = comparator.Compare(newValue, condition.Operator, condition.TargetValue);
             if (isGameOver)
             {
-                GameOver(condition.Outcome, condition.Reason);
+                GameOver(condition.Outcome, condition.Reason.GetLocalizedString());
             }
         }
     }

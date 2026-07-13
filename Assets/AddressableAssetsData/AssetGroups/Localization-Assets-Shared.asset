@@ -20,6 +20,12 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8bbbdb67c48c2f348ad7c810073b19bf
+    m_Address: Assets/_ShapeTheStateAssets/Localization/GeneralGameplay/GeneralGameplay
+      Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9f3d61bfce46bb7489e4092d590b406a
     m_Address: Assets/_ShapeTheStateAssets/Settings/StringTables/Test Shared Data.asset
     m_ReadOnly: 1

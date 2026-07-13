@@ -44,12 +44,28 @@ MonoBehaviour:
           Aspect: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
           Operator: 2
           TargetValue: 0
-          Reason: The people abandon you
+          Reason:
+            m_TableReference:
+              m_TableCollectionName: GUID:8bbbdb67c48c2f348ad7c810073b19bf
+            m_TableEntryReference:
+              m_KeyId: 420192706560
+              m_Key: 
+            m_FallbackState: 0
+            m_WaitForCompletion: 0
+            m_LocalVariables: []
         - Outcome: 1
           Aspect: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
           Operator: 2
           TargetValue: 0
-          Reason: The people are gone
+          Reason:
+            m_TableReference:
+              m_TableCollectionName: 
+            m_TableEntryReference:
+              m_KeyId: 0
+              m_Key: 
+            m_FallbackState: 0
+            m_WaitForCompletion: 0
+            m_LocalVariables: []
     - rid: 9013098307670245450
       type: {class: WorldAttributesService/Config, ns: ShapeTheState.Gameplay.World.Attributes, asm: Gameplay}
       data:

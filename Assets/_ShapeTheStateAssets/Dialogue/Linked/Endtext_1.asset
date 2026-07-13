@@ -20,33 +20,12 @@ MonoBehaviour:
     ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt_Old: The kids love watching the wolf race and the wolf juggling demo. The
-      dress-up-as-wolf show is a hit and some adults tagging along feel something
+  - Prompt_Old: The kids love watching the wolf race and the wolf juggling demo.
+      The dress-up-as-wolf show is a hit and some adults tagging along feel something
       awakening in them...
     Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: ENDTEXT_1_0
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    SpecialPrompts: []
-    Conditions:
-      ConditionsMetWhen: 0
-      Conditions: []
-    SideEffects:
-    - rid: 2898975805842653390
-    - rid: 2898975805842653391
-    - rid: 2898975805842653392
-    Choices: []
-  - Prompt_Old: The kids love watching the wolf race and the wolf juggling demo. The
-      dress-up-as-wolf show is a hit and some adults tagging along feel something
-      awakening in them...
-    Prompt:
-      m_TableReference:
-        m_TableCollectionName: Dialogue
       m_TableEntryReference:
         m_KeyId: 0
         m_Key: ENDTEXT_1_0

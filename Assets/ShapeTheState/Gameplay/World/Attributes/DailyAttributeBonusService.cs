@@ -76,7 +76,7 @@ public class DailyAttributeBonusService(
         if (delta == 0)
             return;
 
-        string message = delta > 0 ? rule.RisingMessage : rule.FallingMessage;
+        string message = delta > 0 ? rule.RisingMessage.GetLocalizedString() : rule.FallingMessage.GetLocalizedString();
         _lastBonuses.Add(new BonusResult(rule.Target, delta, message));
         _bonusHistory.Add(new BonusRecord(dayCycle.CurrentDay, rule.Target, delta, sourceValue));
         attributes.SetAttribute(rule.Target, currentTarget + delta);
