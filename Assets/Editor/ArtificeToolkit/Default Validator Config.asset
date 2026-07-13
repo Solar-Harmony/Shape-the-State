@@ -42,6 +42,8 @@ MonoBehaviour:
       Value: 1
     - Key: Artifice_ValidatorModule_IsArtificeEnabled
       Value: 1
+    - Key: Artifice_ValidatorModule_LocalizedStrings
+      Value: 1
   validatorModuleConfigurations:
   - typeName: Artifice_ValidatorModule_ScriptableObject_CustomAttributeChecker
     isOverridingDefaultConfiguration: 0
@@ -76,6 +78,14 @@ MonoBehaviour:
     assetPathsToInclude:
     - Assets
   - typeName: Artifice_ValidatorModule_IsArtificeEnabled
+    isOverridingDefaultConfiguration: 0
+    isAutorun: 1
+    batchingPriority: 150
+    useCustomBatchingValue: 0
+    customBatchingValue: 0
+    assetPathsToInclude:
+    - Assets
+  - typeName: Artifice_ValidatorModule_LocalizedStrings
     isOverridingDefaultConfiguration: 0
     isAutorun: 1
     batchingPriority: 150

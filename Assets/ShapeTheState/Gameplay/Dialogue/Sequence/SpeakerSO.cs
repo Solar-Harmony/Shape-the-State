@@ -9,7 +9,7 @@ namespace ShapeTheState.Gameplay.Dialogue.Sequence;
 [CreateAssetMenu(menuName = "Shape the State/Dialogue/Speaker")]
 public class SpeakerSO : ScriptableObject
 {
-    [ValidLocalizedString("Dialogues")]
+    [LocalizedTable("Dialogues")]
     public LocalizedString Name;
         
     [Required]

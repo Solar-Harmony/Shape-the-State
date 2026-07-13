@@ -1031,6 +1031,10 @@ MonoBehaviour:
     m_Key: SPEAKER_LIL_TIMMY
     m_Metadata:
       m_Items: []
+  - m_Id: 122729066913792
+    m_Key: GameOver.Scripted.LoserKing
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

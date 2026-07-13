@@ -15,12 +15,20 @@ MonoBehaviour:
   m_TableCollectionName: GeneralGameplay
   m_TableCollectionNameGuidString: 8bbbdb67c48c2f348ad7c810073b19bf
   m_Entries:
-  - m_Id: 10652475392
-    m_Key: 
-    m_Metadata:
-      m_Items: []
   - m_Id: 420192706560
     m_Key: GameOverCondition.DefeatLowHappiness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11242885341184
+    m_Key: DailyBonus.Population.Rising
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11259301847040
+    m_Key: DailyBonus.Population.Falling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13360245497856
+    m_Key: GameOverCondition.DefeatLowPopulation
     m_Metadata:
       m_Items: []
   m_Metadata:

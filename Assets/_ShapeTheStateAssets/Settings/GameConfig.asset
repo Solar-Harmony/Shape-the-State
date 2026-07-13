@@ -59,9 +59,9 @@ MonoBehaviour:
           TargetValue: 0
           Reason:
             m_TableReference:
-              m_TableCollectionName: 
+              m_TableCollectionName: GUID:8bbbdb67c48c2f348ad7c810073b19bf
             m_TableEntryReference:
-              m_KeyId: 0
+              m_KeyId: 13360245497856
               m_Key: 
             m_FallbackState: 0
             m_WaitForCompletion: 0
@@ -89,8 +89,24 @@ MonoBehaviour:
           LowRisingRatio: 0.02
           LowFallingRatio: 0.015
           MinBonus: 1
-          RisingMessage: Drawn in by the happy lifestyle, more people move in.
-          FallingMessage: Disenchanted by the recent drama, some people leave town.
+          RisingMessage:
+            m_TableReference:
+              m_TableCollectionName: GUID:8bbbdb67c48c2f348ad7c810073b19bf
+            m_TableEntryReference:
+              m_KeyId: 11242885341184
+              m_Key: 
+            m_FallbackState: 0
+            m_WaitForCompletion: 0
+            m_LocalVariables: []
+          FallingMessage:
+            m_TableReference:
+              m_TableCollectionName: GUID:8bbbdb67c48c2f348ad7c810073b19bf
+            m_TableEntryReference:
+              m_KeyId: 11259301847040
+              m_Key: 
+            m_FallbackState: 0
+            m_WaitForCompletion: 0
+            m_LocalVariables: []
     - rid: 9013098401584382029
       type: {class: TimeOfDayTweenService/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
       data:

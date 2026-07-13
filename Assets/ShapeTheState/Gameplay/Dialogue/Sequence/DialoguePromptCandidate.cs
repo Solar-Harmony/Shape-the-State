@@ -14,7 +14,7 @@ public class DialoguePromptCandidate
     [FormerlySerializedAs("Prompt")]
     public string Prompt_Old;
     
-    [ValidLocalizedString("Dialogues")]
+    [LocalizedTable("Dialogues")]
     public LocalizedString Prompt;
     
     [ValidateInput(nameof(ValidateConditions), "Provide at least one condition.")]

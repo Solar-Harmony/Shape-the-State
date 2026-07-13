@@ -16,7 +16,7 @@ public class DialogueLine
     [FormerlySerializedAs("Prompt")]
     public string Prompt_Old;
     
-    [ValidLocalizedString("Dialogues")]
+    [LocalizedTable("Dialogues")]
     public LocalizedString Prompt;
     
     // Conditional prompts. If none matches, the default prompt is used. If multiple match, the first is taken.

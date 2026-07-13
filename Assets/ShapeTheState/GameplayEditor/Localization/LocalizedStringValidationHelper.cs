@@ -8,13 +8,29 @@ using ArtificeToolkit.Editor;
 namespace ShapeTheState.GameplayEditor.Localization;
 
 /// <summary>
-/// Shared helpers for the LocalizedString Artifice validator drawers: resolves the actual
-/// <see cref="LocalizedString"/> behind a <see cref="SerializedProperty"/> and looks up its
-/// source (English) text in the referenced string table collection.
+/// Shared logic for validating <see cref="LocalizedString"/> fields: resolves the actual
+/// instance behind a <see cref="SerializedProperty"/>, looks up its source (English) text in
+/// the referenced string table collection, and produces a validation result. Used by both the
+/// project-wide validator module and the inline Artifice drawers.
 /// </summary>
 internal static class LocalizedStringValidationHelper
 {
     private const string SourceLocaleCode = "en";
+
+    public readonly struct Result
+    {
+        public readonly bool IsValid;
+        public readonly string Message;
+
+        private Result(bool isValid, string message)
+        {
+            IsValid = isValid;
+            Message = message;
+        }
+
+        public static readonly Result Valid = new(true, "");
+        public static Result Invalid(string message) => new(false, message);
+    }
 
     /// <summary>Resolves the <see cref="LocalizedString"/> instance behind the property, or null.</summary>
     public static LocalizedString Resolve(SerializedProperty property)
@@ -35,14 +51,39 @@ internal static class LocalizedStringValidationHelper
         return null;
     }
 
-    public static bool HasKey(LocalizedString localized) =>
-        localized is { IsEmpty: false };
-
-    public static string CollectionName(LocalizedString localized)
+    /// <summary>
+    /// Core validation: the reference must have an entry assigned, optionally belong to
+    /// <paramref name="requiredCollection"/>, exist in the shared table, and have non-empty
+    /// English source text.
+    /// </summary>
+    public static Result Validate(LocalizedString localized, string requiredCollection = null)
     {
         if (localized == null || localized.IsEmpty)
-            return string.Empty;
-        return localized.TableReference.TableCollectionName ?? string.Empty;
+            return Result.Invalid("Localized string has no entry assigned.");
+
+        var collectionName = localized.TableReference.TableCollectionName;
+
+        if (!string.IsNullOrEmpty(requiredCollection) && collectionName != requiredCollection)
+            return Result.Invalid($"Points to collection '{collectionName}', expected '{requiredCollection}'.");
+
+        if (string.IsNullOrEmpty(collectionName))
+            return Result.Invalid("Localized string has no table collection assigned.");
+
+        var collection = LocalizationEditorSettings.GetStringTableCollection(collectionName);
+        if (collection == null)
+            return Result.Invalid($"String table collection '{collectionName}' does not exist.");
+
+        var entry = collection.SharedData.GetEntryFromReference(localized.TableEntryReference);
+        if (entry == null)
+            return Result.Invalid("Referenced key does not exist in the string table.");
+
+        var sourceTable = collection.StringTables
+            .FirstOrDefault(t => t.LocaleIdentifier.Code == SourceLocaleCode);
+        var source = sourceTable?.GetEntry(entry.Id)?.Value;
+        if (string.IsNullOrWhiteSpace(source))
+            return Result.Invalid("Referenced entry has empty source (English) text.");
+
+        return Result.Valid;
     }
 
     /// <summary>
@@ -62,31 +103,12 @@ internal static class LocalizedStringValidationHelper
         if (collection == null)
             return null;
 
-        var shared = collection.SharedData;
-        var entry = shared.GetEntryFromReference(localized.TableEntryReference);
+        var entry = collection.SharedData.GetEntryFromReference(localized.TableEntryReference);
         if (entry == null)
             return null;
 
         var sourceTable = collection.StringTables
             .FirstOrDefault(t => t.LocaleIdentifier.Code == SourceLocaleCode);
-        if (sourceTable == null)
-            return null;
-
-        return sourceTable.GetEntry(entry.Id)?.Value;
-    }
-
-    /// <summary>True when the key exists in the collection's shared table data.</summary>
-    public static bool KeyExists(LocalizedString localized)
-    {
-        if (localized == null || localized.IsEmpty)
-            return false;
-
-        var collectionName = localized.TableReference.TableCollectionName;
-        if (string.IsNullOrEmpty(collectionName))
-            return false;
-
-        var collection = LocalizationEditorSettings.GetStringTableCollection(collectionName);
-        return collection != null &&
-               collection.SharedData.GetEntryFromReference(localized.TableEntryReference) != null;
+        return sourceTable?.GetEntry(entry.Id)?.Value;
     }
 }

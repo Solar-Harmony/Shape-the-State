@@ -17,7 +17,11 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: 9f3d61bfce46bb7489e4092d590b406a, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 122729066913792
+    m_Localized: "Vous n'\xEAtes pas apte \xE0 r\xE8gner."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

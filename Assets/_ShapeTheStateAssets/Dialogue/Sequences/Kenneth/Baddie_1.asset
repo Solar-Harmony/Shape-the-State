@@ -23,10 +23,10 @@ MonoBehaviour:
   - Prompt_Old: Hey handsome. Help me...
     Prompt:
       m_TableReference:
-        m_TableCollectionName: Dialogues
+        m_TableCollectionName: GUID:9f3d61bfce46bb7489e4092d590b406a
       m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: BADDIE_1_0
+        m_KeyId: 83535330271232
+        m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []

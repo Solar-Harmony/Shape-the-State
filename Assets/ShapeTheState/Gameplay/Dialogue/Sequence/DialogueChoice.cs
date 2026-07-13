@@ -15,7 +15,7 @@ public class DialogueChoice
     [FormerlySerializedAs("Prompt")]
     public string Prompt_Old;
     
-    [ValidLocalizedString("Dialogues")]
+    [LocalizedTable("Dialogues")]
     [LocalizedMaxLength(40)]
     public LocalizedString Prompt;
     

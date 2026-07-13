@@ -8,7 +8,7 @@ using UnityEngine;
 namespace ShapeTheState.GameplayEditor.Localization;
 
 [Artifice_CustomAttributeDrawer(typeof(LocalizedMaxLengthAttribute))]
-public class Artifice_CustomAttributeDrawer_LocalizedMaxLength : Artifice_CustomAttributeDrawer_Validator_BASE
+public class Artifice_CustomAttributeDrawer_LocalizedMaxLength : Artifice_CustomAttributeDrawer_LocalizedValidatorBase
 {
     public override string LogMessage => _logMessage;
     public override Sprite LogSprite => Artifice_SCR_CommonResourcesHolder.instance.ErrorIcon;
@@ -28,7 +28,7 @@ public class Artifice_CustomAttributeDrawer_LocalizedMaxLength : Artifice_Custom
         var localized = LocalizedStringValidationHelper.Resolve(property);
         var source = LocalizedStringValidationHelper.GetSourceValue(localized);
 
-        // Missing/empty source is the ValidLocalizedString validator's concern, not ours.
+        // Missing/empty source is the project-wide LocalizedString module's concern, not ours.
         if (string.IsNullOrEmpty(source))
             return true;
 

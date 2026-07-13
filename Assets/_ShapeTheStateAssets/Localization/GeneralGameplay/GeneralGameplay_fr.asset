@@ -22,6 +22,18 @@ MonoBehaviour:
     m_Localized: "Le peuple se r\xE9volte contre votre r\xE8gne de tyran."
     m_Metadata:
       m_Items: []
+  - m_Id: 11242885341184
+    m_Localized: "La belle humeur du peuple est contagieuse; plus de gens emm\xE9nagent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11259301847040
+    m_Localized: Incapables d'endurer leurs malheurs, des gens quittent le royaume.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13360245497856
+    m_Localized: "Vous n'avez plus de peuple \xE0 guider."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

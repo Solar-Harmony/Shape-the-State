@@ -22,6 +22,18 @@ MonoBehaviour:
     m_Localized: The people revolt against your tyrannical rule.
     m_Metadata:
       m_Items: []
+  - m_Id: 11242885341184
+    m_Localized: Drawn in by a happy lifestyle, more people move in.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11259301847040
+    m_Localized: Disenchanted by the recent drama, some people leave town.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13360245497856
+    m_Localized: "You have no subjects to rule.\t"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

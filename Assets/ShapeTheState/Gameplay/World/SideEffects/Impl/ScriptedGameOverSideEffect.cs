@@ -1,5 +1,7 @@
 ﻿using System;
+using ShapeTheState.Gameplay.Dialogue.Localization;
 using ShapeTheState.Gameplay.GameplayLoop;
+using UnityEngine.Localization;
 
 namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
 
@@ -7,13 +9,16 @@ namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
 public class ScriptedGameOverSideEffectSpec : ISideEffectDefinition
 {
     public GameOutcome Outcome = GameOutcome.Defeat;
-    public string Reason;
+    
+    [LocalizedTable("Dialogues")]
+    [LocalizedMaxLength(100)]
+    public LocalizedString Reason;
 }
 
 public class ScriptedGameOverSideEffect(GameOutcomeManager outcomeService ) : SideEffect<ScriptedGameOverSideEffectSpec>
 {
     protected override void Execute(ScriptedGameOverSideEffectSpec spec)
     {
-        outcomeService.GameOver(spec.Outcome, spec.Reason);
+        outcomeService.GameOver(spec.Outcome, spec.Reason.GetLocalizedString());
     }
 }
