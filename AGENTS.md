@@ -6,16 +6,10 @@
 - **Zenject** for all DI (`Assets/Plugins/Zenject/`). Do not use Unity's native DI.
 - **UI Toolkit** for UI (UXML/USS in `_ShapeTheStateAssets/UI/`), not uGUI Canvas
 - **ArtificeToolkit** for custom inspectors (`[Required]`, `[BoxGroup]`, `[InlineProperty]`, etc.)
+- **Unity MCP** for scene manipulation is available
 
 ## Assembly Boundaries
-Five game assemblies; each defines hard reference boundaries:
-| Assembly | Path |
-|----------|------|
-| `GameConfig` | `ShapeTheState/GameConfig/` |
-| `Utils` | `ShapeTheState/Utils/` |
-| `UI` | `ShapeTheState/UI/` |
-| `Gameplay` | `ShapeTheState/Gameplay/` |
-| `GameplayEditor` | `ShapeTheState/GameplayEditor/` (Editor-only) |
+Multiple game assemblies; each defines hard reference boundaries.
 
 To reference types from another assembly, update the `.asmdef` GUID references. All `autoReferenced: true`.
 
