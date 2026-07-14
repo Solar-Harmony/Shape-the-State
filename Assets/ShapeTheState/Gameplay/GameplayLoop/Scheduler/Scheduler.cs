@@ -25,16 +25,15 @@ public abstract class Scheduler<T>(DayNightCycleController calendar) where T : c
         _payloadToDay[payload] = day;
     }
 
-    public void ScheduleIn(T sequence, int daysFromNow, Action<T> onExpiry = null)
+    public void ScheduleIn(T payload, int daysFromNow, Action<T> onExpiry = null)
     {
-        ScheduleFor(calendar.CurrentDay + daysFromNow, sequence, onExpiry);
+        ScheduleFor(calendar.CurrentDay + daysFromNow, payload, onExpiry);
     }
-
     public IReadOnlyList<T> ConsumeDailySchedule()
     {
-        if (_schedule.Remove(calendar.CurrentDay, out List<ScheduleEntry<T>> sequences))
+        if (_schedule.Remove(calendar.CurrentDay, out List<ScheduleEntry<T>> payloads))
         {
-            return sequences.Select(e =>
+            return payloads.Select(e =>
             {
                 _payloadToDay.Remove(e.Payload);
                 e.OnExpiry?.Invoke(e.Payload);
