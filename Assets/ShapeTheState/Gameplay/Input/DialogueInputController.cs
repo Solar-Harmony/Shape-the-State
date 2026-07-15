@@ -37,6 +37,9 @@ public class DialogueInputController(InputRouter input) : IInitializable, IDispo
         _chooseChannel.Writer.TryWrite(index);
     }
 
+    public void ForceConfirm() => _confirmChannel.Writer.TryWrite(AsyncUnit.Default);
+    public void ForceChoice(int index) => _chooseChannel.Writer.TryWrite(index);
+
     public async UniTask WaitForConfirmAsync(CancellationToken ct = default) => await WaitForInputAsync(_confirmChannel, ct);
     public async UniTask<int> WaitForChooseAsync(CancellationToken ct = default) => await WaitForInputAsync(_chooseChannel, ct);
     public async UniTask WaitForConfirmAndCancelAsync(CancellationTokenSource cts)
