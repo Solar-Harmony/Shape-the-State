@@ -12,9 +12,6 @@ namespace ShapeTheState.Gameplay.Dialogue.Sequence;
 [Serializable]
 public class DialogueChoice
 {
-    [FormerlySerializedAs("Prompt")]
-    public string Prompt_Old;
-    
     [LocalizedTable("Dialogues")]
     [LocalizedMaxLength(40)]
     public LocalizedString Prompt;

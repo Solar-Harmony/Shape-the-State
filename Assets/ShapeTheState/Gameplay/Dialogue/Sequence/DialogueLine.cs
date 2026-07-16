@@ -13,9 +13,6 @@ namespace ShapeTheState.Gameplay.Dialogue.Sequence;
 [Serializable]
 public class DialogueLine
 {
-    [FormerlySerializedAs("Prompt")]
-    public string Prompt_Old;
-    
     [LocalizedTable("Dialogues")]
     public LocalizedString Prompt;
     
