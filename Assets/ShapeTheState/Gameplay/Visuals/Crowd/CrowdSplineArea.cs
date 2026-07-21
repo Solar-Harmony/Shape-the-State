@@ -18,6 +18,9 @@ public class CrowdSplineArea
 
     public Rect Bounds => _bounds;
     public bool IsValid => _polygon.Count >= 3;
+    public int PointCount => _polygon.Count;
+
+    public Vector2 GetPoint(int index) => _polygon[index];
 
     public CrowdSplineArea(SplineContainer container, int sampleCount)
     {
