@@ -1116,7 +1116,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631386
-    m_Localized: soldier
+    m_Localized: Soldier
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631387
@@ -1129,6 +1129,40 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 122729066913792
     m_Localized: You are unfit to rule.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3312558327980032
+    m_Localized: Sire! A large force of Arriapions has amassed to the East gate.
+      We sent an envoy to parlay, but they slaughtered her!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3313609592528896
+    m_Localized: They have begun bombarding the walls. My men will hold off their
+      advance as we can, but they will soon be at the castle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3317088939663360
+    m_Localized: '''Sblood, here they are!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3317508722384896
+    m_Localized: We don't have much time. Your orders, sire?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3317689262006272
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3317804425011200
+    m_Localized: Stay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3317910545096704
+    m_Localized: Flee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3320613979545600
+    m_Localized: "Grand Mar\xE9chal L'Heureux"
     m_Metadata:
       m_Items: []
   references:

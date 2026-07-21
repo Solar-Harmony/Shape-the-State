@@ -1035,6 +1035,38 @@ MonoBehaviour:
     m_Key: GameOver.Scripted.LoserKing
     m_Metadata:
       m_Items: []
+  - m_Id: 3312558327980032
+    m_Key: TEST_Invasion_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3313609592528896
+    m_Key: TEST_Invasion_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3317088939663360
+    m_Key: TEST_Invasion_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3317508722384896
+    m_Key: TEST_Invasion_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3317689262006272
+    m_Key: TEST_Invasion_04_Choice3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3317804425011200
+    m_Key: TEST_Invasion_04_Choice2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3317910545096704
+    m_Key: "TEST_Invasion_04_Choice1\t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3320613979545600
+    m_Key: SPEAKER_GENERAL
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

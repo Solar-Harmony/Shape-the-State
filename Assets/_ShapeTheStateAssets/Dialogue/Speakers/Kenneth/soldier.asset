@@ -21,7 +21,7 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  Avatar: {fileID: 21300000, guid: bf63678249892004d86a3d90fb8846ab, type: 3}
+  Avatar: {fileID: 21300000, guid: b6095c227b5f56b4db772dfb0388e305, type: 3}
   AvatarSpeak: {fileID: 0}
   PositionOffset: {x: 0, y: 0, z: 0}
   SpeechBubblePositionOffset: {x: 0, y: 0, z: 0}

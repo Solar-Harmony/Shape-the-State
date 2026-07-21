@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
+  m_Name: TEST_Invasion
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  SpeakerSO: {fileID: 11400000, guid: 9749f9f18fc277b41bc649af4216909a, type: 2}
+  Repeatable: 1
+  MinDaysBeforeRepeat: 0
+  ConditionPolicy: 1
+  Conditions:
+    ConditionsMetWhen: 0
+    Conditions: []
+  Lines:
+  - Prompt:
+      m_TableReference:
+        m_TableCollectionName: GUID:9f3d61bfce46bb7489e4092d590b406a
+      m_TableEntryReference:
+        m_KeyId: 3312558327980032
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt:
+      m_TableReference:
+        m_TableCollectionName: GUID:9f3d61bfce46bb7489e4092d590b406a
+      m_TableEntryReference:
+        m_KeyId: 3313609592528896
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices: []
+  - Prompt:
+      m_TableReference:
+        m_TableCollectionName: GUID:9f3d61bfce46bb7489e4092d590b406a
+      m_TableEntryReference:
+        m_KeyId: 3317088939663360
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects:
+    - rid: 9013098628215472232
+    Choices: []
+  - Prompt:
+      m_TableReference:
+        m_TableCollectionName: GUID:9f3d61bfce46bb7489e4092d590b406a
+      m_TableEntryReference:
+        m_KeyId: 3317508722384896
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects:
+    - rid: 9013098628215472232
+    Choices:
+    - Prompt:
+        m_TableReference:
+          m_TableCollectionName: GUID:9f3d61bfce46bb7489e4092d590b406a
+        m_TableEntryReference:
+          m_KeyId: 3317910545096704
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects: []
+      FollowUpLines: []
+    - Prompt:
+        m_TableReference:
+          m_TableCollectionName: GUID:9f3d61bfce46bb7489e4092d590b406a
+        m_TableEntryReference:
+          m_KeyId: 3317804425011200
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects: []
+      FollowUpLines: []
+    - Prompt:
+        m_TableReference:
+          m_TableCollectionName: GUID:9f3d61bfce46bb7489e4092d590b406a
+        m_TableEntryReference:
+          m_KeyId: 3317689262006272
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      SideEffects: []
+      FollowUpLines: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 9013098628215472232
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
+        Operator: 1
+        Value: 10000
