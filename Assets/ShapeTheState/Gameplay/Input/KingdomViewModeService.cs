@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Utils;
+using Zenject;
 
 namespace ShapeTheState.Gameplay.Input;
 
@@ -15,16 +16,17 @@ public class KingdomViewModeService : MonoBehaviour
     [SerializeField] private float _throneRoomScaleFactor = 10f;
     [SerializeField] private float _kingdomScaleFactor = 1.1f;
     [SerializeField] private float _transitionDuration = 0.5f;
-
+    
     private bool _isInThroneRoom;
     private bool _isTransitioning;
 
     private float[] _spriteOriginalAlphas;
+    
+    [Inject]
     private ThroneRoomEdgeSnapper[] _edgeSnappers;
 
     private void Start()
     {
-        _edgeSnappers = FindObjectsByType<ThroneRoomEdgeSnapper>(FindObjectsSortMode.None);
         _spriteOriginalAlphas = new float[_sprites.Length];
         for (int i = 0; i < _sprites.Length; i++)
             _spriteOriginalAlphas[i] = _sprites[i].color.a;

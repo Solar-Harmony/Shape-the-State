@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using Zenject;
 
 namespace ShapeTheState.Gameplay.Character;
 
@@ -10,6 +12,7 @@ public class ThroneRoomEdgeSnapper : MonoBehaviour
     [SerializeField] private float _edgeOffset;
     [SerializeField] private float _offScreenMargin = 2f;
     [SerializeField] private SpriteRenderer _spriteRenderer;
+    [Inject] private Camera _camera;
 
     public bool SnapEnabled { get; set; } = true;
     public Vector3 AdditionalOffset { get; set; }
@@ -20,19 +23,18 @@ public class ThroneRoomEdgeSnapper : MonoBehaviour
 
     private Vector3 CalculatePosition(bool onScreen)
     {
-        Camera cam = Camera.main;
-        if (cam == null || _spriteRenderer == null)
-            return transform.position;
+        if (_spriteRenderer == null)
+            throw new ArgumentNullException(nameof(_spriteRenderer));
 
         float scale = Mathf.Max(PositionScale, 0.001f);
         Bounds bounds = _spriteRenderer.bounds;
         float halfWidth = bounds.extents.x;
         float localOffsetX = bounds.center.x - transform.position.x;
 
-        float halfFrustum = cam.orthographicSize * cam.aspect * scale;
+        float halfFrustum = _camera.orthographicSize * _camera.aspect * scale;
         float edgeX = _edge == Edge.Left
-            ? cam.transform.position.x - halfFrustum
-            : cam.transform.position.x + halfFrustum;
+            ? _camera.transform.position.x - halfFrustum
+            : _camera.transform.position.x + halfFrustum;
 
         float offset = onScreen ? _edgeOffset : _offScreenMargin;
 

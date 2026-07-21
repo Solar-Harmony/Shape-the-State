@@ -13,17 +13,17 @@ MonoBehaviour:
   m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::ShapeTheState.Config.GameConfigInstaller
   Configs:
-  - rid: 9013098226039914570
-  - rid: 9013098226039914571
-  - rid: 9013098226039914573
-  - rid: 9013098307670245450
-  - rid: 9013098334185324619
-  - rid: 9013098359080616010
-  - rid: 9013098401584382029
+  - rid: 9013098628215472208
+  - rid: 9013098628215472209
+  - rid: 9013098628215472210
+  - rid: 9013098628215472211
+  - rid: 9013098628215472212
+  - rid: 9013098628215472213
+  - rid: 9013098628215472214
   references:
     version: 2
     RefIds:
-    - rid: 9013098226039914570
+    - rid: 9013098628215472208
       type: {class: SpeechBubble/TypewriteConfig, ns: ShapeTheState.UI.Dialogue, asm: UI}
       data:
         PauseLengthMultiplier: 1
@@ -32,11 +32,7 @@ MonoBehaviour:
         ShortPunctuationPauseMs: 40
         MediumPunctuationPauseMs: 80
         LongPunctuationPauseMs: 160
-    - rid: 9013098226039914571
-      type: {class: GameplayLoopController/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
-      data:
-        DoSpeakerAnimation: 1
-    - rid: 9013098226039914573
+    - rid: 9013098628215472209
       type: {class: GameOutcomeManager/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
       data:
         GameOverConditions:
@@ -66,28 +62,28 @@ MonoBehaviour:
             m_FallbackState: 0
             m_WaitForCompletion: 0
             m_LocalVariables: []
-    - rid: 9013098307670245450
-      type: {class: WorldAttributesService/Config, ns: ShapeTheState.Gameplay.World.Attributes, asm: Gameplay}
-      data:
-        HistorySize: 7
-    - rid: 9013098334185324619
+    - rid: 9013098628215472210
       type: {class: DialogueSequencePool/Config, ns: ShapeTheState.Gameplay.Dialogue, asm: Gameplay}
       data:
         MinSequencesPerDay: 5
         ScheduledSequences:
         - Sequence: {fileID: 11400000, guid: 1456d1981de18b74ca231c989d33dbc4, type: 2}
           Day: 1
-    - rid: 9013098359080616010
+    - rid: 9013098628215472211
+      type: {class: WorldAttributesService/Config, ns: ShapeTheState.Gameplay.World.Attributes, asm: Gameplay}
+      data:
+        HistorySize: 7
+    - rid: 9013098628215472212
       type: {class: DailyAttributeBonusService/Config, ns: ShapeTheState.Gameplay.World.Attributes, asm: Gameplay}
       data:
         Rules:
         - Source: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
           Target: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
           HighThreshold: 50
-          HighRisingRatio: 0.01
-          HighFallingRatio: 0.03
-          LowRisingRatio: 0.02
-          LowFallingRatio: 0.015
+          HighRisingRatio: 2
+          HighFallingRatio: 2
+          LowRisingRatio: 1
+          LowFallingRatio: 1
           MinBonus: 1
           RisingMessage:
             m_TableReference:
@@ -107,7 +103,11 @@ MonoBehaviour:
             m_FallbackState: 0
             m_WaitForCompletion: 0
             m_LocalVariables: []
-    - rid: 9013098401584382029
+    - rid: 9013098628215472213
       type: {class: TimeOfDayTweenService/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
       data:
         TransitionDuration: 1.5
+    - rid: 9013098628215472214
+      type: {class: GameplayLoopController/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
+      data:
+        DoSpeakerAnimation: 1

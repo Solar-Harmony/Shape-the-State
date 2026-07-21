@@ -83,6 +83,7 @@ public class PopulationCrowdRenderer : MonoBehaviour
     [Inject] private WorldAttributesService _attributes;
     [Inject] private TimeOfDayService _timeOfDay;
     [Inject] private TimeOfDayTweenService _tweenService;
+    [Inject] private Camera _camera;
 
     private static readonly int ShadowColorId = Shader.PropertyToID("_ShadowColor");
     private static readonly int NightGlowColorId = Shader.PropertyToID("_NightGlowColor");
@@ -94,7 +95,6 @@ public class PopulationCrowdRenderer : MonoBehaviour
     private Mesh _mesh;
     private MeshFilter _meshFilter;
     private MeshRenderer _meshRenderer;
-    private Camera _camera;
     private CancellationTokenSource _cts;
     private readonly Plane[] _frustumPlanes = new Plane[6];
 
@@ -217,13 +217,6 @@ public class PopulationCrowdRenderer : MonoBehaviour
 
     private bool IsCrowdVisible()
     {
-        if (_camera == null)
-            _camera = Camera.main;
-
-        // With no camera we cannot cull reliably, so keep updating.
-        if (_camera == null)
-            return true;
-
         GeometryUtility.CalculateFrustumPlanes(_camera, _frustumPlanes);
         return GeometryUtility.TestPlanesAABB(_frustumPlanes, _meshRenderer.bounds);
     }
@@ -485,9 +478,7 @@ public class PopulationCrowdRenderer : MonoBehaviour
         _mesh.MarkDynamic();
         _mesh.bounds = AreaBounds();
         _meshFilter.sharedMesh = _mesh;
-
-        _camera = Camera.main;
-
+        
         if (_material != null)
         {
             _runtimeMaterial = new Material(_material);

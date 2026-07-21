@@ -12,6 +12,7 @@ using ShapeTheState.Gameplay.World.Conditions;
 using ShapeTheState.Gameplay.World.Crowd;
 using ShapeTheState.Gameplay.World.SideEffects;
 using ShapeTheState.Utils.Maths;
+using UnityEngine;
 using Zenject;
 using Object = UnityEngine.Object;
 
@@ -22,9 +23,10 @@ public class GameplayInstaller : Installer<GameplayInstaller>
     // ReSharper disable Unity.PerformanceAnalysis
     public override void InstallBindings()
     {
-        var speakerMovement = Object.FindFirstObjectByType<SpeakerMovement>();
-        Container.BindInstance(speakerMovement).AsSingle().NonLazy();
-            
+        Container.Bind<SpeakerMovement>().FromComponentInHierarchy().AsSingle().NonLazy();
+        Container.Bind<ThroneRoomEdgeSnapper>().FromComponentsInHierarchy().AsCached();
+        Container.Bind<Camera>().FromComponentInHierarchy().AsSingle();
+             
         Container.BindInitializableExecutionOrder<DialogueSequencePool>(50);
         Container.BindInterfacesAndSelfTo<DialogueSequencePool>().AsSingle();
 
