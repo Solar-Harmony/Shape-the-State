@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c060a318e74f40dd8646acca39740bba, type: 3}
+  m_Name: general
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.SpeakerSO
+  Name:
+    m_TableReference:
+      m_TableCollectionName: Dialogues
+    m_TableEntryReference:
+      m_KeyId: 3320613979545600
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  Avatar: {fileID: -1125704382110878302, guid: 04a3c74a1e207fc41a65160fe184a696, type: 3}
+  AvatarSpeak: {fileID: 0}
+  PositionOffset: {x: 0, y: 0, z: 0}
+  SpeechBubblePositionOffset: {x: 0, y: 0, z: 0}
+  FloatingConfig:
+    Enabled: 0
+    Amplitude: 0.2
+    Frequency: 1.2
+    SwayAngle: 2
+    SwayFrequency: 0.6
+  references:
+    version: 2
+    RefIds: []

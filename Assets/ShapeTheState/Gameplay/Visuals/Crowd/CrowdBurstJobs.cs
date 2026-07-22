@@ -37,7 +37,9 @@ public struct SimulateJob : IJob
             if (sqrMag <= arriveSq)
             {
                 int idx = PoolIndices[i];
-                Targets[i] = TargetPool[idx % poolSize];
+                uint seed = (uint)(i * 0x9E3779B9u + (uint)idx * 0x85EBCA6Bu) | 1u;
+                var rng = new Unity.Mathematics.Random(seed);
+                Targets[i] = TargetPool[rng.NextInt(0, poolSize)];
                 PoolIndices[i] = idx + 1;
 
                 toTarget = Targets[i] - pos;
