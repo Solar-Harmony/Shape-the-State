@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.starasgames.unity-clean-localized-string-inspector": "https://github.com/Solar-Harmony/unity-clean-localized-string-inspector.git#upm",
     "com.abzorba.artificetoolkit": "https://github.com/Solar-Harmony/artificetoolkit.git",
     "com.bandoware.gameplaytags": "https://github.com/BandoWare/GameplayTags.git",
     "com.coplaydev.unity-mcp": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#v10.1.0",

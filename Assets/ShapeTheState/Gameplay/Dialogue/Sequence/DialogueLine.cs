@@ -1,19 +1,19 @@
 using System;
 using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
+using CleanLocalizedStringInspector;
 using ShapeTheState.Gameplay.Dialogue.Localization;
 using ShapeTheState.Gameplay.World.Conditions;
 using ShapeTheState.Gameplay.World.SideEffects;
 using UnityEngine;
 using UnityEngine.Localization;
-using UnityEngine.Serialization;
 
 namespace ShapeTheState.Gameplay.Dialogue.Sequence;
 
 [Serializable]
 public class DialogueLine
 {
-    [LocalizedTable("Dialogues")]
+    [LocalizedTable("Dialogues")] [CleanLocalizedString(lineCount: 3)]
     public LocalizedString Prompt;
     
     // Conditional prompts. If none matches, the default prompt is used. If multiple match, the first is taken.

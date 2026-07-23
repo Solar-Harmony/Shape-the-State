@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
+using CleanLocalizedStringInspector;
 using ShapeTheState.Gameplay.Dialogue.Localization;
 using ShapeTheState.Gameplay.World.SideEffects;
 using UnityEngine;
@@ -28,6 +29,7 @@ public class DialogueChoice
 {
     [LocalizedTable("Dialogues")]
     [LocalizedMaxLength(40)]
+    [CleanLocalizedString]
     public LocalizedString Prompt;
     
     public List<DialogueOutcome> Outcomes = [];

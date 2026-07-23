@@ -3,5 +3,6 @@
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/Packages/com.abzorba.artificetoolkit" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/Packages/unity-clean-localized-string-inspector" vcs="Git" />
   </component>
 </project>

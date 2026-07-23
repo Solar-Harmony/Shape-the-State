@@ -33,6 +33,14 @@
       "dependencies": {},
       "hash": "5efe0855410091a105721c0095d3af32759b1516"
     },
+    "com.starasgames.unity-clean-localized-string-inspector": {
+      "version": "file:unity-clean-localized-string-inspector",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.localization": "1.5.9"
+      }
+    },
     "com.unity.2d.animation": {
       "version": "13.0.5",
       "depth": 0,
