@@ -8,6 +8,7 @@ using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
 using ShapeTheState.Gameplay.Input;
+using ShapeTheState.Gameplay.Milestone;
 using ShapeTheState.Gameplay.World.Attributes;
 using SolarHarmony.Config;
 using Zenject;
@@ -26,7 +27,8 @@ public class GameplayLoopController(
     WorldAttributesService attributesService,
     DailyAttributeBonusService dailyBonus,
     SequenceDayScheduler scheduler,
-    KingdomViewModeService kingdomViewMode
+    KingdomViewModeService kingdomViewMode,
+    MilestoneScheduler milestoneScheduler
 ) : IInitializable
 {
     public event Action<int> OnDayEnd;
@@ -104,6 +106,7 @@ public class GameplayLoopController(
     private async UniTask NextDay()
     {
         attributesService.CaptureDailySnapshot();
+        milestoneScheduler.ConsumeDailySchedule();
         dailyBonus.ApplyDailyBonuses();
 
         timeOfDayService.SetPhase(TimeOfDayPhase.Night);

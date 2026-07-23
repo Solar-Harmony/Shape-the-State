@@ -12,7 +12,7 @@ namespace ShapeTheState.Gameplay.GameplayLoop;
 public class GameOutcomeManager(
     WorldAttributesService attributes,
     GameOutcomeManager.Config config,
-    Comparator comparator
+    SerializedComparator comparator
 ) : IInitializable, IDisposable
 {
     [Serializable, GameConfig]

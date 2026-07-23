@@ -2,7 +2,7 @@
 
 namespace ShapeTheState.Utils.Maths;
 
-public class Comparator
+public class SerializedComparator
 {
     public bool Compare(int currentVal, ComparisonOperator op, int targetVal)
     {

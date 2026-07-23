@@ -6,6 +6,7 @@ using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.GameplayLoop;
 using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
 using ShapeTheState.Gameplay.Input;
+using ShapeTheState.Gameplay.Milestone;
 using ShapeTheState.Gameplay.World;
 using ShapeTheState.Gameplay.World.Attributes;
 using ShapeTheState.Gameplay.World.Conditions;
@@ -17,6 +18,7 @@ using Zenject;
 using Object = UnityEngine.Object;
 
 namespace ShapeTheState.Gameplay;
+
 
 public class GameplayInstaller : Installer<GameplayInstaller>
 {
@@ -39,8 +41,12 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         
         Container.BindInterfacesAndSelfTo<DialoguePlayer>().AsSingle();
         Container.BindInterfacesAndSelfTo<DialogueHistory>().AsSingle();
+        
         Container.Bind<SequenceDayScheduler>().AsCached();
         Container.Bind<SequenceRepeatCooldownScheduler>().AsCached();
+        Container.Bind<MilestoneScheduler>().AsCached();
+        
+        Container.Bind<MilestoneService>().AsSingle();
         
         Container.BindInterfacesAndSelfTo<InputRouter>().FromNewComponentOnRoot().AsSingle();
         Container.BindInterfacesAndSelfTo<DialogueInputController>().AsSingle();
@@ -55,8 +61,8 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         Container.BindInterfacesAndSelfTo<WorldSideEffectsService>().AsSingle();
         Container.BindInterfacesAndSelfTo<WorldTagsService>().AsSingle();
 
-        Container.Bind<Comparator>().AsSingle();
-        Container.Bind<ArithmeticService>().AsSingle();
+        Container.Bind<SerializedComparator>().AsSingle();
+        Container.Bind<SerializedArithmeticService>().AsSingle();
         
         PolymorphicBind<IWorldCondition>();
         PolymorphicBind<ISideEffect>();

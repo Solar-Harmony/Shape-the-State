@@ -18,7 +18,7 @@ public class ModifyAttributeSideEffectSpec : ISideEffectDefinition
 
 public class ModifyAttributeSideEffect(
     WorldAttributesService attributesService,
-    ArithmeticService arithmeticService
+    SerializedArithmeticService arithmeticService
 ) : SideEffect<ModifyAttributeSideEffectSpec>
 {
     protected override void Execute(ModifyAttributeSideEffectSpec spec)

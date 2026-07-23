@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
+  m_Name: TEST_LoseEverything
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
+  Repeatable: 1
+  MinDaysBeforeRepeat: 0
+  ConditionPolicy: 1
+  Conditions:
+    ConditionsMetWhen: 0
+    Conditions: []
+  Lines:
+  - Prompt:
+      m_TableReference:
+        m_TableCollectionName: Dialogues
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: LOSEEVERYTHING_0
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    SpecialPrompts: []
+    Conditions:
+      ConditionsMetWhen: 0
+      Conditions: []
+    SideEffects: []
+    Choices:
+    - Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: LOSEEVERYTHING_0_CHOICE_0
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 9013098359080616014
+        FollowUpLines: []
+    - Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 0
+          m_Key: LOSEEVERYTHING_0_CHOICE_1
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 9013098359080616015
+        FollowUpLines: []
+    - Prompt:
+        m_TableReference:
+          m_TableCollectionName: Dialogues
+        m_TableEntryReference:
+          m_KeyId: 3783431338057728
+          m_Key: 
+        m_FallbackState: 0
+        m_WaitForCompletion: 0
+        m_LocalVariables: []
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 9013098359080616015
+        FollowUpLines:
+        - rid: 9013098659260399749
+      - Weight: 1
+        SideEffects:
+        - rid: 9013098659260399748
+        FollowUpLines:
+        - rid: 9013098659260399750
+  references:
+    version: 2
+    RefIds:
+    - rid: 9013098359080616014
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Operator: 3
+        Value: 2
+    - rid: 9013098359080616015
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Operator: 3
+        Value: 2
+    - rid: 9013098659260399748
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      data:
+        Attribute: {fileID: 11400000, guid: f79ee41e809139e4a9520e66399f38d9, type: 2}
+        Operator: 4
+        Value: 2
+    - rid: 9013098659260399749
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: GUID:9f3d61bfce46bb7489e4092d590b406a
+          m_TableEntryReference:
+            m_KeyId: 3784339086106624
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        SpecialPrompts: []
+        Conditions:
+          ConditionsMetWhen: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []
+    - rid: 9013098659260399750
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      data:
+        Prompt:
+          m_TableReference:
+            m_TableCollectionName: GUID:9f3d61bfce46bb7489e4092d590b406a
+          m_TableEntryReference:
+            m_KeyId: 3784513636261888
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+        SpecialPrompts: []
+        Conditions:
+          ConditionsMetWhen: 0
+          Conditions: []
+        SideEffects: []
+        Choices: []

@@ -28,7 +28,7 @@ public class AttributeValueConditionSpec : IWorldConditionSpec
 
 public class AttributeValueCondition(
     WorldAttributesService attributesService,
-    Comparator comparator
+    SerializedComparator comparator
 ) : WorldCondition<AttributeValueConditionSpec>
 {
     protected override bool IsTrue(AttributeValueConditionSpec condition)

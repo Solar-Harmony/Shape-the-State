@@ -1067,6 +1067,22 @@ MonoBehaviour:
     m_Key: SPEAKER_GENERAL
     m_Metadata:
       m_Items: []
+  - m_Id: 3774745219686400
+    m_Key: TEST_Milestone_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3783431338057728
+    m_Key: LOSEEVERYTHINGCHOICE3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3784339086106624
+    m_Key: test gamba success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3784513636261888
+    m_Key: test gamba fail
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

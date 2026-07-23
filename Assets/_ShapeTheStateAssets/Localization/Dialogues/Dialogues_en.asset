@@ -1165,6 +1165,22 @@ MonoBehaviour:
     m_Localized: "Grand Mar\xE9chal L'Heureux"
     m_Metadata:
       m_Items: []
+  - m_Id: 3774745219686400
+    m_Localized: Do this slave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3783431338057728
+    m_Localized: Gamba
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3784339086106624
+    m_Localized: You win!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3784513636261888
+    m_Localized: You lose!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

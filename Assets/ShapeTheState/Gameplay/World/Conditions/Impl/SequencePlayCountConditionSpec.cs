@@ -37,7 +37,7 @@ public class SequencePlayCountConditionSpec : IWorldConditionSpec
 public class SequencePlayCountCondition(
     DialogueHistory history,
     DayNightCycleController calendar,
-    Comparator comparator
+    SerializedComparator comparator
 ) : WorldCondition<SequencePlayCountConditionSpec>
 {
     protected override bool IsTrue(SequencePlayCountConditionSpec condition)

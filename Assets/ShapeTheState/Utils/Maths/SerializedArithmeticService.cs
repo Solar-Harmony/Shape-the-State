@@ -1,8 +1,9 @@
 ﻿using System;
+using UnityEngine;
 
 namespace ShapeTheState.Utils.Maths;
 
-public class ArithmeticService
+public class SerializedArithmeticService
 {
     public int Compute(int lhs, ArithmeticOperator @operator, int rhs)
     {

@@ -16,7 +16,6 @@ public class AttributeTrendConditionSpec : IWorldConditionSpec
     [HorizontalGroup] [Range(1, 100)] [HideLabel] [MeasureUnit("%")]
     public int ByPercent = 5;
     
-
     public string Describe()
     {
         return $"{Attribute.name} {TrendDirection.ToString().ToLower()} by {ByPercent}% in the last week";
