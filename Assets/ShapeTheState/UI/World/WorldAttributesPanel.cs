@@ -59,6 +59,10 @@ public class WorldAttributesPanel : MonoBehaviour
         {
             label.style.color = new StyleColor(Color.red);
         }
+        else
+        {
+            label.style.color = StyleKeyword.None;
+        }
             
         AnimateAspect(parent.Q<VisualElement>("root")).Forget();
     }
