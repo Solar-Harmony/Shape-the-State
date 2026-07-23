@@ -21,9 +21,7 @@ MonoBehaviour:
     Conditions:
     - rid: 2898975805842653444
   Lines:
-  - Prompt_Old: My liege, while cleaning the dungeon toilets, I found a trapdoor
-      hiding beneath a fossilized dump. Should I check it out?
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -38,8 +36,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt_Old: Yes
-      Prompt:
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -51,8 +48,12 @@ MonoBehaviour:
       SideEffects:
       - rid: 2898975805842653445
       FollowUpLines: []
-    - Prompt_Old: No
-      Prompt:
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 2898975805842653445
+        FollowUpLines: []
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -63,6 +64,10 @@ MonoBehaviour:
         m_LocalVariables: []
       SideEffects: []
       FollowUpLines: []
+      Outcomes:
+      - Weight: 1
+        SideEffects: []
+        FollowUpLines: []
   references:
     version: 2
     RefIds:

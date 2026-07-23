@@ -20,10 +20,7 @@ MonoBehaviour:
     ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt_Old: I'm back from my quest. Yo you won't believe bro-king. I found the
-      fattest stash no cap. I got the SSS tier loot box. It wasn't the grail, but
-      it's fire.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:

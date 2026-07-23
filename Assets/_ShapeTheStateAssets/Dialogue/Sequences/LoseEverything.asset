@@ -47,6 +47,11 @@ MonoBehaviour:
       SideEffects:
       - rid: 9013098359080616014
       FollowUpLines: []
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 9013098359080616014
+        FollowUpLines: []
     - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
@@ -59,6 +64,11 @@ MonoBehaviour:
       SideEffects:
       - rid: 9013098359080616015
       FollowUpLines: []
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 9013098359080616015
+        FollowUpLines: []
   references:
     version: 2
     RefIds:

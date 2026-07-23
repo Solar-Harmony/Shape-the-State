@@ -21,9 +21,7 @@ MonoBehaviour:
     Conditions:
     - rid: 2898975805842653422
   Lines:
-  - Prompt_Old: M-My liege, My chicken business is booming, P-Please accept t-this
-      egg as g-gratitude.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:

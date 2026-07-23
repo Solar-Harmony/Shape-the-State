@@ -20,8 +20,7 @@ MonoBehaviour:
     ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt_Old: What is your favorite color, milord?
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -36,8 +35,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt_Old: Blue
-      Prompt:
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -48,8 +46,11 @@ MonoBehaviour:
         m_LocalVariables: []
       SideEffects: []
       FollowUpLines: []
-    - Prompt_Old: Yellow
-      Prompt:
+      Outcomes:
+      - Weight: 1
+        SideEffects: []
+        FollowUpLines: []
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -60,6 +61,10 @@ MonoBehaviour:
         m_LocalVariables: []
       SideEffects: []
       FollowUpLines: []
+      Outcomes:
+      - Weight: 1
+        SideEffects: []
+        FollowUpLines: []
   references:
     version: 2
     RefIds: []

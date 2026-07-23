@@ -21,8 +21,7 @@ MonoBehaviour:
     Conditions:
     - rid: 2898975805842653469
   Lines:
-  - Prompt_Old: The commercial gym has many visitors. Here's your share.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:

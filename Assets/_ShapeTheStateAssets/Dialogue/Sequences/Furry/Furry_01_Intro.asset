@@ -20,10 +20,7 @@ MonoBehaviour:
     ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt_Old: My liege. I once was your father's personal assistant before he had
-      be rot in a closet. I am told you are a different man. May I resume my duties
-      as the royal entertainer?
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -38,8 +35,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt_Old: Yes
-      Prompt:
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -53,8 +49,14 @@ MonoBehaviour:
       - rid: 9013098205766746205
       FollowUpLines:
       - rid: 9013098205766746200
-    - Prompt_Old: No
-      Prompt:
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 6591873604845044051
+        - rid: 9013098205766746205
+        FollowUpLines:
+        - rid: 9013098205766746200
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -66,6 +68,11 @@ MonoBehaviour:
       SideEffects: []
       FollowUpLines:
       - rid: 9013098205766746197
+      Outcomes:
+      - Weight: 1
+        SideEffects: []
+        FollowUpLines:
+        - rid: 9013098205766746197
   references:
     version: 2
     RefIds:
@@ -84,7 +91,6 @@ MonoBehaviour:
     - rid: 9013098205766746197
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: Very well. I shall set for a course of my own.
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
@@ -103,9 +109,6 @@ MonoBehaviour:
     - rid: 9013098205766746200
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: Formidable! I will be at your service as soon as I am properly
-          repaired. I trust you will see to that, milord? I am no use to you in this
-          derelict condition.
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
@@ -121,8 +124,7 @@ MonoBehaviour:
           Conditions: []
         SideEffects: []
         Choices:
-        - Prompt_Old: Yes
-          Prompt:
+        - Prompt:
             m_TableReference:
               m_TableCollectionName: Dialogues
             m_TableEntryReference:
@@ -135,8 +137,13 @@ MonoBehaviour:
           - rid: 6591873604845044059
           FollowUpLines:
           - rid: 9013098205766746203
-        - Prompt_Old: No
-          Prompt:
+          Outcomes:
+          - Weight: 1
+            SideEffects:
+            - rid: 6591873604845044059
+            FollowUpLines:
+            - rid: 9013098205766746203
+        - Prompt:
             m_TableReference:
               m_TableCollectionName: Dialogues
             m_TableEntryReference:
@@ -148,10 +155,14 @@ MonoBehaviour:
           SideEffects: []
           FollowUpLines:
           - rid: 9013098205766746202
+          Outcomes:
+          - Weight: 1
+            SideEffects: []
+            FollowUpLines:
+            - rid: 9013098205766746202
     - rid: 9013098205766746202
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: Unthinkable! You will have to do better.
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
@@ -170,8 +181,6 @@ MonoBehaviour:
     - rid: 9013098205766746203
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: Thank you, milord! I shall be at your service once the repairs
-          are complete. Farewell!
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues

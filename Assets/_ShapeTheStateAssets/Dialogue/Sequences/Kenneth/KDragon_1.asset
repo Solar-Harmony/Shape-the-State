@@ -20,9 +20,7 @@ MonoBehaviour:
     ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt_Old: Hohoho, it is good to see a bright mind in power, Boss of the Humans.
-      I was a good friend of the last king.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -37,9 +35,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: Unlike you, I have been king for a long time! In the Fat Dragon Federation,
-      the leader is decided by who is fattest.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -54,10 +50,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: Our feasts are lavish and our snacks are measured in kilograms, the
-      food from the Fat Dragon Federation creates the strongest soldiers and the
-      smartest minds.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -72,8 +65,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: Shall we continue our trade?
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:

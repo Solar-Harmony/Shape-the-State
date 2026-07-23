@@ -21,9 +21,7 @@ MonoBehaviour:
     Conditions:
     - rid: 2898975805842653491
   Lines:
-  - Prompt_Old: My liege, the Mirwyn Alliance has been formed between the four nations
-      of the continent of Mirwyn.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -38,10 +36,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: The Witch Nation, the Fat Dragon Federation, Cyberia and our Kingdom
-      of Humans have quarrelled in the past, but the help of everyone is needed for
-      this unprecedented calamity.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -56,8 +51,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: We must get a population of 500 to have enough men to send to war.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:

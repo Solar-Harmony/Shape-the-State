@@ -20,8 +20,7 @@ MonoBehaviour:
     ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt_Old: 'Hi I''m horny, my husband is not home for 1 year. '
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -36,8 +35,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: Will you save me ?
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -52,8 +50,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt_Old: Yes
-      Prompt:
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -66,8 +63,13 @@ MonoBehaviour:
       - rid: 2898975805842653258
       FollowUpLines:
       - rid: 2898975772466741445
-    - Prompt_Old: No
-      Prompt:
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 2898975805842653258
+        FollowUpLines:
+        - rid: 2898975772466741445
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -80,8 +82,13 @@ MonoBehaviour:
       - rid: 2898975805842653259
       FollowUpLines:
       - rid: 2898975772466741444
-  - Prompt_Old: Bye
-    Prompt:
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 2898975805842653259
+        FollowUpLines:
+        - rid: 2898975772466741444
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -102,7 +109,6 @@ MonoBehaviour:
     - rid: 2898975772466741444
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: Boohoohoo
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
@@ -121,7 +127,6 @@ MonoBehaviour:
     - rid: 2898975772466741445
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: You make me very happy <3
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues

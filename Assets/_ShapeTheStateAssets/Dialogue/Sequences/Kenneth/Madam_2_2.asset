@@ -21,9 +21,7 @@ MonoBehaviour:
     Conditions:
     - rid: 2898975805842653479
   Lines:
-  - Prompt_Old: Helloo boy, The expanded red light district is returning good profits.
-      Here's a share.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:

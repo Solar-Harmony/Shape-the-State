@@ -22,9 +22,7 @@ MonoBehaviour:
     - rid: 2898975805842653494
     - rid: 2898975805842653495
   Lines:
-  - Prompt_Old: My liege. The Alliance of Mirwyn is ready to face the Eastern threat.
-      Stay safe out there, my king. For the glory of humans!
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:

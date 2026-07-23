@@ -20,8 +20,7 @@ MonoBehaviour:
     ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt_Old: Well, well, a new king! Quite the interesting fellow, too.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -36,9 +35,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: I must admit your father was a thorough bother. His stubborn principles
-      kept him blind to the worth of... certain opportunities.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -53,8 +50,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: Yet you are not him. Perhaps you will prove more receptive?
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -69,8 +65,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt_Old: Speak your mind.
-      Prompt:
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -85,8 +80,15 @@ MonoBehaviour:
       - rid: 9013098226039914576
       - rid: 9013098226039914577
       - rid: 9013098226039914578
-    - Prompt_Old: Begone, creature of evil!
-      Prompt:
+      Outcomes:
+      - Weight: 1
+        SideEffects: []
+        FollowUpLines:
+        - rid: 9013098226039914575
+        - rid: 9013098226039914576
+        - rid: 9013098226039914577
+        - rid: 9013098226039914578
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -97,6 +99,10 @@ MonoBehaviour:
         m_LocalVariables: []
       SideEffects: []
       FollowUpLines: []
+      Outcomes:
+      - Weight: 1
+        SideEffects: []
+        FollowUpLines: []
   references:
     version: 2
     RefIds:
@@ -109,8 +115,6 @@ MonoBehaviour:
     - rid: 9013098226039914575
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: Indeed? With pleasure. Let me preface with that, despite what
-          you may think, I do not feed on souls - it's a common misconception.
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
@@ -129,9 +133,6 @@ MonoBehaviour:
     - rid: 9013098226039914576
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: What I demand, sire, is far more mundane. GOLD. What for? Shan't
-          tell. But for YOU, milord? Souls. Lots of souls to populate your budding
-          kingdom.
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
@@ -150,9 +151,6 @@ MonoBehaviour:
     - rid: 9013098226039914577
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: A fair warning, these souls will be a bit roughened up - fished
-          from various corners of hell - but with time under you care, I'm sure they
-          will wind up into honest people, eh?
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
@@ -171,8 +169,6 @@ MonoBehaviour:
     - rid: 9013098226039914578
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: So, gold in exchange of strong, hard-working people. What say
-          you? Call it a deal, and I shall get to work post-haste.
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
@@ -188,8 +184,7 @@ MonoBehaviour:
           Conditions: []
         SideEffects: []
         Choices:
-        - Prompt_Old: Accept
-          Prompt:
+        - Prompt:
             m_TableReference:
               m_TableCollectionName: Dialogues
             m_TableEntryReference:
@@ -201,8 +196,12 @@ MonoBehaviour:
           SideEffects: []
           FollowUpLines:
           - rid: 9013098226039914579
-        - Prompt_Old: Refuse
-          Prompt:
+          Outcomes:
+          - Weight: 1
+            SideEffects: []
+            FollowUpLines:
+            - rid: 9013098226039914579
+        - Prompt:
             m_TableReference:
               m_TableCollectionName: Dialogues
             m_TableEntryReference:
@@ -214,12 +213,14 @@ MonoBehaviour:
           SideEffects: []
           FollowUpLines:
           - rid: 9013098226039914580
+          Outcomes:
+          - Weight: 1
+            SideEffects: []
+            FollowUpLines:
+            - rid: 9013098226039914580
     - rid: 9013098226039914579
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: Excellent! You are most unlike your father. Don't worry, I'll
-          make sure not to bring him back to you. Now, let me grab a few coins and
-          get to search. See you soon... milord.
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
@@ -239,8 +240,6 @@ MonoBehaviour:
     - rid: 9013098226039914580
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: Ah... so be it. Careful; you may yet hear of me in more desperate
-          times. We will see then if your resolve holds. Good luck!
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues

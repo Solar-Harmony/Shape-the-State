@@ -21,10 +21,7 @@ MonoBehaviour:
     Conditions:
     - rid: 2898975805842653425
   Lines:
-  - Prompt_Old: My liege, there is a festival to celebrate our victory over the mysterious
-      undead fleet. Everyone is so happy and merry. Please enjoy the well deserved
-      festivities.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:

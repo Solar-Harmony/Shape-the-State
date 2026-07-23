@@ -20,10 +20,7 @@ MonoBehaviour:
     ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt_Old: Yo wassup bro. My sword is not shiny is enough. Can you give me some
-      gold so I can keep my reputation as the Human Knight of Bright Light (self
-      described).
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -38,8 +35,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt_Old: Yes
-      Prompt:
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -53,8 +49,14 @@ MonoBehaviour:
       - rid: 2898975805842653486
       FollowUpLines:
       - rid: 2898975805842653487
-    - Prompt_Old: No
-      Prompt:
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 2898975805842653485
+        - rid: 2898975805842653486
+        FollowUpLines:
+        - rid: 2898975805842653487
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -67,6 +69,12 @@ MonoBehaviour:
       - rid: 2898975805842653488
       FollowUpLines:
       - rid: 2898975805842653489
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 2898975805842653488
+        FollowUpLines:
+        - rid: 2898975805842653489
   references:
     version: 2
     RefIds:
@@ -85,7 +93,6 @@ MonoBehaviour:
     - rid: 2898975805842653487
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: Hell yeah.
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
@@ -110,7 +117,6 @@ MonoBehaviour:
     - rid: 2898975805842653489
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: That's sadge.
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues

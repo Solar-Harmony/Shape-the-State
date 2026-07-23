@@ -20,9 +20,7 @@ MonoBehaviour:
     ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt_Old: Bro, my king! I would like to go on a quest to find the long lost
-      grail fo real! I got a tip for treasure location.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -37,9 +35,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: If you would permit me. I need some funds to start up though. You
-      got me, bro?
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -54,8 +50,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt_Old: Yes
-      Prompt:
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -67,8 +62,12 @@ MonoBehaviour:
       SideEffects:
       - rid: 2898975805842653454
       FollowUpLines: []
-    - Prompt_Old: No
-      Prompt:
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 2898975805842653454
+        FollowUpLines: []
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -79,6 +78,10 @@ MonoBehaviour:
         m_LocalVariables: []
       SideEffects: []
       FollowUpLines: []
+      Outcomes:
+      - Weight: 1
+        SideEffects: []
+        FollowUpLines: []
   references:
     version: 2
     RefIds:

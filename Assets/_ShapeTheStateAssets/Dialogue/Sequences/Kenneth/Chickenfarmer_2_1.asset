@@ -21,9 +21,7 @@ MonoBehaviour:
     Conditions:
     - rid: 2898975805842653471
   Lines:
-  - Prompt_Old: H-hey my liege, t-the chicken has been found. But it -um- d-defecated
-      on the heirloom royal tapestry. Paying for a replacement would ruin m-me
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -38,9 +36,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: W-would you p-please forgive me and wave my debts? I-I've been saving
-      the money for a bigger c-chicken business
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -55,8 +51,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt_Old: Yes
-      Prompt:
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -71,8 +66,15 @@ MonoBehaviour:
       - rid: 2898975805842653474
       FollowUpLines:
       - rid: 2898975805842653475
-    - Prompt_Old: No
-      Prompt:
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 2898975805842653472
+        - rid: 2898975805842653473
+        - rid: 2898975805842653474
+        FollowUpLines:
+        - rid: 2898975805842653475
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -86,6 +88,13 @@ MonoBehaviour:
       - rid: 2898975805842653477
       FollowUpLines:
       - rid: 2898975805842653478
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 2898975805842653476
+        - rid: 2898975805842653477
+        FollowUpLines:
+        - rid: 2898975805842653478
   references:
     version: 2
     RefIds:
@@ -116,7 +125,6 @@ MonoBehaviour:
     - rid: 2898975805842653475
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: Ah t-thank you. I-i will not forget this
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
@@ -147,7 +155,6 @@ MonoBehaviour:
     - rid: 2898975805842653478
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: I-I'm s-sorry. Here's the money... I'm ruined
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues

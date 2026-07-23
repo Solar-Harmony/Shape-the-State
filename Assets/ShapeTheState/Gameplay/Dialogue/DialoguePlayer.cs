@@ -62,17 +62,33 @@ public class DialoguePlayer(
             
             int choiceIdx = await RequestPlayerChoiceAsync(line);
             DialogueChoice choice = line.Choices[choiceIdx];
+            DialogueOutcome outcome = PickRandomChoiceOutcome(choice);
             
-            foreach (var sideEffect in choice.SideEffects)
+            foreach (var sideEffect in outcome.SideEffects)
             {
                 sideEffects.Execute(sideEffect);
             }
             
-            if (choice.FollowUpLines is { Count: > 0 })
+            await ProcessLinesAsync(speaker, outcome.FollowUpLines);
+        }
+    }
+
+    private static DialogueOutcome PickRandomChoiceOutcome(DialogueChoice choice)
+    {
+        int totalWeights = choice.Outcomes.Sum(o => o.Weight);
+        float randomWeight = UnityEngine.Random.Range(0f, totalWeights);
+        int cumulative = 0;
+        
+        foreach (var outcome in choice.Outcomes)
+        {
+            cumulative += outcome.Weight;
+            if (cumulative >= randomWeight)
             {
-                await ProcessLinesAsync(speaker, choice.FollowUpLines);
+                return outcome;
             }
         }
+        
+        throw new Exception("Should not happen");
     }
 
     private async UniTask<int> RequestPlayerChoiceAsync(DialogueLine line)

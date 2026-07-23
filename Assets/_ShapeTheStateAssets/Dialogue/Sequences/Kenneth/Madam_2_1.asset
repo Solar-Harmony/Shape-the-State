@@ -21,9 +21,7 @@ MonoBehaviour:
     Conditions:
     - rid: 2898975805842653464
   Lines:
-  - Prompt_Old: Hey boy, in uncertain times, indulgences thrive in the shadows. Business
-      is booming, our girls are in demand.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -38,9 +36,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: We need funds to expand the red light district and build new buildings.
-      Will you help out?
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -55,8 +51,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt_Old: Yes
-      Prompt:
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -70,8 +65,14 @@ MonoBehaviour:
       - rid: 2898975805842653466
       FollowUpLines:
       - rid: 2898975805842653467
-    - Prompt_Old: No
-      Prompt:
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 2898975805842653465
+        - rid: 2898975805842653466
+        FollowUpLines:
+        - rid: 2898975805842653467
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -83,6 +84,11 @@ MonoBehaviour:
       SideEffects: []
       FollowUpLines:
       - rid: 2898975805842653468
+      Outcomes:
+      - Weight: 1
+        SideEffects: []
+        FollowUpLines:
+        - rid: 2898975805842653468
   references:
     version: 2
     RefIds:
@@ -108,7 +114,6 @@ MonoBehaviour:
     - rid: 2898975805842653467
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: Thanks boy, we'll begin posthaste
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
@@ -127,7 +132,6 @@ MonoBehaviour:
     - rid: 2898975805842653468
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: That's unfortunate boy.
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues

@@ -20,9 +20,7 @@ MonoBehaviour:
     ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt_Old: Hellooo dear.. It's been a while since you've visited our establishment,
-      your absence is felt.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -37,9 +35,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: Some men caused trouble and hurt our girls. They fled before we could
-      catch them. Could you dispatch some guards to catch them?
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -54,8 +50,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt_Old: Yes
-      Prompt:
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -69,8 +64,14 @@ MonoBehaviour:
       - rid: 2898975805842653438
       FollowUpLines:
       - rid: 2898975805842653439
-    - Prompt_Old: No
-      Prompt:
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 2898975805842653437
+        - rid: 2898975805842653438
+        FollowUpLines:
+        - rid: 2898975805842653439
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -83,6 +84,12 @@ MonoBehaviour:
       - rid: 2898975805842653440
       FollowUpLines:
       - rid: 2898975805842653441
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 2898975805842653440
+        FollowUpLines:
+        - rid: 2898975805842653441
   references:
     version: 2
     RefIds:
@@ -101,7 +108,6 @@ MonoBehaviour:
     - rid: 2898975805842653439
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: Thank you dear... I'll give you a discount your next visit
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
@@ -126,7 +132,6 @@ MonoBehaviour:
     - rid: 2898975805842653441
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: Oh you've changed dear. Goodbye.
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues

@@ -21,9 +21,7 @@ MonoBehaviour:
     Conditions:
     - rid: 2898975805842653455
   Lines:
-  - Prompt_Old: Amazing, my liege, I have come back from the toilet hole. Turns out,
-      there was a teleportation circle that immediately sent me to the North continent.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -38,10 +36,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: It dropped me 2 m from the air right onto an archmage's lap. My hand
-      grabbed a coin pouch by accident. He cursed me and sent me teleporting back
-      on the toilet seat.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:

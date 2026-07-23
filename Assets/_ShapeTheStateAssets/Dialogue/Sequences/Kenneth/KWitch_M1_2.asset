@@ -21,10 +21,7 @@ MonoBehaviour:
     Conditions:
     - rid: 2898975805842653430
   Lines:
-  - Prompt_Old: Greetings, King of the Humans. War is incoming. We must prepare as
-      much as possible. As soon as you assemble 500 population, we'll have enough
-      soldiers to draft for the war.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -39,10 +36,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: The council of high witches are currently unearthing ancient books
-      of arcane used for war. We kept them sealed, but I guess war is inevitable.
-      For the hope of peace!
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:

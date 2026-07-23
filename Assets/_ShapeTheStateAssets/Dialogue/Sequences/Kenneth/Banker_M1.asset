@@ -21,8 +21,7 @@ MonoBehaviour:
     Conditions:
     - rid: 2898975805842653393
   Lines:
-  - Prompt_Old: The sea traders are unsettled for some reason, It's hurting business!
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -37,9 +36,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: They speak of weird sightings of strange bony sillhouettes. But there
-      is no land beyond the Eastern Sea.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -54,8 +51,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: Business is hurting. Those supersticious fools!
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:

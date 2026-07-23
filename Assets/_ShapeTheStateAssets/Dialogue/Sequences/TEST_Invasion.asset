@@ -93,6 +93,10 @@ MonoBehaviour:
         m_LocalVariables: []
       SideEffects: []
       FollowUpLines: []
+      Outcomes:
+      - Weight: 1
+        SideEffects: []
+        FollowUpLines: []
     - Prompt:
         m_TableReference:
           m_TableCollectionName: GUID:9f3d61bfce46bb7489e4092d590b406a
@@ -104,6 +108,10 @@ MonoBehaviour:
         m_LocalVariables: []
       SideEffects: []
       FollowUpLines: []
+      Outcomes:
+      - Weight: 1
+        SideEffects: []
+        FollowUpLines: []
     - Prompt:
         m_TableReference:
           m_TableCollectionName: GUID:9f3d61bfce46bb7489e4092d590b406a
@@ -115,6 +123,10 @@ MonoBehaviour:
         m_LocalVariables: []
       SideEffects: []
       FollowUpLines: []
+      Outcomes:
+      - Weight: 1
+        SideEffects: []
+        FollowUpLines: []
   references:
     version: 2
     RefIds:

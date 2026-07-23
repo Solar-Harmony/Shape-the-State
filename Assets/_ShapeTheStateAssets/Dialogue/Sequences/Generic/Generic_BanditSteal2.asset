@@ -20,9 +20,7 @@ MonoBehaviour:
     ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt_Old: I would steal from you, but it looks like you are literally broke
-      af. How tf?!
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -38,8 +36,7 @@ MonoBehaviour:
       - rid: 6591873604845044053
     SideEffects: []
     Choices:
-    - Prompt_Old: Ha! Good riddance.
-      Prompt:
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -50,8 +47,11 @@ MonoBehaviour:
         m_LocalVariables: []
       SideEffects: []
       FollowUpLines: []
-  - Prompt_Old: Give me all of your money. Now!
-    Prompt:
+      Outcomes:
+      - Weight: 1
+        SideEffects: []
+        FollowUpLines: []
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -67,8 +67,7 @@ MonoBehaviour:
       - rid: 6591873604845044054
     SideEffects: []
     Choices:
-    - Prompt_Old: Fine.
-      Prompt:
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -80,8 +79,12 @@ MonoBehaviour:
       SideEffects:
       - rid: 6591873604845044055
       FollowUpLines: []
-    - Prompt_Old: Never, rogue!
-      Prompt:
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 6591873604845044055
+        FollowUpLines: []
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -94,6 +97,12 @@ MonoBehaviour:
       - rid: 6591873604845044056
       - rid: 6591873604845044057
       FollowUpLines: []
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 6591873604845044056
+        - rid: 6591873604845044057
+        FollowUpLines: []
   references:
     version: 2
     RefIds:

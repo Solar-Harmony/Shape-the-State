@@ -21,9 +21,7 @@ MonoBehaviour:
     Conditions:
     - rid: 2898975805842653490
   Lines:
-  - Prompt_Old: Hohoho..... So you know, war is upon us young friend. The Boss of
-      the Humans is needed. Devastation is certain and misery will flood.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -38,9 +36,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: But the Fat Dragon Kingdom will supply the food for the Mirwyn Alliance
-      against those spooky skellies. Let's win to have more days to enjoy ourselves!
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:

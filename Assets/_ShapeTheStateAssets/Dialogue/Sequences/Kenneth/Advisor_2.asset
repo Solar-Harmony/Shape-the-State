@@ -20,9 +20,7 @@ MonoBehaviour:
     ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt_Old: My dear king, the villagers have petitioned to welcome the Amazing
-      Wolf Circus into our village.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -37,9 +35,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices: []
-  - Prompt_Old: Their shows would bring joy and festivities while they're here, but
-      we need some gold to set it up. Should we accept it?
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
@@ -54,8 +50,7 @@ MonoBehaviour:
       Conditions: []
     SideEffects: []
     Choices:
-    - Prompt_Old: Yes
-      Prompt:
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -70,8 +65,15 @@ MonoBehaviour:
       - rid: 2898975805842653398
       FollowUpLines:
       - rid: 2898975805842653399
-    - Prompt_Old: No
-      Prompt:
+      Outcomes:
+      - Weight: 1
+        SideEffects:
+        - rid: 2898975805842653396
+        - rid: 2898975805842653397
+        - rid: 2898975805842653398
+        FollowUpLines:
+        - rid: 2898975805842653399
+    - Prompt:
         m_TableReference:
           m_TableCollectionName: Dialogues
         m_TableEntryReference:
@@ -83,6 +85,11 @@ MonoBehaviour:
       SideEffects: []
       FollowUpLines:
       - rid: 2898975805842653400
+      Outcomes:
+      - Weight: 1
+        SideEffects: []
+        FollowUpLines:
+        - rid: 2898975805842653400
   references:
     version: 2
     RefIds:
@@ -106,7 +113,6 @@ MonoBehaviour:
     - rid: 2898975805842653399
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: Very well, all the kids will be happy
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues
@@ -125,7 +131,6 @@ MonoBehaviour:
     - rid: 2898975805842653400
       type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
       data:
-        Prompt_Old: Very well
         Prompt:
           m_TableReference:
             m_TableCollectionName: Dialogues

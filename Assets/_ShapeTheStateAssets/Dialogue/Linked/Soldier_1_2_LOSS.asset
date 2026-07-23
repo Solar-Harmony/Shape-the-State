@@ -20,10 +20,7 @@ MonoBehaviour:
     ConditionsMetWhen: 0
     Conditions: []
   Lines:
-  - Prompt_Old: I'm back from my quest. Fah. Turns out the tip was fake, there was
-      nothing at the location. Some lolcow must've baited me. I'll find them bands
-      next time., bruh.
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:

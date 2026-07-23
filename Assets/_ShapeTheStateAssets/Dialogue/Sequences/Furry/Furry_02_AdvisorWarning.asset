@@ -21,9 +21,7 @@ MonoBehaviour:
     Conditions:
     - rid: 6591873604845044062
   Lines:
-  - Prompt_Old: 'Sire, I must caution you that I have never heard of this strange
-      character. '
-    Prompt:
+  - Prompt:
       m_TableReference:
         m_TableCollectionName: Dialogues
       m_TableEntryReference:
