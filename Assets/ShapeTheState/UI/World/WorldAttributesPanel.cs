@@ -61,10 +61,10 @@ public class WorldAttributesPanel : MonoBehaviour
         }
         else
         {
-            label.style.color = StyleKeyword.None;
+            label.style.color = StyleKeyword.Initial;
         }
             
-        AnimateAspect(parent.Q<VisualElement>("root")).Forget();
+        AnimateAspect(parent).Forget();
     }
 
     private async UniTaskVoid AnimateAspect(VisualElement elem)
