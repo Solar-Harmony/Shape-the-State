@@ -180,6 +180,12 @@ public class DialogueOutlinerWindow : EditorWindow
         });
         _listView.columns.Add(new Column
         {
+            name = "Speaker", title = "Speaker", width = 130,
+            makeCell = MakeSpeakerCell, bindCell = BindSpeakerCell,
+            comparison = (i1, i2) => string.CompareOrdinal(_items[i1].SpeakerName, _items[i2].SpeakerName)
+        });
+        _listView.columns.Add(new Column
+        {
             name = "Status", title = "Status", width = 0, stretchable = true,
             makeCell = MakeStatusCell, bindCell = BindStatusCell,
             comparison = (i1, i2) => _items[i1].Status.Type.CompareTo(_items[i2].Status.Type)
@@ -251,7 +257,7 @@ public class DialogueOutlinerWindow : EditorWindow
         if (search.Length > 0)
         {
             string lower = search.ToLowerInvariant();
-            query = query.Where(i => i.Sequence.name.ToLowerInvariant().Contains(lower));
+            query = query.Where(i => i.Sequence.name.ToLowerInvariant().Contains(lower) || i.SpeakerName.ToLowerInvariant().Contains(lower));
         }
 
         _items.Clear();
@@ -405,6 +411,18 @@ public class DialogueOutlinerWindow : EditorWindow
     private void BindNameCell(VisualElement element, int index)
     {
         ((Label)element).text = _items[index].Sequence.name;
+    }
+
+    private static VisualElement MakeSpeakerCell()
+    {
+        var label = new Label();
+        label.AddToClassList("cell-contents");
+        return label;
+    }
+
+    private void BindSpeakerCell(VisualElement element, int index)
+    {
+        ((Label)element).text = _items[index].SpeakerName;
     }
 
     private VisualElement MakeStatusCell()
