@@ -89,9 +89,6 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      SideEffects: []
-      FollowUpLines:
-      - rid: 3782067795074220111
       Outcomes:
       - Weight: 1
         SideEffects: []
@@ -106,9 +103,6 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      SideEffects:
-      - rid: 9013098226039914582
-      FollowUpLines: []
       Outcomes:
       - Weight: 1
         SideEffects:

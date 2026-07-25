@@ -1,12 +1,9 @@
 using System;
 using ArtificeToolkit.Attributes;
 using CleanLocalizedStringInspector;
-using Codice.CM.Client.Differences.Graphic;
 using ShapeTheState.Gameplay.Dialogue.Localization;
 using ShapeTheState.Gameplay.World.Conditions;
-using UnityEngine;
 using UnityEngine.Localization;
-using UnityEngine.Serialization;
 
 namespace ShapeTheState.Gameplay.Dialogue.Sequence;
 
