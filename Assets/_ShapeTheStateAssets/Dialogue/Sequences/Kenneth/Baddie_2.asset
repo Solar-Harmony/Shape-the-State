@@ -22,10 +22,10 @@ MonoBehaviour:
   Lines:
   - Prompt:
       m_TableReference:
-        m_TableCollectionName: Dialogues
+        m_TableCollectionName: GUID:9f3d61bfce46bb7489e4092d590b406a
       m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: BADDIE_2_0
+        m_KeyId: 83535330271242
+        m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
@@ -44,10 +44,6 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      SideEffects:
-      - rid: 2898975805842653481
-      FollowUpLines:
-      - rid: 2898975805842653482
       Outcomes:
       - Weight: 1
         SideEffects:
@@ -63,10 +59,6 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      SideEffects:
-      - rid: 2898975805842653483
-      FollowUpLines:
-      - rid: 2898975805842653484
       Outcomes:
       - Weight: 1
         SideEffects:
