@@ -44,7 +44,11 @@ public class WorldAttributesPanel : MonoBehaviour
             widget.Q<Label>("name").text = aspect.Name;
             widget.Q<Label>("value").text = aspect.StartingValue.ToString();
             widget.contentContainer.AddToClassList(GetAspectKey(aspect));
-                
+
+            widget.contentContainer.style.transitionProperty = new StyleList<StylePropertyName>([new StylePropertyName("scale")]);
+            widget.contentContainer.style.transitionDuration = new StyleList<TimeValue>([new TimeValue(100, TimeUnit.Millisecond)]);
+            widget.contentContainer.style.transitionTimingFunction = new StyleList<EasingFunction>([new EasingFunction(EasingMode.Ease)]);
+
             _aspects.Add(widget);
         }
     }
