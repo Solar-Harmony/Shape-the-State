@@ -61,6 +61,8 @@ public class DialogueOutlinerWindow : EditorWindow
     private List<SequenceItem> _items = new();
     private ToolbarSearchField _searchField;
 
+    private int _renamingIndex = -1;
+
     private Label _dayLabel;
     private VisualElement _conditionDetailsPanel;
     private ScrollView _conditionDetailsContent;
@@ -147,6 +149,8 @@ public class DialogueOutlinerWindow : EditorWindow
         _allItems.Clear();
         _items.Clear();
         rootVisualElement.Clear();
+
+        rootVisualElement.RegisterCallback<KeyDownEvent>(OnGlobalKeyDown);
 
         var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/ShapeTheState/GameplayEditor/DialogueOutliner/DialogueOutliner.uss");
         Debug.Assert(styleSheet);
@@ -401,16 +405,61 @@ public class DialogueOutlinerWindow : EditorWindow
 
     // ── Cell factories ────────────────────────────────────────────────
 
-    private static VisualElement MakeNameCell()
+    private VisualElement MakeNameCell()
     {
-        var label = new Label();
+        var container = new VisualElement();
+        container.style.flexDirection = FlexDirection.Row;
+        container.style.flexGrow = 1;
+
+        var label = new Label { name = "name-label" };
         label.AddToClassList("cell-contents");
-        return label;
+        container.Add(label);
+
+        var textField = new TextField { name = "rename-field", selectAllOnFocus = true };
+        textField.AddToClassList("cell-contents");
+        textField.style.display = DisplayStyle.None;
+        container.Add(textField);
+
+        container.AddManipulator(new ContextualMenuManipulator(evt =>
+        {
+            if (evt.currentTarget is VisualElement cell && cell.userData is int idx)
+            {
+                evt.menu.AppendAction("Rename", _ =>
+                {
+                    _listView.SetSelection(idx);
+                    _renamingIndex = idx;
+                    _listView.RefreshItems();
+                });
+            }
+        }));
+
+        return container;
     }
 
     private void BindNameCell(VisualElement element, int index)
     {
-        ((Label)element).text = _items[index].Sequence.name;
+        element.userData = index;
+
+        var label = element.Q<Label>("name-label");
+        var textField = element.Q<TextField>("rename-field");
+
+        if (index == _renamingIndex)
+        {
+            label.style.display = DisplayStyle.None;
+            textField.style.display = DisplayStyle.Flex;
+            textField.SetValueWithoutNotify(_items[index].Sequence.name);
+            textField.schedule.Execute(() => textField.Focus());
+            textField.RegisterCallback<KeyDownEvent>(OnRenameKeyDown, TrickleDown.TrickleDown);
+            textField.RegisterCallback<FocusOutEvent>(OnRenameFocusOut);
+        }
+        else
+        {
+            label.style.display = DisplayStyle.Flex;
+            label.text = _items[index].Sequence.name;
+            textField.style.display = DisplayStyle.None;
+            textField.UnregisterCallback<KeyDownEvent>(OnRenameKeyDown, TrickleDown.TrickleDown);
+            textField.UnregisterCallback<FocusOutEvent>(OnRenameFocusOut);
+        }
     }
 
     private static VisualElement MakeSpeakerCell()
@@ -504,5 +553,60 @@ public class DialogueOutlinerWindow : EditorWindow
             DialogueSequencePool.DebugOverrideSequences.Add(item.Sequence);
         else
             DialogueSequencePool.DebugOverrideSequences.Remove(item.Sequence);
+    }
+
+    private void OnGlobalKeyDown(KeyDownEvent evt)
+    {
+        if (evt.keyCode == KeyCode.F2 && _listView?.selectedIndex >= 0 && _renamingIndex < 0)
+        {
+            _renamingIndex = _listView.selectedIndex;
+            _listView.RefreshItems();
+            evt.StopPropagation();
+        }
+    }
+
+    private void OnRenameKeyDown(KeyDownEvent evt)
+    {
+        if (evt.keyCode == KeyCode.Return || evt.keyCode == KeyCode.KeypadEnter)
+        {
+            if (evt.currentTarget is TextField textField)
+                CommitRename(textField.value);
+            evt.StopPropagation();
+        }
+        else if (evt.keyCode == KeyCode.Escape)
+        {
+            CancelRename();
+            evt.StopPropagation();
+        }
+    }
+
+    private void OnRenameFocusOut(FocusOutEvent evt)
+    {
+        if (evt.currentTarget is TextField textField)
+            CommitRename(textField.value);
+    }
+
+    private void CommitRename(string newName)
+    {
+        if (_renamingIndex < 0 || _renamingIndex >= _items.Count) return;
+
+        var item = _items[_renamingIndex];
+        string oldPath = AssetDatabase.GetAssetPath(item.Sequence);
+
+        _renamingIndex = -1;
+        _listView.RefreshItems();
+
+        if (!string.IsNullOrWhiteSpace(newName) && newName.Trim() != item.Sequence.name)
+        {
+            string error = AssetDatabase.RenameAsset(oldPath, newName.Trim());
+            if (!string.IsNullOrEmpty(error))
+                Debug.LogError($"Failed to rename asset: {error}");
+        }
+    }
+
+    private void CancelRename()
+    {
+        _renamingIndex = -1;
+        _listView.RefreshItems();
     }
 }
