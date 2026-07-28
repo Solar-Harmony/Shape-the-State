@@ -6195,7 +6195,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Character.ThroneRoomEdgeSnapper
   _edge: 0
-  _edgeOffset: -1
+  _edgeOffset: -0.5
   _offScreenMargin: 2
   _spriteRenderer: {fileID: 647203711}
 --- !u!1 &765636650

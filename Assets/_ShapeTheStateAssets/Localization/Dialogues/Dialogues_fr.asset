@@ -59,6 +59,22 @@ MonoBehaviour:
     m_Localized: Yanick de Sabrevois
     m_Metadata:
       m_Items: []
+  - m_Id: 83535326076929
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631368
+    m_Localized: Femme de Joie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631384
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 83535359631380
+    m_Localized: Mendiant
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

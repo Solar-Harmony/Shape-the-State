@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 83535284133888
-    m_Localized: My dear king, the villagers are planning a party to commemorate
+    m_Localized: Your Highness, the villagers are planning a party to commemorate
       the eve of spring. Will you fund some of the Goblin beer?
     m_Metadata:
       m_Items: []
@@ -32,13 +32,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535326076928
-    m_Localized: My dear king, the villagers have petitioned to welcome the Amazing
-      Wolf Circus into our village.
+    m_Localized: My dear king, I am happy to announce the seasonal circus is coming
+      to town this week. Their shows are certain to bring joy to all.
     m_Metadata:
       m_Items: []
   - m_Id: 83535326076929
-    m_Localized: Their shows would bring joy and festivities while they're here,
-      but we need some gold to set it up. Should we accept it?
+    m_Localized: As a token of support for their art, the organisers request a royal
+      contribution of gold. Shall we provide?
     m_Metadata:
       m_Items: []
   - m_Id: 83535326076930
@@ -46,7 +46,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535326076931
-    m_Localized: Very well, all the kids will be happy
+    m_Localized: Excellent! . I'm sure they will appreciate your patronage.
     m_Metadata:
       m_Items: []
   - m_Id: 83535326076932
@@ -54,7 +54,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535326076933
-    m_Localized: Very well
+    m_Localized: As you command. I shall inform the organisers.
     m_Metadata:
       m_Items: []
   - m_Id: 83535326076934
@@ -254,15 +254,14 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535334465545
-    m_Localized: Amazing, my liege, I have come back from the toilet hole. Turns
-      out, there was a teleportation circle that immediately sent me to the North
-      continent.
+    m_Localized: Amazing, my liege, I have come back from the portal. Turns out,
+      there was a teleportation circle that immediately sent me to the North continent.
     m_Metadata:
       m_Items: []
   - m_Id: 83535334465546
     m_Localized: It dropped me 2 m from the air right onto an archmage's lap. My
       hand grabbed a coin pouch by accident. He cursed me and sent me teleporting
-      back on the toilet seat.
+      back on the portal.
     m_Metadata:
       m_Items: []
   - m_Id: 83535334465547
@@ -403,15 +402,14 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535338659867
-    m_Localized: The kids love watching the wolf race and the wolf juggling demo.
-      The dress-up-as-wolf show is a hit and some adults tagging along feel something
-      awakening in them...
+    m_Localized: People report the circus is a wholesome event! Kids love watching
+      the fireworks. The drinking show is a hit as well amongst people of all ages.
     m_Metadata:
       m_Items: []
   - m_Id: 83535338659868
-    m_Localized: My liege. I once was your father's personal assistant before he
-      had be rot in a closet. I am told you are a different man. May I resume my
-      duties as the royal entertainer?
+    m_Localized: My liege. I once was your father's fool before he had be rot in
+      a closet. I am told you are a different man. May I resume my duties as the
+      royal entertainer?
     m_Metadata:
       m_Items: []
   - m_Id: 83535338659869
@@ -490,7 +488,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535342854154
-    m_Localized: Heh, no crying in the casino. I'll see you at Wendy's, degen.
+    m_Localized: Heh, no crying in the casino. I'll see you at the tavern, you knavish
+      degenerate!
     m_Metadata:
       m_Items: []
   - m_Id: 83535342854155
@@ -634,8 +633,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535347048463
-    m_Localized: Unlike you, I have been king for a long time! In the Fat Dragon
-      Federation, the leader is decided by who is fattest.
+    m_Localized: Unlike you, I have been king for a long time! In the Dragon Federation,
+      the leader is decided by who is fattest.
     m_Metadata:
       m_Items: []
   - m_Id: 83535347048464
@@ -654,7 +653,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535347048467
-    m_Localized: But the Fat Dragon Kingdom will supply the food for the Mirwyn Alliance
+    m_Localized: But the Dragon Kingdom will supply the food for the Mirwyn Alliance
       against those spooky skellies. Let's win to have more days to enjoy ourselves!
     m_Metadata:
       m_Items: []
@@ -780,7 +779,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535351242755
-    m_Localized: Thanks boy, we'll begin posthaste
+    m_Localized: Thanks boy, we'll begin posthaste.
     m_Metadata:
       m_Items: []
   - m_Id: 83535351242756
@@ -829,12 +828,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535351242766
-    m_Localized: ALLAHU AKBAR!!!! (A feral child. They're rare these days, but becoming
-      more and more common. I wonder what he wants.)
+    m_Localized: (A child of the wild). They're rare these days, but becoming more
+      and more common. I wonder what he wants.)
     m_Metadata:
       m_Items: []
   - m_Id: 83535351242767
-    m_Localized: Pipipooopooo!!!!! (Does this mean he's needs the bathroom?)
+    m_Localized: 'AAAaaaaaAaaAaA!!!!! '
     m_Metadata:
       m_Items: []
   - m_Id: 83535351242768
@@ -873,8 +872,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535355437062
-    m_Localized: Bro, my king! I would like to go on a quest to find the long lost
-      grail fo real! I got a tip for treasure location.
+    m_Localized: Good day, my king! I would like to go on a quest to find the long
+      lost grail fo real! I got a tip for treasure location.
     m_Metadata:
       m_Items: []
   - m_Id: 83535355437063
@@ -891,21 +890,20 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535355437066
-    m_Localized: I'm back from my quest. Fah. Turns out the tip was fake, there was
-      nothing at the location. Some lolcow must've baited me. I'll find them bands
-      next time., bruh.
+    m_Localized: I'm back from my quest. Alas! Turns out the tip was fake, there
+      was nothing at the location. Some knave must've baited me. I'll find them bands
+      next time, I swear it!
     m_Metadata:
       m_Items: []
   - m_Id: 83535355437067
-    m_Localized: I'm back from my quest. Yo you won't believe bro-king. I found the
-      fattest stash no cap. I got the SSS tier loot box. It wasn't the grail, but
-      it's fire.
+    m_Localized: I'm back from my quest. You won't believe it, sire. I didn't find
+      the grail, but here are some riches to remember!
     m_Metadata:
       m_Items: []
   - m_Id: 83535355437068
-    m_Localized: Yo wassup bro. My sword is not shiny is enough. Can you give me
-      some gold so I can keep my reputation as the Human Knight of Bright Light (self
-      described).
+    m_Localized: Your tremendous lordship. My sword is not shiny is enough. Can you
+      give me some gold so I can keep my reputation as the Human Knight of Bright
+      Light (self described).
     m_Metadata:
       m_Items: []
   - m_Id: 83535355437069
@@ -925,9 +923,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535355437073
-    m_Localized: Hey bro. There is this cute waitress at the bar. I've been trying
-      to woo her, to not avail. Can you give me enough gold to buy a bouquet? Help
-      a guy out
+    m_Localized: Greatmost highness. There is this cute lady at the tavern. I've
+      been trying to woo her, to not avail. Can you give me enough gold to buy a
+      bouquet? Help a guy out
     m_Metadata:
       m_Items: []
   - m_Id: 83535355437074
@@ -935,7 +933,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535355437075
-    m_Localized: Thanks bro
+    m_Localized: Thanks, milord!
     m_Metadata:
       m_Items: []
   - m_Id: 83535355437076
@@ -947,7 +945,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535355437078
-    m_Localized: Hi!! I found a nut. For you! Do you like it?
+    m_Localized: Hi!! I found a pinecone. For you! Do you like it?
     m_Metadata:
       m_Items: []
   - m_Id: 83535355437079
@@ -1044,7 +1042,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631368
-    m_Localized: Baddie
+    m_Localized: "Lady of the Night\t"
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631369
@@ -1056,15 +1054,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631371
-    m_Localized: Really versatile butler
+    m_Localized: Royal Butler
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631372
-    m_Localized: chicken
+    m_Localized: Chicken
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631373
-    m_Localized: chicken farmer
+    m_Localized: Chicken Farmer
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631374
@@ -1080,11 +1078,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631377
-    m_Localized: Casino Owner
+    m_Localized: House of Riches' Owner
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631378
-    m_Localized: Baddie Musketeer
+    m_Localized: Dame Pathos
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631379
@@ -1096,11 +1094,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631381
-    m_Localized: Fattest Dragon
+    m_Localized: Lords of the Dragons
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631382
-    m_Localized: Cyber Queen
+    m_Localized: Queen of Cyberia
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631383
@@ -1108,11 +1106,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631384
-    m_Localized: madam
+    m_Localized: Brothel Owner
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631385
-    m_Localized: Rakrak the feral child
+    m_Localized: Rakrak, the Feral Child
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631386
@@ -1124,7 +1122,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 83535359631388
-    m_Localized: Lil timmy
+    m_Localized: Lil' Alphonse
     m_Metadata:
       m_Items: []
   - m_Id: 122729066913792
@@ -1166,7 +1164,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3774745219686400
-    m_Localized: Do this slave
+    m_Localized: Do this, knave
     m_Metadata:
       m_Items: []
   - m_Id: 3783431338057728
