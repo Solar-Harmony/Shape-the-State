@@ -53,7 +53,7 @@ public class GameplayLoopController(
 
         while (true)
         {
-            var sequencesToProcess = new Queue<DialogueSequenceSO>(sequences.ConsumeDailySequences());
+            var sequencesToProcess = new Queue<DialogueSequenceSO>(sequences.BuildDailySequences());
             while (sequencesToProcess.Count > 0)
             {
                 var sequence = sequencesToProcess.Dequeue();

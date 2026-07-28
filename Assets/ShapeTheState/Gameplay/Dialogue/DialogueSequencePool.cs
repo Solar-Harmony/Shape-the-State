@@ -75,13 +75,11 @@ public class DialogueSequencePool(
     /// <summary>
     /// Builds the list of sequences that should be played today.
     /// 1. Checks if repeatable sequences on cooldown can now be played again 
-    /// 2. Plays today's scheduled sequences, with recursive side-effect drain
-    /// 3. Plays force-policy sequences whose conditions are met
-    /// 4. If we still have time, fills remaining from random pool
-    /// Sequences scheduled with DaysFromNow=0 via side effects play immediately
-    /// after the triggering sequence (recursively).
+    /// 2. Adds today's scheduled sequences
+    /// 3. Adds force-policy sequences whose conditions are met
+    /// 4. If we still have space, fills remaining from random pool
     /// </summary>
-    public IEnumerable<DialogueSequenceSO> ConsumeDailySequences()
+    public IEnumerable<DialogueSequenceSO> BuildDailySequences()
     {
 #if UNITY_EDITOR
         if (DebugOverrideSequences.Count > 0)
@@ -116,10 +114,9 @@ public class DialogueSequencePool(
                 continue;
             }
 
-            foreach (var result in RecursiveYieldSequence(seq))
-            {
-                yield return result;
-            }
+            _playedToday++;
+            CommitSequence(seq);
+            yield return seq;
         }
 
         foreach (var seq in _conditionalSequences)
@@ -134,10 +131,9 @@ public class DialogueSequencePool(
             if (bInCooldown)
                 continue;
 
-            foreach (var result in RecursiveYieldSequence(seq))
-            {
-                yield return result;
-            }
+            _playedToday++;
+            CommitSequence(seq);
+            yield return seq;
         }
 
         while (_playedToday < config.MinSequencesPerDay)
@@ -155,35 +151,14 @@ public class DialogueSequencePool(
                 _quarantinedPool.Add(seq);
                 continue;
             }
-            
-            foreach (var result in RecursiveYieldSequence(seq))
-                yield return result;
+
+            _playedToday++;
+            CommitSequence(seq);
+            yield return seq;
         }
     }
 
-    private IEnumerable<DialogueSequenceSO> RecursiveYieldSequence(DialogueSequenceSO sequence)
-    {
-        _playedToday++;
-        TryConsumeSequence(sequence);
-        yield return sequence;
-
-        while (true)
-        {
-            var subScheduledSequences = scheduleScheduler.ConsumeDailySchedule();
-            if (subScheduledSequences.Count == 0)
-                yield break;
-            
-            foreach (var sub in subScheduledSequences)
-            {
-                // note that we don't increment _playedToday here. immediately scheduled sequences don't count towards the min
-                // since they're usually "reactions" by another character
-                TryConsumeSequence(sub);
-                yield return sub;
-            }
-        }
-    }
-
-    private void TryConsumeSequence(DialogueSequenceSO sequence)
+    private void CommitSequence(DialogueSequenceSO sequence)
     {
         if (sequence.ConditionPolicy == DialogueConditionPolicy.Ignore)
         {
