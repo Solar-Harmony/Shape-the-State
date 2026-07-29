@@ -1,5 +1,6 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using ShapeTheState.Crowd;
 using ShapeTheState.Gameplay.GameplayLoop;
 using ShapeTheState.Gameplay.World.Attributes;
 using ShapeTheState.Utils;

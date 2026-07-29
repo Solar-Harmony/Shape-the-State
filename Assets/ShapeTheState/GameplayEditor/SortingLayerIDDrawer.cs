@@ -1,4 +1,4 @@
-using ShapeTheState.Gameplay.World.Crowd;
+using ShapeTheState.Crowd;
 using UnityEditor;
 using UnityEngine;
 

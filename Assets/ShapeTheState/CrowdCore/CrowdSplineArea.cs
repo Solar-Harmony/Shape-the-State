@@ -4,10 +4,8 @@ using UnityEngine;
 using UnityEngine.Splines;
 using Random = UnityEngine.Random;
 
-namespace ShapeTheState.Gameplay.World.Crowd;
+namespace ShapeTheState.Crowd;
 
-// Samples a spline into a world-space 2D polygon and answers containment / random-point
-// queries. Used to constrain where crowd sprites are allowed to wander.
 public class CrowdSplineArea
 {
     private readonly SplineContainer _container;
@@ -29,7 +27,6 @@ public class CrowdSplineArea
         Rebuild();
     }
 
-    // Re-samples the spline. Call again if the spline is edited at runtime.
     public void Rebuild()
     {
         _polygon.Clear();
@@ -56,7 +53,6 @@ public class CrowdSplineArea
         _bounds = Rect.MinMaxRect(minX, minY, maxX, maxY);
     }
 
-    // Ray-casting point-in-polygon test on the XY plane.
     public bool Contains(Vector2 point)
     {
         if (!IsValid || !_bounds.Contains(point))
@@ -81,10 +77,6 @@ public class CrowdSplineArea
         return inside;
     }
 
-    // Rejection-samples a random point inside the polygon. Falls back to the bounds
-    // centre if the polygon is too thin to hit within the attempt budget.
-    // topBias > 0 skews the vertical distribution toward the top of the area
-    // (0 = uniform); rejection sampling preserves that bias within the polygon.
     public Vector2 RandomPointInside(float topBias = 0f, int maxAttempts = 24)
     {
         if (!IsValid)
@@ -106,7 +98,6 @@ public class CrowdSplineArea
         return _bounds.center;
     }
 
-    // Draws the sampled polygon for debugging in the editor.
     public void DrawGizmos()
     {
         if (!IsValid)

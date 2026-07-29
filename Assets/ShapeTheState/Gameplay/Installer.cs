@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ShapeTheState.Crowd;
 using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.GameplayLoop;
@@ -66,6 +67,7 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         
         PolymorphicBind<IWorldCondition>();
         PolymorphicBind<ISideEffect>();
+        PolymorphicBind<ICrowdModuleService>();
     }
 
     private void PolymorphicBind<T>()

@@ -1,0 +1,12 @@
+using System;
+using UnityEngine;
+
+namespace ShapeTheState.Crowd;
+
+[Serializable]
+public abstract class CrowdModule
+{
+    public bool Enabled = true;
+
+    public virtual string DisplayName => GetType().Name;
+}
