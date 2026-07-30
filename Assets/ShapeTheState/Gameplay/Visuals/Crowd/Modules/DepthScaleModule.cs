@@ -7,11 +7,12 @@ namespace ShapeTheState.Gameplay.World.Crowd;
 [Serializable]
 public class DepthScaleModuleConfig : CrowdModule
 {
-    [Min(0f)] public float ScaleAtBottom = 0.35f;
-    [Min(0f)] public float ScaleAtTop = 0.15f;
-    [Min(0f)] public float TopBias = 1.5f;
+    [Min(0f)] public float ScaleAtBottom = 0.75f;
+    [Min(0f)] public float ScaleAtTop = 0.02f;
 
     public override string DisplayName => "Depth Scale";
+
+    public override Type[] DependsOn => new[] { typeof(CrowdSpawnModuleConfig), typeof(CrowdSimulationModuleConfig) };
 }
 
 public class DepthScaleModule : CrowdModuleService<DepthScaleModuleConfig>

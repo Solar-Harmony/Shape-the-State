@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using ShapeTheState.Crowd;
 using UnityEditor;
 using UnityEngine;
@@ -11,6 +12,7 @@ public class ModularCrowdRendererEditor : Editor
 {
     private SerializedProperty _modulesProp;
     private int _removeIndex = -1;
+    private (int from, int to) _moveIndices = (-1, -1);
 
     private void OnEnable()
     {
@@ -22,6 +24,7 @@ public class ModularCrowdRendererEditor : Editor
         serializedObject.Update();
 
         DrawSharedProperties();
+        DrawDependencyWarnings();
         DrawModuleList();
         serializedObject.ApplyModifiedProperties();
 
@@ -29,6 +32,13 @@ public class ModularCrowdRendererEditor : Editor
         {
             _modulesProp.DeleteArrayElementAtIndex(_removeIndex);
             _removeIndex = -1;
+            serializedObject.ApplyModifiedProperties();
+        }
+
+        if (_moveIndices.from >= 0)
+        {
+            _modulesProp.MoveArrayElement(_moveIndices.from, _moveIndices.to);
+            _moveIndices = (-1, -1);
             serializedObject.ApplyModifiedProperties();
         }
     }
@@ -39,13 +49,59 @@ public class ModularCrowdRendererEditor : Editor
 
         EditorGUILayout.PropertyField(serializedObject.FindProperty("_boundsSpline"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("_splineSampleCount"));
-        EditorGUILayout.PropertyField(serializedObject.FindProperty("_material"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("_sprites"));
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("_spritesFaceRight"));
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("_material"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("_sortingLayerID"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("_orderInLayer"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("_maxInstances"));
 
         EditorGUILayout.Space(8);
+    }
+
+    private void DrawDependencyWarnings()
+    {
+        if (_modulesProp.arraySize == 0)
+            return;
+
+        var presentTypes = new HashSet<Type>();
+        var moduleMap = new Dictionary<Type, CrowdModule>();
+        var enabledMap = new Dictionary<Type, bool>();
+
+        for (int i = 0; i < _modulesProp.arraySize; i++)
+        {
+            var elem = _modulesProp.GetArrayElementAtIndex(i);
+            if (elem.managedReferenceValue is CrowdModule module)
+            {
+                presentTypes.Add(module.GetType());
+                moduleMap[module.GetType()] = module;
+                var ep = elem.FindPropertyRelative("Enabled");
+                enabledMap[module.GetType()] = ep != null && ep.boolValue;
+            }
+        }
+
+        var warnings = new List<string>();
+
+        foreach (var (type, module) in moduleMap)
+        {
+            foreach (var depType in module.DependsOn)
+            {
+                if (!presentTypes.Contains(depType))
+                {
+                    warnings.Add($"'{module.DisplayName}' requires '{depType.Name}' but it is not in the module list.");
+                }
+                else if (enabledMap.TryGetValue(depType, out var depEnabled) && !depEnabled && enabledMap[type])
+                {
+                    warnings.Add($"'{module.DisplayName}' requires '{depType.Name}' but it is disabled.");
+                }
+            }
+        }
+
+        if (warnings.Count > 0)
+        {
+            EditorGUILayout.HelpBox(string.Join("\n", warnings), MessageType.Warning);
+            EditorGUILayout.Space(4);
+        }
     }
 
     private void DrawModuleList()
@@ -73,19 +129,31 @@ public class ModularCrowdRendererEditor : Editor
         EditorGUILayout.BeginHorizontal();
 
         var enabledProp = element.FindPropertyRelative("Enabled");
+        bool blocked = false;
         if (enabledProp != null)
-            enabledProp.boolValue = EditorGUILayout.ToggleLeft(
-                module.DisplayName, enabledProp.boolValue, EditorStyles.boldLabel);
+        {
+            bool wasEnabled = enabledProp.boolValue;
+            bool newEnabled = EditorGUILayout.ToggleLeft(
+                module.DisplayName, wasEnabled, EditorStyles.boldLabel);
+
+            if (wasEnabled && !newEnabled && HasEnabledDependent(module.GetType(), index))
+            {
+                newEnabled = true;
+                blocked = true;
+            }
+
+            enabledProp.boolValue = newEnabled;
+        }
         else
             EditorGUILayout.LabelField(module.DisplayName, EditorStyles.boldLabel);
 
         GUILayout.FlexibleSpace();
 
         if (GUILayout.Button("↑", GUILayout.Width(22)) && index > 0)
-            _modulesProp.MoveArrayElement(index, index - 1);
+            _moveIndices = (index, index - 1);
 
         if (GUILayout.Button("↓", GUILayout.Width(22)) && index < _modulesProp.arraySize - 1)
-            _modulesProp.MoveArrayElement(index, index + 1);
+            _moveIndices = (index, index + 1);
 
         if (GUILayout.Button("✕", GUILayout.Width(22)))
         {
@@ -95,6 +163,14 @@ public class ModularCrowdRendererEditor : Editor
         }
 
         EditorGUILayout.EndHorizontal();
+
+        if (blocked)
+        {
+            var depNames = GetEnabledDependentNames(module.GetType(), index);
+            EditorGUILayout.LabelField(
+                $"Cannot disable — required by: {string.Join(", ", depNames)}",
+                EditorStyles.miniLabel);
+        }
 
         if (enabledProp == null || enabledProp.boolValue)
         {
@@ -124,20 +200,91 @@ public class ModularCrowdRendererEditor : Editor
         if (GUI.Button(rect, "Add Module"))
         {
             var menu = new GenericMenu();
+            var presentTypes = GetPresentModuleTypes();
             foreach (var t in GetModuleTypes())
             {
                 var label = ObjectNames.NicifyVariableName(t.Name);
-                menu.AddItem(new GUIContent(label), false, () =>
-                {
-                    var instance = Activator.CreateInstance(t);
-                    _modulesProp.arraySize++;
-                    var elem = _modulesProp.GetArrayElementAtIndex(_modulesProp.arraySize - 1);
-                    elem.managedReferenceValue = instance;
-                    serializedObject.ApplyModifiedProperties();
-                });
+                if (presentTypes.Contains(t))
+                    menu.AddDisabledItem(new GUIContent(label), false);
+                else
+                    menu.AddItem(new GUIContent(label), false, () =>
+                    {
+                        var instance = Activator.CreateInstance(t);
+                        _modulesProp.arraySize++;
+                        var elem = _modulesProp.GetArrayElementAtIndex(_modulesProp.arraySize - 1);
+                        elem.managedReferenceValue = instance;
+                        serializedObject.ApplyModifiedProperties();
+                    });
             }
             menu.ShowAsContext();
         }
+    }
+
+    private bool HasEnabledDependent(Type moduleType, int skipIndex)
+    {
+        for (int i = 0; i < _modulesProp.arraySize; i++)
+        {
+            if (i == skipIndex)
+                continue;
+
+            var elem = _modulesProp.GetArrayElementAtIndex(i);
+            if (elem.managedReferenceValue is not CrowdModule m)
+                continue;
+
+            var ep = elem.FindPropertyRelative("Enabled");
+            if (ep == null || !ep.boolValue)
+                continue;
+
+            foreach (var depType in m.DependsOn)
+            {
+                if (depType == moduleType)
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    private List<string> GetEnabledDependentNames(Type moduleType, int skipIndex)
+    {
+        var names = new List<string>();
+
+        for (int i = 0; i < _modulesProp.arraySize; i++)
+        {
+            if (i == skipIndex)
+                continue;
+
+            var elem = _modulesProp.GetArrayElementAtIndex(i);
+            if (elem.managedReferenceValue is not CrowdModule m)
+                continue;
+
+            var ep = elem.FindPropertyRelative("Enabled");
+            if (ep == null || !ep.boolValue)
+                continue;
+
+            foreach (var depType in m.DependsOn)
+            {
+                if (depType == moduleType)
+                {
+                    names.Add(m.DisplayName);
+                    break;
+                }
+            }
+        }
+
+        return names;
+    }
+
+    private HashSet<Type> GetPresentModuleTypes()
+    {
+        var types = new HashSet<Type>();
+        for (int i = 0; i < _modulesProp.arraySize; i++)
+        {
+            var elem = _modulesProp.GetArrayElementAtIndex(i);
+            if (elem.managedReferenceValue != null)
+                types.Add(elem.managedReferenceValue.GetType());
+        }
+        return types;
     }
 
     private static Type[] GetModuleTypes()

@@ -8,11 +8,13 @@ namespace ShapeTheState.Gameplay.World.Crowd;
 [Serializable]
 public class CrowdSimulationModuleConfig : CrowdModule
 {
-    [Min(0f)] public float MinSpeed = 0.4f;
-    [Min(0f)] public float MaxSpeed = 1.2f;
+    [Min(0f)] public float MinSpeed = 0.1f;
+    [Min(0f)] public float MaxSpeed = 0.2f;
     [Min(0.01f)] public float ArriveDistance = 0.15f;
 
     public override string DisplayName => "Simulation";
+
+    public override Type[] DependsOn => new[] { typeof(CrowdSpawnModuleConfig) };
 }
 
 public class CrowdSimulationModule : CrowdModuleService<CrowdSimulationModuleConfig>
@@ -27,10 +29,11 @@ public class CrowdSimulationModule : CrowdModuleService<CrowdSimulationModuleCon
             FacingLeft     = ctx.FacingLeft,
             PoolIndices    = ctx.PoolIndices,
             TargetPool     = ctx.TargetPool,
-            IsFrozen       = ctx.IsFrozen,
             ActiveCount    = ctx.ActiveCount,
             DeltaTime      = deltaTime,
             ArriveDistance = config.ArriveDistance,
+            MinSpeed       = config.MinSpeed,
+            MaxSpeed       = config.MaxSpeed,
         }.Schedule().Complete();
     }
 }

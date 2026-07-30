@@ -241,10 +241,11 @@ public class PopulationCrowdRenderer : MonoBehaviour
             FacingLeft     = _data.FacingLeft,
             PoolIndices    = _data.PoolIndices,
             TargetPool     = _data.TargetPool,
-            IsFrozen       = _data.IsFrozen,
             ActiveCount    = _data.ActiveCount,
             DeltaTime      = Time.deltaTime,
             ArriveDistance = _arriveDistance,
+            MinSpeed       = _minSpeed,
+            MaxSpeed       = _maxSpeed,
         }.Schedule().Complete();
 
         new BucketSortJob

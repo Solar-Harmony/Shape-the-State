@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Unity.Collections;
 using UnityEngine;
 
@@ -10,7 +12,6 @@ public class CrowdContext
     public NativeArray<float> Speeds;
     public NativeArray<bool> FacingLeft;
     public NativeArray<int> SpriteIndex;
-    public NativeArray<bool> HasNightLight;
     public NativeArray<int> PoolIndices;
     public NativeArray<float> PerInstanceScale;
 
@@ -54,6 +55,47 @@ public class CrowdContext
     public float[] SpriteAspects;
     public int SpriteCount;
 
+    private readonly Dictionary<Type, object> _components = new();
+
+    public void Register<T>(T component)
+    {
+        var key = typeof(T);
+        if (_components.ContainsKey(key))
+            throw new InvalidOperationException(
+                $"Duplicate component registration in CrowdContext: type '{key.Name}' is already registered. " +
+                "Each component type can only be registered by one module. " +
+                "Did you forget to call Unregister<T>() during OnDispose before re-initializing?");
+
+        _components[key] = component;
+    }
+
+    public void Unregister<T>()
+    {
+        _components.Remove(typeof(T));
+    }
+
+    public T Get<T>()
+    {
+        if (!_components.TryGetValue(typeof(T), out var obj))
+            throw new InvalidOperationException(
+                $"CrowdContext component '{typeof(T).Name}' was requested but has not been registered. " +
+                "Ensure the producer module is present and runs its OnInitialize before the consumer requests it.");
+
+        return (T)obj;
+    }
+
+    public bool TryGet<T>(out T component)
+    {
+        if (_components.TryGetValue(typeof(T), out var obj) && obj is T t)
+        {
+            component = t;
+            return true;
+        }
+
+        component = default;
+        return false;
+    }
+
     public void Allocate(int maxInstances, int polygonPointCount)
     {
         if (Positions.IsCreated)
@@ -64,7 +106,6 @@ public class CrowdContext
         Speeds        = new NativeArray<float>(maxInstances, Allocator.Persistent);
         FacingLeft    = new NativeArray<bool>(maxInstances, Allocator.Persistent);
         SpriteIndex   = new NativeArray<int>(maxInstances, Allocator.Persistent);
-        HasNightLight = new NativeArray<bool>(maxInstances, Allocator.Persistent);
         PoolIndices   = new NativeArray<int>(maxInstances, Allocator.Persistent);
         PerInstanceScale = new NativeArray<float>(maxInstances, Allocator.Persistent);
 
@@ -85,12 +126,13 @@ public class CrowdContext
 
     public void Dispose()
     {
+        DisposeComponents();
+
         if (Positions.IsCreated)      Positions.Dispose();
         if (Targets.IsCreated)        Targets.Dispose();
         if (Speeds.IsCreated)         Speeds.Dispose();
         if (FacingLeft.IsCreated)     FacingLeft.Dispose();
         if (SpriteIndex.IsCreated)    SpriteIndex.Dispose();
-        if (HasNightLight.IsCreated)  HasNightLight.Dispose();
         if (PoolIndices.IsCreated)    PoolIndices.Dispose();
         if (PerInstanceScale.IsCreated) PerInstanceScale.Dispose();
         if (IsFrozen.IsCreated)       IsFrozen.Dispose();
@@ -102,6 +144,14 @@ public class CrowdContext
         if (PortalPolygon.IsCreated)  PortalPolygon.Dispose();
         if (BucketCounts.IsCreated)   BucketCounts.Dispose();
         if (BucketOffsets.IsCreated)  BucketOffsets.Dispose();
+    }
+
+    private void DisposeComponents()
+    {
+        foreach (var entry in _components.Values)
+            (entry as IDisposable)?.Dispose();
+
+        _components.Clear();
     }
 
     public void GenerateTargetPool(float topBias)

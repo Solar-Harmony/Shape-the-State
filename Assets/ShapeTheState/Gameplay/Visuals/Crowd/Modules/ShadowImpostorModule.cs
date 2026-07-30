@@ -7,9 +7,9 @@ namespace ShapeTheState.Gameplay.World.Crowd;
 [Serializable]
 public class ShadowImpostorModuleConfig : CrowdModule
 {
-    public Color ShadowColor = new(0f, 0f, 0f, 0.35f);
-    public Vector2 ShadowSize = new(1.1f, 0.4f);
-    public Vector2 ShadowOffset = new(0.15f, -0.05f);
+    public Color ShadowColor = new(0f, 0f, 0f, 0.52f);
+    public Vector2 ShadowSize = new(1.2f, 0.15f);
+    public Vector2 ShadowOffset = new(0.11f, 0f);
 
     public override string DisplayName => "Shadow Impostors";
 }

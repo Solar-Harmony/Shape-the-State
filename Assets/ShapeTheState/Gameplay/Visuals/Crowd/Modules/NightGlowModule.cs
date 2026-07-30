@@ -11,13 +11,15 @@ namespace ShapeTheState.Gameplay.World.Crowd;
 [Serializable]
 public class NightGlowModuleConfig : CrowdModule
 {
-    public Color GlowColor = new(1f, 0.85f, 0.5f, 0.6f);
-    [Range(0.5f, 5f)] public float GlowScale = 3.5f;
-    [Range(0.1f, 4f)] public float GlowRadius = 0.8f;
-    public Vector2 GlowOffset = new(0f, -0.15f);
+    public Color GlowColor = new(0.88f, 0.58f, 0.17f, 0.45f);
+    [Range(0.5f, 5f)] public float GlowScale = 0.75f;
+    [Range(0.1f, 4f)] public float GlowRadius = 0.43f;
+    public Vector2 GlowOffset = new(-0.27f, 0.18f);
     [Min(0.1f)] public float TransitionDuration = 2f;
 
     public override string DisplayName => "Night Glow";
+
+    public override Type[] DependsOn => new[] { typeof(CrowdSpawnModuleConfig) };
 }
 
 public class NightGlowModule : CrowdModuleService<NightGlowModuleConfig>
@@ -26,6 +28,7 @@ public class NightGlowModule : CrowdModuleService<NightGlowModuleConfig>
     private CancellationTokenSource _cts;
     private NightGlowModuleConfig _config;
     private CrowdContext _ctx;
+    private SpawnModuleData _spawnData;
 
     private static readonly int NightGlowColorId  = Shader.PropertyToID("_NightGlowColor");
     private static readonly int NightGlowAmountId = Shader.PropertyToID("_NightGlowAmount");
@@ -68,7 +71,10 @@ public class NightGlowModule : CrowdModuleService<NightGlowModuleConfig>
         var spriteIndex = ctx.SpriteIndex;
         var scales = ctx.PerInstanceScale;
         var aspects = ctx.SpriteAspects;
-        var hasNightLight = ctx.HasNightLight;
+        if (!ctx.TryGet<SpawnModuleData>(out _spawnData))
+            return;
+
+        var hasNightLight = _spawnData.HasNightLight;
 
         for (int slot = 0; slot < visible; slot++)
         {
@@ -102,6 +108,7 @@ public class NightGlowModule : CrowdModuleService<NightGlowModuleConfig>
         _cts?.Cancel();
         _cts?.Dispose();
         _cts = null;
+        _spawnData = null;
     }
 
     protected override void OnValidate(CrowdContext ctx, NightGlowModuleConfig config)
