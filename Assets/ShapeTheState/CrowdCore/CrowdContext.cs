@@ -37,8 +37,6 @@ public class CrowdContext
     public const int NumBuckets = 256;
     public const int MaxPortalPoints = 128;
 
-    public bool HasPortal => PortalPolygon.IsCreated && PortalPointCount >= 3;
-
     public CrowdSplineArea BoundsArea;
     public Rect AreaBounds;
     public Camera Camera;
@@ -60,13 +58,11 @@ public class CrowdContext
     public void Register<T>(T component)
     {
         var key = typeof(T);
-        if (_components.ContainsKey(key))
+        if (!_components.TryAdd(key, component))
             throw new InvalidOperationException(
                 $"Duplicate component registration in CrowdContext: type '{key.Name}' is already registered. " +
                 "Each component type can only be registered by one module. " +
                 "Did you forget to call Unregister<T>() during OnDispose before re-initializing?");
-
-        _components[key] = component;
     }
 
     public void Unregister<T>()

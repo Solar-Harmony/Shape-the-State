@@ -2,27 +2,18 @@ using UnityEngine;
 
 namespace ShapeTheState.Crowd;
 
-public class QuadBuilder
+public class QuadBuilder(int maxQuads)
 {
-    private readonly Vector3[] _vertices;
-    private readonly Vector2[] _uvs;
-    private readonly Vector2[] _flags;
-    private readonly Vector2[] _localUvs;
-    private readonly int[] _indices;
+    private readonly Vector3[] _vertices = new Vector3[maxQuads * 4];
+    private readonly Vector2[] _uvs = new Vector2[maxQuads * 4];
+    private readonly Vector2[] _flags = new Vector2[maxQuads * 4];
+    private readonly Vector2[] _localUvs = new Vector2[maxQuads * 4];
+    private readonly int[] _indices = new int[maxQuads * 6];
 
     private int _vertexCount;
     private int _indexCount;
 
     public int TotalQuads => _vertexCount / 4;
-
-    public QuadBuilder(int maxQuads)
-    {
-        _vertices  = new Vector3[maxQuads * 4];
-        _uvs       = new Vector2[maxQuads * 4];
-        _flags     = new Vector2[maxQuads * 4];
-        _localUvs  = new Vector2[maxQuads * 4];
-        _indices   = new int[maxQuads * 6];
-    }
 
     public int AddQuad(
         Vector3 center,

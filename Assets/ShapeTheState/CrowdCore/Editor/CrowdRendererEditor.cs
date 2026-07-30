@@ -1,14 +1,13 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using ShapeTheState.Crowd;
 using UnityEditor;
 using UnityEngine;
 
-namespace ShapeTheState.GameplayEditor;
+namespace ShapeTheState.CrowdCore.Editor;
 
 [CustomEditor(typeof(ModularCrowdRenderer))]
-public class ModularCrowdRendererEditor : Editor
+public class CrowdRendererEditor : UnityEditor.Editor
 {
     private SerializedProperty _modulesProp;
     private int _removeIndex = -1;
