@@ -115,7 +115,7 @@ public static class SplineRoleSceneTool
         if (!isPlaza || points.Count < 3)
             return;
 
-        Handles.color = new Color(0.35f, 0.35f, 0.35f, isHovered ? 0.22f : 0.10f);
+        Handles.color = new Color(0.18f, 0.24f, 0.29f, 0.2f);
         try { Handles.DrawAAConvexPolygon(points.ToArray()); } catch { }
     }
 

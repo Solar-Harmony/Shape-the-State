@@ -64,6 +64,8 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         Container.Bind<SerializedComparator>().AsSingle();
         Container.Bind<SerializedArithmeticService>().AsSingle();
         
+        Container.BindInterfacesAndSelfTo<DepthScaleService>().AsSingle();
+
         PolymorphicBind<IWorldCondition>();
         PolymorphicBind<ISideEffect>();
         PolymorphicBind<ICrowdModuleService>();

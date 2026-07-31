@@ -6,6 +6,14 @@ using UnityEngine.Splines;
 
 namespace ShapeTheState.Crowd;
 
+public struct PlazaCrossingState
+{
+    public bool IsActive;
+    public Vector2 Start;
+    public int TargetNode;
+    public float Progress;
+}
+
 public class TopologicalRoadGraphData : IDisposable
 {
     public SplineContainer SplineContainer;
@@ -36,6 +44,8 @@ public class TopologicalRoadGraphData : IDisposable
 
     public NativeArray<float> EntityOpacity;
     public NativeArray<EntityLifecycle> EntityLifecycleState;
+
+    public NativeArray<PlazaCrossingState> PlazaCrossing;
 
     public const int ArcSampleResolution = 256;
 
@@ -69,6 +79,7 @@ public class TopologicalRoadGraphData : IDisposable
         EntitySpeed = new NativeArray<float>(maxInstances, Allocator.Persistent);
         EntityOpacity = new NativeArray<float>(maxInstances, Allocator.Persistent);
         EntityLifecycleState = new NativeArray<EntityLifecycle>(maxInstances, Allocator.Persistent);
+        PlazaCrossing = new NativeArray<PlazaCrossingState>(maxInstances, Allocator.Persistent);
     }
 
     public void Dispose()
@@ -92,6 +103,7 @@ public class TopologicalRoadGraphData : IDisposable
         if (EntitySpeed.IsCreated) EntitySpeed.Dispose();
         if (EntityOpacity.IsCreated) EntityOpacity.Dispose();
         if (EntityLifecycleState.IsCreated) EntityLifecycleState.Dispose();
+        if (PlazaCrossing.IsCreated) PlazaCrossing.Dispose();
     }
 
     public Vector2 EvaluatePosition(int edgeIdx, float arcDist)

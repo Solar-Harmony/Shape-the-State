@@ -53,6 +53,7 @@ Shader "ShapeTheState/PopulationSprite"
                 // .y carries the night-light flag for sprite quads (ignored by shadow/glow).
                 float2 data : TEXCOORD1;
                 float2 localUV : TEXCOORD2;
+                float4 color : COLOR;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -64,6 +65,7 @@ Shader "ShapeTheState/PopulationSprite"
                 half shadowFlag : TEXCOORD2;
                 half nightLightFlag : TEXCOORD3;
                 half2 localUV : TEXCOORD4;
+                half fade : TEXCOORD5;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -89,6 +91,7 @@ Shader "ShapeTheState/PopulationSprite"
                 output.shadowFlag = input.data.x;
                 output.nightLightFlag = input.data.y;
                 output.localUV = input.localUV;
+                output.fade = input.color.a;
                 return output;
             }
 
@@ -104,7 +107,7 @@ Shader "ShapeTheState/PopulationSprite"
                     float rSq = _NightGlowRadius * _NightGlowRadius;
                     float falloff = exp(-distSq / max(0.0001, rSq));
                     half4 glow = _NightGlowColor;
-                    glow.a *= falloff * _NightGlowAmount;
+                    glow.a *= falloff * _NightGlowAmount * input.fade;
                     clip(glow.a - 0.002);
                     return glow;
                 }
@@ -114,13 +117,14 @@ Shader "ShapeTheState/PopulationSprite"
                     float2 d = input.localUV * 2.0 - 1.0;
                     half falloff = saturate(1.0 - dot(d, d));
                     half4 shadow = _ShadowColor;
-                    shadow.a *= falloff;
+                    shadow.a *= falloff * input.fade;
                     clip(shadow.a - 0.002);
                     return shadow;
                 }
 
                 half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
                 half4 color = tex * _Color;
+                color.a *= input.fade;
                 clip(color.a - _Cutoff);
 
                 SurfaceData2D surfaceData;

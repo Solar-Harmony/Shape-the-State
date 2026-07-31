@@ -26,7 +26,6 @@ public class CrowdSplinePathModule : CrowdModuleService<CrowdSplinePathModuleCon
     private WanderBehaviorData _wanderData;
     private float[] _behaviorWeights;
     private int _maxInstances;
-    private bool _debugLoggedUpdate;
 
     public int BehaviorCount => _behaviorWeights?.Length ?? 0;
 
@@ -129,32 +128,12 @@ public class CrowdSplinePathModule : CrowdModuleService<CrowdSplinePathModuleCon
                 ctx.Register(_wanderData);
             }
         }
-
-        Debug.Log($"[CrowdSplinePathModule] Initialized — Nodes={_graphData?.NodeCount ?? 0}, " +
-            $"Edges={_graphData?.EdgeCount ?? 0}, " +
-            $"Behaviors={count}, MaxInstances={_maxInstances}, " +
-            $"NetworkSplines={(config.NetworkSplines != null ? config.NetworkSplines.name : "NULL")}");
     }
 
     protected override void OnUpdate(CrowdContext ctx, float deltaTime, CrowdSplinePathModuleConfig config)
     {
         if (_graphData == null)
-        {
-            if (!_debugLoggedUpdate)
-            {
-                _debugLoggedUpdate = true;
-                Debug.LogWarning("[CrowdSplinePathModule] Skipping OnUpdate — _graphData is null.");
-            }
             return;
-        }
-
-        if (ctx.ActiveCount > 0 && !_debugLoggedUpdate)
-        {
-            _debugLoggedUpdate = true;
-            Debug.Log($"[CrowdSplinePathModule] First update — Active={ctx.ActiveCount}, " +
-                $"pawn[0] pos=({ctx.Positions[0].x:F2},{ctx.Positions[0].y:F2}), " +
-                $"edge={_graphData.EntityEdgeIndex[0]}");
-        }
 
         float minSpeed = 0.1f;
         float maxSpeed = 0.2f;
@@ -180,6 +159,8 @@ public class CrowdSplinePathModule : CrowdModuleService<CrowdSplinePathModuleCon
             NodeEdgeOffset = _graphData.NodeEdgeOffset,
             NodeEdgeCount = _graphData.NodeEdgeCount,
             NodeEdges = _graphData.NodeEdges,
+            EdgeType = _graphData.EdgeType,
+            NodePositions = _graphData.NodePositions,
             Positions = ctx.Positions,
             FacingLeft = ctx.FacingLeft,
             EntityEdgeIndex = _graphData.EntityEdgeIndex,
@@ -190,6 +171,7 @@ public class CrowdSplinePathModule : CrowdModuleService<CrowdSplinePathModuleCon
             EntitySpeed = _graphData.EntitySpeed,
             EntityLifecycleState = _graphData.EntityLifecycleState,
             EntityTravelBudget = _wanderData?.EntityTravelBudget ?? default,
+            PlazaCrossing = _graphData.PlazaCrossing,
             ActiveCount = ctx.ActiveCount,
             DeltaTime = deltaTime,
             CooldownDuration = 0.15f,

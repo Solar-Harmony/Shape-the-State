@@ -41,8 +41,11 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Kingdom Visuals
+  - name: Kingdom Backdrop
     uniqueID: 3636190171
+    locked: 0
+  - name: Kingdom Doodads
+    uniqueID: 2947929627
     locked: 0
   - name: Throne Room
     uniqueID: 2165216559

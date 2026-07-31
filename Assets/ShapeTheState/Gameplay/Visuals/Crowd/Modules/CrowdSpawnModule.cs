@@ -45,7 +45,6 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
 {
     private readonly WorldAttributesService _attributes;
     private SpawnModuleData _data;
-    private bool _debugLoggedSpawn;
 
     public CrowdSpawnModule(WorldAttributesService attributes)
     {
@@ -58,7 +57,6 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
         _data.Allocate(ctx.MaxInstances);
         ctx.Register(_data);
         ctx.GenerateTargetPool(config.TopBias);
-        _debugLoggedSpawn = false;
     }
 
     protected override void OnUpdate(CrowdContext ctx, float deltaTime, CrowdSpawnModuleConfig config)
@@ -73,16 +71,6 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
             CompactDeadPawns(ctx, graphData, wanderData);
 
         int desired = ResolveDesiredCount(ctx, config, wanderData);
-
-        if (!_debugLoggedSpawn)
-        {
-            _debugLoggedSpawn = true;
-            Debug.Log($"[CrowdSpawnModule] Desired={desired}, Max={ctx.MaxInstances}, " +
-                $"GraphRegistered={graphData != null}, " +
-                $"WanderDataRegistered={wanderData != null}, " +
-                $"BoundsArea valid={ctx.BoundsArea != null && ctx.BoundsArea.IsValid}, " +
-                $"Sprites loaded={ctx.SpriteCount}");
-        }
 
         SpawnNewInstances(ctx, desired, config, graphData, wanderData);
     }
@@ -144,6 +132,8 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
 
             graph.EntityLifecycleState[i] = EntityLifecycle.FadingIn;
             graph.EntityOpacity[i] = 0f;
+
+            graph.PlazaCrossing[i] = default;
 
             if (wander != null)
                 wander.EntityTravelBudget[i] = Random.Range(wander.MinLifespan, wander.MaxLifespan);
@@ -254,6 +244,8 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
         graph.EntitySpeed[dst]      = graph.EntitySpeed[src];
         graph.EntityOpacity[dst]    = graph.EntityOpacity[src];
         graph.EntityLifecycleState[dst]  = graph.EntityLifecycleState[src];
+
+        graph.PlazaCrossing[dst] = graph.PlazaCrossing[src];
 
         if (wander != null)
             wander.EntityTravelBudget[dst] = wander.EntityTravelBudget[src];

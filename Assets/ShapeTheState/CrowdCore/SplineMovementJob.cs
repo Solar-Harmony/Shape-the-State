@@ -20,6 +20,9 @@ public struct SplineMovementJob : IJob
     [ReadOnly] public NativeArray<int> NodeEdgeCount;
     [ReadOnly] public NativeArray<int> NodeEdges;
 
+    [ReadOnly] public NativeArray<BehaviorType> EdgeType;
+    [ReadOnly] public NativeArray<Vector2> NodePositions;
+
     public NativeArray<Vector2> Positions;
     public NativeArray<bool> FacingLeft;
 
@@ -33,11 +36,16 @@ public struct SplineMovementJob : IJob
     public NativeArray<EntityLifecycle> EntityLifecycleState;
     public NativeArray<float> EntityTravelBudget;
 
+    public NativeArray<PlazaCrossingState> PlazaCrossing;
+
     public int ActiveCount;
     public float DeltaTime;
     public float CooldownDuration;
     public float MinSpeed;
     public float MaxSpeed;
+
+    private const float PlazaCrossingChance = 0.7f;
+    private const float PlazaCooldownDuration = 0.5f;
 
     public void Execute()
     {
@@ -45,12 +53,19 @@ public struct SplineMovementJob : IJob
             return;
 
         bool hasBudget = EntityTravelBudget.IsCreated;
+        bool hasPlazaData = PlazaCrossing.IsCreated && EdgeType.IsCreated && NodePositions.IsCreated;
 
         for (int i = 0; i < ActiveCount; i++)
         {
-            var state = EntityLifecycleState[i];
-            if (state != EntityLifecycle.Active)
+            var lifecycle = EntityLifecycleState[i];
+            if (lifecycle != EntityLifecycle.Active)
                 continue;
+
+            if (hasPlazaData && PlazaCrossing[i].IsActive)
+            {
+                UpdatePlazaCrossing(i, hasBudget);
+                continue;
+            }
 
             int edgeIdx = EntityEdgeIndex[i];
             if (edgeIdx < 0 || edgeIdx >= EdgeLength.Length)
@@ -61,13 +76,7 @@ public struct SplineMovementJob : IJob
                 edgeIdx = 0;
             }
 
-            float speed = EntitySpeed[i];
-            if (speed <= 0f)
-            {
-                EntityRngState[i] = XorShift32(EntityRngState[i]);
-                speed = MinSpeed + (EntityRngState[i] / (float)uint.MaxValue) * (MaxSpeed - MinSpeed);
-                EntitySpeed[i] = speed;
-            }
+            float speed = GetOrInitSpeed(i);
 
             float stepDist = speed * DeltaTime;
             float arcDist = EntityArcDist[i];
@@ -105,7 +114,13 @@ public struct SplineMovementJob : IJob
 
             if (arrived)
             {
-                int nextEdge = PickIncidentEdge(arrivalNode, edgeIdx);
+                if (hasPlazaData && EdgeType[edgeIdx] == BehaviorType.Plaza &&
+                    TryStartPlazaCrossing(arrivalNode, edgeIdx, i))
+                {
+                    continue;
+                }
+
+                int nextEdge = PickIncidentEdge(arrivalNode, edgeIdx, i);
                 EntityEdgeIndex[i] = nextEdge;
                 EntityForward[i] = (EdgeNodeA[nextEdge] == arrivalNode);
                 EntityArcDist[i] = EntityForward[i] ? 0f : EdgeLength[nextEdge];
@@ -131,18 +146,172 @@ public struct SplineMovementJob : IJob
             Positions[i] = pos;
 
             if (hasBudget)
+                UpdateTravelBudget(i);
+        }
+    }
+
+    private void UpdatePlazaCrossing(int i, bool hasBudget)
+    {
+        var crossing = PlazaCrossing[i];
+        if (crossing.TargetNode < 0 || crossing.TargetNode >= NodePositions.Length)
+        {
+            crossing.IsActive = false;
+            PlazaCrossing[i] = crossing;
+            return;
+        }
+
+        Vector2 targetPos = NodePositions[crossing.TargetNode];
+        Vector2 prevPos = Positions[i];
+
+        float totalDist = math.distance(crossing.Start, targetPos);
+        float speed = GetOrInitSpeed(i);
+
+        float stepProgress = totalDist > 1e-6f ? (speed * DeltaTime) / totalDist : 1f;
+        crossing.Progress += stepProgress;
+
+        if (crossing.Progress >= 1f)
+        {
+            crossing.IsActive = false;
+            crossing.Progress = 0f;
+            Positions[i] = targetPos;
+
+            int nextEdge = PickIncidentEdge(crossing.TargetNode, -1, i);
+            EntityEdgeIndex[i] = nextEdge >= 0 && nextEdge < EdgeLength.Length ? nextEdge : 0;
+            EntityForward[i] = EdgeNodeA[EntityEdgeIndex[i]] == crossing.TargetNode;
+            EntityArcDist[i] = EntityForward[i] ? 0f : EdgeLength[EntityEdgeIndex[i]];
+            EntityCooldown[i] = PlazaCooldownDuration;
+        }
+        else
+        {
+            Positions[i] = EvaluatePlazaPosition(crossing.Start, targetPos, crossing.TargetNode, crossing.Progress);
+        }
+
+        float dx = Positions[i].x - prevPos.x;
+        if (dx > 0.0001f)
+            FacingLeft[i] = false;
+        else if (dx < -0.0001f)
+            FacingLeft[i] = true;
+
+        PlazaCrossing[i] = crossing;
+
+        if (hasBudget)
+            UpdateTravelBudget(i);
+    }
+
+    private float GetOrInitSpeed(int i)
+    {
+        float speed = EntitySpeed[i];
+        if (speed <= 0f)
+        {
+            EntityRngState[i] = XorShift32(EntityRngState[i]);
+            speed = MinSpeed + (EntityRngState[i] / (float)uint.MaxValue) * (MaxSpeed - MinSpeed);
+            EntitySpeed[i] = speed;
+        }
+        return speed;
+    }
+
+    private bool TryStartPlazaCrossing(int arrivalNode, int excludeEdge, int entityIndex)
+    {
+        if (arrivalNode < 0 || arrivalNode >= NodeEdgeOffset.Length)
+            return false;
+
+        int off = NodeEdgeOffset[arrivalNode];
+        int cnt = NodeEdgeCount[arrivalNode];
+        if (cnt <= 1)
+            return false;
+
+        EntityRngState[entityIndex] = XorShift32(EntityRngState[entityIndex]);
+        if ((EntityRngState[entityIndex] / (float)uint.MaxValue) > PlazaCrossingChance)
+            return false;
+
+        int candidateCount = 0;
+        for (int j = 0; j < cnt; j++)
+        {
+            int e = NodeEdges[off + j];
+            if (e == excludeEdge || EdgeType[e] != BehaviorType.Plaza)
+                continue;
+
+            int otherNode = EdgeNodeA[e] == arrivalNode ? EdgeNodeB[e] : EdgeNodeA[e];
+            if (otherNode == arrivalNode)
+                continue;
+
+            candidateCount++;
+        }
+
+        if (candidateCount == 0)
+            return false;
+
+        EntityRngState[entityIndex] = XorShift32(EntityRngState[entityIndex]);
+        int pick = (int)(EntityRngState[entityIndex] % (uint)candidateCount);
+        int seen = 0;
+        int targetNode = -1;
+
+        for (int j = 0; j < cnt; j++)
+        {
+            int e = NodeEdges[off + j];
+            if (e < 0 || e >= EdgeType.Length || e == excludeEdge || EdgeType[e] != BehaviorType.Plaza)
+                continue;
+
+            int otherNode = EdgeNodeA[e] == arrivalNode ? EdgeNodeB[e] : EdgeNodeA[e];
+            if (otherNode == arrivalNode)
+                continue;
+
+            if (seen == pick)
             {
-                float budget = EntityTravelBudget[i] - DeltaTime;
-                if (budget <= 0f)
-                {
-                    EntityLifecycleState[i] = EntityLifecycle.FadingOut;
-                    EntityTravelBudget[i] = 0f;
-                }
-                else
-                {
-                    EntityTravelBudget[i] = budget;
-                }
+                targetNode = otherNode;
+                break;
             }
+            seen++;
+        }
+
+        if (targetNode < 0)
+            return false;
+
+        PlazaCrossing[entityIndex] = new PlazaCrossingState
+        {
+            IsActive = true,
+            Start = Positions[entityIndex],
+            TargetNode = targetNode,
+            Progress = 0f,
+        };
+
+        return true;
+    }
+
+    private Vector2 EvaluatePlazaPosition(Vector2 start, Vector2 end, int targetNode, float t)
+    {
+        Vector2 ctrl = ComputePlazaControl(start, end, targetNode);
+        float u = 1f - t;
+        return u * u * start + 2f * u * t * ctrl + t * t * end;
+    }
+
+    private static Vector2 ComputePlazaControl(Vector2 start, Vector2 end, int targetNode)
+    {
+        uint seed = XorShift32(
+            math.asuint(start.x) ^ math.asuint(start.y) ^ (uint)(targetNode * 0x85EBCA6Bu) | 1u);
+        float dist = math.distance(start, end);
+        Vector2 mid = (start + end) * 0.5f;
+        Vector2 dir = end - start;
+        if (math.lengthsq(dir) < 1e-6f)
+            return mid;
+
+        dir = math.normalize(dir);
+        Vector2 perp = new Vector2(-dir.y, dir.x);
+        float offset = (seed / (float)uint.MaxValue - 0.5f) * dist * 0.6f;
+        return mid + perp * offset;
+    }
+
+    private void UpdateTravelBudget(int i)
+    {
+        float budget = EntityTravelBudget[i] - DeltaTime;
+        if (budget <= 0f)
+        {
+            EntityLifecycleState[i] = EntityLifecycle.FadingOut;
+            EntityTravelBudget[i] = 0f;
+        }
+        else
+        {
+            EntityTravelBudget[i] = budget;
         }
     }
 
@@ -170,7 +339,7 @@ public struct SplineMovementJob : IJob
             sLo.y + (sHi.y - sLo.y) * frac);
     }
 
-    private int PickIncidentEdge(int nodeIdx, int excludeEdge)
+    private int PickIncidentEdge(int nodeIdx, int excludeEdge, int entityIndex)
     {
         int off = NodeEdgeOffset[nodeIdx];
         int cnt = NodeEdgeCount[nodeIdx];
@@ -198,13 +367,24 @@ public struct SplineMovementJob : IJob
         if (candidateCount == 1)
             return firstCandidate;
 
-        uint seed = (uint)(nodeIdx * 0x9E3779B9u + (uint)0x85EBCA6Bu + 1u);
-        seed = XorShift32(seed);
-        int pick = (int)(seed % (uint)cnt);
-        int selected = NodeEdges[off + pick];
-        if (selected == excludeEdge)
-            return firstCandidate;
-        return selected;
+        uint state = EntityRngState[entityIndex];
+        state = XorShift32(state);
+        EntityRngState[entityIndex] = state;
+
+        int pick = (int)(state % (uint)candidateCount);
+        int seen = 0;
+        for (int j = 0; j < cnt; j++)
+        {
+            int e = NodeEdges[off + j];
+            if (e < 0 || e >= EdgeType.Length || e == excludeEdge || EdgeType[e] != BehaviorType.Plaza)
+                continue;
+
+            if (seen == pick)
+                return e;
+            seen++;
+        }
+
+        return firstCandidate;
     }
 
     private static uint XorShift32(uint state)

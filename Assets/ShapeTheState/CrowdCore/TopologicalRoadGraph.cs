@@ -25,21 +25,9 @@ public class TopologicalRoadGraph
         if (container == null || container.Splines.Count == 0)
             return;
 
-        Debug.Log($"[TopologicalRoadGraph] Building from '{container.name}' ({container.Splines.Count} splines, {container.KnotLinkCollection.Count} knot links)");
-
         var rawNodes = CollectNodes(container);
         MergeNodes(rawNodes, container.transform);
         BuildEdges(container);
-
-        Debug.Log($"[TopologicalRoadGraph] Built {NodeCount} nodes, {EdgeCount} edges");
-
-        if (NodeCount > 0)
-        {
-            var first = NodePositions[0];
-            var last = NodePositions[NodeCount - 1];
-            Debug.Log($"[TopologicalRoadGraph] Node[0]=({first.x:F2},{first.y:F2}), Node[{NodeCount - 1}]=({last.x:F2},{last.y:F2}), " +
-                $"Splines={container.Splines.Count}, KnotLinks={container.KnotLinkCollection.Count}");
-        }
     }
 
     public void WriteToData(TopologicalRoadGraphData data)

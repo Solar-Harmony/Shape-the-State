@@ -75,6 +75,7 @@ public class NightGlowModule : CrowdModuleService<NightGlowModuleConfig>
             return;
 
         var hasNightLight = _spawnData.HasNightLight;
+        ctx.TryGet<TopologicalRoadGraphData>(out var graphData);
 
         for (int slot = 0; slot < visible; slot++)
         {
@@ -92,11 +93,14 @@ public class NightGlowModule : CrowdModuleService<NightGlowModuleConfig>
             float cx = positions[i].x + config.GlowOffset.x * scale;
             float cy = positions[i].y + config.GlowOffset.y * scale;
 
+            float opacity = graphData != null ? graphData.EntityOpacity[i] : 1f;
+
             builder.AddQuad(
                 new Vector3(cx, cy, 0),
                 halfW, halfH,
                 Vector2.zero, Vector2.one,
-                new Vector2(2, 0));
+                new Vector2(2, 0),
+                alpha: opacity);
         }
     }
 

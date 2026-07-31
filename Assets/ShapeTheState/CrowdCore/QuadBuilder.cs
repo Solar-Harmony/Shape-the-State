@@ -8,6 +8,7 @@ public class QuadBuilder(int maxQuads)
     private readonly Vector2[] _uvs = new Vector2[maxQuads * 4];
     private readonly Vector2[] _flags = new Vector2[maxQuads * 4];
     private readonly Vector2[] _localUvs = new Vector2[maxQuads * 4];
+    private readonly Color[] _colors = new Color[maxQuads * 4];
     private readonly int[] _indices = new int[maxQuads * 6];
 
     private int _vertexCount;
@@ -22,7 +23,8 @@ public class QuadBuilder(int maxQuads)
         Vector2 uvMin,
         Vector2 uvMax,
         Vector2 flags,
-        bool mirrorX = false)
+        bool mirrorX = false,
+        float alpha = 1f)
     {
         if (_vertexCount + 4 > _vertices.Length)
             return -1;
@@ -51,6 +53,12 @@ public class QuadBuilder(int maxQuads)
         _localUvs[v + 1] = new Vector2(1, 0);
         _localUvs[v + 2] = new Vector2(1, 1);
         _localUvs[v + 3] = new Vector2(0, 1);
+
+        var color = new Color(1f, 1f, 1f, alpha);
+        _colors[v + 0] = color;
+        _colors[v + 1] = color;
+        _colors[v + 2] = color;
+        _colors[v + 3] = color;
 
         int t = _indexCount;
         _indices[t + 0] = v + 0;
@@ -86,6 +94,7 @@ public class QuadBuilder(int maxQuads)
         mesh.SetUVs(0, _uvs, 0, _vertexCount);
         mesh.SetUVs(1, _flags, 0, _vertexCount);
         mesh.SetUVs(2, _localUvs, 0, _vertexCount);
+        mesh.SetColors(_colors, 0, _vertexCount);
         mesh.SetIndices(_indices, 0, _indexCount, MeshTopology.Triangles, 0);
         mesh.bounds = bounds;
     }

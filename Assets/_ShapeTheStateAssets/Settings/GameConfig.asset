@@ -52,7 +52,9 @@ MonoBehaviour:
       type: {class: DialogueSequencePool/Config, ns: ShapeTheState.Gameplay.Dialogue, asm: Gameplay}
       data:
         MinSequencesPerDay: 5
-        ScheduledSequences: []
+        ScheduledSequences:
+        - Sequence: {fileID: 11400000, guid: 1456d1981de18b74ca231c989d33dbc4, type: 2}
+          Day: 1
     - rid: 9013098833375395927
       type: {class: TimeOfDayTweenService/Config, ns: ShapeTheState.Gameplay.GameplayLoop, asm: Gameplay}
       data:

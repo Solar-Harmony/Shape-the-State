@@ -28,6 +28,7 @@ public class ModularCrowdRenderer : MonoBehaviour
 
     [Inject] private IEnumerable<ICrowdModuleService> _services;
     [Inject] private Camera _camera;
+    [Inject] private IDepthScaleService _depthScaleService;
 
     private CrowdSplineArea _area;
     private QuadBuilder _quadBuilder;
@@ -52,6 +53,9 @@ public class ModularCrowdRenderer : MonoBehaviour
             if (m == target || !m.Enabled)
                 continue;
 
+            if (target.InterchangeableWith.Contains(m.GetType()))
+                return false;
+
             foreach (var depType in m.DependsOn)
             {
                 if (depType == target.GetType())
@@ -72,6 +76,7 @@ public class ModularCrowdRenderer : MonoBehaviour
         _meshRenderer = GetComponent<MeshRenderer>();
         RebuildContextAndMesh();
         InitializeAndStartModules();
+        _depthScaleService?.UpdateBounds(Context.AreaBounds);
     }
 
     private void RebuildContextAndMesh()
@@ -341,13 +346,20 @@ public class ModularCrowdRenderer : MonoBehaviour
 
         if (!IsCrowdVisible())
         {
-            if (Time.frameCount % 120 == 0)
-                Debug.Log("[ModularCrowdRenderer] Crowd not visible to camera — skipping Update.");
             return;
         }
 
         if (hasSplineNetwork)
-            Context.AreaBounds = ComputeBoundsFromNodes(netData);
+        {
+            var roadBounds = ComputeBoundsFromNodes(netData);
+            Context.AreaBounds = Rect.MinMaxRect(
+                Mathf.Min(Context.AreaBounds.xMin, roadBounds.xMin),
+                Mathf.Min(Context.AreaBounds.yMin, roadBounds.yMin),
+                Mathf.Max(Context.AreaBounds.xMax, roadBounds.xMax),
+                Mathf.Max(Context.AreaBounds.yMax, roadBounds.yMax));
+        }
+
+        _depthScaleService?.UpdateBounds(Context.AreaBounds);
 
         if (TryDetectModuleChange())
             return;
@@ -475,8 +487,6 @@ public class ModularCrowdRenderer : MonoBehaviour
             int si = spriteIndex[i];
 
             float scale = scales[i];
-            if (graphData != null)
-                scale *= graphData.EntityOpacity[i];
             float aspect = aspects != null && si < aspects.Length ? aspects[si] : 1f;
             float halfW = 0.5f * scale * aspect;
             float halfH = 0.5f * scale;
@@ -486,12 +496,15 @@ public class ModularCrowdRenderer : MonoBehaviour
             Vector2 uv0 = uvMin != null && si < uvMin.Length ? uvMin[si] : Vector2.zero;
             Vector2 uv1 = uvMax != null && si < uvMax.Length ? uvMax[si] : Vector2.one;
 
+            float opacity = graphData != null ? graphData.EntityOpacity[i] : 1f;
+
             _quadBuilder.AddQuad(
                 new Vector3(positions[i].x, positions[i].y, 0),
                 halfW, halfH,
                 uv0, uv1,
                 Vector2.zero,
-                mirror);
+                mirror,
+                opacity);
         }
     }
 

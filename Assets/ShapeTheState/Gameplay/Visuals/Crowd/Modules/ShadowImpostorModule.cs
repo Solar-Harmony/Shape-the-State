@@ -32,6 +32,7 @@ public class ShadowImpostorModule : CrowdModuleService<ShadowImpostorModuleConfi
         var spriteIndex = ctx.SpriteIndex;
         var scales = ctx.PerInstanceScale;
         var aspects = ctx.SpriteAspects;
+        ctx.TryGet<TopologicalRoadGraphData>(out var graphData);
 
         for (int slot = 0; slot < visible; slot++)
         {
@@ -46,11 +47,14 @@ public class ShadowImpostorModule : CrowdModuleService<ShadowImpostorModuleConfi
             float cx = positions[i].x + config.ShadowOffset.x * scale;
             float cy = (positions[i].y - halfH) + config.ShadowOffset.y * scale;
 
+            float opacity = graphData != null ? graphData.EntityOpacity[i] : 1f;
+
             builder.AddQuad(
                 new Vector3(cx, cy, 0),
                 halfW, halfH,
                 Vector2.zero, Vector2.one,
-                new Vector2(1, 0));
+                new Vector2(1, 0),
+                alpha: opacity);
         }
     }
 

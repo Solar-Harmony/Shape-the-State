@@ -1,6 +1,7 @@
 using System;
 using ShapeTheState.Crowd;
 using UnityEngine;
+using Zenject;
 
 namespace ShapeTheState.Gameplay.World.Crowd;
 
@@ -17,15 +18,16 @@ public class DepthScaleModuleConfig : CrowdModule
 
 public class DepthScaleModule : CrowdModuleService<DepthScaleModuleConfig>
 {
+    [Inject] private IDepthScaleService _depthScaleService;
+
     protected override void OnUpdate(CrowdContext ctx, float deltaTime, DepthScaleModuleConfig config)
     {
-        float ySpan = Mathf.Max(0.0001f, ctx.AreaBounds.height);
-        float yMin = ctx.AreaBounds.yMin;
+        _depthScaleService.ScaleAtBottom = config.ScaleAtBottom;
+        _depthScaleService.ScaleAtTop = config.ScaleAtTop;
 
         for (int i = 0; i < ctx.ActiveCount; i++)
         {
-            float yNorm = Mathf.Clamp01((ctx.Positions[i].y - yMin) / ySpan);
-            ctx.PerInstanceScale[i] = Mathf.Lerp(config.ScaleAtBottom, config.ScaleAtTop, yNorm);
+            ctx.PerInstanceScale[i] = _depthScaleService.GetScale(ctx.Positions[i].y);
         }
     }
 }
