@@ -45,7 +45,7 @@ public class ShadowImpostorModule : CrowdModuleService<ShadowImpostorModuleConfi
             float halfH = 0.5f * scale * config.ShadowSize.y;
 
             float cx = positions[i].x + config.ShadowOffset.x * scale;
-            float cy = (positions[i].y - halfH) + config.ShadowOffset.y * scale;
+            float cy = positions[i].y + config.ShadowOffset.y * scale;
 
             float opacity = graphData != null ? graphData.EntityOpacity[i] : 1f;
 

@@ -19,7 +19,8 @@ public class ModularCrowdRenderer : MonoBehaviour
     [SerializeField] private bool _spritesFaceRight = true;
     [SerializeField] private Material _material;
     [SerializeField, SortingLayerID] private int _sortingLayerID;
-    [SerializeField] private int _orderInLayer = 2;
+    [SerializeField] private int _orderInLayer;
+
     [SerializeField, Min(1)] private int _maxInstances = 10000;
 
     [Header("Modules")]
@@ -39,6 +40,7 @@ public class ModularCrowdRenderer : MonoBehaviour
     private Dictionary<CrowdModule, ICrowdModuleService> _serviceMap;
     private List<CrowdModule> _sortedModules;
     private int _lastModuleHash;
+    private Bounds _crowdBounds;
 
     public CrowdContext Context { get; private set; }
 
@@ -96,6 +98,7 @@ public class ModularCrowdRenderer : MonoBehaviour
 
         _mesh = CrowdMeshUtility.CreateMesh("ModularCrowd");
         _mesh.bounds = CrowdMeshUtility.AreaBounds(_area.Bounds);
+        _crowdBounds = _mesh.bounds;
 
         Context.Mesh = _mesh;
         Context.MeshFilter = _meshFilter;
@@ -357,6 +360,7 @@ public class ModularCrowdRenderer : MonoBehaviour
                 Mathf.Min(Context.AreaBounds.yMin, roadBounds.yMin),
                 Mathf.Max(Context.AreaBounds.xMax, roadBounds.xMax),
                 Mathf.Max(Context.AreaBounds.yMax, roadBounds.yMax));
+            _crowdBounds = CrowdMeshUtility.AreaBounds(Context.AreaBounds);
         }
 
         _depthScaleService?.UpdateBounds(Context.AreaBounds);
@@ -393,6 +397,12 @@ public class ModularCrowdRenderer : MonoBehaviour
 
         var meshBounds = CrowdMeshUtility.AreaBounds(Context.AreaBounds);
         _quadBuilder.ApplyToMesh(_mesh, meshBounds);
+
+        if (_depthScaleService != null)
+        {
+            float areaCenterY = Context.AreaBounds.center.y;
+            _meshRenderer.sortingOrder = _depthScaleService.GetSortingOrder(areaCenterY);
+        }
     }
 
     private static Rect ComputeBoundsFromNodes(TopologicalRoadGraphData graph)
@@ -514,7 +524,7 @@ public class ModularCrowdRenderer : MonoBehaviour
             return true;
 
         GeometryUtility.CalculateFrustumPlanes(_camera, _frustumPlanes);
-        return GeometryUtility.TestPlanesAABB(_frustumPlanes, _meshRenderer.bounds);
+        return GeometryUtility.TestPlanesAABB(_frustumPlanes, _crowdBounds);
     }
 
     private void OnDrawGizmos()

@@ -12,6 +12,7 @@ public class CrowdSplinePathModuleConfig : CrowdModule
 {
     public SplineContainer NetworkSplines;
     public List<BehaviorEntry> Behaviors = new();
+    [Min(0f)] public float RoadRadius = 0f;
 
     public override string DisplayName => "Spline Path";
 
@@ -172,6 +173,7 @@ public class CrowdSplinePathModule : CrowdModuleService<CrowdSplinePathModuleCon
             EntityLifecycleState = _graphData.EntityLifecycleState,
             EntityTravelBudget = _wanderData?.EntityTravelBudget ?? default,
             PlazaCrossing = _graphData.PlazaCrossing,
+            EntityRoadOffset = _graphData.EntityRoadOffset,
             ActiveCount = ctx.ActiveCount,
             DeltaTime = deltaTime,
             CooldownDuration = 0.15f,
@@ -200,6 +202,7 @@ public class CrowdSplinePathModule : CrowdModuleService<CrowdSplinePathModuleCon
 
         _graphData = new TopologicalRoadGraphData();
         _graphData.Allocate(_maxInstances, graph.NodeCount, graph.EdgeCount);
+        _graphData.RoadRadius = config.RoadRadius;
         graph.WriteToData(_graphData);
         ctx.Register(_graphData);
     }

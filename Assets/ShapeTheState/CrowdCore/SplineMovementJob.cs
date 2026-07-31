@@ -37,6 +37,7 @@ public struct SplineMovementJob : IJob
     public NativeArray<float> EntityTravelBudget;
 
     public NativeArray<PlazaCrossingState> PlazaCrossing;
+    [ReadOnly] public NativeArray<float> EntityRoadOffset;
 
     public int ActiveCount;
     public float DeltaTime;
@@ -134,7 +135,7 @@ public struct SplineMovementJob : IJob
                 EntityArcDist[i] = arcDist;
             }
 
-            Vector2 pos = SampleArcPosition(edgeIdx, arcDist);
+            Vector2 pos = SampleArcPosition(edgeIdx, arcDist, EntityRoadOffset.IsCreated ? EntityRoadOffset[i] : 0f);
             Vector2 prevPos = Positions[i];
 
             float dx = pos.x - prevPos.x;
@@ -315,16 +316,16 @@ public struct SplineMovementJob : IJob
         }
     }
 
-    private Vector2 SampleArcPosition(int edgeIdx, float arcDist)
+    private Vector2 SampleArcPosition(int edgeIdx, float arcDist, float roadOffset)
     {
         float len = EdgeLength[edgeIdx];
-        if (len < 1e-6f)
-            return AllSamples[EdgeSampleOffset[edgeIdx]].xy;
-
-        float normArc = math.clamp(arcDist / len, 0f, 1f);
         int cnt = EdgeSampleCount[edgeIdx];
         int offset = EdgeSampleOffset[edgeIdx];
 
+        if (len < 1e-6f)
+            return AllSamples[offset].xy;
+
+        float normArc = math.clamp(arcDist / len, 0f, 1f);
         float sampleIdx = normArc * (cnt - 1);
         int lo = (int)sampleIdx;
         lo = math.clamp(lo, 0, cnt - 1);
@@ -334,9 +335,39 @@ public struct SplineMovementJob : IJob
         float3 sLo = AllSamples[offset + lo];
         float3 sHi = AllSamples[offset + hi];
 
-        return new Vector2(
+        Vector2 pos = new Vector2(
             sLo.x + (sHi.x - sLo.x) * frac,
             sLo.y + (sHi.y - sLo.y) * frac);
+
+        if (roadOffset == 0f)
+            return pos;
+
+        Vector2 tangent;
+        if (lo != hi)
+        {
+            tangent = new Vector2(sHi.x - sLo.x, sHi.y - sLo.y);
+        }
+        else if (lo < cnt - 1)
+        {
+            float3 next = AllSamples[offset + lo + 1];
+            tangent = new Vector2(next.x - sLo.x, next.y - sLo.y);
+        }
+        else if (lo > 0)
+        {
+            float3 prev = AllSamples[offset + lo - 1];
+            tangent = new Vector2(sLo.x - prev.x, sLo.y - prev.y);
+        }
+        else
+        {
+            return pos;
+        }
+
+        float tLen = math.length(tangent);
+        if (tLen < 1e-6f)
+            return pos;
+
+        Vector2 perp = new Vector2(-tangent.y, tangent.x) / tLen;
+        return pos + perp * roadOffset;
     }
 
     private int PickIncidentEdge(int nodeIdx, int excludeEdge, int entityIndex)

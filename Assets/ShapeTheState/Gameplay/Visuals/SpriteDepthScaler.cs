@@ -8,6 +8,8 @@ namespace ShapeTheState.Gameplay.World;
 [RequireComponent(typeof(SpriteRenderer))]
 public class SpriteDepthScaler : MonoBehaviour
 {
+    [SerializeField] private float _baseScale = 1f;
+
     [Inject] private IDepthScaleService _depthScaleService;
 
     private SpriteRenderer _spriteRenderer;
@@ -23,15 +25,17 @@ public class SpriteDepthScaler : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (_depthScaleService == null || _depthScaleService.Bounds.height <= 0f)
+        var service = _depthScaleService ?? DepthScaleService.Instance as IDepthScaleService;
+        if (service == null || service.Bounds.height <= 0f)
             return;
 
         float y = _transform.position.y;
 
-        float scale = _depthScaleService.GetScale(y);
-        _transform.localScale = new Vector3(scale, scale, 1f);
+        float depthScale = service.GetScale(y);
+        float finalScale = _baseScale * depthScale;
+        _transform.localScale = new Vector3(finalScale, finalScale, 1f);
 
-        int order = _depthScaleService.GetSortingOrder(y);
+        int order = service.GetSortingOrder(y);
         if (_sortingGroup != null)
             _sortingGroup.sortingOrder = order;
         else

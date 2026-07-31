@@ -15,4 +15,6 @@ public interface IDepthScaleService
     int SortingOrderAtTop { get; set; }
 
     Rect Bounds { get; }
+    float YMin { get; }
+    float YSpan { get; }
 }

@@ -113,6 +113,8 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
 
     private void SpawnOnSplineNetwork(CrowdContext ctx, TopologicalRoadGraphData graph, int desired, WanderBehaviorData wander)
     {
+        float radius = graph.RoadRadius;
+
         while (ctx.SpawnedCount < desired)
         {
             int i = ctx.SpawnedCount;
@@ -134,6 +136,7 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
             graph.EntityOpacity[i] = 0f;
 
             graph.PlazaCrossing[i] = default;
+            graph.EntityRoadOffset[i] = radius > 0f ? Random.Range(-radius, radius) : 0f;
 
             if (wander != null)
                 wander.EntityTravelBudget[i] = Random.Range(wander.MinLifespan, wander.MaxLifespan);
@@ -246,6 +249,7 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
         graph.EntityLifecycleState[dst]  = graph.EntityLifecycleState[src];
 
         graph.PlazaCrossing[dst] = graph.PlazaCrossing[src];
+        graph.EntityRoadOffset[dst] = graph.EntityRoadOffset[src];
 
         if (wander != null)
             wander.EntityTravelBudget[dst] = wander.EntityTravelBudget[src];

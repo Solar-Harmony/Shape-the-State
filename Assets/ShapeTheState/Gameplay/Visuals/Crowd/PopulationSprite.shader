@@ -49,8 +49,6 @@ Shader "ShapeTheState/PopulationSprite"
             {
                 float3 positionOS : POSITION;
                 float2 uv : TEXCOORD0;
-                // .x carries the quad type: 0 = lit sprite, 1 = shadow blob, 2 = torch glow.
-                // .y carries the night-light flag for sprite quads (ignored by shadow/glow).
                 float2 data : TEXCOORD1;
                 float2 localUV : TEXCOORD2;
                 float4 color : COLOR;

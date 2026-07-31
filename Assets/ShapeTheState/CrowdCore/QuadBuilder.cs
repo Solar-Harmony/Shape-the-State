@@ -34,10 +34,12 @@ public class QuadBuilder(int maxQuads)
 
         int v = _vertexCount;
 
-        _vertices[v + 0] = new Vector3(center.x - halfWidth, center.y - halfHeight, 0);
-        _vertices[v + 1] = new Vector3(center.x + halfWidth, center.y - halfHeight, 0);
-        _vertices[v + 2] = new Vector3(center.x + halfWidth, center.y + halfHeight, 0);
-        _vertices[v + 3] = new Vector3(center.x - halfWidth, center.y + halfHeight, 0);
+        float fullHeight = halfHeight * 2f;
+
+        _vertices[v + 0] = new Vector3(center.x - halfWidth, center.y, 0);
+        _vertices[v + 1] = new Vector3(center.x + halfWidth, center.y, 0);
+        _vertices[v + 2] = new Vector3(center.x + halfWidth, center.y + fullHeight, 0);
+        _vertices[v + 3] = new Vector3(center.x - halfWidth, center.y + fullHeight, 0);
 
         _uvs[v + 0] = new Vector2(uLeft, uvMin.y);
         _uvs[v + 1] = new Vector2(uRight, uvMin.y);
