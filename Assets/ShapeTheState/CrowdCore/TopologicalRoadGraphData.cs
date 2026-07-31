@@ -34,6 +34,9 @@ public class TopologicalRoadGraphData : IDisposable
     public NativeArray<float> EntityCooldown;
     public NativeArray<float> EntitySpeed;
 
+    public NativeArray<float> EntityOpacity;
+    public NativeArray<EntityLifecycle> EntityLifecycleState;
+
     public const int ArcSampleResolution = 256;
 
     public void Allocate(int maxInstances, int nodeCount, int edgeCount)
@@ -64,6 +67,8 @@ public class TopologicalRoadGraphData : IDisposable
         EntityRngState = new NativeArray<uint>(maxInstances, Allocator.Persistent);
         EntityCooldown = new NativeArray<float>(maxInstances, Allocator.Persistent);
         EntitySpeed = new NativeArray<float>(maxInstances, Allocator.Persistent);
+        EntityOpacity = new NativeArray<float>(maxInstances, Allocator.Persistent);
+        EntityLifecycleState = new NativeArray<EntityLifecycle>(maxInstances, Allocator.Persistent);
     }
 
     public void Dispose()
@@ -85,6 +90,8 @@ public class TopologicalRoadGraphData : IDisposable
         if (EntityRngState.IsCreated) EntityRngState.Dispose();
         if (EntityCooldown.IsCreated) EntityCooldown.Dispose();
         if (EntitySpeed.IsCreated) EntitySpeed.Dispose();
+        if (EntityOpacity.IsCreated) EntityOpacity.Dispose();
+        if (EntityLifecycleState.IsCreated) EntityLifecycleState.Dispose();
     }
 
     public Vector2 EvaluatePosition(int edgeIdx, float arcDist)

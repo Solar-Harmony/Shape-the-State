@@ -113,6 +113,19 @@ public class CrowdDebugWindow : EditorWindow
             EditorGUILayout.LabelField("TopologicalRoadGraphData", EditorStyles.boldLabel);
             EditorGUILayout.LabelField($"  Nodes: {graph.NodeCount}");
             EditorGUILayout.LabelField($"  Edges: {graph.EdgeCount}");
+
+            int active = 0, fadingIn = 0, fadingOut = 0, inactive = 0;
+            for (int i = 0; i < ctx.ActiveCount; i++)
+            {
+                switch (graph.EntityLifecycleState[i])
+                {
+                    case EntityLifecycle.Active: active++; break;
+                    case EntityLifecycle.FadingIn: fadingIn++; break;
+                    case EntityLifecycle.FadingOut: fadingOut++; break;
+                    case EntityLifecycle.Inactive: inactive++; break;
+                }
+            }
+            EditorGUILayout.LabelField($"  Active:{active} FadingIn:{fadingIn} FadingOut:{fadingOut} Inactive:{inactive}");
             EditorGUILayout.EndVertical();
         }
         else
@@ -121,6 +134,11 @@ public class CrowdDebugWindow : EditorWindow
         }
 
         EditorGUILayout.LabelField($"  SpawnModuleData: {(HasComponentByName(ctx, "SpawnModuleData") ? "registered" : "NOT REGISTERED")}");
+
+        if (ctx.TryGet<WanderBehaviorData>(out var wd))
+            EditorGUILayout.LabelField($"  WanderBehaviorData: registered (lifespan {wd.MinLifespan:F0}-{wd.MaxLifespan:F0}s, visible {wd.VisibleFraction:P0})");
+        else
+            EditorGUILayout.LabelField("  WanderBehaviorData: NOT REGISTERED");
     }
 
     private void DrawBehaviorInfo(CrowdContext ctx)

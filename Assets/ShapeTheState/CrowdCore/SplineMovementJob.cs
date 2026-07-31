@@ -30,6 +30,9 @@ public struct SplineMovementJob : IJob
     public NativeArray<float> EntityCooldown;
     public NativeArray<float> EntitySpeed;
 
+    public NativeArray<EntityLifecycle> EntityLifecycleState;
+    public NativeArray<float> EntityTravelBudget;
+
     public int ActiveCount;
     public float DeltaTime;
     public float CooldownDuration;
@@ -41,8 +44,14 @@ public struct SplineMovementJob : IJob
         if (EdgeLength.Length == 0 || NodeEdges.Length == 0)
             return;
 
+        bool hasBudget = EntityTravelBudget.IsCreated;
+
         for (int i = 0; i < ActiveCount; i++)
         {
+            var state = EntityLifecycleState[i];
+            if (state != EntityLifecycle.Active)
+                continue;
+
             int edgeIdx = EntityEdgeIndex[i];
             if (edgeIdx < 0 || edgeIdx >= EdgeLength.Length)
             {
@@ -120,6 +129,20 @@ public struct SplineMovementJob : IJob
                 FacingLeft[i] = true;
 
             Positions[i] = pos;
+
+            if (hasBudget)
+            {
+                float budget = EntityTravelBudget[i] - DeltaTime;
+                if (budget <= 0f)
+                {
+                    EntityLifecycleState[i] = EntityLifecycle.FadingOut;
+                    EntityTravelBudget[i] = 0f;
+                }
+                else
+                {
+                    EntityTravelBudget[i] = budget;
+                }
+            }
         }
     }
 

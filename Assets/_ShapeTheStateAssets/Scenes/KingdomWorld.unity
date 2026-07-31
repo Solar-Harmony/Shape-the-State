@@ -8785,6 +8785,8 @@ MonoBehaviour:
         PopulationPerSprite: 1
         FallbackCount: 200
         TopBias: 2
+        FadeInDuration: 0.5
+        FadeOutDuration: 1
     - rid: 9013098808358732065
       type: {class: PortalCullingModuleConfig, ns: ShapeTheState.Gameplay.World.Crowd, asm: Gameplay}
       data:
@@ -8822,14 +8824,14 @@ MonoBehaviour:
         - Behavior:
             rid: 9013098819694100573
           Ratio: 0.516
-        SamplesPerUnit: 1000
-        RoadWidth: 0.01
     - rid: 9013098819694100573
       type: {class: WanderBehavior, ns: ShapeTheState.Crowd, asm: CrowdCore}
       data:
         ArriveDistance: 0.15
-        MinSpeed: 0.3
-        MaxSpeed: 0.4
+        MinSpeed: 0.1
+        MaxSpeed: 0.2
+        MinLifespan: 10
+        MaxLifespan: 30
 --- !u!23 &1653127877
 MeshRenderer:
   m_ObjectHideFlags: 0

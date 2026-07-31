@@ -23,6 +23,7 @@ public class CrowdSplinePathModuleConfig : CrowdModule
 public class CrowdSplinePathModule : CrowdModuleService<CrowdSplinePathModuleConfig>
 {
     private TopologicalRoadGraphData _graphData;
+    private WanderBehaviorData _wanderData;
     private float[] _behaviorWeights;
     private int _maxInstances;
     private bool _debugLoggedUpdate;
@@ -117,6 +118,16 @@ public class CrowdSplinePathModule : CrowdModuleService<CrowdSplinePathModuleCon
         {
             var entry = config.Behaviors[i];
             _behaviorWeights[i] = entry.Ratio;
+
+            if (entry.Behavior is WanderBehavior w)
+            {
+                _wanderData = new WanderBehaviorData();
+                _wanderData.Allocate(_maxInstances);
+                _wanderData.MinLifespan = w.MinLifespan;
+                _wanderData.MaxLifespan = w.MaxLifespan;
+                _wanderData.VisibleFraction = entry.Ratio;
+                ctx.Register(_wanderData);
+            }
         }
 
         Debug.Log($"[CrowdSplinePathModule] Initialized — Nodes={_graphData?.NodeCount ?? 0}, " +
@@ -177,6 +188,8 @@ public class CrowdSplinePathModule : CrowdModuleService<CrowdSplinePathModuleCon
             EntityRngState = _graphData.EntityRngState,
             EntityCooldown = _graphData.EntityCooldown,
             EntitySpeed = _graphData.EntitySpeed,
+            EntityLifecycleState = _graphData.EntityLifecycleState,
+            EntityTravelBudget = _wanderData?.EntityTravelBudget ?? default,
             ActiveCount = ctx.ActiveCount,
             DeltaTime = deltaTime,
             CooldownDuration = 0.15f,
@@ -187,6 +200,13 @@ public class CrowdSplinePathModule : CrowdModuleService<CrowdSplinePathModuleCon
 
     protected override void OnDispose(CrowdContext ctx, CrowdSplinePathModuleConfig config)
     {
+        if (_wanderData != null)
+        {
+            ctx.Unregister<WanderBehaviorData>();
+            _wanderData.Dispose();
+            _wanderData = null;
+        }
+
         ctx.Unregister<TopologicalRoadGraphData>();
         _graphData?.Dispose();
         _graphData = null;

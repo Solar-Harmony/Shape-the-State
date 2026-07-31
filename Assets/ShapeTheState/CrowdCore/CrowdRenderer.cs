@@ -467,12 +467,16 @@ public class ModularCrowdRenderer : MonoBehaviour
         var uvMin = Context.SpriteUvMin;
         var uvMax = Context.SpriteUvMax;
 
+        Context.TryGet<TopologicalRoadGraphData>(out var graphData);
+
         for (int slot = 0; slot < visible; slot++)
         {
             int i = order[slot];
             int si = spriteIndex[i];
 
             float scale = scales[i];
+            if (graphData != null)
+                scale *= graphData.EntityOpacity[i];
             float aspect = aspects != null && si < aspects.Length ? aspects[si] : 1f;
             float halfW = 0.5f * scale * aspect;
             float halfH = 0.5f * scale;

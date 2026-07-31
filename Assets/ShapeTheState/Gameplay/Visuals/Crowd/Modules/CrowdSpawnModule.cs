@@ -33,6 +33,8 @@ public class CrowdSpawnModuleConfig : CrowdModule
     [Min(1)] public float PopulationPerSprite = 1f;
     [Min(0)] public int FallbackCount = 201;
     [Min(0f)] public float TopBias = 2f;
+    [Min(0f)] public float FadeInDuration = 0.5f;
+    [Min(0f)] public float FadeOutDuration = 1f;
 
     public override string DisplayName => "Spawn";
 
@@ -61,19 +63,28 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
 
     protected override void OnUpdate(CrowdContext ctx, float deltaTime, CrowdSpawnModuleConfig config)
     {
-        int desired = ResolveDesiredCount(ctx, config);
+        ctx.TryGet<TopologicalRoadGraphData>(out var graphData);
+        ctx.TryGet<WanderBehaviorData>(out var wanderData);
+
+        if (graphData != null)
+            UpdateLifecycle(ctx, graphData, deltaTime, config);
+
+        if (graphData != null)
+            CompactDeadPawns(ctx, graphData, wanderData);
+
+        int desired = ResolveDesiredCount(ctx, config, wanderData);
 
         if (!_debugLoggedSpawn)
         {
             _debugLoggedSpawn = true;
-            bool hasSplineNet = ctx.TryGet<TopologicalRoadGraphData>(out _);
             Debug.Log($"[CrowdSpawnModule] Desired={desired}, Max={ctx.MaxInstances}, " +
-                $"TopologicalRoadGraphData registered={hasSplineNet}, " +
+                $"GraphRegistered={graphData != null}, " +
+                $"WanderDataRegistered={wanderData != null}, " +
                 $"BoundsArea valid={ctx.BoundsArea != null && ctx.BoundsArea.IsValid}, " +
                 $"Sprites loaded={ctx.SpriteCount}");
         }
 
-        SpawnNewInstances(ctx, desired, config);
+        SpawnNewInstances(ctx, desired, config, graphData, wanderData);
     }
 
     protected override void OnDispose(CrowdContext ctx, CrowdSpawnModuleConfig config)
@@ -83,38 +94,37 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
         _data = null;
     }
 
-    private int ResolveDesiredCount(CrowdContext ctx, CrowdSpawnModuleConfig config)
+    private int ResolveDesiredCount(CrowdContext ctx, CrowdSpawnModuleConfig config, WanderBehaviorData wander)
     {
+        float baseCount = config.FallbackCount;
+
         if (_attributes != null && config.PopulationAttribute != null &&
             _attributes.Attributes.ContainsKey(config.PopulationAttribute))
         {
             int population = _attributes.GetAttribute(config.PopulationAttribute);
-            return Mathf.Clamp(Mathf.RoundToInt(population / config.PopulationPerSprite), 0, ctx.MaxInstances);
+            baseCount = Mathf.RoundToInt(population / config.PopulationPerSprite);
         }
 
-        return Mathf.Clamp(config.FallbackCount, 0, ctx.MaxInstances);
+        if (wander != null && wander.VisibleFraction > 0f)
+            baseCount = Mathf.RoundToInt(baseCount * wander.VisibleFraction);
+
+        return Mathf.Clamp(Mathf.RoundToInt(baseCount), 0, ctx.MaxInstances);
     }
 
-    private void SpawnNewInstances(CrowdContext ctx, int desired, CrowdSpawnModuleConfig config)
+    private void SpawnNewInstances(CrowdContext ctx, int desired, CrowdSpawnModuleConfig config,
+        TopologicalRoadGraphData graph, WanderBehaviorData wander)
     {
-        if (ctx.TryGet<TopologicalRoadGraphData>(out var graph))
+        if (graph != null && graph.EdgeCount > 0)
         {
-            SpawnOnSplineNetwork(ctx, graph, desired);
+            SpawnOnSplineNetwork(ctx, graph, desired, wander);
             return;
         }
 
-        SpawnInBounds(ctx, desired, config.TopBias);
+        SpawnInBounds(ctx, desired, config.TopBias, graph);
     }
 
-    private void SpawnOnSplineNetwork(CrowdContext ctx, TopologicalRoadGraphData graph, int desired)
+    private void SpawnOnSplineNetwork(CrowdContext ctx, TopologicalRoadGraphData graph, int desired, WanderBehaviorData wander)
     {
-        if (graph.EdgeCount <= 0)
-        {
-            Debug.LogWarning("[CrowdSpawnModule] TopologicalRoadGraph has no edges — falling back to bounds area spawn.");
-            SpawnInBounds(ctx, desired, 0f);
-            return;
-        }
-
         while (ctx.SpawnedCount < desired)
         {
             int i = ctx.SpawnedCount;
@@ -132,6 +142,12 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
             graph.EntityCooldown[i] = 0f;
             graph.EntitySpeed[i] = 0f;
 
+            graph.EntityLifecycleState[i] = EntityLifecycle.FadingIn;
+            graph.EntityOpacity[i] = 0f;
+
+            if (wander != null)
+                wander.EntityTravelBudget[i] = Random.Range(wander.MinLifespan, wander.MaxLifespan);
+
             ctx.SpriteIndex[i] = Random.Range(0, ctx.SpriteCount);
             _data.HasNightLight[i] = Random.value < 0.5f;
             ctx.IsFrozen[i] = false;
@@ -142,7 +158,7 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
         ctx.ActiveCount = desired;
     }
 
-    private void SpawnInBounds(CrowdContext ctx, int desired, float topBias)
+    private void SpawnInBounds(CrowdContext ctx, int desired, float topBias, TopologicalRoadGraphData graph)
     {
         if (ctx.BoundsArea == null || !ctx.BoundsArea.IsValid)
             return;
@@ -156,9 +172,90 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
             _data.HasNightLight[i] = Random.value < 0.5f;
             ctx.IsFrozen[i]      = false;
             ctx.PerInstanceScale[i] = 1f;
+
+            if (graph != null)
+            {
+                graph.EntityLifecycleState[i] = EntityLifecycle.FadingIn;
+                graph.EntityOpacity[i] = 0f;
+            }
+
             ctx.SpawnedCount++;
         }
 
         ctx.ActiveCount = desired;
+    }
+
+    private void UpdateLifecycle(CrowdContext ctx, TopologicalRoadGraphData graph, float dt, CrowdSpawnModuleConfig config)
+    {
+        float fadeInStep = config.FadeInDuration > 0f ? dt / config.FadeInDuration : 1f;
+        float fadeOutStep = config.FadeOutDuration > 0f ? dt / config.FadeOutDuration : 1f;
+
+        for (int i = 0; i < ctx.ActiveCount; i++)
+        {
+            var state = graph.EntityLifecycleState[i];
+
+            if (state == EntityLifecycle.FadingIn)
+            {
+                float opacity = graph.EntityOpacity[i] + fadeInStep;
+                if (opacity >= 1f)
+                {
+                    opacity = 1f;
+                    graph.EntityLifecycleState[i] = EntityLifecycle.Active;
+                }
+                graph.EntityOpacity[i] = opacity;
+            }
+            else if (state == EntityLifecycle.FadingOut)
+            {
+                float opacity = graph.EntityOpacity[i] - fadeOutStep;
+                if (opacity <= 0f)
+                {
+                    opacity = 0f;
+                    graph.EntityLifecycleState[i] = EntityLifecycle.Inactive;
+                }
+                graph.EntityOpacity[i] = opacity;
+            }
+        }
+    }
+
+    private void CompactDeadPawns(CrowdContext ctx, TopologicalRoadGraphData graph, WanderBehaviorData wander)
+    {
+        int writeIdx = 0;
+        for (int readIdx = 0; readIdx < ctx.ActiveCount; readIdx++)
+        {
+            if (graph.EntityLifecycleState[readIdx] != EntityLifecycle.Inactive)
+            {
+                if (writeIdx != readIdx)
+                    SwapSlot(ctx, graph, wander, writeIdx, readIdx);
+                writeIdx++;
+            }
+        }
+
+        ctx.ActiveCount = writeIdx;
+        ctx.SpawnedCount = writeIdx;
+    }
+
+    private void SwapSlot(CrowdContext ctx, TopologicalRoadGraphData graph, WanderBehaviorData wander, int dst, int src)
+    {
+        ctx.Positions[dst]      = ctx.Positions[src];
+        ctx.Targets[dst]        = ctx.Targets[src];
+        ctx.FacingLeft[dst]     = ctx.FacingLeft[src];
+        ctx.SpriteIndex[dst]    = ctx.SpriteIndex[src];
+        ctx.PoolIndices[dst]    = ctx.PoolIndices[src];
+        ctx.PerInstanceScale[dst] = ctx.PerInstanceScale[src];
+        ctx.IsFrozen[dst]       = ctx.IsFrozen[src];
+
+        _data.HasNightLight[dst] = _data.HasNightLight[src];
+
+        graph.EntityEdgeIndex[dst]  = graph.EntityEdgeIndex[src];
+        graph.EntityArcDist[dst]    = graph.EntityArcDist[src];
+        graph.EntityForward[dst]    = graph.EntityForward[src];
+        graph.EntityRngState[dst]   = graph.EntityRngState[src];
+        graph.EntityCooldown[dst]   = graph.EntityCooldown[src];
+        graph.EntitySpeed[dst]      = graph.EntitySpeed[src];
+        graph.EntityOpacity[dst]    = graph.EntityOpacity[src];
+        graph.EntityLifecycleState[dst]  = graph.EntityLifecycleState[src];
+
+        if (wander != null)
+            wander.EntityTravelBudget[dst] = wander.EntityTravelBudget[src];
     }
 }
