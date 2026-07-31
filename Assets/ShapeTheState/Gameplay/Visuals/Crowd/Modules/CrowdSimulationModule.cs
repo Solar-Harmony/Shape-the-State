@@ -15,6 +15,8 @@ public class CrowdSimulationModuleConfig : CrowdModule
     public override string DisplayName => "Simulation";
 
     public override Type[] DependsOn => new[] { typeof(CrowdSpawnModuleConfig) };
+
+    public override Type[] InterchangeableWith => new[] { typeof(CrowdSplinePathModuleConfig) };
 }
 
 public class CrowdSimulationModule : CrowdModuleService<CrowdSimulationModuleConfig>

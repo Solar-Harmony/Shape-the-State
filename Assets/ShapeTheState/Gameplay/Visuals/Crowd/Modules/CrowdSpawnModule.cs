@@ -43,6 +43,7 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
 {
     private readonly WorldAttributesService _attributes;
     private SpawnModuleData _data;
+    private bool _debugLoggedSpawn;
 
     public CrowdSpawnModule(WorldAttributesService attributes)
     {
@@ -55,11 +56,23 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
         _data.Allocate(ctx.MaxInstances);
         ctx.Register(_data);
         ctx.GenerateTargetPool(config.TopBias);
+        _debugLoggedSpawn = false;
     }
 
     protected override void OnUpdate(CrowdContext ctx, float deltaTime, CrowdSpawnModuleConfig config)
     {
         int desired = ResolveDesiredCount(ctx, config);
+
+        if (!_debugLoggedSpawn)
+        {
+            _debugLoggedSpawn = true;
+            bool hasSplineNet = ctx.TryGet<TopologicalRoadGraphData>(out _);
+            Debug.Log($"[CrowdSpawnModule] Desired={desired}, Max={ctx.MaxInstances}, " +
+                $"TopologicalRoadGraphData registered={hasSplineNet}, " +
+                $"BoundsArea valid={ctx.BoundsArea != null && ctx.BoundsArea.IsValid}, " +
+                $"Sprites loaded={ctx.SpriteCount}");
+        }
+
         SpawnNewInstances(ctx, desired, config);
     }
 
@@ -84,14 +97,61 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
 
     private void SpawnNewInstances(CrowdContext ctx, int desired, CrowdSpawnModuleConfig config)
     {
+        if (ctx.TryGet<TopologicalRoadGraphData>(out var graph))
+        {
+            SpawnOnSplineNetwork(ctx, graph, desired);
+            return;
+        }
+
+        SpawnInBounds(ctx, desired, config.TopBias);
+    }
+
+    private void SpawnOnSplineNetwork(CrowdContext ctx, TopologicalRoadGraphData graph, int desired)
+    {
+        if (graph.EdgeCount <= 0)
+        {
+            Debug.LogWarning("[CrowdSpawnModule] TopologicalRoadGraph has no edges — falling back to bounds area spawn.");
+            SpawnInBounds(ctx, desired, 0f);
+            return;
+        }
+
+        while (ctx.SpawnedCount < desired)
+        {
+            int i = ctx.SpawnedCount;
+            int edgeIdx = Random.Range(0, graph.EdgeCount);
+            float arcDist = Random.Range(0f, graph.EdgeLength[edgeIdx]);
+            bool forward = Random.value > 0.5f;
+
+            ctx.Positions[i] = graph.EvaluatePosition(edgeIdx, arcDist);
+            ctx.Targets[i] = ctx.Positions[i];
+
+            graph.EntityEdgeIndex[i] = edgeIdx;
+            graph.EntityArcDist[i] = arcDist;
+            graph.EntityForward[i] = forward;
+            graph.EntityRngState[i] = (uint)(i * 0x9E3779B9u + 1u);
+            graph.EntityCooldown[i] = 0f;
+            graph.EntitySpeed[i] = 0f;
+
+            ctx.SpriteIndex[i] = Random.Range(0, ctx.SpriteCount);
+            _data.HasNightLight[i] = Random.value < 0.5f;
+            ctx.IsFrozen[i] = false;
+            ctx.PerInstanceScale[i] = 1f;
+            ctx.SpawnedCount++;
+        }
+
+        ctx.ActiveCount = desired;
+    }
+
+    private void SpawnInBounds(CrowdContext ctx, int desired, float topBias)
+    {
         if (ctx.BoundsArea == null || !ctx.BoundsArea.IsValid)
             return;
 
         while (ctx.SpawnedCount < desired)
         {
             int i = ctx.SpawnedCount;
-            ctx.Positions[i]     = ctx.BoundsArea.RandomPointInside(config.TopBias);
-            ctx.Targets[i]       = ctx.BoundsArea.RandomPointInside(config.TopBias);
+            ctx.Positions[i]     = ctx.BoundsArea.RandomPointInside(topBias);
+            ctx.Targets[i]       = ctx.BoundsArea.RandomPointInside(topBias);
             ctx.SpriteIndex[i]   = Random.Range(0, ctx.SpriteCount);
             _data.HasNightLight[i] = Random.value < 0.5f;
             ctx.IsFrozen[i]      = false;

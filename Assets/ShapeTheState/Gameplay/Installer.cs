@@ -53,8 +53,7 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         Container.BindInterfacesAndSelfTo<DialogueInputController>().AsSingle();
         Container.Bind<KingdomViewModeService>().FromComponentInHierarchy().AsSingle().NonLazy();
         Container.BindInterfacesAndSelfTo<KingdomViewModeController>().AsSingle().NonLazy();
-        // PopulationCrowdRenderer replaced by ModularCrowdRenderer in scene
-        
+
         Container.BindInterfacesAndSelfTo<WorldAttributesService>().AsSingle().NonLazy();
         Container.BindInterfacesAndSelfTo<AttributeTrendService>().AsSingle();
         Container.BindInterfacesAndSelfTo<DailyAttributeBonusService>().AsSingle();

@@ -24,12 +24,11 @@ public class ModularCrowdRenderer : MonoBehaviour
 
     [Header("Modules")]
     [SerializeReference]
-    private List<CrowdModule> _modules = new();
+    private List<CrowdModule> _modules = [];
 
     [Inject] private IEnumerable<ICrowdModuleService> _services;
     [Inject] private Camera _camera;
 
-    private CrowdContext _ctx;
     private CrowdSplineArea _area;
     private QuadBuilder _quadBuilder;
     private Mesh _mesh;
@@ -40,7 +39,8 @@ public class ModularCrowdRenderer : MonoBehaviour
     private List<CrowdModule> _sortedModules;
     private int _lastModuleHash;
 
-    public CrowdContext Context => _ctx;
+    public CrowdContext Context { get; private set; }
+
     public IReadOnlyList<CrowdModule> Modules => _modules;
 
     public bool HasModule(CrowdModule m) => _modules.Contains(m);
@@ -55,6 +55,9 @@ public class ModularCrowdRenderer : MonoBehaviour
             foreach (var depType in m.DependsOn)
             {
                 if (depType == target.GetType())
+                    return true;
+
+                if (target.InterchangeableWith.Contains(depType))
                     return true;
             }
         }
@@ -73,7 +76,7 @@ public class ModularCrowdRenderer : MonoBehaviour
 
     private void RebuildContextAndMesh()
     {
-        _ctx = new CrowdContext
+        Context = new CrowdContext
         {
             BoundsArea     = _area,
             AreaBounds     = _area.Bounds,
@@ -83,38 +86,38 @@ public class ModularCrowdRenderer : MonoBehaviour
             OrderInLayer   = _orderInLayer,
         };
 
-        _ctx.Allocate(_maxInstances, _area.PointCount);
-        _ctx.CopyPolygon();
+        Context.Allocate(_maxInstances, _area.PointCount);
+        Context.CopyPolygon();
 
         _mesh = CrowdMeshUtility.CreateMesh("ModularCrowd");
         _mesh.bounds = CrowdMeshUtility.AreaBounds(_area.Bounds);
 
-        _ctx.Mesh = _mesh;
-        _ctx.MeshFilter = _meshFilter;
-        _ctx.MeshRenderer = _meshRenderer;
+        Context.Mesh = _mesh;
+        Context.MeshFilter = _meshFilter;
+        Context.MeshRenderer = _meshRenderer;
 
-        _ctx.RuntimeMaterial = CrowdMeshUtility.CreateRuntimeMaterial(_material);
-        if (_ctx.RuntimeMaterial != null && _sprites != null && _sprites.Length > 0)
+        Context.RuntimeMaterial = CrowdMeshUtility.CreateRuntimeMaterial(_material);
+        if (Context.RuntimeMaterial != null && _sprites != null && _sprites.Length > 0)
         {
             CrowdMeshUtility.ApplySpriteTextures(
-                _ctx.RuntimeMaterial, _sprites,
+                Context.RuntimeMaterial, _sprites,
                 out var uvMin, out var uvMax, out var aspects, out var spriteCount);
 
-            _ctx.SpriteUvMin   = uvMin;
-            _ctx.SpriteUvMax   = uvMax;
-            _ctx.SpriteAspects = aspects;
-            _ctx.SpriteCount   = spriteCount;
+            Context.SpriteUvMin   = uvMin;
+            Context.SpriteUvMax   = uvMax;
+            Context.SpriteAspects = aspects;
+            Context.SpriteCount   = spriteCount;
         }
         else
         {
-            _ctx.SpriteUvMin   = new[] { Vector2.zero };
-            _ctx.SpriteUvMax   = new[] { Vector2.one };
-            _ctx.SpriteAspects = new[] { 1f };
-            _ctx.SpriteCount   = 1;
+            Context.SpriteUvMin   = [Vector2.zero];
+            Context.SpriteUvMax   = [Vector2.one];
+            Context.SpriteAspects = [1f];
+            Context.SpriteCount   = 1;
         }
 
         CrowdMeshUtility.SetupRenderer(
-            _meshFilter, _meshRenderer, _mesh, _ctx.RuntimeMaterial,
+            _meshFilter, _meshRenderer, _mesh, Context.RuntimeMaterial,
             _sortingLayerID, _orderInLayer);
 
         _quadBuilder = new QuadBuilder(_maxInstances * 3);
@@ -123,9 +126,54 @@ public class ModularCrowdRenderer : MonoBehaviour
     private void InitializeAndStartModules()
     {
         BuildServiceMap();
+        ResolveInterchangeables();
         SortModulesTopologically();
         InitializeModules();
         _lastModuleHash = ComputeModuleHash();
+    }
+
+    private void ResolveInterchangeables()
+    {
+        var visited = new HashSet<CrowdModule>();
+
+        for (int i = 0; i < _modules.Count; i++)
+        {
+            var ma = _modules[i];
+            if (!ma.Enabled || visited.Contains(ma))
+                continue;
+
+            var group = new List<CrowdModule> { ma };
+            visited.Add(ma);
+
+            for (int j = 0; j < _modules.Count; j++)
+            {
+                var mb = _modules[j];
+                if (i == j || !mb.Enabled || visited.Contains(mb))
+                    continue;
+
+                if (ma.InterchangeableWith.Contains(mb.GetType()) ||
+                    mb.InterchangeableWith.Contains(ma.GetType()))
+                {
+                    group.Add(mb);
+                    visited.Add(mb);
+                }
+            }
+
+            if (group.Count <= 1)
+                continue;
+
+            group.Sort((a, b) => b.DependsOn.Length.CompareTo(a.DependsOn.Length));
+            var keeper = group[0];
+
+            for (int k = 1; k < group.Count; k++)
+            {
+                group[k].Enabled = false;
+                Debug.LogWarning(
+                    $"[ModularCrowdRenderer] Auto-disabled '{group[k].DisplayName}' module " +
+                    $"because '{keeper.DisplayName}' is interchangeable with it " +
+                    $"and only one interchangeable module can be active.");
+            }
+        }
     }
 
     private void BuildServiceMap()
@@ -151,7 +199,6 @@ public class ModularCrowdRenderer : MonoBehaviour
                     "Each module type can only be added once.");
         }
 
-        var moduleSet = new HashSet<CrowdModule>(_modules);
         var inDegree = new Dictionary<CrowdModule, int>();
         var dependents = new Dictionary<CrowdModule, List<CrowdModule>>();
 
@@ -165,7 +212,14 @@ public class ModularCrowdRenderer : MonoBehaviour
         {
             foreach (var depType in m.DependsOn)
             {
-                var dep = _modules.FirstOrDefault(d => d.GetType() == depType);
+                var dep = _modules.FirstOrDefault(d => d.GetType() == depType && d.Enabled);
+
+                if (dep == null)
+                {
+                    dep = _modules.FirstOrDefault(d =>
+                        d.Enabled && d.InterchangeableWith.Contains(depType));
+                }
+
                 if (dep != null)
                 {
                     inDegree[m]++;
@@ -206,13 +260,13 @@ public class ModularCrowdRenderer : MonoBehaviour
         foreach (var m in _sortedModules)
         {
             if (_serviceMap.TryGetValue(m, out var svc))
-                svc.OnInitialize(_ctx, m);
+                svc.OnInitialize(Context, m);
         }
 
         foreach (var m in _sortedModules)
         {
             if (_serviceMap.TryGetValue(m, out var svc))
-                svc.OnValidate(_ctx, m);
+                svc.OnValidate(Context, m);
         }
     }
 
@@ -224,7 +278,7 @@ public class ModularCrowdRenderer : MonoBehaviour
         foreach (var m in _sortedModules)
         {
             if (_serviceMap.TryGetValue(m, out var svc))
-                svc.OnDispose(_ctx, m);
+                svc.OnDispose(Context, m);
         }
     }
 
@@ -243,10 +297,10 @@ public class ModularCrowdRenderer : MonoBehaviour
     {
         DisposeModules();
 
-        _ctx?.Dispose();
+        Context?.Dispose();
 
-        if (_ctx?.RuntimeMaterial != null)
-            Destroy(_ctx.RuntimeMaterial);
+        if (Context?.RuntimeMaterial != null)
+            Destroy(Context.RuntimeMaterial);
         if (_mesh != null)
             Destroy(_mesh);
     }
@@ -259,23 +313,41 @@ public class ModularCrowdRenderer : MonoBehaviour
         _meshRenderer.sortingLayerID = _sortingLayerID;
         _meshRenderer.sortingOrder = _orderInLayer;
 
-        if (_ctx != null)
+        if (Context != null)
         {
             foreach (var m in _sortedModules ?? _modules)
             {
                 if (_serviceMap != null && _serviceMap.TryGetValue(m, out var svc))
-                    svc.OnValidate(_ctx, m);
+                    svc.OnValidate(Context, m);
             }
         }
     }
 
     private void Update()
     {
-        if (_ctx.RuntimeMaterial == null || !_area.IsValid)
+        if (Context.RuntimeMaterial == null)
+        {
+            Debug.LogWarning("[ModularCrowdRenderer] Skipping Update — no runtime material.");
             return;
+        }
+
+        bool hasSplineNetwork = Context.TryGet<TopologicalRoadGraphData>(out var netData);
+
+        if (!hasSplineNetwork && !_area.IsValid)
+        {
+            Debug.LogWarning("[ModularCrowdRenderer] Skipping Update — bounds area is invalid. Check _boundsSpline assignment.");
+            return;
+        }
 
         if (!IsCrowdVisible())
+        {
+            if (Time.frameCount % 120 == 0)
+                Debug.Log("[ModularCrowdRenderer] Crowd not visible to camera — skipping Update.");
             return;
+        }
+
+        if (hasSplineNetwork)
+            Context.AreaBounds = ComputeBoundsFromNodes(netData);
 
         if (TryDetectModuleChange())
             return;
@@ -288,7 +360,7 @@ public class ModularCrowdRenderer : MonoBehaviour
                 continue;
 
             if (_serviceMap.TryGetValue(m, out var svc))
-                svc.OnUpdate(_ctx, dt, m);
+                svc.OnUpdate(Context, dt, m);
         }
 
         RunCorePortalVisibility();
@@ -302,12 +374,33 @@ public class ModularCrowdRenderer : MonoBehaviour
                 continue;
 
             if (_serviceMap.TryGetValue(m, out var svc))
-                svc.OnBuildQuads(_ctx, _quadBuilder, m);
+                svc.OnBuildQuads(Context, _quadBuilder, m);
         }
 
         RunCoreSpriteRender();
 
-        _quadBuilder.ApplyToMesh(_mesh, CrowdMeshUtility.AreaBounds(_area.Bounds));
+        var meshBounds = CrowdMeshUtility.AreaBounds(Context.AreaBounds);
+        _quadBuilder.ApplyToMesh(_mesh, meshBounds);
+    }
+
+    private static Rect ComputeBoundsFromNodes(TopologicalRoadGraphData graph)
+    {
+        float minX = float.MaxValue, maxX = float.MinValue;
+        float minY = float.MaxValue, maxY = float.MinValue;
+
+        for (int i = 0; i < graph.NodeCount; i++)
+        {
+            var p = graph.NodePositions[i];
+            minX = Mathf.Min(minX, p.x);
+            maxX = Mathf.Max(maxX, p.x);
+            minY = Mathf.Min(minY, p.y);
+            maxY = Mathf.Max(maxY, p.y);
+        }
+
+        if (minX > maxX)
+            return new Rect(0, 0, 10, 10);
+
+        return Rect.MinMaxRect(minX, minY, maxX, maxY);
     }
 
     private bool TryDetectModuleChange()
@@ -318,10 +411,10 @@ public class ModularCrowdRenderer : MonoBehaviour
 
         DisposeModules();
 
-        _ctx?.Dispose();
+        Context?.Dispose();
 
-        if (_ctx?.RuntimeMaterial != null)
-            Destroy(_ctx.RuntimeMaterial);
+        if (Context?.RuntimeMaterial != null)
+            Destroy(Context.RuntimeMaterial);
         if (_mesh != null)
             Destroy(_mesh);
 
@@ -334,45 +427,45 @@ public class ModularCrowdRenderer : MonoBehaviour
     {
         new PortalVisibilityJob
         {
-            Positions        = _ctx.Positions,
-            IsFrozen         = _ctx.IsFrozen,
-            VisibleOrder     = _ctx.VisibleOrder,
-            VisibleCount     = _ctx.VisibleCount,
-            PortalPolygon    = _ctx.PortalPolygon,
-            PortalPointCount = _ctx.PortalPointCount,
-            ActiveCount      = _ctx.ActiveCount,
+            Positions        = Context.Positions,
+            IsFrozen         = Context.IsFrozen,
+            VisibleOrder     = Context.VisibleOrder,
+            VisibleCount     = Context.VisibleCount,
+            PortalPolygon    = Context.PortalPolygon,
+            PortalPointCount = Context.PortalPointCount,
+            ActiveCount      = Context.ActiveCount,
         }.Schedule().Complete();
     }
 
     private void RunCoreSort()
     {
-        int visible = _ctx.VisibleCount[0];
+        int visible = Context.VisibleCount[0];
 
         new BucketSortJob
         {
-            Positions     = _ctx.Positions,
-            SourceIndices = _ctx.VisibleOrder,
+            Positions     = Context.Positions,
+            SourceIndices = Context.VisibleOrder,
             SourceCount   = visible,
-            Order         = _ctx.Order,
-            YMin          = _ctx.AreaBounds.yMin,
-            YSpan         = _ctx.AreaBounds.height,
+            Order         = Context.Order,
+            YMin          = Context.AreaBounds.yMin,
+            YSpan         = Context.AreaBounds.height,
             NumBuckets    = CrowdContext.NumBuckets,
-            BucketCounts  = _ctx.BucketCounts,
-            BucketOffsets = _ctx.BucketOffsets,
+            BucketCounts  = Context.BucketCounts,
+            BucketOffsets = Context.BucketOffsets,
         }.Schedule().Complete();
     }
 
     private void RunCoreSpriteRender()
     {
-        int visible = _ctx.VisibleCount[0];
-        var order = _ctx.Order;
-        var positions = _ctx.Positions;
-        var facingLeft = _ctx.FacingLeft;
-        var spriteIndex = _ctx.SpriteIndex;
-        var scales = _ctx.PerInstanceScale;
-        var aspects = _ctx.SpriteAspects;
-        var uvMin = _ctx.SpriteUvMin;
-        var uvMax = _ctx.SpriteUvMax;
+        int visible = Context.VisibleCount[0];
+        var order = Context.Order;
+        var positions = Context.Positions;
+        var facingLeft = Context.FacingLeft;
+        var spriteIndex = Context.SpriteIndex;
+        var scales = Context.PerInstanceScale;
+        var aspects = Context.SpriteAspects;
+        var uvMin = Context.SpriteUvMin;
+        var uvMax = Context.SpriteUvMax;
 
         for (int slot = 0; slot < visible; slot++)
         {
@@ -405,6 +498,57 @@ public class ModularCrowdRenderer : MonoBehaviour
 
         GeometryUtility.CalculateFrustumPlanes(_camera, _frustumPlanes);
         return GeometryUtility.TestPlanesAABB(_frustumPlanes, _meshRenderer.bounds);
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (!Application.isPlaying)
+            return;
+
+        if (!Context.TryGet<TopologicalRoadGraphData>(out var graph))
+            return;
+
+        var container = graph.SplineContainer;
+        if (container == null)
+            return;
+
+        for (int si = 0; si < container.Splines.Count; si++)
+        {
+            var spline = container[si];
+            if (spline.Count < 2)
+                continue;
+
+            var keys = spline.GetIntDataKeys();
+            bool isPlaza = false;
+            foreach (var key in keys)
+            {
+                if (key == "SplineRole")
+                {
+                    isPlaza = true;
+                    break;
+                }
+            }
+
+            Gizmos.color = isPlaza
+                ? new Color(0.8f, 0.3f, 0.8f, 0.5f)
+                : new Color(0.3f, 0.3f, 0.3f, 0.5f);
+
+            int steps = 128;
+            Vector3 prev = container.transform.TransformPoint(spline.EvaluatePosition(0f));
+            for (int s = 1; s <= steps; s++)
+            {
+                float t = s / (float)steps;
+                Vector3 curr = container.transform.TransformPoint(spline.EvaluatePosition(t));
+                Gizmos.DrawLine(prev, curr);
+                prev = curr;
+            }
+        }
+
+        Gizmos.color = new Color(0f, 0.8f, 0f, 0.6f);
+        for (int n = 0; n < graph.NodeCount; n++)
+        {
+            Gizmos.DrawSphere(graph.NodePositions[n], 0.06f);
+        }
     }
 
     private void OnDrawGizmosSelected()

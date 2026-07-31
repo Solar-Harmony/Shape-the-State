@@ -91,7 +91,10 @@ public class CrowdRendererEditor : UnityEditor.Editor
                 }
                 else if (enabledMap.TryGetValue(depType, out var depEnabled) && !depEnabled && enabledMap[type])
                 {
-                    warnings.Add($"'{module.DisplayName}' requires '{depType.Name}' but it is disabled.");
+                    if (!HasEnabledInterchangeable(depType, moduleMap, enabledMap))
+                    {
+                        warnings.Add($"'{module.DisplayName}' requires '{depType.Name}' but it is disabled.");
+                    }
                 }
             }
         }
@@ -101,6 +104,23 @@ public class CrowdRendererEditor : UnityEditor.Editor
             EditorGUILayout.HelpBox(string.Join("\n", warnings), MessageType.Warning);
             EditorGUILayout.Space(4);
         }
+    }
+
+    private static bool HasEnabledInterchangeable(Type depType, Dictionary<Type, CrowdModule> moduleMap, Dictionary<Type, bool> enabledMap)
+    {
+        foreach (var (otherType, otherModule) in moduleMap)
+        {
+            if (!enabledMap.TryGetValue(otherType, out var otherEnabled) || !otherEnabled)
+                continue;
+
+            foreach (var interchangeableType in otherModule.InterchangeableWith)
+            {
+                if (interchangeableType == depType)
+                    return true;
+            }
+        }
+
+        return false;
     }
 
     private void DrawModuleList()
