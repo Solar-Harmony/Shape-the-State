@@ -1,7 +1,7 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Splines;
 
-namespace ShapeTheState.Crowd;
+namespace SolarHarmony.Crowd2D;
 
 public class RoadNetwork : MonoBehaviour
 {

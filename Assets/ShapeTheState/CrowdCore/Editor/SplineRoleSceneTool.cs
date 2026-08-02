@@ -1,10 +1,10 @@
-using System.Collections.Generic;
-using ShapeTheState.Crowd;
+﻿using System.Collections.Generic;
+using SolarHarmony.Crowd2D;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Splines;
 
-namespace ShapeTheState.CrowdCore.Editor;
+namespace SolarHarmony.Crowd2D.Editor;
 
 [InitializeOnLoad]
 public static class SplineRoleSceneTool

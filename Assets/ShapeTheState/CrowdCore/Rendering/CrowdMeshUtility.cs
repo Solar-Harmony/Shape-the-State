@@ -1,8 +1,8 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace ShapeTheState.Crowd;
+namespace SolarHarmony.Crowd2D;
 
 public static class CrowdMeshUtility
 {

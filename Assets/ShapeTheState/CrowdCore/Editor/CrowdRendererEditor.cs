@@ -1,10 +1,10 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
-using ShapeTheState.Crowd;
+using SolarHarmony.Crowd2D;
 using UnityEditor;
 using UnityEngine;
 
-namespace ShapeTheState.CrowdCore.Editor;
+namespace SolarHarmony.Crowd2D.Editor;
 
 [CustomEditor(typeof(ModularCrowdRenderer))]
 public class CrowdRendererEditor : UnityEditor.Editor

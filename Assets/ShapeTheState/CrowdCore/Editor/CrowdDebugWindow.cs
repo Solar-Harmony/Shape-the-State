@@ -1,10 +1,10 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using ShapeTheState.Crowd;
+using SolarHarmony.Crowd2D;
 using UnityEditor;
 using UnityEngine;
 
-namespace ShapeTheState.CrowdCore.Editor;
+namespace SolarHarmony.Crowd2D.Editor;
 
 public class CrowdDebugWindow : EditorWindow
 {
@@ -136,7 +136,7 @@ public class CrowdDebugWindow : EditorWindow
         EditorGUILayout.LabelField($"  SpawnModuleData: {(HasComponentByName(ctx, "SpawnModuleData") ? "registered" : "NOT REGISTERED")}");
 
         if (ctx.TryGet<WanderBehaviorData>(out var wd))
-            EditorGUILayout.LabelField($"  WanderBehaviorData: registered (lifespan {wd.MinLifespan:F0}-{wd.MaxLifespan:F0}s, visible {wd.VisibleFraction:P0})");
+            EditorGUILayout.LabelField($"  WanderBehaviorData: registered (budget array created: {wd.EntityTravelBudget.IsCreated})");
         else
             EditorGUILayout.LabelField("  WanderBehaviorData: NOT REGISTERED");
     }
@@ -153,7 +153,7 @@ public class CrowdDebugWindow : EditorWindow
         int plazaCount = 0;
         for (int i = 0; i < graph.EdgeCount; i++)
         {
-            if (graph.EdgeType[i] == BehaviorType.Plaza)
+            if (graph.EdgeRoles[i] == EdgeRole.Plaza)
                 plazaCount++;
             else
                 roadCount++;
@@ -175,7 +175,7 @@ public class CrowdDebugWindow : EditorWindow
 
         foreach (var kvp in edgeCounts.OrderByDescending(k => k.Value).Take(5))
         {
-            var eType = graph.EdgeType[kvp.Key];
+            var eType = graph.EdgeRoles[kvp.Key];
             EditorGUILayout.LabelField($"  Edge[{kvp.Key}] ({eType}): {kvp.Value} entities");
         }
     }

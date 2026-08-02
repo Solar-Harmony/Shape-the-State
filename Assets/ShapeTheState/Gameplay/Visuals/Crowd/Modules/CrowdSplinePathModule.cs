@@ -1,6 +1,6 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
-using ShapeTheState.Crowd;
+using SolarHarmony.Crowd2D;
 using Unity.Jobs;
 using UnityEngine;
 using UnityEngine.Splines;
@@ -13,6 +13,11 @@ public class CrowdSplinePathModuleConfig : CrowdModule
     public SplineContainer NetworkSplines;
     public List<BehaviorEntry> Behaviors = new();
     [Min(0f)] public float RoadRadius = 0f;
+    [Min(0.01f)] public float MinSpeed = 0.1f;
+    [Min(0.01f)] public float MaxSpeed = 0.2f;
+    [Range(0f, 1f)] public float PlazaCrossChance = 0.7f;
+    [Min(0f)] public float PlazaCooldown = 0.5f;
+    [Min(0f)] public float JunctionCooldown = 0.15f;
 
     public override string DisplayName => "Spline Path";
 
@@ -23,12 +28,42 @@ public class CrowdSplinePathModuleConfig : CrowdModule
 
 public class CrowdSplinePathModule : CrowdModuleService<CrowdSplinePathModuleConfig>
 {
+    private readonly List<ICrowdBehaviorService> _behaviorServices;
+
+    private CrowdContext _ctx;
     private TopologicalRoadGraphData _graphData;
-    private WanderBehaviorData _wanderData;
+    private CrowdSplinePathModuleConfig _config;
+    private List<ICrowdBehaviorService> _activeBehaviors;
     private float[] _behaviorWeights;
     private int _maxInstances;
 
+    public CrowdSplinePathModule(IEnumerable<ICrowdBehaviorService> behaviorServices)
+    {
+        _behaviorServices = new List<ICrowdBehaviorService>(behaviorServices);
+    }
+
     public int BehaviorCount => _behaviorWeights?.Length ?? 0;
+
+    public float GetBehaviorRatio(int behaviorIndex)
+    {
+        if (_behaviorWeights == null || behaviorIndex < 0 || behaviorIndex >= _behaviorWeights.Length)
+            return 0f;
+        return _behaviorWeights[behaviorIndex];
+    }
+
+    public int GetPawnCountWithBehavior(int behaviorIndex)
+    {
+        if (_graphData == null || !_graphData.EntityBehavior.IsCreated || _ctx == null)
+            return 0;
+
+        int count = 0;
+        for (int i = 0; i < _ctx.ActiveCount; i++)
+        {
+            if (_graphData.EntityBehavior[i] == behaviorIndex)
+                count++;
+        }
+        return count;
+    }
 
     public void SetBehaviorRatio(int behaviorIndex, float ratio)
     {
@@ -74,59 +109,58 @@ public class CrowdSplinePathModule : CrowdModuleService<CrowdSplinePathModuleCon
         ReassignBehaviors();
     }
 
-    public float GetBehaviorRatio(int behaviorIndex)
-    {
-        if (_behaviorWeights == null || behaviorIndex < 0 || behaviorIndex >= _behaviorWeights.Length)
-            return 0f;
-        return _behaviorWeights[behaviorIndex];
-    }
-
     public void ReassignBehaviors()
     {
-        if (_graphData == null || _behaviorWeights == null || _behaviorWeights.Length == 0)
+        if (_graphData == null || !_graphData.EntityBehavior.IsCreated || _behaviorWeights == null)
             return;
 
-        float total = 0f;
-        for (int i = 0; i < _behaviorWeights.Length; i++)
-            total += _behaviorWeights[i];
-
-        if (total <= 0f)
-        {
-            _behaviorWeights[0] = 1f;
-            total = 1f;
-        }
-
         for (int i = 0; i < _maxInstances; i++)
+        {
+            _graphData.EntityBehavior[i] = -1;
             _graphData.EntitySpeed[i] = 0f;
-    }
-
-    public int GetPawnCountWithBehavior(int behaviorIndex)
-    {
-        return _graphData != null ? _maxInstances : 0;
+        }
     }
 
     protected override void OnInitialize(CrowdContext ctx, CrowdSplinePathModuleConfig config)
     {
+        _ctx = ctx;
         _maxInstances = ctx.MaxInstances;
+        _config = config;
 
         BuildNetwork(ctx, config);
 
         int count = config.Behaviors.Count;
         _behaviorWeights = new float[count];
+        _activeBehaviors = new List<ICrowdBehaviorService>(count);
+
+        var servicesByType = new Dictionary<Type, ICrowdBehaviorService>();
+        foreach (var svc in _behaviorServices)
+            servicesByType[svc.BehaviorConfigType] = svc;
 
         for (int i = 0; i < count; i++)
         {
             var entry = config.Behaviors[i];
-            _behaviorWeights[i] = entry.Ratio;
+            _activeBehaviors.Add(null);
 
-            if (entry.Behavior is WanderBehavior w)
+            if (entry.Behavior == null)
             {
-                _wanderData = new WanderBehaviorData();
-                _wanderData.Allocate(_maxInstances);
-                _wanderData.MinLifespan = w.MinLifespan;
-                _wanderData.MaxLifespan = w.MaxLifespan;
-                _wanderData.VisibleFraction = entry.Ratio;
-                ctx.Register(_wanderData);
+                _behaviorWeights[i] = 0f;
+                continue;
+            }
+
+            if (servicesByType.TryGetValue(entry.Behavior.GetType(), out var svc))
+            {
+                svc.BehaviorIndex = i;
+                svc.OnInitialize(ctx, entry.Behavior);
+                _activeBehaviors[i] = svc;
+                _behaviorWeights[i] = entry.Ratio;
+            }
+            else
+            {
+                Debug.LogWarning(
+                    $"[CrowdSplinePathModule] No ICrowdBehaviorService registered for " +
+                    $"'{entry.Behavior.GetType().Name}'. Its ratio is ignored until a service exists.");
+                _behaviorWeights[i] = 0f;
             }
         }
     }
@@ -136,18 +170,7 @@ public class CrowdSplinePathModule : CrowdModuleService<CrowdSplinePathModuleCon
         if (_graphData == null)
             return;
 
-        float minSpeed = 0.1f;
-        float maxSpeed = 0.2f;
-
-        foreach (var entry in config.Behaviors)
-        {
-            if (entry.Behavior is WanderBehavior w)
-            {
-                minSpeed = w.MinSpeed;
-                maxSpeed = w.MaxSpeed;
-                break;
-            }
-        }
+        AssignBehaviors(ctx);
 
         new SplineMovementJob
         {
@@ -160,7 +183,7 @@ public class CrowdSplinePathModule : CrowdModuleService<CrowdSplinePathModuleCon
             NodeEdgeOffset = _graphData.NodeEdgeOffset,
             NodeEdgeCount = _graphData.NodeEdgeCount,
             NodeEdges = _graphData.NodeEdges,
-            EdgeType = _graphData.EdgeType,
+            EdgeRoles = _graphData.EdgeRoles,
             NodePositions = _graphData.NodePositions,
             Positions = ctx.Positions,
             FacingLeft = ctx.FacingLeft,
@@ -171,29 +194,81 @@ public class CrowdSplinePathModule : CrowdModuleService<CrowdSplinePathModuleCon
             EntityCooldown = _graphData.EntityCooldown,
             EntitySpeed = _graphData.EntitySpeed,
             EntityLifecycleState = _graphData.EntityLifecycleState,
-            EntityTravelBudget = _wanderData?.EntityTravelBudget ?? default,
             PlazaCrossing = _graphData.PlazaCrossing,
             EntityRoadOffset = _graphData.EntityRoadOffset,
             ActiveCount = ctx.ActiveCount,
             DeltaTime = deltaTime,
-            CooldownDuration = 0.15f,
-            MinSpeed = minSpeed,
-            MaxSpeed = maxSpeed,
+            CooldownDuration = config.JunctionCooldown,
+            PlazaCrossingChance = config.PlazaCrossChance,
+            PlazaCooldownDuration = config.PlazaCooldown,
+            MinSpeed = config.MinSpeed,
+            MaxSpeed = config.MaxSpeed,
         }.Schedule().Complete();
+
+        for (int i = 0; i < _activeBehaviors.Count; i++)
+        {
+            var svc = _activeBehaviors[i];
+            if (svc == null)
+                continue;
+
+            svc.OnUpdateStep(ctx, _config.Behaviors[i].Behavior, deltaTime, _graphData.EntityBehavior);
+        }
+    }
+
+    private void AssignBehaviors(CrowdContext ctx)
+    {
+        if (_graphData == null || !_graphData.EntityBehavior.IsCreated || _behaviorWeights == null)
+            return;
+
+        float total = 0f;
+        for (int i = 0; i < _behaviorWeights.Length; i++)
+            total += _behaviorWeights[i];
+
+        if (total <= 0f)
+            return;
+
+        for (int i = 0; i < ctx.ActiveCount; i++)
+        {
+            if (_graphData.EntityBehavior[i] != -1)
+                continue;
+
+            if (_graphData.EntityLifecycleState[i] == EntityLifecycle.Inactive)
+                continue;
+
+            float roll = UnityEngine.Random.value * total;
+            float acc = 0f;
+            int chosen = _behaviorWeights.Length - 1;
+            for (int b = 0; b < _behaviorWeights.Length; b++)
+            {
+                acc += _behaviorWeights[b];
+                if (roll <= acc)
+                {
+                    chosen = b;
+                    break;
+                }
+            }
+
+            _graphData.EntityBehavior[i] = chosen;
+
+            if (chosen >= 0 && chosen < _activeBehaviors.Count && _activeBehaviors[chosen] != null)
+                _activeBehaviors[chosen].OnSpawnEntity(ctx, _config.Behaviors[chosen].Behavior, i);
+        }
     }
 
     protected override void OnDispose(CrowdContext ctx, CrowdSplinePathModuleConfig config)
     {
-        if (_wanderData != null)
+        if (_activeBehaviors != null)
         {
-            ctx.Unregister<WanderBehaviorData>();
-            _wanderData.Dispose();
-            _wanderData = null;
+            foreach (var svc in _activeBehaviors)
+                svc?.OnDispose(ctx);
+            _activeBehaviors = null;
         }
 
         ctx.Unregister<TopologicalRoadGraphData>();
         _graphData?.Dispose();
         _graphData = null;
+        _config = null;
+        _ctx = null;
     }
 
     private void BuildNetwork(CrowdContext ctx, CrowdSplinePathModuleConfig config)

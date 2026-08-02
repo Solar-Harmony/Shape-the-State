@@ -1,10 +1,10 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Splines;
 
-namespace ShapeTheState.Crowd;
+namespace SolarHarmony.Crowd2D;
 
 public static class ArcLengthTable
 {

@@ -1,13 +1,13 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using ShapeTheState.Crowd;
+using SolarHarmony.Crowd2D;
 using Unity.Jobs;
 using UnityEngine;
 using UnityEngine.Splines;
 using Zenject;
 
-namespace ShapeTheState.Crowd;
+namespace SolarHarmony.Crowd2D;
 
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class ModularCrowdRenderer : MonoBehaviour

@@ -9090,7 +9090,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45fbc0c440564db40a5ed7b15937404c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: CrowdCore::ShapeTheState.Crowd.ModularCrowdRenderer
+  m_EditorClassIdentifier: CrowdCore::SolarHarmony.Crowd2D.ModularCrowdRenderer
   _boundsSpline: {fileID: 554821991}
   _splineSampleCount: 64
   _sprites:
@@ -9165,10 +9165,14 @@ MonoBehaviour:
             rid: 9013098819694100573
           Ratio: 0.474
         RoadRadius: 0.01
+        MinSpeed: 0.1
+        MaxSpeed: 0.2
+        PlazaCrossChance: 0.7
+        PlazaCooldown: 0.5
+        JunctionCooldown: 0.15
     - rid: 9013098819694100573
-      type: {class: WanderBehavior, ns: ShapeTheState.Crowd, asm: CrowdCore}
+      type: {class: WanderBehavior, ns: SolarHarmony.Crowd2D, asm: CrowdCore}
       data:
-        ArriveDistance: 0.15
         MinSpeed: 0.1
         MaxSpeed: 0.2
         MinLifespan: 10
@@ -11119,7 +11123,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b3b4a1c044932444b9a213bdf41dbd39, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: CrowdCore::ShapeTheState.Crowd.RoadNetwork
+  m_EditorClassIdentifier: CrowdCore::SolarHarmony.Crowd2D.RoadNetwork
   ShowIndices: 1
   ShowGizmoPoints: 0
 --- !u!1 &1722144452
@@ -17252,9 +17256,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6270577120723057921, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1531465534}
-    - targetCorrespondingSourceObject: {fileID: 6270577120723057921, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

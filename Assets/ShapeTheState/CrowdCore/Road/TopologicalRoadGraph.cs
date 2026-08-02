@@ -1,11 +1,11 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Splines;
 
-namespace ShapeTheState.Crowd;
+namespace SolarHarmony.Crowd2D;
 
 public class TopologicalRoadGraph
 {
@@ -44,7 +44,7 @@ public class TopologicalRoadGraph
             var (nodeA, nodeB, splineIndex, tStart, tEnd, isPlaza) = Edges[i];
             data.EdgeNodeA[i] = nodeA;
             data.EdgeNodeB[i] = nodeB;
-            data.EdgeType[i] = isPlaza ? BehaviorType.Plaza : BehaviorType.Wander;
+            data.EdgeRoles[i] = isPlaza ? EdgeRole.Plaza : EdgeRole.Road;
             data.EdgeSampleOffset[i] = i * ArcSampleResolution;
             data.EdgeSampleCount[i] = ArcSampleResolution;
         }

@@ -1,15 +1,10 @@
-using System;
-using Unity.Collections;
+﻿using Unity.Collections;
 
-namespace ShapeTheState.Crowd;
+namespace SolarHarmony.Crowd2D;
 
-public class WanderBehaviorData : IDisposable
+public class WanderBehaviorData : ICrowdBehaviorState
 {
     public NativeArray<float> EntityTravelBudget;
-
-    public float MinLifespan;
-    public float MaxLifespan;
-    public float VisibleFraction;
 
     public void Allocate(int maxInstances)
     {
@@ -17,6 +12,12 @@ public class WanderBehaviorData : IDisposable
             return;
 
         EntityTravelBudget = new NativeArray<float>(maxInstances, Allocator.Persistent);
+    }
+
+    public void Swap(int dst, int src)
+    {
+        if (EntityTravelBudget.IsCreated)
+            EntityTravelBudget[dst] = EntityTravelBudget[src];
     }
 
     public void Dispose()

@@ -1,11 +1,11 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using ShapeTheState.Crowd;
+using SolarHarmony.Crowd2D;
 using UnityEditor;
 using UnityEngine;
 
-namespace ShapeTheState.CrowdCore.Editor;
+namespace SolarHarmony.Crowd2D.Editor;
 
 [CustomPropertyDrawer(typeof(BehaviorEntry))]
 public class BehaviorEntryDrawer : PropertyDrawer

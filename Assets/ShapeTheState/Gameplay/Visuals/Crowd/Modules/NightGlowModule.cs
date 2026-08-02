@@ -1,7 +1,7 @@
-using System;
+﻿using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Crowd;
+using SolarHarmony.Crowd2D;
 using ShapeTheState.Gameplay.GameplayLoop;
 using ShapeTheState.Utils;
 using UnityEngine;

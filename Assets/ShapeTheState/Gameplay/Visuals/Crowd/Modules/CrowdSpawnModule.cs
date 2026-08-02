@@ -1,5 +1,5 @@
-using System;
-using ShapeTheState.Crowd;
+﻿using System;
+using SolarHarmony.Crowd2D;
 using ShapeTheState.Gameplay.World.Attributes;
 using Unity.Collections;
 using UnityEngine;
@@ -62,17 +62,16 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
     protected override void OnUpdate(CrowdContext ctx, float deltaTime, CrowdSpawnModuleConfig config)
     {
         ctx.TryGet<TopologicalRoadGraphData>(out var graphData);
-        ctx.TryGet<WanderBehaviorData>(out var wanderData);
 
         if (graphData != null)
             UpdateLifecycle(ctx, graphData, deltaTime, config);
 
         if (graphData != null)
-            CompactDeadPawns(ctx, graphData, wanderData);
+            CompactDeadPawns(ctx, graphData);
 
-        int desired = ResolveDesiredCount(ctx, config, wanderData);
+        int desired = ResolveDesiredCount(ctx, config);
 
-        SpawnNewInstances(ctx, desired, config, graphData, wanderData);
+        SpawnNewInstances(ctx, desired, config, graphData);
     }
 
     protected override void OnDispose(CrowdContext ctx, CrowdSpawnModuleConfig config)
@@ -82,7 +81,7 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
         _data = null;
     }
 
-    private int ResolveDesiredCount(CrowdContext ctx, CrowdSpawnModuleConfig config, WanderBehaviorData wander)
+    private int ResolveDesiredCount(CrowdContext ctx, CrowdSpawnModuleConfig config)
     {
         float baseCount = config.FallbackCount;
 
@@ -93,25 +92,22 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
             baseCount = Mathf.RoundToInt(population / config.PopulationPerSprite);
         }
 
-        if (wander != null && wander.VisibleFraction > 0f)
-            baseCount = Mathf.RoundToInt(baseCount * wander.VisibleFraction);
-
         return Mathf.Clamp(Mathf.RoundToInt(baseCount), 0, ctx.MaxInstances);
     }
 
     private void SpawnNewInstances(CrowdContext ctx, int desired, CrowdSpawnModuleConfig config,
-        TopologicalRoadGraphData graph, WanderBehaviorData wander)
+        TopologicalRoadGraphData graph)
     {
         if (graph != null && graph.EdgeCount > 0)
         {
-            SpawnOnSplineNetwork(ctx, graph, desired, wander);
+            SpawnOnSplineNetwork(ctx, graph, desired);
             return;
         }
 
         SpawnInBounds(ctx, desired, config.TopBias, graph);
     }
 
-    private void SpawnOnSplineNetwork(CrowdContext ctx, TopologicalRoadGraphData graph, int desired, WanderBehaviorData wander)
+    private void SpawnOnSplineNetwork(CrowdContext ctx, TopologicalRoadGraphData graph, int desired)
     {
         float radius = graph.RoadRadius;
 
@@ -137,9 +133,7 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
 
             graph.PlazaCrossing[i] = default;
             graph.EntityRoadOffset[i] = radius > 0f ? Random.Range(-radius, radius) : 0f;
-
-            if (wander != null)
-                wander.EntityTravelBudget[i] = Random.Range(wander.MinLifespan, wander.MaxLifespan);
+            graph.EntityBehavior[i] = -1;
 
             ctx.SpriteIndex[i] = Random.Range(0, ctx.SpriteCount);
             _data.HasNightLight[i] = Random.value < 0.5f;
@@ -170,6 +164,7 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
             {
                 graph.EntityLifecycleState[i] = EntityLifecycle.FadingIn;
                 graph.EntityOpacity[i] = 0f;
+                graph.EntityBehavior[i] = -1;
             }
 
             ctx.SpawnedCount++;
@@ -210,7 +205,7 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
         }
     }
 
-    private void CompactDeadPawns(CrowdContext ctx, TopologicalRoadGraphData graph, WanderBehaviorData wander)
+    private void CompactDeadPawns(CrowdContext ctx, TopologicalRoadGraphData graph)
     {
         int writeIdx = 0;
         for (int readIdx = 0; readIdx < ctx.ActiveCount; readIdx++)
@@ -218,7 +213,7 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
             if (graph.EntityLifecycleState[readIdx] != EntityLifecycle.Inactive)
             {
                 if (writeIdx != readIdx)
-                    SwapSlot(ctx, graph, wander, writeIdx, readIdx);
+                    SwapSlot(ctx, graph, writeIdx, readIdx);
                 writeIdx++;
             }
         }
@@ -227,7 +222,7 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
         ctx.SpawnedCount = writeIdx;
     }
 
-    private void SwapSlot(CrowdContext ctx, TopologicalRoadGraphData graph, WanderBehaviorData wander, int dst, int src)
+    private void SwapSlot(CrowdContext ctx, TopologicalRoadGraphData graph, int dst, int src)
     {
         ctx.Positions[dst]      = ctx.Positions[src];
         ctx.Targets[dst]        = ctx.Targets[src];
@@ -250,8 +245,8 @@ public class CrowdSpawnModule : CrowdModuleService<CrowdSpawnModuleConfig>
 
         graph.PlazaCrossing[dst] = graph.PlazaCrossing[src];
         graph.EntityRoadOffset[dst] = graph.EntityRoadOffset[src];
+        graph.EntityBehavior[dst] = graph.EntityBehavior[src];
 
-        if (wander != null)
-            wander.EntityTravelBudget[dst] = wander.EntityTravelBudget[src];
+        ctx.SwapRegisteredStates(dst, src);
     }
 }

@@ -1,6 +1,6 @@
-using System;
+﻿using System;
 
-namespace ShapeTheState.Crowd;
+namespace SolarHarmony.Crowd2D;
 
 public abstract class CrowdModuleService<T> : ICrowdModuleService where T : CrowdModule
 {

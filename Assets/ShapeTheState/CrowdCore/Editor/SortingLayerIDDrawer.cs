@@ -1,8 +1,8 @@
-using ShapeTheState.Crowd;
+using SolarHarmony.Crowd2D;
 using UnityEditor;
 using UnityEngine;
 
-namespace ShapeTheState.GameplayEditor;
+namespace SolarHarmony.Crowd2D.Editor;
 
 [CustomPropertyDrawer(typeof(SortingLayerIDAttribute))]
 public class SortingLayerIDDrawer : PropertyDrawer

@@ -1,10 +1,10 @@
-using Unity.Burst;
+﻿using Unity.Burst;
 using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
 using UnityEngine;
 
-namespace ShapeTheState.Crowd;
+namespace SolarHarmony.Crowd2D;
 
 [BurstCompile]
 public struct SplineMovementJob : IJob
@@ -20,7 +20,7 @@ public struct SplineMovementJob : IJob
     [ReadOnly] public NativeArray<int> NodeEdgeCount;
     [ReadOnly] public NativeArray<int> NodeEdges;
 
-    [ReadOnly] public NativeArray<BehaviorType> EdgeType;
+    [ReadOnly] public NativeArray<EdgeRole> EdgeRoles;
     [ReadOnly] public NativeArray<Vector2> NodePositions;
 
     public NativeArray<Vector2> Positions;
@@ -34,7 +34,6 @@ public struct SplineMovementJob : IJob
     public NativeArray<float> EntitySpeed;
 
     public NativeArray<EntityLifecycle> EntityLifecycleState;
-    public NativeArray<float> EntityTravelBudget;
 
     public NativeArray<PlazaCrossingState> PlazaCrossing;
     [ReadOnly] public NativeArray<float> EntityRoadOffset;
@@ -44,17 +43,21 @@ public struct SplineMovementJob : IJob
     public float CooldownDuration;
     public float MinSpeed;
     public float MaxSpeed;
+    public float PlazaCrossingChance = 0.7f;
+    public float PlazaCooldownDuration = 0.5f;
 
-    private const float PlazaCrossingChance = 0.7f;
-    private const float PlazaCooldownDuration = 0.5f;
+    public SplineMovementJob()
+    {
+        PlazaCrossingChance = 0.7f;
+        PlazaCooldownDuration = 0.5f;
+    }
 
     public void Execute()
     {
         if (EdgeLength.Length == 0 || NodeEdges.Length == 0)
             return;
 
-        bool hasBudget = EntityTravelBudget.IsCreated;
-        bool hasPlazaData = PlazaCrossing.IsCreated && EdgeType.IsCreated && NodePositions.IsCreated;
+        bool hasPlazaData = PlazaCrossing.IsCreated && EdgeRoles.IsCreated && NodePositions.IsCreated;
 
         for (int i = 0; i < ActiveCount; i++)
         {
@@ -64,7 +67,7 @@ public struct SplineMovementJob : IJob
 
             if (hasPlazaData && PlazaCrossing[i].IsActive)
             {
-                UpdatePlazaCrossing(i, hasBudget);
+                UpdatePlazaCrossing(i);
                 continue;
             }
 
@@ -115,7 +118,7 @@ public struct SplineMovementJob : IJob
 
             if (arrived)
             {
-                if (hasPlazaData && EdgeType[edgeIdx] == BehaviorType.Plaza &&
+                if (hasPlazaData && EdgeRoles[edgeIdx] == EdgeRole.Plaza &&
                     TryStartPlazaCrossing(arrivalNode, edgeIdx, i))
                 {
                     continue;
@@ -145,13 +148,10 @@ public struct SplineMovementJob : IJob
                 FacingLeft[i] = true;
 
             Positions[i] = pos;
-
-            if (hasBudget)
-                UpdateTravelBudget(i);
         }
     }
 
-    private void UpdatePlazaCrossing(int i, bool hasBudget)
+    private void UpdatePlazaCrossing(int i)
     {
         var crossing = PlazaCrossing[i];
         if (crossing.TargetNode < 0 || crossing.TargetNode >= NodePositions.Length)
@@ -194,9 +194,6 @@ public struct SplineMovementJob : IJob
             FacingLeft[i] = true;
 
         PlazaCrossing[i] = crossing;
-
-        if (hasBudget)
-            UpdateTravelBudget(i);
     }
 
     private float GetOrInitSpeed(int i)
@@ -229,7 +226,7 @@ public struct SplineMovementJob : IJob
         for (int j = 0; j < cnt; j++)
         {
             int e = NodeEdges[off + j];
-            if (e == excludeEdge || EdgeType[e] != BehaviorType.Plaza)
+            if (e == excludeEdge || EdgeRoles[e] != EdgeRole.Plaza)
                 continue;
 
             int otherNode = EdgeNodeA[e] == arrivalNode ? EdgeNodeB[e] : EdgeNodeA[e];
@@ -250,7 +247,7 @@ public struct SplineMovementJob : IJob
         for (int j = 0; j < cnt; j++)
         {
             int e = NodeEdges[off + j];
-            if (e < 0 || e >= EdgeType.Length || e == excludeEdge || EdgeType[e] != BehaviorType.Plaza)
+            if (e < 0 || e >= EdgeRoles.Length || e == excludeEdge || EdgeRoles[e] != EdgeRole.Plaza)
                 continue;
 
             int otherNode = EdgeNodeA[e] == arrivalNode ? EdgeNodeB[e] : EdgeNodeA[e];
@@ -300,20 +297,6 @@ public struct SplineMovementJob : IJob
         Vector2 perp = new Vector2(-dir.y, dir.x);
         float offset = (seed / (float)uint.MaxValue - 0.5f) * dist * 0.6f;
         return mid + perp * offset;
-    }
-
-    private void UpdateTravelBudget(int i)
-    {
-        float budget = EntityTravelBudget[i] - DeltaTime;
-        if (budget <= 0f)
-        {
-            EntityLifecycleState[i] = EntityLifecycle.FadingOut;
-            EntityTravelBudget[i] = 0f;
-        }
-        else
-        {
-            EntityTravelBudget[i] = budget;
-        }
     }
 
     private Vector2 SampleArcPosition(int edgeIdx, float arcDist, float roadOffset)
@@ -407,7 +390,7 @@ public struct SplineMovementJob : IJob
         for (int j = 0; j < cnt; j++)
         {
             int e = NodeEdges[off + j];
-            if (e < 0 || e >= EdgeType.Length || e == excludeEdge || EdgeType[e] != BehaviorType.Plaza)
+            if (e < 0 || e >= EdgeRoles.Length || e == excludeEdge || EdgeRoles[e] != EdgeRole.Plaza)
                 continue;
 
             if (seen == pick)

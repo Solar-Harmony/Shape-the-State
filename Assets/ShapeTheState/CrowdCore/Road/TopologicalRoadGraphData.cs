@@ -1,10 +1,10 @@
-using System;
+﻿using System;
 using Unity.Collections;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Splines;
 
-namespace ShapeTheState.Crowd;
+namespace SolarHarmony.Crowd2D;
 
 public struct PlazaCrossingState
 {
@@ -25,7 +25,7 @@ public class TopologicalRoadGraphData : IDisposable
     public NativeArray<int> EdgeNodeA;
     public NativeArray<int> EdgeNodeB;
     public NativeArray<float> EdgeLength;
-    public NativeArray<BehaviorType> EdgeType;
+    public NativeArray<EdgeRole> EdgeRoles;
     public NativeArray<int> EdgeSampleOffset;
     public NativeArray<int> EdgeSampleCount;
 
@@ -47,6 +47,8 @@ public class TopologicalRoadGraphData : IDisposable
 
     public NativeArray<PlazaCrossingState> PlazaCrossing;
     public NativeArray<float> EntityRoadOffset;
+
+    public NativeArray<int> EntityBehavior;
     public float RoadRadius;
 
     public const int ArcSampleResolution = 256;
@@ -61,7 +63,7 @@ public class TopologicalRoadGraphData : IDisposable
         EdgeNodeA = new NativeArray<int>(edgeCount, Allocator.Persistent);
         EdgeNodeB = new NativeArray<int>(edgeCount, Allocator.Persistent);
         EdgeLength = new NativeArray<float>(edgeCount, Allocator.Persistent);
-        EdgeType = new NativeArray<BehaviorType>(edgeCount, Allocator.Persistent);
+        EdgeRoles = new NativeArray<EdgeRole>(edgeCount, Allocator.Persistent);
         EdgeSampleOffset = new NativeArray<int>(edgeCount, Allocator.Persistent);
         EdgeSampleCount = new NativeArray<int>(edgeCount, Allocator.Persistent);
 
@@ -83,6 +85,10 @@ public class TopologicalRoadGraphData : IDisposable
         EntityLifecycleState = new NativeArray<EntityLifecycle>(maxInstances, Allocator.Persistent);
         PlazaCrossing = new NativeArray<PlazaCrossingState>(maxInstances, Allocator.Persistent);
         EntityRoadOffset = new NativeArray<float>(maxInstances, Allocator.Persistent);
+
+        EntityBehavior = new NativeArray<int>(maxInstances, Allocator.Persistent);
+        for (int i = 0; i < maxInstances; i++)
+            EntityBehavior[i] = -1;
     }
 
     public void Dispose()
@@ -91,7 +97,7 @@ public class TopologicalRoadGraphData : IDisposable
         if (EdgeNodeA.IsCreated) EdgeNodeA.Dispose();
         if (EdgeNodeB.IsCreated) EdgeNodeB.Dispose();
         if (EdgeLength.IsCreated) EdgeLength.Dispose();
-        if (EdgeType.IsCreated) EdgeType.Dispose();
+        if (EdgeRoles.IsCreated) EdgeRoles.Dispose();
         if (EdgeSampleOffset.IsCreated) EdgeSampleOffset.Dispose();
         if (EdgeSampleCount.IsCreated) EdgeSampleCount.Dispose();
         if (AllSamples.IsCreated) AllSamples.Dispose();
@@ -108,6 +114,7 @@ public class TopologicalRoadGraphData : IDisposable
         if (EntityLifecycleState.IsCreated) EntityLifecycleState.Dispose();
         if (PlazaCrossing.IsCreated) PlazaCrossing.Dispose();
         if (EntityRoadOffset.IsCreated) EntityRoadOffset.Dispose();
+        if (EntityBehavior.IsCreated) EntityBehavior.Dispose();
     }
 
     public Vector2 EvaluatePosition(int edgeIdx, float arcDist)

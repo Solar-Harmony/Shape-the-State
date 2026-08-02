@@ -1,9 +1,9 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Unity.Collections;
 using UnityEngine;
 
-namespace ShapeTheState.Crowd;
+namespace SolarHarmony.Crowd2D;
 
 public class CrowdContext
 {
@@ -90,6 +90,15 @@ public class CrowdContext
 
         component = default;
         return false;
+    }
+
+    public void SwapRegisteredStates(int dst, int src)
+    {
+        foreach (var component in _components.Values)
+        {
+            if (component is ICrowdBehaviorState state)
+                state.Swap(dst, src);
+        }
     }
 
     public void Allocate(int maxInstances, int polygonPointCount)
