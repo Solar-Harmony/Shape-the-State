@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using SolarHarmony.Crowd2D;
 using SolarHarmony.CQS;
 using ShapeTheState.Gameplay.Character;
@@ -75,9 +76,8 @@ public class GameplayInstaller : Installer<GameplayInstaller>
 
     private void PolymorphicBind<T>()
     {
-        IEnumerable<Type> typesToBind = AppDomain.CurrentDomain
-            .GetAssemblies()
-            .SelectMany(asm => asm.GetTypes())
+        IEnumerable<Type> typesToBind = GetType().Assembly
+            .GetTypes()
             .Where(t => typeof(T).IsAssignableFrom(t) && !t.IsAbstract);
 
         foreach (var type in typesToBind)
