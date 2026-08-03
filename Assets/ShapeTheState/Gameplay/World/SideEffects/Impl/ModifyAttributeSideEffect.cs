@@ -6,8 +6,8 @@ using UnityEngine;
 using UnityEngine.Serialization;
 
 namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
-
-[Serializable]
+ 
+[Serializable] [TypePickerName("Modify an attribute")]
 public sealed class ModifyAttributeSideEffectSpec : ISideEffectDefinition
 {
     [Required]

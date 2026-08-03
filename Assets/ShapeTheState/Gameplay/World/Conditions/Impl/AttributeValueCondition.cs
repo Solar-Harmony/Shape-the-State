@@ -5,7 +5,7 @@ using ShapeTheState.Utils.Maths;
 
 namespace ShapeTheState.Gameplay.World.Conditions.Impl;
 
-[Serializable]
+[Serializable] [TypePickerName("Compare attribute value")]
 public sealed class AttributeValueConditionSpec : IWorldConditionSpec
 {
     [Required]

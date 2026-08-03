@@ -1,11 +1,12 @@
 ﻿using System;
+using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.Dialogue.Localization;
 using ShapeTheState.Gameplay.GameplayLoop;
 using UnityEngine.Localization;
 
 namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
 
-[Serializable]
+[Serializable] [TypePickerName("Trigger game over")]
 public sealed class ScriptedGameOverSideEffectSpec : ISideEffectDefinition
 {
     public GameOutcome Outcome = GameOutcome.Defeat;

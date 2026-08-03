@@ -6,7 +6,7 @@ using ShapeTheState.Gameplay.Dialogue;
 
 namespace ShapeTheState.Gameplay.World.Conditions.Impl;
 
-[Serializable]
+[Serializable] [TypePickerName("Check for tags presence")]
 public sealed class TagsConditionSpec : IWorldConditionSpec
 {
     [ValidateInput(nameof(IsValid), "Need at least one tag to include or exclude!")]

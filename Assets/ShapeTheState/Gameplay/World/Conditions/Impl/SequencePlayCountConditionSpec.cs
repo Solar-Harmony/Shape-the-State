@@ -7,7 +7,7 @@ using ShapeTheState.Utils.Maths;
 
 namespace ShapeTheState.Gameplay.World.Conditions.Impl;
 
-[Serializable]
+[Serializable] [TypePickerName("Compare dialogue play count")]
 public sealed class SequencePlayCountConditionSpec : IWorldConditionSpec
 {
     [Required]

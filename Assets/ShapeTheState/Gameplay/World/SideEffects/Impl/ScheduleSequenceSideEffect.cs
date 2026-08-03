@@ -6,7 +6,7 @@ using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
 
 namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
 
-[Serializable]
+[Serializable] [TypePickerName("Schedule a dialogue sequence")]
 public sealed class ScheduleSequenceEffectSpec : ISideEffectDefinition
 {
     [Required]

@@ -1,9 +1,10 @@
 ﻿using System;
+using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.Milestone;
 
 namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
 
-[Serializable]
+[Serializable] [TypePickerName("Assign a player milestone")]
 public sealed class AssignMilestoneEffectSpec : ISideEffectDefinition
 {
     public MilestoneSpec Milestone;
