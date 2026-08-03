@@ -1,0 +1,25 @@
+{
+  "name": "CQS",
+  "references": [
+    "GUID:75469ad4d38634e559750d17036d5f7c",
+    "GUID:2bafac87e7f4b9b418d9448d219b01ab",
+    "GUID:d8b63aba1907145bea998dd612889d6b",
+    "GUID:0d8beb7f090555447a6cf5ce9e54dbb4",
+    "GUID:bb2b36e553b3dcb4f83b3babae58fa1a",
+    "GUID:6055be8ebefd69e48b49212b09b47b2f",
+    "GUID:327f7d78662257b4fb3f02e3673e9168",
+    "GUID:56b18d6775f1452e867bbd51985a54ac",
+    "GUID:f51ebe6a0ceec4240a699833d6309b23",
+    "GUID:593a5b492d29ac6448b1ebf7f035ef33",
+    "GUID:9e24947de15b9834991c9d8411ea37cf",
+    "GUID:84651a3751eca9349aac36a66bba901b",
+    "GUID:a4afea7a8f564d2ebe7778d1f5cf286d",
+    "GUID:21d1eb854b91ade49bc69a263d12bee2",
+    "GUID:eec0964c48f6f4e40bc3ec2257ccf8c5",
+    "GUID:2665a8d13d1b3f18800f46e256720795",
+    "GUID:e0cd26848372d4e5c891c569017e11f1",
+    "GUID:3ff4ec6018f6c0f42972300fb1ba50e1",
+    "GUID:e8e68e27c43175b4a87a3a4e0bdbc5e0"
+  ],
+  "autoReferenced": true
+}
