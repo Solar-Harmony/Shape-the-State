@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/_ShapeTheStateAssets/UI/Dialogue/SkillCheck.uss?fileID=7433441132597879392&amp;guid=0415c38f7294cbf47a341153d687ea01&amp;type=3#SkillCheck"/>
+    <ui:VisualElement name="card" class="hidden">
+        <ui:VisualElement name="entries"/>
+    </ui:VisualElement>
+</ui:UXML>

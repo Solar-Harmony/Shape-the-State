@@ -3,10 +3,9 @@ using UnityEngine;
 
 namespace ShapeTheState.Gameplay.Character;
 
-public class PlayerSkill
+public class PlayerSkill(SkillSO config)
 {
-    public SkillSO Ability;
-    public int Level;
-    public float Experience = 0.0f;
-    public bool IsUnlocked => Level > 0;
+    public SkillSO Config = config;
+    public int Proficiency = config.StartProficiency;
+    public bool IsUnlocked => Proficiency > 0;
 }

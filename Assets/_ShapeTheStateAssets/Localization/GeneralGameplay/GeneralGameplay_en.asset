@@ -34,6 +34,30 @@ MonoBehaviour:
     m_Localized: "You have no subjects to rule.\t"
     m_Metadata:
       m_Items: []
+  - m_Id: 7903943483973632
+    m_Localized: Success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7903943534305280
+    m_Localized: Failure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7942341208825856
+    m_Localized: '{0} succeeded!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7942341254963200
+    m_Localized: '{0} failed.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7953181504954368
+    m_Localized: '{0} attempt successful!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7953203311140864
+    m_Localized: '{0} attempt failed!'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -70,7 +70,6 @@ public class DialoguePlayer(
                 bool passes = await skills.RequestPlayerSkillCheckAsync(choice.SkillCheckConfig);
                 if (!passes)
                 {
-                    // todo: UI notify
                     continue;
                 }
             }

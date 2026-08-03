@@ -20,9 +20,14 @@ MonoBehaviour:
   - rid: 9013098833375395925
   - rid: 9013098833375395926
   - rid: 9013098833375395927
+  - rid: 6862557930106650714
   references:
     version: 2
     RefIds:
+    - rid: 6862557930106650714
+      type: {class: PlayerSkillsService/Config, ns: ShapeTheState.Gameplay.Character, asm: Gameplay}
+      data:
+        FixedExperienceGain: 0.1
     - rid: 9013098833375395921
       type: {class: SpeechBubble/TypewriteConfig, ns: ShapeTheState.UI.Dialogue, asm: UI}
       data:

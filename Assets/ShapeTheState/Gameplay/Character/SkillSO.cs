@@ -1,4 +1,5 @@
-﻿using CleanLocalizedStringInspector;
+﻿using ArtificeToolkit.Attributes;
+using CleanLocalizedStringInspector;
 using UnityEngine;
 using UnityEngine.Localization;
 
@@ -10,8 +11,9 @@ public class SkillSO : ScriptableObject
     [CleanLocalizedString]
     public LocalizedString Name;
     
+    [Required]
     public Sprite Icon;
 
-    [Min(1)]
-    public int MaxLevel = 1;
+    [ArtificeToolkit.Attributes.Range(0, 100)]
+    public int StartProficiency = 0;
 }

@@ -9,6 +9,8 @@ namespace ShapeTheState.UI
         {
             Container.BindInterfacesAndSelfTo<SpeechBubble>().FromComponentsInHierarchy().AsSingle();
             Container.BindInterfacesAndSelfTo<PlayerChoices>().FromComponentsInHierarchy().AsSingle();
+            Container.BindInterfacesAndSelfTo<SkillCheckView>().FromComponentsInHierarchy().AsSingle();
+            Container.BindInterfacesAndSelfTo<ToastView>().FromComponentsInHierarchy().AsSingle();
         }
     }
 }

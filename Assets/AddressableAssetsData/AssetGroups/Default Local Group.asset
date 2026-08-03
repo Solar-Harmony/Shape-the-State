@@ -27,6 +27,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - WorldAttribute
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 98658909351a7a24faf565b58d0f531a
+    m_Address: Assets/_ShapeTheStateAssets/Skills
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Skill
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c1e0c9737beec0a4fa4c258bdeff38e4
     m_Address: Assets/_ShapeTheStateAssets/Dialogue/Sequences
     m_ReadOnly: 0

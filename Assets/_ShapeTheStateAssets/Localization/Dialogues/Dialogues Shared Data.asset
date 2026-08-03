@@ -1083,6 +1083,46 @@ MonoBehaviour:
     m_Key: test gamba fail
     m_Metadata:
       m_Items: []
+  - m_Id: 8001829416722432
+    m_Key: TEST_SkillCheck.Lines[0].Prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8001863013097472
+    m_Key: TEST_SkillCheck.Lines[0].Choices[0].Prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8001951378694144
+    m_Key: 1_TEST_SkillCheck.Lines[0].Choices[0].Prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8002076800966656
+    m_Key: fuck off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8002116365836288
+    m_Key: TEST_SkillCheck.Lines[0].Choices[1].Prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8002548408508416
+    m_Key: TEST_SkillCheck.Lines[0].Choices[2].Prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8002841196093440
+    m_Key: Magic Eye.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8002889422200832
+    m_Key: Persuasion.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8002922985021440
+    m_Key: Intimidation.Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8003133283229696
+    m_Key: TEST_SkillCheck.Lines[0].Choices[2].Outcomes[0].FollowUpLines[0].Prompt
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

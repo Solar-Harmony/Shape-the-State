@@ -44,6 +44,7 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         
         Container.BindInterfacesAndSelfTo<DialoguePlayer>().AsSingle();
         Container.BindInterfacesAndSelfTo<DialogueHistory>().AsSingle();
+        Container.BindInterfacesAndSelfTo<PlayerSkillsService>().AsSingle();
         
         Container.Bind<SequenceDayScheduler>().AsCached();
         Container.Bind<SequenceRepeatCooldownScheduler>().AsCached();
@@ -67,6 +68,8 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         Container.Bind<SerializedArithmeticService>().AsSingle();
         
         Container.BindInterfacesAndSelfTo<DepthScaleService>().AsSingle();
+        
+        Container.Bind<IRandom>().To<UnityRandom>().AsSingle();
 
         PolymorphicBind<IQuery>();
         PolymorphicBind<ICommand>();

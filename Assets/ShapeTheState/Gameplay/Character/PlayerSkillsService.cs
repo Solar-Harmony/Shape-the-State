@@ -1,11 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
-using ShapeTheState.Gameplay.Input;
+using SolarHarmony.Config;
+using UnityEngine;
 using UnityEngine.AddressableAssets;
-using Zenject;
+using UnityEngine.Localization;
 
 namespace ShapeTheState.Gameplay.Character;
 
@@ -17,66 +20,96 @@ public enum SkillCheckDifficulty
     Hard = 50
 }
 
-public class PlayerSkillsService(PlayerChoiceInputController input) : IInitializable
+public class PlayerSkillsService(
+    PlayerSkillsService.Config config,
+    ISkillCheckPresenter presenter,
+    IRandom rng,
+    IToastPresenter toast
+)
 {
-    private List<SkillSO> Abilities { get; set; }
-    private List<PlayerSkill> Skills { get; set; }
-    public UniTask LoadTask { get; private set; }
+    private static readonly LocalizedString SuccessToast = new("GeneralGameplay", "SkillCheck.SuccessToast");
+    private static readonly LocalizedString FailureToast = new("GeneralGameplay", "SkillCheck.FailureToast");
 
-    public event Action<PlayerSkill> OnLevelUp;
-    
-    public void Initialize()
+    private readonly List<PlayerSkill> _skills = [];
+
+    public event Action<PlayerSkill, float> OnSkillGain;
+
+    public Task LoadTask => field ??= LoadAbilitiesAsync().AsTask();
+
+    [Serializable, GameConfig]
+    public class Config
     {
-        LoadTask = LoadAbilities();
+        [Range(1, 100)]
+        public int SuccessProficiencyGainBase = 5;
     }
 
-    private async UniTask LoadAbilities()
+    private async UniTask LoadAbilitiesAsync()
     {
-        var result = await Addressables.LoadAssetsAsync<SkillSO>("Ability");
-        Abilities = result.ToList();
-        Skills = Abilities.Select(a => new PlayerSkill
+        IList<SkillSO> skills = await Addressables.LoadAssetsAsync<SkillSO>("Skill");
+        foreach (SkillSO cfg in skills)
         {
-            Ability = a,
-        }).ToList();
-    }
-
-    public async UniTask<bool> RequestPlayerSkillCheckAsync(SkillCheckConfig config)
-    {
-        // todo: show ui before
-        int choice = await input.WaitForChooseAsync();
-        if (choice < 0 || choice >= Abilities.Count)
-            throw new ArgumentOutOfRangeException(nameof(choice));
-        
-        SkillSO ability = Abilities[choice];
-        
-        // todo: hide UI
-        return PerformSkillCheck(ability, config);
-    }
-
-    private bool PerformSkillCheck(SkillSO ability, SkillCheckConfig config)
-    {
-        PlayerSkill skill = Skills.Find(s => s.Ability == ability);
-        float normalizedProficiency = skill.Level / (float)config.RequiredAbilityLevel;
-        float maxProficiencyWinChance = (int)config.Difficulty / 100.0f;
-        float winChance = normalizedProficiency * maxProficiencyWinChance;
-        bool isVictory = UnityEngine.Random.value < winChance;
-        if (isVictory)
-        {
-            GainExperience(skill);
+            _skills.Add(new PlayerSkill(cfg));
         }
-        
-        return isVictory;
     }
 
-    public void GainExperience(PlayerSkill skill)
+    public async UniTask<bool> RequestPlayerSkillCheckAsync(SkillCheckConfig cfg)
     {
-        skill.Experience += 0.1f;
-        
-        if (skill.Experience >= 1f)
+        await LoadTask;
+
+        SkillSO[] eligible = GetEligibleSkills(cfg);
+        var options = new List<SkillCheckOption>(eligible.Length);
+        foreach (SkillSO ability in eligible)
         {
-            skill.Level++;
-            skill.Experience = 0.0f;
-            OnLevelUp?.Invoke(skill);
+            options.Add(new SkillCheckOption(ability, await ability.Name.GetLocalizedStringAsync()));
         }
+
+        SkillSO chosen = await presenter.ShowSkillCheckAsync(new SkillCheckVM(options.ToArray()), default);
+        PlayerSkill skill = GetSkill(chosen);
+
+        float maxWinChance = (int)cfg.Difficulty / 100.0f;
+        float winChance = Mathf.Clamp01(skill.Proficiency / (float)cfg.RequiredProficiency * maxWinChance);
+        float rollValue = rng.Value01;
+        bool isSuccess = rollValue < winChance;
+
+        Debug.Log($"[SkillCheck] {skill.Config.name} | proficiency {skill.Proficiency} / required {cfg.RequiredProficiency} | {cfg.Difficulty} (ceiling {maxWinChance:P0}) | win chance {winChance:P0} | roll {rollValue:F3} | {(isSuccess ? "SUCCESS" : "FAILURE")}");
+
+        if (isSuccess)
+            GainProficiency(skill, maxWinChance);
+
+        string skillName = await skill.Config.Name.GetLocalizedStringAsync();
+        string toastMessage = await (isSuccess ? SuccessToast : FailureToast).GetLocalizedStringAsync(skillName);
+        toast.ShowToastAsync(toastMessage, CancellationToken.None).Forget();
+
+        return isSuccess;
+    }
+
+    private SkillSO[] GetEligibleSkills(SkillCheckConfig cfg)
+    {
+        var eligible = new List<SkillSO>(_skills.Count);
+        foreach (PlayerSkill skill in _skills)
+        {
+            if (cfg.PersuasionSkill != null && !ReferenceEquals(skill.Config, cfg.PersuasionSkill))
+                continue;
+
+            eligible.Add(skill.Config);
+        }
+
+        return eligible.ToArray();
+    }
+
+    private PlayerSkill GetSkill(SkillSO ability)
+    {
+        PlayerSkill skill = _skills.FirstOrDefault(s => s.Config == ability);
+        if (skill == null)
+            throw new InvalidOperationException($"No runtime skill exists for '{ability.name}'.");
+        return skill;
+    }
+
+    public void GainProficiency(PlayerSkill skill, float winChance)
+    {
+        int gain = (int)(config.SuccessProficiencyGainBase * (1 - winChance));
+        skill.Proficiency += gain;
+        skill.Proficiency = Mathf.Clamp(skill.Proficiency, 0, 100);
+        OnSkillGain?.Invoke(skill, gain);
     }
 }

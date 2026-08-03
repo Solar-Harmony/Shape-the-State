@@ -1179,6 +1179,42 @@ MonoBehaviour:
     m_Localized: You lose!
     m_Metadata:
       m_Items: []
+  - m_Id: 8001829416722432
+    m_Localized: I propose an alliance. Are you in?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8001863013097472
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8001951378694144
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8002116365836288
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8002548408508416
+    m_Localized: '[Investigate]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8002841196093440
+    m_Localized: Magic Eye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8002889422200832
+    m_Localized: Persuasion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8002922985021440
+    m_Localized: Intimidation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8003133283229696
+    m_Localized: I will betray you.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

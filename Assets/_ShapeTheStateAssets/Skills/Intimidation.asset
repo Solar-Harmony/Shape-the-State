@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c55ee263e5c242bea2be455b2d16f0cc, type: 3}
+  m_Name: Intimidation
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Character.SkillSO
+  Name:
+    m_TableReference:
+      m_TableCollectionName: GUID:9f3d61bfce46bb7489e4092d590b406a
+    m_TableEntryReference:
+      m_KeyId: 8002922985021440
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  Icon: {fileID: -2034698323350995513, guid: 3a1dc48ef80c0374d9a92f79c6191246, type: 3}
+  StartProficiency: 1
+  references:
+    version: 2
+    RefIds: []

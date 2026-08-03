@@ -31,6 +31,14 @@ MonoBehaviour:
     m_Key: GameOverCondition.DefeatLowPopulation
     m_Metadata:
       m_Items: []
+  - m_Id: 7953181504954368
+    m_Key: SkillCheck.SuccessToast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7953203311140864
+    m_Key: SkillCheck.FailureToast
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

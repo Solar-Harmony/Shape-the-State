@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/_ShapeTheStateAssets/UI/Toast.uss?fileID=7433441132597879392&amp;guid=1e4c65cf698024c42a2a9b881c260568&amp;type=3#Toast"/>
+    <ui:VisualElement name="toastRoot">
+        <ui:Label name="toast" text="" class="toast" style="font-size: 32px; padding-top: 16px; padding-right: 32px; padding-bottom: 16px; padding-left: 32px;"/>
+    </ui:VisualElement>
+</ui:UXML>
