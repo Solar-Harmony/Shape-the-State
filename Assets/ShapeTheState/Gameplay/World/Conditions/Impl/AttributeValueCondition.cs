@@ -6,7 +6,7 @@ using ShapeTheState.Utils.Maths;
 namespace ShapeTheState.Gameplay.World.Conditions.Impl;
 
 [Serializable]
-public class AttributeValueConditionSpec : IWorldConditionSpec
+public sealed class AttributeValueConditionSpec : IWorldConditionSpec
 {
     [Required]
     [HorizontalGroup, HideLabel]

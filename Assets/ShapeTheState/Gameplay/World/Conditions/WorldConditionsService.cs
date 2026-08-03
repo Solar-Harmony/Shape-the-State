@@ -1,19 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
+using SolarHarmony.CQS;
 
 namespace ShapeTheState.Gameplay.World.Conditions;
 
-public class WorldConditionsService
+public class WorldConditionsService(List<IQuery> handlers) : QueryExecutor<IWorldConditionSpec, bool>(handlers)
 {
-    private readonly Dictionary<Type, IWorldCondition> _sources;
-
-    public WorldConditionsService(List<IWorldCondition> evaluators)
-    {
-        _sources = evaluators.ToDictionary(e => e.ConditionType);
-    }
-
     public bool Evaluate(ConditionSet set)
     {
         if (set.Conditions == null)
@@ -21,10 +14,10 @@ public class WorldConditionsService
 
         if (set.Conditions.Count == 0)
             return true;
-        
-        return set.ConditionsMetWhen == WorldConditionType.AllMatch 
-            ? set.Conditions.All(Evaluate)
-            : set.Conditions.Any(Evaluate);
+
+        return set.ConditionsMetWhen == WorldConditionType.AllMatch
+            ? set.Conditions.All(EvaluateCondition)
+            : set.Conditions.Any(EvaluateCondition);
     }
 
     public bool EvaluateCondition(IWorldConditionSpec condition)
@@ -32,13 +25,6 @@ public class WorldConditionsService
         if (condition == null)
             throw new ArgumentNullException(nameof(condition));
 
-        Type type = condition.GetType();
-        _sources.TryGetValue(type, out IWorldCondition evaluator);
-        if (evaluator == null)
-            throw new InvalidOperationException($"Condition not registered: '{type.Name}'");
-        
-        return evaluator.IsTrue(condition);
+        return Execute(condition);
     }
-
-    private bool Evaluate(IWorldConditionSpec condition) => EvaluateCondition(condition);
 }

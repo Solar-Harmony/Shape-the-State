@@ -7,7 +7,7 @@ using ShapeTheState.Gameplay.Dialogue;
 namespace ShapeTheState.Gameplay.World.Conditions.Impl;
 
 [Serializable]
-public class TagsConditionSpec : IWorldConditionSpec
+public sealed class TagsConditionSpec : IWorldConditionSpec
 {
     [ValidateInput(nameof(IsValid), "Need at least one tag to include or exclude!")]
     public GameplayTagContainer IncludedTags;

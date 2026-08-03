@@ -8,7 +8,7 @@ using ShapeTheState.Utils.Maths;
 namespace ShapeTheState.Gameplay.World.Conditions.Impl;
 
 [Serializable]
-public class SequencePlayCountConditionSpec : IWorldConditionSpec
+public sealed class SequencePlayCountConditionSpec : IWorldConditionSpec
 {
     [Required]
     [HorizontalGroup, HideLabel]

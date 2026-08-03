@@ -5,7 +5,7 @@ using ShapeTheState.Gameplay.World.Attributes;
 namespace ShapeTheState.Gameplay.World.Conditions.Impl;
 
 [Serializable]
-public class AttributeTrendConditionSpec : IWorldConditionSpec
+public sealed class AttributeTrendConditionSpec : IWorldConditionSpec
 {
     [Required] [HideLabel] [HorizontalGroup]
     public WorldAttributeSO Attribute;

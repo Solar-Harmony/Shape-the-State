@@ -7,7 +7,7 @@ using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
 namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
 
 [Serializable]
-public class ScheduleSequenceEffectSpec : ISideEffectDefinition
+public sealed class ScheduleSequenceEffectSpec : ISideEffectDefinition
 {
     [Required]
     public DialogueSequenceSO Sequence;

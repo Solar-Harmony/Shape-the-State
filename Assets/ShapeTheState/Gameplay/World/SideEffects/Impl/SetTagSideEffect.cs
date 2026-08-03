@@ -6,7 +6,7 @@ using ShapeTheState.Gameplay.Dialogue;
 namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
 
 [Serializable]
-public class SetTagEffectSpec : ISideEffectDefinition
+public sealed class SetTagEffectSpec : ISideEffectDefinition
 {
     [ValidateInput(nameof(IsValid), "Provide a valid tag.")]
     public GameplayTag Tag;

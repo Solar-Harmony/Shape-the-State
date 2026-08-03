@@ -4,7 +4,7 @@ using ShapeTheState.Gameplay.Milestone;
 namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
 
 [Serializable]
-public class AssignMilestoneEffectSpec : ISideEffectDefinition
+public sealed class AssignMilestoneEffectSpec : ISideEffectDefinition
 {
     public MilestoneSpec Milestone;
 }

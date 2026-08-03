@@ -6,7 +6,7 @@ using UnityEngine.Localization;
 namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
 
 [Serializable]
-public class ScriptedGameOverSideEffectSpec : ISideEffectDefinition
+public sealed class ScriptedGameOverSideEffectSpec : ISideEffectDefinition
 {
     public GameOutcome Outcome = GameOutcome.Defeat;
     

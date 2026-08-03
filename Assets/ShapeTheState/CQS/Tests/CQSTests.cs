@@ -29,6 +29,19 @@ namespace SolarHarmony.SerializedCommands.Tests
     [Serializable]
     public sealed class StoneSpec : ITestConditionSpec {}
 
+    public class NonSerializableSpec : ICommandSpec {}
+
+    [Serializable]
+    public abstract class AbstractSpec : ICommandSpec {}
+
+    [Serializable]
+    public class NonSealedSpec : ICommandSpec {}
+
+    [Serializable]
+    public sealed class ValidSpec : ICommandSpec {}
+
+    public class InvalidEnforcementSpec : ICommandSpec {}
+
     public sealed class HealCommand : Command<HealSpec>
     {
         public int CallCount;
@@ -44,6 +57,11 @@ namespace SolarHarmony.SerializedCommands.Tests
     public sealed class ThrowingCommand : Command<HealSpec>
     {
         protected override void Execute(HealSpec spec) => throw new InvalidOperationException("handler failed");
+    }
+
+    public sealed class InvalidEnforcementCommand : Command<InvalidEnforcementSpec>
+    {
+        protected override void Execute(InvalidEnforcementSpec spec) {}
     }
 
     public sealed class HasGoldQuery : Query<GoldSpec, bool>
@@ -213,6 +231,71 @@ namespace SolarHarmony.SerializedCommands.Tests
             Assert.AreEqual(1, restored.Effects.Count);
             Assert.IsInstanceOf<HealSpec>(restored.Effects[0]);
             Assert.AreEqual(42, ((HealSpec)restored.Effects[0]).Amount);
+        }
+
+        [Test]
+        public void SpecValidator_NonSerializableSpec_Throws()
+        {
+            var ex = Assert.Throws<InvalidOperationException>(() => SpecValidator.Validate<NonSerializableSpec>());
+
+            Assert.IsNotNull(ex);
+            StringAssert.Contains("NonSerializableSpec", ex.Message);
+            StringAssert.Contains("serializable", ex.Message);
+        }
+
+        [Test]
+        public void SpecValidator_AbstractSpec_Throws()
+        {
+            var ex = Assert.Throws<InvalidOperationException>(() => SpecValidator.Validate<AbstractSpec>());
+
+            Assert.IsNotNull(ex);
+            StringAssert.Contains("AbstractSpec", ex.Message);
+            StringAssert.Contains("abstract", ex.Message);
+        }
+
+        [Test]
+        public void SpecValidator_NonSealedSpec_Throws()
+        {
+            var ex = Assert.Throws<InvalidOperationException>(() => SpecValidator.Validate<NonSealedSpec>());
+
+            Assert.IsNotNull(ex);
+            StringAssert.Contains("NonSealedSpec", ex.Message);
+            StringAssert.Contains("sealed", ex.Message);
+        }
+
+        [Test]
+        public void SpecValidator_ValidSpec_DoesNotThrow()
+        {
+            Assert.DoesNotThrow(() => SpecValidator.Validate<ValidSpec>());
+        }
+
+        [Test]
+        public void CommandStaticCtor_InvalidSpec_ThrowsOnInstantiation()
+        {
+            var ex = Assert.Throws<TypeInitializationException>(() => new InvalidEnforcementCommand());
+
+            Assert.IsNotNull(ex);
+            Assert.IsInstanceOf<InvalidOperationException>(ex.InnerException);
+            StringAssert.Contains("InvalidEnforcementSpec", ex.InnerException.Message);
+        }
+
+        [Test]
+        public void Query_UnregisteredSpec_ThrowsWithSpecName()
+        {
+            var executor = new ConditionExecutor(new List<IQuery> { new HasGoldQuery() });
+
+            var ex = Assert.Throws<InvalidOperationException>(() => executor.Run(new StoneSpec()));
+
+            Assert.IsNotNull(ex);
+            StringAssert.Contains("StoneSpec", ex.Message);
+        }
+
+        [Test]
+        public void ExecuteQuery_NullSpec_ThrowsArgumentNull()
+        {
+            var executor = new ConditionExecutor(new List<IQuery> { new HasGoldQuery() });
+
+            Assert.Throws<ArgumentNullException>(() => executor.Run(null));
         }
     }
 }

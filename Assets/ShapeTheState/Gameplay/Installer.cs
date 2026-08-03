@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using SolarHarmony.Crowd2D;
+using SolarHarmony.CQS;
 using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.GameplayLoop;
@@ -66,8 +67,8 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         
         Container.BindInterfacesAndSelfTo<DepthScaleService>().AsSingle();
 
-        PolymorphicBind<IWorldCondition>();
-        PolymorphicBind<ISideEffect>();
+        PolymorphicBind<IQuery>();
+        PolymorphicBind<ICommand>();
         PolymorphicBind<ICrowdModuleService>();
         PolymorphicBind<ICrowdBehaviorService>();
     }

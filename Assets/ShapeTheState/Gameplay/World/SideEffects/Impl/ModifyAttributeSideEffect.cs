@@ -8,7 +8,7 @@ using UnityEngine.Serialization;
 namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
 
 [Serializable]
-public class ModifyAttributeSideEffectSpec : ISideEffectDefinition
+public sealed class ModifyAttributeSideEffectSpec : ISideEffectDefinition
 {
     [Required]
     public WorldAttributeSO Attribute;
