@@ -194,12 +194,12 @@ public class AutoPlayWindow : EditorWindow
             RefreshUI();
     }
 
-    private static DialogueInputController ResolveDialogueInputController()
+    private static PlayerChoiceInputController ResolveDialogueInputController()
     {
         if (!Application.isPlaying)
             return null;
 
         var sceneContext = FindFirstObjectByType<SceneContext>();
-        return sceneContext?.Container.TryResolve<DialogueInputController>();
+        return sceneContext?.Container.TryResolve<PlayerChoiceInputController>();
     }
 }

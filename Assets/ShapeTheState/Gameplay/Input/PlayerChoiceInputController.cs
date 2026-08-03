@@ -7,14 +7,14 @@ using Zenject;
 
 namespace ShapeTheState.Gameplay.Input;
 
-public class DialogueInputController(InputRouter input) : IInitializable, IDisposable
+public class PlayerChoiceInputController(InputRouter input) : IInitializable, IDisposable
 {
     private Channel<AsyncUnit> _confirmChannel;
     private Channel<int> _chooseChannel;
         
     public void Initialize()
     {
-        input.Actions.Player.Acknowledge.performed += OnConfirmDialogue;
+        input.Actions.Player.Acknowledge.performed += OnConfirm;
         input.Actions.Player.MakeChoice.performed += OnChooseOption;
         _confirmChannel = Channel.CreateSingleConsumerUnbounded<AsyncUnit>();
         _chooseChannel = Channel.CreateSingleConsumerUnbounded<int>();
@@ -22,11 +22,11 @@ public class DialogueInputController(InputRouter input) : IInitializable, IDispo
         
     public void Dispose()
     {
-        input.Actions.Player.Acknowledge.performed -= OnConfirmDialogue;
+        input.Actions.Player.Acknowledge.performed -= OnConfirm;
         input.Actions.Player.MakeChoice.performed -= OnChooseOption;
     }
         
-    private void OnConfirmDialogue(InputAction.CallbackContext ctx)
+    private void OnConfirm(InputAction.CallbackContext ctx)
     {
         _confirmChannel.Writer.TryWrite(AsyncUnit.Default);
     }

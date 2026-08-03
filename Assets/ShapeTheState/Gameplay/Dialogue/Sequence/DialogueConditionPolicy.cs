@@ -1,6 +1,5 @@
 ﻿using System;
 using System.ComponentModel;
-using UnityEngine;
 
 namespace ShapeTheState.Gameplay.Dialogue.Sequence;
 

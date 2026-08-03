@@ -18,7 +18,7 @@ namespace ShapeTheState.Gameplay.GameplayLoop;
 public class GameplayLoopController(
     DayNightCycleController dayNightCycle,
     TimeOfDayService timeOfDayService,
-    DialogueInputController dialogueInput,
+    PlayerChoiceInputController dialogueInput,
     DialoguePlayer dialogues,
     GameOutcomeManager outcome,
     GameplayLoopController.Config config,

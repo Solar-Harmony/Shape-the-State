@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.Input;
 using ShapeTheState.Gameplay.World.Conditions;
@@ -12,11 +13,12 @@ using UnityEngine;
 namespace ShapeTheState.Gameplay.Dialogue;
 
 public class DialoguePlayer(
-    DialogueInputController dialogueInput,
+    PlayerChoiceInputController dialogueInput,
     WorldSideEffectsService sideEffects,
     DialogueHistory history,
     WorldConditionsService conditionService,
-    IDialoguePresenter presenter
+    IDialoguePresenter presenter,
+    PlayerSkillsService skills
 ) 
 {
     public event Action<int> OnChoiceMade;
@@ -62,6 +64,17 @@ public class DialoguePlayer(
             
             int choiceIdx = await RequestPlayerChoiceAsync(line);
             DialogueChoice choice = line.Choices[choiceIdx];
+
+            if (choice.RequireSkillCheck)
+            {
+                bool passes = await skills.RequestPlayerSkillCheckAsync(choice.SkillCheckConfig);
+                if (!passes)
+                {
+                    // todo: UI notify
+                    continue;
+                }
+            }
+            
             DialogueOutcome outcome = PickRandomChoiceOutcome(choice);
             
             foreach (var sideEffect in outcome.SideEffects)

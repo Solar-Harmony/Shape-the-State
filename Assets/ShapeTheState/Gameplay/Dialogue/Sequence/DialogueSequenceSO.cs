@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.World.Conditions;

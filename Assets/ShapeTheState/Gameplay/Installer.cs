@@ -52,7 +52,7 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         Container.Bind<MilestoneService>().AsSingle();
         
         Container.BindInterfacesAndSelfTo<InputRouter>().FromNewComponentOnRoot().AsSingle();
-        Container.BindInterfacesAndSelfTo<DialogueInputController>().AsSingle();
+        Container.BindInterfacesAndSelfTo<PlayerChoiceInputController>().AsSingle();
         Container.Bind<KingdomViewModeService>().FromComponentInHierarchy().AsSingle().NonLazy();
         Container.BindInterfacesAndSelfTo<KingdomViewModeController>().AsSingle().NonLazy();
 
