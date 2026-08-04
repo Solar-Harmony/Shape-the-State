@@ -57,7 +57,8 @@ public class PlayerChoices : MonoBehaviour
             if (i < choices.Length)
             {
                 elem.style.display = DisplayStyle.Flex;
-                Label label = elem.Q<Label>();
+                elem.Q<Label>("number").text = $"{i + 1}";
+                Label label = elem.Q<Label>("text");
                 label.text = choices[i];
             }
             else
