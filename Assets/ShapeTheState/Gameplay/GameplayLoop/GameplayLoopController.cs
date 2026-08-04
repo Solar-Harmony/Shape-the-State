@@ -70,6 +70,13 @@ public class GameplayLoopController(
                 
                 // the played sequence might have side effects that scheduled sequences for the same day
                 // see ScheduleSequenceEffect
+#if UNITY_EDITOR
+                if (DialogueSequencePool.DebugOverrideSequences.Count > 0)
+                {
+                    continue;
+                }
+#endif
+                
                 foreach (var subSequence in scheduler.ConsumeDailySchedule())
                 {
                     sequencesToProcess.Enqueue(subSequence);
