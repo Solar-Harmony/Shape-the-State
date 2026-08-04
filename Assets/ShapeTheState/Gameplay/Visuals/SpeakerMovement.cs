@@ -78,10 +78,6 @@ public class SpeakerMovement : MonoBehaviour
         StopFloating();
     }
 
-    public bool IsOnScreen => _isOnScreen;
-
-    public Vector3 SpeechBubblePositionOffset => _speakerSO?.SpeechBubblePositionOffset ?? Vector3.zero;
-
     public void UpdateSpeakerVisuals(SpeakerSO speaker)
     {
         _speakerSO = speaker;
