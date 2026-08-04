@@ -1,16 +1,15 @@
 using ArtificeToolkit.Editor;
-using ShapeTheState.Gameplay.Dialogue.Sequence;
 using UnityEditor;
 using UnityEngine.Localization;
 
 namespace ShapeTheState.GameplayEditor.Localization;
 
 /// <summary>
-/// When a new element is added to a <see cref="DialogueLine"/> or <see cref="DialoguePromptCandidate"/> list,
-/// Unity clones the previous element, so its <see cref="LocalizedString"/> keeps the previous element's table
-/// entry reference. Editing the new element's text would then rewrite the previous element's text as well.
-/// Clear the reference on the newly added element so the CleanLocalizedString drawer generates a fresh key
-/// on the first edit.
+/// When a new element is added to (or pasted onto) an array in an Artifice list, Unity clones the previous
+/// element's data, so every <see cref="LocalizedString"/> in the clone keeps the previous element's table-entry
+/// reference. Editing the new element's text would then rewrite the previous element's text as well.
+/// Walk the newly added/pasted element's serialized subtree and unlink every <see cref="LocalizedString"/> so
+/// the CleanLocalizedString drawer generates a fresh key on the first edit.
 /// </summary>
 [InitializeOnLoad]
 internal static class NewDialogueElementLocalizedStringReset
@@ -22,26 +21,26 @@ internal static class NewDialogueElementLocalizedStringReset
 
     private static void OnElementAdded(SerializedProperty element)
     {
-        if (IsResettableElement(element) == false)
+        if (element == null)
             return;
 
-        var prompt = element.FindPropertyRelative(nameof(DialogueLine.Prompt));
-        if (prompt == null)
-            return;
+        var changed = false;
+        var iterator = element.Copy();
+        var end = iterator.GetEndProperty();
 
-        if (prompt.boxedValue is not LocalizedString localizedString || localizedString.IsEmpty)
-            return;
+        while (iterator.Next(true) && !SerializedProperty.EqualContents(iterator, end))
+        {
+            if (iterator.type != nameof(LocalizedString))
+                continue;
 
-        prompt.boxedValue = new LocalizedString();
-        prompt.serializedObject.ApplyModifiedProperties();
-    }
+            if (iterator.boxedValue is not LocalizedString localizedString || localizedString.IsEmpty)
+                continue;
 
-    private static bool IsResettableElement(SerializedProperty element)
-    {
-        if (element.propertyType == SerializedPropertyType.ManagedReference)
-            return element.managedReferenceValue is DialogueLine;
+            iterator.boxedValue = new LocalizedString();
+            changed = true;
+        }
 
-        return element.type == nameof(DialogueLine) ||
-               element.type == nameof(DialoguePromptCandidate);
+        if (changed)
+            element.serializedObject.ApplyModifiedProperties();
     }
 }
