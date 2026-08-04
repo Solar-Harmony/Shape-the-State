@@ -427,7 +427,7 @@ Transform:
   m_GameObject: {fileID: 384549270}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.3, y: 2.4094534, z: 0}
+  m_LocalPosition: {x: -0.3, y: 2.4, z: 0}
   m_LocalScale: {x: 0.1911381, y: 0.1911381, z: 0.1911381}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -2325,7 +2325,7 @@ GameObject:
   - component: {fileID: 1305001759}
   - component: {fileID: 1305001758}
   m_Layer: 0
-  m_Name: Throne Background
+  m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3253,7 +3253,7 @@ Transform:
   m_GameObject: {fileID: 1613033322}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.3, y: -0.98093796, z: 0}
+  m_LocalPosition: {x: -0.3, y: -0.981, z: 0}
   m_LocalScale: {x: 0.1650726, y: 0.1650726, z: 0.1650726}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -3318,81 +3318,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &1648482143
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1648482146}
-  - component: {fileID: 1648482145}
-  - component: {fileID: 1648482144}
-  m_Layer: 0
-  m_Name: God Rays
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1648482144
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1648482143}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a03fab2b88d82af41b3827c80b3dc98a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.GodRays.GodRaysTimeOfDayEffector
-  _sun: {fileID: 384549271}
-  _moon: {fileID: 1613033323}
-  _dayIntensity: 0.2
-  _dayColor: {r: 1, g: 0.96, b: 0.82, a: 1}
-  _sunsetIntensity: 0.4
-  _sunsetColor: {r: 1, g: 0.55, b: 0.25, a: 1}
-  _twilightIntensity: 0.4
-  _twilightColor: {r: 0.58, g: 0.52, b: 0.88, a: 1}
-  _nightIntensity: 0.1
-  _nightColor: {r: 0.28, g: 0.32, b: 0.6, a: 1}
---- !u!114 &1648482145
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1648482143}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89b0658bd2ad87640a0b521e20b6ab36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.GodRays.GodRaysWindowSource
-  _windowSpline: {fileID: 321243057}
-  _occluders:
-  - {fileID: 647203711}
-  - {fileID: 1438410223}
-  _sunsetOccluder: {fileID: 0}
-  _throneRoomRoot: {fileID: 428478790}
-  _edgeSoftness: 0.02
-  _sampleCount: 32
---- !u!4 &1648482146
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1648482143}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1653127874
 GameObject:
   m_ObjectHideFlags: 0
@@ -10961,16 +10886,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7498163859709308854, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_SortingLayer
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7498163859709308854, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_SortingLayerID
       value: -2129750737
       objectReference: {fileID: 0}
-    - target: {fileID: 7498163859709308854, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10993,4 +10914,3 @@ SceneRoots:
   - {fileID: 428478791}
   - {fileID: 452478094}
   - {fileID: 1199081287}
-  - {fileID: 1648482146}
