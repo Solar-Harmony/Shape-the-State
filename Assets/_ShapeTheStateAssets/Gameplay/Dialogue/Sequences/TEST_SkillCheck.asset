@@ -44,9 +44,11 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
+      ReturnOnceDone: 0
+      PreventReplay: 1
       RequireSkillCheck: 0
       SkillCheckConfig:
-        RequiredAbilityLevel: 0
+        RequiredProficiency: 1
         Difficulty: 0
         PersuasionSkill: {fileID: 0}
       Outcomes: []
@@ -59,9 +61,11 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
+      ReturnOnceDone: 0
+      PreventReplay: 1
       RequireSkillCheck: 0
       SkillCheckConfig:
-        RequiredAbilityLevel: 0
+        RequiredProficiency: 1
         Difficulty: 0
         PersuasionSkill: {fileID: 0}
       Outcomes: []
@@ -74,10 +78,12 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
+      ReturnOnceDone: 0
+      PreventReplay: 1
       RequireSkillCheck: 1
       SkillCheckConfig:
-        RequiredAbilityLevel: 1
-        Difficulty: 75
+        RequiredProficiency: 1
+        Difficulty: 50
         PersuasionSkill: {fileID: 0}
       Outcomes:
       - Weight: 1

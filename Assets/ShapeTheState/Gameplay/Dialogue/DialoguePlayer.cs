@@ -61,21 +61,12 @@ public class DialoguePlayer(
                 await dialogueInput.WaitForConfirmAsync();
                 continue;
             }
-            
-            int choiceIdx = await RequestPlayerChoiceAsync(line);
-            DialogueChoice choice = line.Choices[choiceIdx];
 
-            if (choice.RequireSkillCheck)
-            {
-                bool passes = await skills.RequestPlayerSkillCheckAsync(choice.SkillCheckConfig);
-                if (!passes)
-                {
-                    continue;
-                }
-            }
-            
+            DialogueChoice choice = await GetPlayerChoice(line);
             DialogueOutcome outcome = PickRandomChoiceOutcome(choice);
-            
+            if (outcome == null)
+                continue;
+
             foreach (var sideEffect in outcome.SideEffects)
             {
                 sideEffects.Execute(sideEffect);
@@ -85,8 +76,34 @@ public class DialoguePlayer(
         }
     }
 
+    private async UniTask<DialogueChoice> GetPlayerChoice(DialogueLine line)
+    {
+        var availableChoiceIndices = new List<int>(line.Choices.Count);
+        for (int i = 0; i < line.Choices.Count; i++)
+            availableChoiceIndices.Add(i);
+
+        while (true)
+        {
+            int choiceIdx = await RequestPlayerChoiceAsync(availableChoiceIndices);
+            DialogueChoice choice = line.Choices[choiceIdx];
+
+            if (!choice.RequireSkillCheck)
+                return choice;
+
+            bool isSuccessful = await skills.RequestPlayerSkillCheckAsync(choice.SkillCheckConfig);
+            if (isSuccessful)
+                return choice;
+
+            availableChoiceIndices.Remove(choiceIdx);
+            presenter.UpdateChoices(await ResolveChoiceNamesAsync(availableChoiceIndices.Select(i => line.Choices[i]).ToList()));
+        }
+    }
+
     private static DialogueOutcome PickRandomChoiceOutcome(DialogueChoice choice)
     {
+        if (choice.Outcomes.Count == 0)
+            return null;
+
         int totalWeights = choice.Outcomes.Sum(o => o.Weight);
         float randomWeight = UnityEngine.Random.Range(0f, totalWeights);
         int cumulative = 0;
@@ -103,15 +120,15 @@ public class DialoguePlayer(
         throw new Exception("Should not happen");
     }
 
-    private async UniTask<int> RequestPlayerChoiceAsync(DialogueLine line)
+    private async UniTask<int> RequestPlayerChoiceAsync(IReadOnlyList<int> availableChoiceIndices)
     {
         while (true)
         {
             int choice = await dialogueInput.WaitForChooseAsync();
-            if (choice >= 0 && choice < line.Choices.Count)
+            if (choice >= 0 && choice < availableChoiceIndices.Count)
             {
                 OnChoiceMade?.Invoke(choice);
-                return choice;
+                return availableChoiceIndices[choice];
             }
         }
     }
@@ -133,12 +150,17 @@ public class DialoguePlayer(
         
         string prompt = await SelectPrompt(line);
         string speakerName = await speaker.Name.GetLocalizedStringAsync();
-        var choiceNames = new string[line.Choices.Count];
-        for (int i = 0; i < choiceNames.Length; i++)
-            choiceNames[i] = await line.Choices[i].Prompt.GetLocalizedStringAsync();
-        DialogueLineVM vm = new(speakerName, prompt, choiceNames);
+        DialogueLineVM vm = new(speakerName, prompt, await ResolveChoiceNamesAsync(line.Choices));
         
         await presenter.ShowMessageAsync(vm, skipAnimationCts.Token);
         skipAnimationCts.Cancel();
+    }
+
+    private async UniTask<string[]> ResolveChoiceNamesAsync(IReadOnlyList<DialogueChoice> choices)
+    {
+        var choiceNames = new string[choices.Count];
+        for (int i = 0; i < choiceNames.Length; i++)
+            choiceNames[i] = await choices[i].Prompt.GetLocalizedStringAsync();
+        return choiceNames;
     }
 }

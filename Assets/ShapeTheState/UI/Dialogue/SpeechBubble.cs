@@ -108,6 +108,11 @@ public class SpeechBubble : MonoBehaviour, IDialoguePresenter
         _isActive = false;
     }
 
+    public void UpdateChoices(string[] choices)
+    {
+        _playerChoices.ShowChoices(choices);
+    }
+
     private async UniTask TypewriteAsync(string message, Label messageLabel, CancellationToken skipAnimationToken)
     {
         bool mouthOpen = false;
