@@ -51,19 +51,32 @@ public class PlayerSkillsService(
             _skills.Add(new PlayerSkill(cfg));
         }
     }
+    
+    public record SkillCheckResult(PlayerSkill Skill, bool Success);
 
-    public async UniTask<bool> RequestPlayerSkillCheckAsync(SkillCheckConfig cfg)
+    public async UniTask<SkillCheckResult> RequestPlayerSkillCheckAsync(DialogueSkillCheck cfg)
     {
         await LoadTask;
 
-        SkillSO[] eligible = GetEligibleSkills(cfg);
-        var options = new List<SkillCheckOption>(eligible.Length);
-        foreach (SkillSO ability in eligible)
+        List<SkillCheckOption> options;
+        if (cfg.AvailableSkillsWhitelist.Count > 0)
         {
-            options.Add(new SkillCheckOption(ability, await ability.Name.GetLocalizedStringAsync()));
+            options = new List<SkillCheckOption>(cfg.AvailableSkillsWhitelist.Count);
+            foreach (var s in cfg.AvailableSkillsWhitelist)
+            {
+                options.Add(new SkillCheckOption(s, await s.Name.GetLocalizedStringAsync()));
+            }
+        }
+        else
+        {
+            options = new List<SkillCheckOption>(_skills.Count);
+            foreach (var s in _skills)
+            {
+                options.Add(new SkillCheckOption(s.Config, await s.Config.Name.GetLocalizedStringAsync()));
+            }
         }
 
-        SkillSO chosen = await presenter.ShowSkillCheckAsync(new SkillCheckVM(options.ToArray()), default);
+        SkillSO chosen = await presenter.ShowSkillCheckAsync(new SkillCheckVM(options.ToArray()), CancellationToken.None);
         PlayerSkill skill = GetSkill(chosen);
 
         float maxWinChance = (int)cfg.Difficulty / 100.0f;
@@ -80,21 +93,7 @@ public class PlayerSkillsService(
         string toastMessage = await (isSuccess ? SuccessToast : FailureToast).GetLocalizedStringAsync(skillName);
         toast.ShowToastAsync(toastMessage, CancellationToken.None).Forget();
 
-        return isSuccess;
-    }
-
-    private SkillSO[] GetEligibleSkills(SkillCheckConfig cfg)
-    {
-        var eligible = new List<SkillSO>(_skills.Count);
-        foreach (PlayerSkill skill in _skills)
-        {
-            if (cfg.PersuasionSkill != null && !ReferenceEquals(skill.Config, cfg.PersuasionSkill))
-                continue;
-
-            eligible.Add(skill.Config);
-        }
-
-        return eligible.ToArray();
+        return new SkillCheckResult(skill, isSuccess);
     }
 
     private PlayerSkill GetSkill(SkillSO ability)

@@ -44,13 +44,13 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      ReturnOnceDone: 0
-      PreventReplay: 1
       RequireSkillCheck: 0
-      SkillCheckConfig:
+      SkillCheck:
         RequiredProficiency: 1
-        Difficulty: 0
-        PersuasionSkill: {fileID: 0}
+        Difficulty: 90
+        BehaviorOnFailure: 0
+        OutcomesOnFailure: []
+        AvailableSkillsWhitelist: []
       Outcomes: []
     - Prompt:
         m_TableReference:
@@ -61,13 +61,13 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      ReturnOnceDone: 0
-      PreventReplay: 1
       RequireSkillCheck: 0
-      SkillCheckConfig:
+      SkillCheck:
         RequiredProficiency: 1
-        Difficulty: 0
-        PersuasionSkill: {fileID: 0}
+        Difficulty: 90
+        BehaviorOnFailure: 0
+        OutcomesOnFailure: []
+        AvailableSkillsWhitelist: []
       Outcomes: []
     - Prompt:
         m_TableReference:
@@ -78,13 +78,13 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      ReturnOnceDone: 0
-      PreventReplay: 1
       RequireSkillCheck: 1
-      SkillCheckConfig:
-        RequiredProficiency: 1
-        Difficulty: 50
-        PersuasionSkill: {fileID: 0}
+      SkillCheck:
+        RequiredProficiency: 128
+        Difficulty: 90
+        BehaviorOnFailure: 0
+        OutcomesOnFailure: []
+        AvailableSkillsWhitelist: []
       Outcomes:
       - Weight: 1
         SideEffects: []

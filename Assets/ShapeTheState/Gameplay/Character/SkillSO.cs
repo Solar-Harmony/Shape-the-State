@@ -1,4 +1,5 @@
-﻿using ArtificeToolkit.Attributes;
+﻿using System.Collections.Generic;
+using ArtificeToolkit.Attributes;
 using CleanLocalizedStringInspector;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -16,4 +17,10 @@ public class SkillSO : ScriptableObject
 
     [ArtificeToolkit.Attributes.Range(0, 100)]
     public int StartProficiency = 0;
+    
+    [CleanLocalizedString(lineCount: 2, tableNameOrGuid: "GeneralGameplay")]
+    public List<LocalizedString> OnSuccessReactions = [];
+    
+    [CleanLocalizedString(lineCount: 2, tableNameOrGuid: "GeneralGameplay")]
+    public List<LocalizedString> OnFailureReactions = [];
 }

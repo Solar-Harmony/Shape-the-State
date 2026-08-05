@@ -23,6 +23,24 @@ MonoBehaviour:
     m_LocalVariables: []
   Icon: {fileID: 21300000, guid: 489c35ad71e4ce84fb916e1b5798c1f3, type: 3}
   StartProficiency: 1
+  OnSuccessReactions:
+  - m_TableReference:
+      m_TableCollectionName: GUID:8bbbdb67c48c2f348ad7c810073b19bf
+    m_TableEntryReference:
+      m_KeyId: 8335646929182720
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  OnFailureReactions:
+  - m_TableReference:
+      m_TableCollectionName: GUID:8bbbdb67c48c2f348ad7c810073b19bf
+    m_TableEntryReference:
+      m_KeyId: 8335699706109952
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   references:
     version: 2
     RefIds: []

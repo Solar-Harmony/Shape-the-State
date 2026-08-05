@@ -58,6 +58,30 @@ MonoBehaviour:
     m_Localized: '{0} attempt failed!'
     m_Metadata:
       m_Items: []
+  - m_Id: 8335420088639488
+    m_Localized: Very well! I'll tell you what I know.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8335497192529920
+    m_Localized: Ha! You don't scare me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8335557854748672
+    m_Localized: Huh? Yes, of course. Let me tell you...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8335596786278400
+    m_Localized: What? I will not fall for.. this trick!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8335646929182720
+    m_Localized: Hmm. Very well. I suppose you should know.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8335699706109952
+    m_Localized: Some things are better left unknown.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
