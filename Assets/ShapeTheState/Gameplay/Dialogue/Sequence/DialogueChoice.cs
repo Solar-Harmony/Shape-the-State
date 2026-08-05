@@ -19,7 +19,7 @@ public class DialogueChoice
     public bool RequireSkillCheck = false;
     
     [EnableIf(nameof(RequireSkillCheck))]
-    public SkillCheckConfig SkillCheckConfig;
+    public DialogueSkillCheck SkillCheck;
     
     public List<DialogueOutcome> Outcomes = [];
 }

@@ -39,6 +39,30 @@ MonoBehaviour:
     m_Key: SkillCheck.FailureToast
     m_Metadata:
       m_Items: []
+  - m_Id: 8335420088639488
+    m_Key: 'Intimidation.OnSuccessReactions[0]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8335497192529920
+    m_Key: 'Intimidation.OnFailureReactions[0]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8335557854748672
+    m_Key: 'Magic Eye.OnSuccessReactions[0]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8335596786278400
+    m_Key: 'Magic Eye.OnFailureReactions[0]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8335646929182720
+    m_Key: 'Persuasion.OnSuccessReactions[0]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8335699706109952
+    m_Key: 'Persuasion.OnFailureReactions[0]'
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

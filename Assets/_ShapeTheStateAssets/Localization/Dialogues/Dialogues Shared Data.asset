@@ -1123,6 +1123,18 @@ MonoBehaviour:
     m_Key: TEST_SkillCheck.Lines[0].Choices[2].Outcomes[0].FollowUpLines[0].Prompt
     m_Metadata:
       m_Items: []
+  - m_Id: 8389628020121600
+    m_Key: TEST_SkillCheck.Lines[0].Choices[2].SkillCheck.AvailableSkills[0].OnSuccessReaction.Prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8389654519734272
+    m_Key: TEST_SkillCheck.Lines[0].Choices[2].SkillCheck.AvailableSkills[0].OnFailureReaction.Prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8389689949020160
+    m_Key: TEST_SkillCheck.Lines[0].Choices[2].SkillCheck.AvailableSkills[1].OnSuccessReaction.Prompt
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

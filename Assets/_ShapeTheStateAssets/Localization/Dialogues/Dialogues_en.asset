@@ -1215,6 +1215,18 @@ MonoBehaviour:
     m_Localized: I will betray you.
     m_Metadata:
       m_Items: []
+  - m_Id: 8389628020121600
+    m_Localized: Ok, i yield!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8389654519734272
+    m_Localized: Ha! Play tough if you like.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8389689949020160
+    m_Localized: Of course. I should tell you what i know.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
