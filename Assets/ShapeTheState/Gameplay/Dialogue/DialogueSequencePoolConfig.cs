@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace ShapeTheState.Gameplay.Dialogue;
 
-[GameConfig("Dialogue")]
+[ServiceConfig("Dialogue")]
 public class DialogueSequencePoolConfig : ScriptableObject
 {
     public int MinSequencesPerDay = 5;

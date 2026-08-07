@@ -24,7 +24,7 @@ namespace SolarHarmony.Config.Editor
         [MenuItem("Solar Harmony/Game Config/Prune Orphaned Config Assets")]
         public static void PruneOrphaned()
         {
-            var configTypes = TypeCache.GetTypesWithAttribute<GameConfigAttribute>()
+            var configTypes = TypeCache.GetTypesWithAttribute<ServiceConfig>()
                 .Where(t => typeof(ScriptableObject).IsAssignableFrom(t))
                 .ToList();
 

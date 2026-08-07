@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace ShapeTheState.Gameplay.GameplayLoop;
 
-[GameConfig("Gameplay Loop")]
+[ServiceConfig("Gameplay Loop")]
 public class GameOutcomeManagerConfig : ScriptableObject
 {
     [ForceArtifice]

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ShapeTheState.Gameplay.Character;
 
-[GameConfig("Visuals")]
+[ServiceConfig("Visuals")]
 public class SpeakerMovementConfig : ScriptableObject
 {
     public float MoveDurationSecs = 2.5f;

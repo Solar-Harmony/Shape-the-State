@@ -135,7 +135,7 @@ namespace SolarHarmony.Config.Editor
                 {
                     if (type.Name != typeName || type.IsAbstract)
                         continue;
-                    if (type.GetCustomAttribute<GameConfigAttribute>() != null)
+                    if (type.GetCustomAttribute<ServiceConfig>() != null)
                         return type;
                 }
             }

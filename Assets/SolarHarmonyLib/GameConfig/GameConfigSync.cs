@@ -46,7 +46,7 @@ namespace SolarHarmony.Config
             if (_isSyncing || master == null)
                 return;
 
-            var configTypes = TypeCache.GetTypesWithAttribute<GameConfigAttribute>()
+            var configTypes = TypeCache.GetTypesWithAttribute<ServiceConfig>()
                 .Where(t => !t.IsAbstract && !t.IsGenericType && typeof(ScriptableObject).IsAssignableFrom(t))
                 .ToList();
 
@@ -68,7 +68,7 @@ namespace SolarHarmony.Config
                 for (int i = master.Configs.Count - 1; i >= 0; i--)
                 {
                     var config = master.Configs[i];
-                    if (config == null || !Attribute.IsDefined(config.GetType(), typeof(GameConfigAttribute)))
+                    if (config == null || !Attribute.IsDefined(config.GetType(), typeof(ServiceConfig)))
                     {
                         master.Configs.RemoveAt(i);
                         changed = true;

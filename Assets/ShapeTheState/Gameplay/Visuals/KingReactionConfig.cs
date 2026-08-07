@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ShapeTheState.Gameplay.Character;
 
-[GameConfig("Visuals")]
+[ServiceConfig("Visuals")]
 public class KingReactionConfig : ScriptableObject
 {
     public float ReactionDuration = 0.5f;

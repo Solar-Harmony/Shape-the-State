@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace ShapeTheState.UI.World;
 
-[GameConfig("UI")]
+[ServiceConfig("UI")]
 public class WorldAttributesPanelViewConfig : ScriptableObject
 {
     [MeasureUnit("ms")]

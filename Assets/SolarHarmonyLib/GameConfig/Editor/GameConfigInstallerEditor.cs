@@ -13,12 +13,8 @@ namespace SolarHarmony.Config
     [CustomEditor(typeof(GameConfigInstaller))]
     public class GameConfigInstallerEditor : UnityEditor.Editor
     {
-        private const string RecentKeyPrefix = "GameConfig.Recent.";
-
-        private const float MinBoxWidth = 300f;
-        private const float MaxBoxWidth = 760f;
         private const float BoxGap = 8f;
-        private const float ContainerPadding = 2f;
+        private const float SidePadding = 20f;
 
         private static readonly Color BoxBackground = new(0.16f, 0.16f, 0.18f, 1f);
         private static readonly Color BoxBorder = new(0.29f, 0.29f, 0.32f, 1f);
@@ -31,18 +27,9 @@ namespace SolarHarmony.Config
         private readonly List<ConfigUIElement> _configElements = new();
         private ArtificeDrawer _drawer;
         private string _lastSignature = "";
-        private string _lastRecencyOrder = "";
         private string _searchQuery = "";
         private string _activeCategory;
-        private float _lastContainerWidth;
-        private readonly HashSet<int> _dirtyInstances = new();
         private readonly HashSet<VisualElement> _fixedFields = new();
-
-        // Stone-masonry layout state (measured variable widths + skyline packing).
-        private enum LayoutStep { Idle, MeasureNatural, AssignWidths, Pack }
-        private LayoutStep _layoutStep = LayoutStep.Idle;
-        private bool _layoutDirty;
-        private bool _stepScheduled;
 
         private class ConfigUIElement
         {
@@ -50,10 +37,6 @@ namespace SolarHarmony.Config
             public SerializedObject SerializedObject;
             public GroupBox Box;
             public string Category;
-            public int Order;
-            public float AssignedWidth;
-            public float AssignedHeight;
-            public bool NeedsWidthRemap = true;
             public readonly List<PropertyUIElement> Properties = new();
         }
 
@@ -78,10 +61,10 @@ namespace SolarHarmony.Config
                     backgroundColor = new StyleColor(new Color(0.2f, 0.2f, 0.2f)),
                     paddingTop = 5,
                     paddingBottom = 8,
-                    paddingLeft = 20,
-                    paddingRight = 20,
-                    marginLeft = -20,
-                    marginRight = -20,
+                    paddingLeft = SidePadding,
+                    paddingRight = SidePadding,
+                    marginLeft = -SidePadding,
+                    marginRight = -SidePadding,
                     marginTop = -5,
                     marginBottom = 8
                 }
@@ -113,24 +96,22 @@ namespace SolarHarmony.Config
             {
                 style =
                 {
-                    position = Position.Relative,
-                    width = Length.Percent(100),
-                    overflow = Overflow.Visible,
-                    paddingLeft = ContainerPadding,
-                    paddingRight = ContainerPadding
+                    flexDirection = FlexDirection.Column,
+                    paddingLeft = SidePadding,
+                    paddingRight = SidePadding,
+                    marginLeft = -SidePadding,
+                    marginRight = -SidePadding
                 }
             };
-            _contentContainer.RegisterCallback<GeometryChangedEvent>(OnContainerGeometry);
             root.Add(_contentContainer);
 
             BuildConfigs();
-
             // Fix field layout once the tree is attached/laid out (PropertyField internals
             // are created lazily on bind, so they only exist after the first layout pass).
             root.schedule.Execute(() => FixFieldLayouts()).ExecuteLater(0);
 
             // Keep in sync when GameConfigSync adds/removes references without touching
-            // this inspector, and repack when recency order changes after an edit.
+            // this inspector.
             root.schedule.Execute(() =>
             {
                 string signature = ConfigSignature();
@@ -138,14 +119,7 @@ namespace SolarHarmony.Config
                 {
                     _lastSignature = signature;
                     BuildConfigs();
-                    return;
                 }
-                DetectUsage();
-                if (RecencyOrderChanged() && !IsAnyInputFocused())
-                    RequestLayout();
-                // Fallback driver in case a scheduled step was dropped.
-                if (_layoutDirty)
-                    StepLayout();
             }).Every(500);
 
             return root;
@@ -164,299 +138,7 @@ namespace SolarHarmony.Config
             }));
         }
 
-        private bool IsAnyInputFocused()
-        {
-            return _contentContainer?.focusController?.focusedElement != null;
-        }
-
-        // ---- Recency -------------------------------------------------------------
-
-        private static long GetRecentTicks(ScriptableObject config)
-        {
-            string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(config));
-            if (string.IsNullOrEmpty(guid))
-                return 0;
-            return long.TryParse(EditorPrefs.GetString(RecentKeyPrefix + guid, ""), out var ticks) ? ticks : 0;
-        }
-
-        private static void MarkUsed(ScriptableObject config)
-        {
-            string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(config));
-            if (string.IsNullOrEmpty(guid))
-                return;
-            EditorPrefs.SetString(RecentKeyPrefix + guid, DateTime.UtcNow.Ticks.ToString());
-        }
-
-        private void DetectUsage()
-        {
-            foreach (var e in _configElements)
-            {
-                bool dirty = EditorUtility.IsDirty(e.Config);
-                int id = e.Config.GetInstanceID();
-                if (dirty && !_dirtyInstances.Contains(id))
-                    MarkUsed(e.Config);
-                if (dirty)
-                    _dirtyInstances.Add(id);
-                else
-                    _dirtyInstances.Remove(id);
-            }
-        }
-
-        private bool RecencyOrderChanged()
-        {
-            string order = string.Join(",", _configElements
-                .OrderByDescending(e => GetRecentTicks(e.Config))
-                .ThenBy(e => e.Order)
-                .Select(e => e.Order));
-            if (order != _lastRecencyOrder)
-            {
-                _lastRecencyOrder = order;
-                return true;
-            }
-            return false;
-        }
-
-        // ---- Stone-masonry layout -----------------------------------------------
-        //
-        // Each config box is measured at its natural (shrink-to-fit) width, clamped to
-        // [MinBoxWidth, MaxBoxWidth], then packed with a bottom-left skyline algorithm so
-        // boxes of very different widths sit together as tightly as possible. Layout runs
-        // in small frame-stepped phases (measure natural width -> assign widths -> pack)
-        // driven by EditorApplication.delayCall so resolved sizes are always fresh.
-
-        private void OnContainerGeometry(GeometryChangedEvent evt)
-        {
-            FixFieldLayouts();
-
-            float width = evt.newRect.width;
-            if (Mathf.Abs(width - _lastContainerWidth) > 1f)
-            {
-                _lastContainerWidth = width;
-                foreach (var e in _configElements)
-                    e.NeedsWidthRemap = true;
-                RequestLayout();
-            }
-        }
-
-        private void RequestLayout()
-        {
-            if (_layoutDirty || target == null)
-                return;
-            _layoutDirty = true;
-            _layoutStep = LayoutStep.MeasureNatural;
-            ScheduleStep();
-        }
-
-        private void ScheduleStep()
-        {
-            if (_stepScheduled || _root == null)
-                return;
-            _stepScheduled = true;
-            // A frame between steps lets the panel lay out the previous step's changes,
-            // so resolved sizes are always fresh when read.
-            _root.schedule.Execute(StepLayout).ExecuteLater(16);
-        }
-
-        private void StepLayout()
-        {
-            _stepScheduled = false;
-            if (!_layoutDirty || target == null)
-            {
-                _layoutDirty = false;
-                _layoutStep = LayoutStep.Idle;
-                return;
-            }
-
-            switch (_layoutStep)
-            {
-                case LayoutStep.MeasureNatural:
-                    foreach (var e in _configElements)
-                    {
-                        if (e.Box != null && e.NeedsWidthRemap)
-                            e.Box.style.width = StyleKeyword.Null;
-                    }
-                    _layoutStep = LayoutStep.AssignWidths;
-                    ScheduleStep();
-                    break;
-
-                case LayoutStep.AssignWidths:
-                    foreach (var e in _configElements)
-                    {
-                        if (e.Box == null)
-                            continue;
-                        if (e.NeedsWidthRemap)
-                        {
-                            float natural = e.Box.resolvedStyle.width;
-                            if (natural <= 0)
-                                natural = MinBoxWidth;
-                            e.AssignedWidth = Mathf.Clamp(natural, MinBoxWidth, MaxBoxWidth);
-                            e.Box.style.width = e.AssignedWidth;
-                            e.NeedsWidthRemap = false;
-                        }
-                    }
-                    _layoutStep = LayoutStep.Pack;
-                    ScheduleStep();
-                    break;
-
-                case LayoutStep.Pack:
-                    Pack();
-                    _layoutDirty = false;
-                    _layoutStep = LayoutStep.Idle;
-                    break;
-            }
-        }
-
-        private void Pack()
-        {
-            if (_contentContainer == null)
-                return;
-
-            float containerW = _contentContainer.resolvedStyle.width;
-            if (containerW <= 0)
-                return;
-
-            var visible = _configElements
-                .Where(e => e.Box != null && e.Box.style.display != DisplayStyle.None)
-                .OrderByDescending(e => GetRecentTicks(e.Config))
-                .ThenBy(e => e.Order)
-                .ToList();
-
-            float availW = Mathf.Max(containerW - ContainerPadding * 2f, 0f);
-            if (availW <= 0 || visible.Count == 0)
-            {
-                _contentContainer.style.height = 0;
-                return;
-            }
-
-            var skyline = new List<(float x0, float x1, float y)>();
-            skyline.Add((0f, availW, 0f));
-            float maxY = 0f;
-
-            foreach (var e in visible)
-            {
-                float w = Mathf.Min(e.AssignedWidth, availW);
-                float h = e.Box.resolvedStyle.height;
-                if (h <= 0)
-                    h = 40f;
-
-                float placeW = Mathf.Min(w + BoxGap, availW);
-                float placeH = h + BoxGap;
-
-                (float x, float y) = FindPosition(skyline, placeW, availW);
-                e.AssignedHeight = h;
-                InsertIntoSkyline(skyline, x, placeW, y + placeH, availW);
-
-                e.Box.style.position = Position.Absolute;
-                e.Box.style.left = x;
-                e.Box.style.top = y;
-                e.Box.style.width = w;
-                maxY = Mathf.Max(maxY, y + h);
-            }
-
-            _contentContainer.style.height = maxY;
-        }
-
-        private static (float x, float y) FindPosition(
-            List<(float x0, float x1, float y)> skyline, float w, float limit)
-        {
-            float bestX = 0f, bestY = float.MaxValue;
-
-            for (int i = 0; i < skyline.Count; i++)
-            {
-                float x0 = skyline[i].x0;
-                if (x0 + w > limit + 0.01f)
-                    continue;
-
-                float endX = x0 + w;
-                float maxY = 0f;
-                for (int j = i; j < skyline.Count && skyline[j].x0 < endX - 0.01f; j++)
-                    maxY = Mathf.Max(maxY, skyline[j].y);
-
-                if (maxY < bestY || (Mathf.Abs(maxY - bestY) < 0.01f && x0 < bestX))
-                {
-                    bestY = maxY;
-                    bestX = x0;
-                }
-            }
-
-            if (bestY == float.MaxValue)
-            {
-                // Wider than the container: drop it at the current bottom.
-                bestX = 0f;
-                bestY = skyline.Max(s => s.y);
-            }
-
-            return (bestX, bestY);
-        }
-
-        private static void InsertIntoSkyline(
-            List<(float x0, float x1, float y)> skyline, float x, float w, float newY, float limit)
-        {
-            float endX = x + w;
-            int startIdx = -1, endIdx = -1;
-            for (int i = 0; i < skyline.Count; i++)
-            {
-                var s = skyline[i];
-                if (s.x1 > x && s.x0 < endX)
-                {
-                    if (startIdx < 0)
-                        startIdx = i;
-                    endIdx = i;
-                }
-            }
-            if (startIdx < 0)
-                return;
-
-            var result = new List<(float x0, float x1, float y)>();
-            for (int i = 0; i < startIdx; i++)
-                result.Add(skyline[i]);
-
-            var first = skyline[startIdx];
-            if (first.x0 < x - 0.01f)
-                result.Add((first.x0, x, first.y));
-
-            result.Add((x, Mathf.Min(endX, limit), newY));
-
-            var last = skyline[endIdx];
-            if (last.x1 > endX + 0.01f)
-                result.Add((endX, Mathf.Min(last.x1, limit), last.y));
-
-            for (int i = endIdx + 1; i < skyline.Count; i++)
-                result.Add(skyline[i]);
-
-            skyline.Clear();
-            foreach (var s in result)
-            {
-                if (skyline.Count > 0
-                    && Mathf.Abs(skyline[^1].y - s.y) < 0.01f
-                    && Mathf.Abs(skyline[^1].x1 - s.x0) < 0.01f)
-                {
-                    skyline[^1] = (skyline[^1].x0, s.x1, skyline[^1].y);
-                }
-                else
-                {
-                    skyline.Add(s);
-                }
-            }
-        }
-
-        private void OnBoxGeometryChanged(ConfigUIElement element, GroupBox box)
-        {
-            FixTree(box);
-            if (_layoutDirty)
-                return;
-
-            float h = box.resolvedStyle.height;
-            if (h > 0 && Mathf.Abs(h - element.AssignedHeight) > 0.5f)
-            {
-                // Content grew/shrunk (e.g. a list expanded): re-derive this box's
-                // natural width so sub-inspectors take the space they need.
-                element.NeedsWidthRemap = true;
-                RequestLayout();
-            }
-        }
-
-        // ---- Field layout fix ---------------------------------------------------
+        // ---- Box content fix ----------------------------------------------------
         //
         // Unity's default base-field styles are tuned for full-width inspectors and
         // misbehave in constrained boxes. Inline styles are applied deterministically
@@ -634,12 +316,11 @@ namespace SolarHarmony.Config
         private void BuildConfigs()
         {
             _configElements.Clear();
-            _lastRecencyOrder = "";
+            _contentContainer?.Clear();
 
             var configs = (target as GameConfigInstaller)?.Configs;
             if (configs != null)
             {
-                int order = 0;
                 foreach (var config in configs)
                 {
                     if (config == null)
@@ -648,8 +329,7 @@ namespace SolarHarmony.Config
                     var element = new ConfigUIElement
                     {
                         Config = config,
-                        Category = GetCategory(config.GetType()),
-                        Order = order++
+                        Category = GetCategory(config.GetType())
                     };
                     BuildBox(element);
                     _contentContainer.Add(element.Box);
@@ -659,12 +339,11 @@ namespace SolarHarmony.Config
 
             BuildCategoryBar();
             ApplyFilters();
-            RequestLayout();
         }
 
         private static string GetCategory(Type type)
         {
-            return type.GetCustomAttribute<GameConfigAttribute>()?.Category;
+            return type.GetCustomAttribute<ServiceConfig>()?.Category;
         }
 
         private static string DisplayName(Type type)
@@ -682,9 +361,7 @@ namespace SolarHarmony.Config
 
             var box = new GroupBox { text = DisplayName(config.GetType()) };
             box.AddToClassList("gameconfig-box");
-            box.style.position = Position.Absolute;
-            box.style.left = 0;
-            box.style.top = 0;
+            box.style.marginBottom = BoxGap;
             box.style.backgroundColor = new StyleColor(BoxBackground);
             box.style.borderTopLeftRadius = 8;
             box.style.borderTopRightRadius = 8;
@@ -707,17 +384,14 @@ namespace SolarHarmony.Config
             box.Q<Label>().style.marginBottom = 6;
             box.RegisterCallback<MouseDownEvent>(_ =>
             {
-                MarkUsed(config);
-                if (!IsAnyInputFocused())
-                    RequestLayout();
                 EditorGUIUtility.PingObject(config);
             });
 
             element.Box = box;
 
-            // Fix field layout whenever the box lays out (idempotent) and repack when the
-            // box's own content size changes (e.g. an Artifice list is expanded).
-            box.RegisterCallback<GeometryChangedEvent>(_ => OnBoxGeometryChanged(element, box));
+            // Fix field layout whenever the box lays out (idempotent); PropertyField
+            // internals are created lazily on bind, so they only exist after layout.
+            box.RegisterCallback<GeometryChangedEvent>(_ => FixTree(box));
 
             var configSo = new SerializedObject(config);
             element.SerializedObject = configSo;
@@ -817,13 +491,10 @@ namespace SolarHarmony.Config
 
                 config.Box.style.display = categoryMatch && anyPropVisible ? DisplayStyle.Flex : DisplayStyle.None;
             }
-
-            RequestLayout();
         }
 
         private void OnDisable()
         {
-            _layoutDirty = false;
             _drawer?.Dispose();
             _drawer = null;
         }

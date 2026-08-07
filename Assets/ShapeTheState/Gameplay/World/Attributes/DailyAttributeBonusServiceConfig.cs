@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace ShapeTheState.Gameplay.World.Attributes;
 
-[GameConfig("Attributes")]
+[ServiceConfig("Attributes")]
 public class DailyAttributeBonusServiceConfig : ScriptableObject
 {
     [ForceArtifice]
