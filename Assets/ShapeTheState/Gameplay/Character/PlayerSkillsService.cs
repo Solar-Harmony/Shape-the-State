@@ -24,7 +24,7 @@ public class PlayerSkillsService(
     PlayerSkillsService.Config config,
     ISkillCheckPresenter presenter,
     IRandom rng,
-    IToastPresenter toast
+    INotificationService toast
 )
 {
     private static readonly LocalizedString SuccessToast = new("GeneralGameplay", "SkillCheck.SuccessToast");
@@ -58,25 +58,25 @@ public class PlayerSkillsService(
     {
         await LoadTask;
 
-        List<SkillCheckOption> options;
+        List<SkillCheckOptionData> options;
         if (cfg.AvailableSkillsWhitelist.Count > 0)
         {
-            options = new List<SkillCheckOption>(cfg.AvailableSkillsWhitelist.Count);
+            options = new List<SkillCheckOptionData>(cfg.AvailableSkillsWhitelist.Count);
             foreach (var s in cfg.AvailableSkillsWhitelist)
             {
-                options.Add(new SkillCheckOption(s, await s.Name.GetLocalizedStringAsync()));
+                options.Add(new SkillCheckOptionData(s, s.Name));
             }
         }
         else
         {
-            options = new List<SkillCheckOption>(_skills.Count);
+            options = new List<SkillCheckOptionData>(_skills.Count);
             foreach (var s in _skills)
             {
-                options.Add(new SkillCheckOption(s.Config, await s.Config.Name.GetLocalizedStringAsync()));
+                options.Add(new SkillCheckOptionData(s.Config, s.Config.Name));
             }
         }
 
-        SkillSO chosen = await presenter.ShowSkillCheckAsync(new SkillCheckVM(options.ToArray()), CancellationToken.None);
+        SkillSO chosen = await presenter.ShowSkillCheckAsync(new SkillCheckData(options.ToArray()), CancellationToken.None);
         PlayerSkill skill = GetSkill(chosen);
 
         float maxWinChance = (int)cfg.Difficulty / 100.0f;
@@ -89,9 +89,7 @@ public class PlayerSkillsService(
         if (isSuccess)
             GainProficiency(skill, maxWinChance);
 
-        string skillName = await skill.Config.Name.GetLocalizedStringAsync();
-        string toastMessage = await (isSuccess ? SuccessToast : FailureToast).GetLocalizedStringAsync(skillName);
-        toast.ShowToastAsync(toastMessage, CancellationToken.None).Forget();
+        toast.ShowToastAsync(new NotificationData(isSuccess ? SuccessToast : FailureToast, [skill.Config.Name]), CancellationToken.None).Forget();
 
         return new SkillCheckResult(skill, isSuccess);
     }

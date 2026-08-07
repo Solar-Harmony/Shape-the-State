@@ -1,0 +1,10 @@
+<engine:UXML xmlns:engine="UnityEngine.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/ShapeTheState/UI/World/GameOutcomePopup.uss?fileID=7433441132597879392&amp;guid=6848e7da0b5e8da488bba8af92e4194b&amp;type=3#GameOutcomePopup"/>
+    <engine:VisualElement name="main">
+        <engine:VisualElement name="panel" class="main">
+            <engine:Label text="The Kingdom Falls" name="outcome"/>
+            <engine:Label text="Your 67 days reign ends" name="daysSurvived"/>
+            <engine:Label text="The people lose faith in your leadership and cast you aside. You are truly the worst leader who has ever lived." name="reason"/>
+        </engine:VisualElement>
+    </engine:VisualElement>
+</engine:UXML>

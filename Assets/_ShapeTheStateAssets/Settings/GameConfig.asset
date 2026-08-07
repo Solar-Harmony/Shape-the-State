@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::ShapeTheState.Config.GameConfigInstaller
   Configs:
-  - rid: 9013098833375395921
   - rid: 9013098833375395922
   - rid: 9013098833375395923
   - rid: 9013098833375395924
@@ -21,15 +20,16 @@ MonoBehaviour:
   - rid: 9013098833375395926
   - rid: 9013098833375395927
   - rid: 6862557930106650714
+  - rid: 6862557996837765201
   references:
     version: 2
     RefIds:
     - rid: 6862557930106650714
       type: {class: PlayerSkillsService/Config, ns: ShapeTheState.Gameplay.Character, asm: Gameplay}
       data:
-        FixedExperienceGain: 0.1
-    - rid: 9013098833375395921
-      type: {class: SpeechBubble/TypewriteConfig, ns: ShapeTheState.UI.Dialogue, asm: UI}
+        SuccessProficiencyGainBase: 5
+    - rid: 6862557996837765201
+      type: {class: SpeechBubbleView/TypewriteConfig, ns: ShapeTheState.UI.Dialogue, asm: UI}
       data:
         PauseLengthMultiplier: 1
         TransitionDuration: 250

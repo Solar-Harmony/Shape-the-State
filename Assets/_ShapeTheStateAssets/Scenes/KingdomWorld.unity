@@ -124,6 +124,41 @@ SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 3856053478628138984, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
   m_PrefabInstance: {fileID: 6359524053446674955}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &262850701
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 262850702}
+  m_Layer: 0
+  m_Name: UI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &262850702
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 262850701}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1931375917}
+  - {fileID: 860636854}
+  - {fileID: 631330866}
+  - {fileID: 1419069270}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &273226405 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4581187654898572685, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
@@ -643,7 +678,7 @@ GameObject:
   m_Component:
   - component: {fileID: 452478094}
   m_Layer: 0
-  m_Name: Kingdom
+  m_Name: Scenery
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1442,7 +1477,7 @@ GameObject:
   - component: {fileID: 631330868}
   - component: {fileID: 631330867}
   m_Layer: 0
-  m_Name: Toast UI
+  m_Name: Notification Toast
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1461,7 +1496,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2033205337}
+  m_Father: {fileID: 262850702}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &631330867
 MonoBehaviour:
@@ -1901,7 +1936,7 @@ GameObject:
   - component: {fileID: 860636853}
   - component: {fileID: 860636855}
   m_Layer: 0
-  m_Name: Gameover Popup
+  m_Name: Game Over Popup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1943,7 +1978,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2033205337}
+  m_Father: {fileID: 262850702}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &860636855
 MonoBehaviour:
@@ -2290,9 +2325,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Astral
   _sun: {fileID: 384549271}
   _moon: {fileID: 1613033323}
+  _daySunY: 2.4
   _sunsetSunY: -0.5
   _twilightSunY: -1
   _nightSunY: -1
+  _dayMoonY: -0.981
   _sunsetMoonY: -1
   _twilightMoonY: 2.3
   _nightMoonY: 2.3
@@ -2791,7 +2828,7 @@ GameObject:
   - component: {fileID: 1419069269}
   - component: {fileID: 1419069268}
   m_Layer: 0
-  m_Name: Aspects
+  m_Name: Attributes Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2848,7 +2885,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2033205337}
+  m_Father: {fileID: 262850702}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1438410223 stripped
 SpriteRenderer:
@@ -10532,7 +10569,7 @@ GameObject:
   - component: {fileID: 1931375916}
   - component: {fileID: 1931375918}
   m_Layer: 0
-  m_Name: Day Popup
+  m_Name: Daily Recap Popup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10574,7 +10611,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2033205337}
+  m_Father: {fileID: 262850702}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1931375918
 MonoBehaviour:
@@ -10743,7 +10780,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2033205337}
   m_Layer: 0
-  m_Name: CoreLevel
+  m_Name: Core
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10765,11 +10802,7 @@ Transform:
   - {fileID: 1190794971}
   - {fileID: 519420032}
   - {fileID: 1981782857}
-  - {fileID: 1419069270}
-  - {fileID: 1931375917}
-  - {fileID: 860636854}
   - {fileID: 1967788020}
-  - {fileID: 631330866}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &6359524053446674955
@@ -10826,7 +10859,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3856053478628138984, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_SortingLayer
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3856053478628138984, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_SortingLayerID
@@ -10886,7 +10919,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7498163859709308854, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_SortingLayer
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7498163859709308854, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_SortingLayerID
@@ -10911,6 +10944,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 2033205337}
+  - {fileID: 262850702}
   - {fileID: 428478791}
   - {fileID: 452478094}
   - {fileID: 1199081287}

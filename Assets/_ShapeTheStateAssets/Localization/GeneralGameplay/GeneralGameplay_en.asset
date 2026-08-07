@@ -82,6 +82,42 @@ MonoBehaviour:
     m_Localized: Some things are better left unknown.
     m_Metadata:
       m_Items: []
+  - m_Id: 8948627316662272
+    m_Localized: Enter to skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799616
+    m_Localized: Waiting for choice...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799617
+    m_Localized: Enter to continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799618
+    m_Localized: Day {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799619
+    m_Localized: Nothing happened today...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799620
+    m_Localized: 'Today''s rundown:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799621
+    m_Localized: Victory!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799622
+    m_Localized: Defeat!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799623
+    m_Localized: You survived {0} days
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

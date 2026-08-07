@@ -29,7 +29,7 @@ To reference types from another assembly, update the `.asmdef` GUID references. 
 `GameplayInstaller.PolymorphicBind<T>()` scans all assemblies for concrete implementations of `IWorldCondition` and `ISideEffect`. New implementations of these interfaces are bound automatically — no installer changes needed.
 
 ## Play Mode
-- **Domain Reload: OFF**, **Scene Reload: OFF**
+- **Domain Reload: OFF**, **Scene Reload: ON**
 - Static state persists across play/stop cycles. `[InitializeOnLoad]` and static constructors do NOT re-run when entering play mode again.
 
 ## UI

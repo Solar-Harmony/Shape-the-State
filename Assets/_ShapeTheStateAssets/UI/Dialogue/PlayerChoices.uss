@@ -2,12 +2,25 @@
 }
 
 .player-choice {
+    background-color: rgb(206, 207, 207);
 }
 
 #choiceA, #choiceB, #choiceC {
     opacity: 1;
     scale: 1;
     transition: opacity 0.2s ease-in, scale 0.2s ease-in;
+}
+
+#choiceA > .player-choice {
+    background-color: rgb(97, 204, 105);
+}
+
+#choiceB > .player-choice {
+    background-color: rgb(255, 97, 97);
+}
+
+#choiceC > .player-choice {
+    background-color: rgb(97, 97, 255);
 }
 
 .hidden > #choiceA,

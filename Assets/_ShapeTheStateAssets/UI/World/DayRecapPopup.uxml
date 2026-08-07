@@ -1,0 +1,11 @@
+<engine:UXML xmlns:engine="UnityEngine.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/ShapeTheState/UI/World/DayRecapPopup.uss?fileID=7433441132597879392&amp;guid=3f12196b2369ce54b8f28590abf2b712&amp;type=3#DayRecapPopup"/>
+    <engine:VisualElement name="main">
+        <engine:VisualElement name="panel" class="main">
+            <engine:Label text="Day 67" name="dayCounter"/>
+            <engine:Label text="Nothing happened today..." name="summary"/>
+            <engine:VisualElement name="rundown"/>
+            <engine:Label name="bonus"/>
+        </engine:VisualElement>
+    </engine:VisualElement>
+</engine:UXML>

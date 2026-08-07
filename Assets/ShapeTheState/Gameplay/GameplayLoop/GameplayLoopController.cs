@@ -32,7 +32,7 @@ public class GameplayLoopController(
 ) : IInitializable
 {
     public event Action<int> OnDayEnd;
-    public event Action OnHideDayRundown;
+    public event Action OnDayEndAcknowledged;
 
     [Serializable, GameConfig]
     public class Config
@@ -121,7 +121,7 @@ public class GameplayLoopController(
         await kingdomViewMode.EnterKingdomViewAsync();
         OnDayEnd?.Invoke(dayNightCycle.CurrentDay);
         await dialogueInput.WaitForConfirmAsync();
-        OnHideDayRundown?.Invoke();
+        OnDayEndAcknowledged?.Invoke();
         await kingdomViewMode.EnterThroneRoomAsync();
 
         await timeOfDayService.CycleToDay();

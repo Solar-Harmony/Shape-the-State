@@ -50,6 +50,42 @@ MonoBehaviour:
     m_Localized: "{0} a \xE9chou\xE9."
     m_Metadata:
       m_Items: []
+  - m_Id: 8948627316662272
+    m_Localized: Entree pour passer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799616
+    m_Localized: En attente d'un choix...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799617
+    m_Localized: Entree pour continuer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799618
+    m_Localized: Jour {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799619
+    m_Localized: Rien ne s'est passe aujourd'hui...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799620
+    m_Localized: 'Recapitulatif du jour :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799621
+    m_Localized: Victoire !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799622
+    m_Localized: Defaite !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8948627362799623
+    m_Localized: Vous avez survecu {0} jours
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

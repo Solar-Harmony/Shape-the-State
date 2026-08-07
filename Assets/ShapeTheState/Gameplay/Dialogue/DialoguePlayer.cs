@@ -93,11 +93,12 @@ public class DialoguePlayer(
             if (!choice.RequireSkillCheck)
                 return choice.Outcomes;
 
+            presenter.HideChoices();
             PlayerSkillsService.SkillCheckResult result = await skills.RequestPlayerSkillCheckAsync(choice.SkillCheck);
             var reactionPool = result.Success ? result.Skill.Config.OnSuccessReactions : result.Skill.Config.OnFailureReactions;
             if (reactionPool.Count > 0)
             {
-                string reaction = await random.Item(reactionPool).GetLocalizedStringAsync();
+                LocalizedString reaction = random.Item(reactionPool);
                 await SpeakPromptAsync(speaker, reaction);
             }
             if (result.Success)
@@ -112,7 +113,7 @@ public class DialoguePlayer(
                 return choice.SkillCheck.OutcomesOnFailure;
             
             availableChoiceIndices.Remove(choiceIdx);
-            presenter.UpdateChoices(await ResolveChoiceNamesAsync(availableChoiceIndices.Select(i => line.Choices[i]).ToList()));
+            await presenter.UpdateChoices(ResolveChoiceNames(availableChoiceIndices.Select(i => line.Choices[i]).ToList()));
         }
     }
 
@@ -150,25 +151,24 @@ public class DialoguePlayer(
         }
     }
 
-    private async UniTask<string> SelectPrompt(DialogueLine line)
+    private LocalizedString SelectPrompt(DialogueLine line)
     {
         var specialCandiate = line.SpecialPrompts
             .FirstOrDefault(p => conditionService.Evaluate(p.ConditionSet));
 
         return specialCandiate == null
-            ? await line.Prompt.GetLocalizedStringAsync()
-            : await specialCandiate.Prompt.GetLocalizedStringAsync();
+            ? line.Prompt
+            : specialCandiate.Prompt;
     }
 
-    private async UniTask SpeakPromptAsync(SpeakerSO speaker, string prompt)
+    private async UniTask SpeakPromptAsync(SpeakerSO speaker, LocalizedString prompt)
     {
         using var skipAnimationCts = new CancellationTokenSource();
         dialogueInput.WaitForConfirmAndCancelAsync(skipAnimationCts).Forget();
 
-        string speakerName = await speaker.Name.GetLocalizedStringAsync();
-        DialogueLineVM vm = new(speakerName, prompt, []);
+        DialogueLineData data = new(speaker.Name, prompt, []);
         
-        await presenter.ShowMessageAsync(vm, skipAnimationCts.Token);
+        await presenter.ShowMessageAsync(data, skipAnimationCts.Token);
         skipAnimationCts.Cancel();
     }
     
@@ -177,20 +177,19 @@ public class DialoguePlayer(
         using var skipAnimationCts = new CancellationTokenSource();
         dialogueInput.WaitForConfirmAndCancelAsync(skipAnimationCts).Forget();
         
-        string prompt = await SelectPrompt(line);
-        string speakerName = await speaker.Name.GetLocalizedStringAsync();
-        DialogueLineVM vm = new(speakerName, prompt, await ResolveChoiceNamesAsync(line.Choices));
+        LocalizedString prompt = SelectPrompt(line);
+        DialogueLineData data = new(speaker.Name, prompt, ResolveChoiceNames(line.Choices));
         
-        await presenter.ShowMessageAsync(vm, skipAnimationCts.Token);
+        await presenter.ShowMessageAsync(data, skipAnimationCts.Token);
         skipAnimationCts.Cancel();
     }
 
-    private async UniTask<string[]> ResolveChoiceNamesAsync(IReadOnlyList<DialogueChoice> choices)
+    private LocalizedString[] ResolveChoiceNames(IReadOnlyList<DialogueChoice> choices)
     {
-        var choiceNames = new string[choices.Count];
+        var choiceNames = new LocalizedString[choices.Count];
         
         for (int i = 0; i < choiceNames.Length; i++)
-            choiceNames[i] = await choices[i].Prompt.GetLocalizedStringAsync();
+            choiceNames[i] = choices[i].Prompt;
         
         return choiceNames;
     }
