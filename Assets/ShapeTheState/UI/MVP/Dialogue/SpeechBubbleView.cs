@@ -11,29 +11,7 @@ namespace ShapeTheState.UI.Dialogue;
 
 public class SpeechBubbleView : MonoUI
 {
-    [Serializable, GameConfig]
-    public class TypewriteConfig
-    {
-        [MeasureUnit("x")] [ArtificeToolkit.Attributes.Range(0.5f, 10f)]
-        public float PauseLengthMultiplier = 1.0f;
-
-        [MeasureUnit("ms")]
-        public int TransitionDuration = 250;
-
-        [MeasureUnit("ms")]
-        public int DefaultPauseMs = 20;
-
-        [MeasureUnit("ms")]
-        public int ShortPunctuationPauseMs = 40;
-
-        [MeasureUnit("ms")]
-        public int MediumPunctuationPauseMs = 80;
-
-        [MeasureUnit("ms")]
-        public int LongPunctuationPauseMs = 160;
-    }
-
-    [Inject] private TypewriteConfig _config;
+    [Inject] private SpeechBubbleTypewriteConfig _config;
 
     private VisualElement _main;
     private Label _speakerLabel;

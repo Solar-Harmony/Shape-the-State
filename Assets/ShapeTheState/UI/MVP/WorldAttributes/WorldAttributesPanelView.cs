@@ -3,6 +3,7 @@ using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Zenject;
 
 namespace ShapeTheState.UI.World;
 
@@ -11,8 +12,7 @@ public class WorldAttributesPanelView : MonoUI
     [SerializeField]
     private VisualTreeAsset _aspectItemWidget;
 
-    [SerializeField] [MeasureUnit("ms")]
-    private int _updateAnimDuration = 200;
+    [Inject] private WorldAttributesPanelViewConfig _config;
 
     private VisualElement _aspects;
     private readonly Dictionary<string, VisualElement> _aspectWidgets = new();
@@ -40,7 +40,7 @@ public class WorldAttributesPanelView : MonoUI
             _aspectWidgets[aspect.Name] = widget.contentContainer;
 
             widget.contentContainer.style.transitionProperty = new StyleList<StylePropertyName>([new StylePropertyName("scale")]);
-            widget.contentContainer.style.transitionDuration = new StyleList<TimeValue>([new TimeValue(100, TimeUnit.Millisecond)]);
+            widget.contentContainer.style.transitionDuration = new StyleList<TimeValue>([new TimeValue(_config.UpdateAnimDuration, TimeUnit.Millisecond)]);
             widget.contentContainer.style.transitionTimingFunction = new StyleList<EasingFunction>([new EasingFunction(EasingMode.Ease)]);
 
             _aspects.Add(widget);
@@ -63,7 +63,7 @@ public class WorldAttributesPanelView : MonoUI
     private async UniTaskVoid AnimateAspect(VisualElement elem)
     {
         elem.style.scale = new StyleScale(new Vector2(1.5f, 1.5f));
-        await UniTask.Delay(_updateAnimDuration);
+        await UniTask.Delay(_config.UpdateAnimDuration);
         elem.style.scale = Vector2.one;
     }
 

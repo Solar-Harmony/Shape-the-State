@@ -19,10 +19,15 @@ public class SkillCheckPresenter(
 
         view.Show(new SkillCheckViewData(options));
 
-        int choice = await input.WaitForChooseAsync(ct);
-        choice = Mathf.Clamp(choice, 0, options.Length - 1);
-
-        view.Hide();
-        return data.Options[choice].Skill;
+        try
+        {
+            int choice = await input.WaitForChooseAsync(ct);
+            choice = Mathf.Clamp(choice, 0, options.Length - 1);
+            return data.Options[choice].Skill;
+        }
+        finally
+        {
+            view.Hide();
+        }
     }
 }

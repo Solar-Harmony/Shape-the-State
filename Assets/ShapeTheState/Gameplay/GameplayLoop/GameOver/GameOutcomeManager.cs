@@ -11,17 +11,10 @@ namespace ShapeTheState.Gameplay.GameplayLoop;
 
 public class GameOutcomeManager(
     WorldAttributesService attributes,
-    GameOutcomeManager.Config config,
+    GameOutcomeManagerConfig config,
     SerializedComparator comparator
 ) : IInitializable, IDisposable
 {
-    [Serializable, GameConfig]
-    public class Config
-    {
-        [ForceArtifice]
-        public List<GameOverCondition> GameOverConditions = [];
-    }
-
     public bool IsGameOver { get; private set; } = false;
 
     private readonly Dictionary<WorldAttributeSO, List<GameOverCondition>> _gameOverConditions = new();

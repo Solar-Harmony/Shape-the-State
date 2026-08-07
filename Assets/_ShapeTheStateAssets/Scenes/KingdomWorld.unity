@@ -462,7 +462,7 @@ Transform:
   m_GameObject: {fileID: 384549270}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.3, y: 2.4, z: 0}
+  m_LocalPosition: {x: -0.3, y: 0, z: 0}
   m_LocalScale: {x: 0.1911381, y: 0.1911381, z: 0.1911381}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -1355,12 +1355,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
   _target: {fileID: 567153509}
-  _sunsetColor: {r: 1, g: 0.5, b: 0.2, a: 1}
-  _sunsetIntensity: 0.85
-  _twilightColor: {r: 0.4, g: 0.3, b: 0.6, a: 1}
-  _twilightIntensity: 0.5
-  _nightColor: {r: 0.1, g: 0.1, b: 0.3, a: 1}
-  _nightIntensity: 0.2
+  _preset: {fileID: 11400000, guid: 7ccea62b2404a954ab2d12868062adae, type: 2}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1459,12 +1454,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
   _target: {fileID: 619394801}
-  _sunsetColor: {r: 1, g: 1, b: 1, a: 1}
-  _sunsetIntensity: 0.15
-  _twilightColor: {r: 1, g: 1, b: 1, a: 1}
-  _twilightIntensity: 0.12
-  _nightColor: {r: 1, g: 1, b: 1, a: 1}
-  _nightIntensity: 0.08
+  _preset: {fileID: 11400000, guid: 7ef1bb7998105d141957b20264034727, type: 2}
 --- !u!1 &631330865
 GameObject:
   m_ObjectHideFlags: 0
@@ -1511,7 +1501,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UI::ShapeTheState.UI.ToastView
   _ui: {fileID: 631330868}
-  _durationMs: 2000
 --- !u!114 &631330868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1774,7 +1763,6 @@ MonoBehaviour:
   _spriteRenderer: {fileID: 647203711}
   _approveSprite: {fileID: -6530685509351412046, guid: 41e0506eead0b8049ac821e2a264a2f7, type: 3}
   _disapproveSprite: {fileID: -507044319504463758, guid: 15da227857a01db47909869e5613fbc7, type: 3}
-  _reactionDuration: 0.5
 --- !u!114 &647203715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1838,12 +1826,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
   _target: {fileID: 765636653}
-  _sunsetColor: {r: 1, g: 0.5, b: 0.2, a: 1}
-  _sunsetIntensity: 0
-  _twilightColor: {r: 0.9098039, g: 0.72156864, b: 0.16078432, a: 1}
-  _twilightIntensity: 1
-  _nightColor: {r: 0.9098039, g: 0.72156864, b: 0.16078432, a: 1}
-  _nightIntensity: 1
+  _preset: {fileID: 11400000, guid: 064ecd402840fb44b91ae67fccf3aaa1, type: 2}
 --- !u!114 &765636653
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2119,12 +2102,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
   _target: {fileID: 958545876}
-  _sunsetColor: {r: 1, g: 0.5, b: 0.2, a: 1}
-  _sunsetIntensity: 0.7
-  _twilightColor: {r: 0.4, g: 0.3, b: 0.6, a: 1}
-  _twilightIntensity: 0.5
-  _nightColor: {r: 0.1, g: 0.1, b: 0.3, a: 1}
-  _nightIntensity: 0.2
+  _preset: {fileID: 11400000, guid: 4d4631f6f9066ef4ebb9f5d6e94c19bd, type: 2}
 --- !u!1 &988504103
 GameObject:
   m_ObjectHideFlags: 0
@@ -2325,15 +2303,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Astral
   _sun: {fileID: 384549271}
   _moon: {fileID: 1613033323}
-  _daySunY: 2.4
-  _sunsetSunY: -0.5
-  _twilightSunY: -1
-  _nightSunY: -1
-  _dayMoonY: -0.981
-  _sunsetMoonY: -1
-  _twilightMoonY: 2.3
-  _nightMoonY: 2.3
-  _wrapMargin: 500
+  _preset: {fileID: 11400000, guid: 134d91a17a829bb42bc97b429bb1d476, type: 2}
 --- !u!4 &1199081287
 Transform:
   m_ObjectHideFlags: 0
@@ -2489,12 +2459,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
   _target: {fileID: 1319066715}
-  _sunsetColor: {r: 1, g: 0.5, b: 0.2, a: 1}
-  _sunsetIntensity: 0
-  _twilightColor: {r: 0.9098039, g: 0.72156864, b: 0.16078432, a: 1}
-  _twilightIntensity: 1
-  _nightColor: {r: 0.9098039, g: 0.72156864, b: 0.16078432, a: 1}
-  _nightIntensity: 1
+  _preset: {fileID: 11400000, guid: 064ecd402840fb44b91ae67fccf3aaa1, type: 2}
 --- !u!114 &1319066715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2678,12 +2643,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
   _target: {fileID: 1394548482}
-  _sunsetColor: {r: 1, g: 0.5, b: 0.2, a: 1}
-  _sunsetIntensity: 1
-  _twilightColor: {r: 0.4, g: 0.3, b: 0.6, a: 1}
-  _twilightIntensity: 0.5
-  _nightColor: {r: 0.1, g: 0.1, b: 0.3, a: 1}
-  _nightIntensity: 0.2
+  _preset: {fileID: 11400000, guid: 448ee8edad416a34eb2940a2c0edcb2a, type: 2}
 --- !u!1 &1406621814
 GameObject:
   m_ObjectHideFlags: 0
@@ -2810,12 +2770,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
   _target: {fileID: 1406621815}
-  _sunsetColor: {r: 1, g: 0.5, b: 0.2, a: 1}
-  _sunsetIntensity: 0.7
-  _twilightColor: {r: 0.4, g: 0.3, b: 0.6, a: 1}
-  _twilightIntensity: 0.5
-  _nightColor: {r: 0.1, g: 0.1, b: 0.3, a: 1}
-  _nightIntensity: 0.2
+  _preset: {fileID: 11400000, guid: 4d4631f6f9066ef4ebb9f5d6e94c19bd, type: 2}
 --- !u!1 &1419069267
 GameObject:
   m_ObjectHideFlags: 0
@@ -2848,7 +2803,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: UI::ShapeTheState.Gameplay.Kingdom.KingdomAspectsPanel
   _ui: {fileID: 1419069269}
   _aspectItemWidget: {fileID: 9197481963319205126, guid: 75418c22b4bef7d4e90ae6ec685ac33f, type: 3}
-  _updateAnimDuration: 200
 --- !u!114 &1419069269
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3130,12 +3084,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
   _target: {fileID: 1578806031}
-  _sunsetColor: {r: 1, g: 0.5, b: 0.2, a: 1}
-  _sunsetIntensity: 0
-  _twilightColor: {r: 0.9372549, g: 0.5137255, b: 0.13333334, a: 1}
-  _twilightIntensity: 8
-  _nightColor: {r: 0.9372549, g: 0.5137255, b: 0.13333334, a: 1}
-  _nightIntensity: 8
+  _preset: {fileID: 11400000, guid: 069eb7c97e7a7ca4695fd728d9229156, type: 2}
 --- !u!1 &1583987123
 GameObject:
   m_ObjectHideFlags: 0
@@ -3290,7 +3239,7 @@ Transform:
   m_GameObject: {fileID: 1613033322}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.3, y: -0.981, z: 0}
+  m_LocalPosition: {x: -0.3, y: 0, z: 0}
   m_LocalScale: {x: 0.1650726, y: 0.1650726, z: 0.1650726}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -5484,12 +5433,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
   _target: {fileID: 1722144455}
-  _sunsetColor: {r: 1, g: 0.5, b: 0.2, a: 1}
-  _sunsetIntensity: 0
-  _twilightColor: {r: 0.9372549, g: 0.5137255, b: 0.13333334, a: 1}
-  _twilightIntensity: 8
-  _nightColor: {r: 0.9372549, g: 0.5137255, b: 0.13333334, a: 1}
-  _nightIntensity: 8
+  _preset: {fileID: 11400000, guid: 069eb7c97e7a7ca4695fd728d9229156, type: 2}
 --- !u!114 &1722144455
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10681,9 +10625,6 @@ MonoBehaviour:
   _worldUI:
   - {fileID: 1450104919}
   - {fileID: 1531465535}
-  _throneRoomScaleFactor: 3
-  _kingdomScaleFactor: 1.2
-  _transitionDuration: 0.5
 --- !u!1 &1981782855
 GameObject:
   m_ObjectHideFlags: 0

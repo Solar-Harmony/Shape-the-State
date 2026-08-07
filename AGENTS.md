@@ -19,11 +19,17 @@ To reference types from another assembly, update the `.asmdef` GUID references. 
 - `UIInstaller.Install()` — `SpeechBubble` + `PlayerChoices`
 
 ## GameConfig System
-- Classes with `[GameConfigAttribute]` are **auto-discovered** via `TypeCache` and added to `GameConfigInstaller.Configs` as `[SerializeReference]` objects
-- `GameConfigInstaller.asset` at `_ShapeTheStateAssets/Settings/`
-- Auto-binds each config as `FromInstance().IfNotBound()` in the container
-- DO NOT manually add configs to the asset — `OnValidate` auto-syncs them
-- ArtificeToolkit attribute drawers provide the custom inspector for configs
+- Classes marked `[GameConfig]` (in `SolarHarmony.Config`) are **auto-discovered** via `TypeCache` and bound into the container as singletons.
+- A config **must be a `ScriptableObject`**, the **only class in its own file**, named after the class (file = class name). Unity binds SO assets by script meta-GUID, so renames/moves of the class + file are safe. Do NOT nest config classes or put them as secondary classes in another file — `MonoScript` resolution fails and assets get `m_Script: {fileID: 0}`.
+- Each config type gets **one asset** auto-created in `_ShapeTheStateAssets/Settings/Configs/` (e.g. `GameplayLoopControllerConfig.asset`). One asset per config = granular VCS diffs.
+- `GameConfigInstaller.asset` (`_ShapeTheStateAssets/Settings/`) is a **registry of references** to those assets (`List<ScriptableObject>`), referenced by the scene's Zenject `SceneContext`. It holds no data.
+- Binding: `Container.Bind(config.GetType()).FromInstance(config).IfNotBound()` — services take the config via constructor or `[Inject]`.
+- **DO NOT manually add configs to the registry.** `GameConfigSync` keeps registry + assets in sync:
+  - New `[GameConfig]` classes get an asset created and registered automatically.
+  - **Domain Reload is OFF**, so `[DidReloadScripts]`/`[InitializeOnLoad]` do not re-fire after compiles. Sync is driven by `GameConfigAssetPostprocessor` (new `.cs` imported), `GameConfigInstaller.OnValidate` (list repair only), and menu items `Solar Harmony/Game Config/Rebuild Config Assets` + `Prune Orphaned Config Assets`.
+  - Assets whose class no longer has `[GameConfig]` are dropped from the registry but **never auto-deleted** — run "Prune" to delete them.
+- Inspector: `GameConfigInstallerEditor` renders configs as a responsive **masonry dashboard** (rounded boxes packed into height-balanced columns that re-flow with the panel width), ordered most-recently-edited first (per-developer `EditorPrefs`). Category chips under the search bar filter by `[GameConfig("Category")]`. Clicking a box pings the underlying asset. Toolbar button "⚙ Game Config" selects the registry.
+- Per-instance scene data (e.g. `ThroneRoomEdgeSnapper._edgeOffset`, effectors' object references) stays on the scene — configs are for singleton tuning. Multi-instance data like light presets use `[CreateAssetMenu]` ScriptableObject assets (`_ShapeTheStateAssets/Settings/TimeOfDay/`) referenced from the scene.
 
 ## Polymorphic Binding
 `GameplayInstaller.PolymorphicBind<T>()` scans all assemblies for concrete implementations of `IWorldCondition` and `ISideEffect`. New implementations of these interfaces are bound automatically — no installer changes needed.

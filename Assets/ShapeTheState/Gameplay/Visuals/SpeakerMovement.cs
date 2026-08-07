@@ -4,6 +4,7 @@ using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using UnityEngine;
+using Zenject;
 
 namespace ShapeTheState.Gameplay.Character;
 
@@ -14,20 +15,7 @@ public class SpeakerMovement : MonoBehaviour
     [SerializeField] private Transform _speechBubble;
     [SerializeField] private ThroneRoomEdgeSnapper _edgeSnapper;
 
-    [SerializeField]
-    [MeasureUnit("s")] private float _moveDurationSecs;
-
-    [BoxGroup("Bobbing")]
-    [SerializeField]
-    private float _walkBobAmplitude;
-
-    [BoxGroup("Bobbing")]
-    [SerializeField]
-    private float _walkBobFrequency;
-
-    [BoxGroup("Sizing")]
-    [SerializeField] [MeasureUnit("u")]
-    private float _targetHeightUnits = 8.5f;
+    [Inject] private SpeakerMovementConfig _config;
 
     private SpeakerSO _speakerSO;
     private Vector3 _spriteRestPosition;
@@ -39,8 +27,6 @@ public class SpeakerMovement : MonoBehaviour
 
     [BoxGroup("Floating")]
     [SerializeField, MeasureUnit("s")]
-    private float _floatTransitionSecs = 0.25f;
-
     private float _floatIntensity;
     private bool _floatFadingOut;
     private bool _isOnScreen;
@@ -113,11 +99,11 @@ public class SpeakerMovement : MonoBehaviour
         if (!sprite)
             throw new ArgumentNullException(nameof(sprite));
 
-        if (_targetHeightUnits <= 0f)
-            throw new ArgumentOutOfRangeException(nameof(_targetHeightUnits));
+        if (_config.TargetHeightUnits <= 0f)
+            throw new ArgumentOutOfRangeException(nameof(_config.TargetHeightUnits));
 
         float nativeHeight = sprite.bounds.size.y;
-        float scale = _targetHeightUnits / nativeHeight;
+        float scale = _config.TargetHeightUnits / nativeHeight;
         _spriteRenderer.transform.localScale = new Vector3(scale, scale, 1f);
 
         float reflectionScaleY = Mathf.Sign(_reflectionRenderer.transform.localScale.y) * scale;
@@ -225,7 +211,7 @@ public class SpeakerMovement : MonoBehaviour
             elapsed += Time.deltaTime;
 
             float target = _floatFadingOut ? 0f : 1f;
-            _floatIntensity = Mathf.MoveTowards(_floatIntensity, target, Time.deltaTime / _floatTransitionSecs);
+            _floatIntensity = Mathf.MoveTowards(_floatIntensity, target, Time.deltaTime / _config.FloatTransitionSecs);
 
             float yOffset = Mathf.Sin(elapsed * config.Frequency * Mathf.PI * 2f) * config.Amplitude * _floatIntensity;
             float sway = Mathf.Sin(elapsed * config.SwayFrequency * Mathf.PI * 2f) * config.SwayAngle * _floatIntensity;
@@ -244,7 +230,7 @@ public class SpeakerMovement : MonoBehaviour
 
     private async UniTask WalkToPositionAsync(Vector2 start, Vector2 end, CancellationToken ct = default)
     {
-        await WalkToPositionWithDurationAsync(start, end, _moveDurationSecs, ct);
+        await WalkToPositionWithDurationAsync(start, end, _config.MoveDurationSecs, ct);
     }
 
     private async UniTask WalkToPositionWithDurationAsync(Vector2 start, Vector2 end, float duration, CancellationToken ct = default)
@@ -263,7 +249,7 @@ public class SpeakerMovement : MonoBehaviour
             alpha = Mathf.SmoothStep(0f, 1f, alpha);
             Vector3 newPosition = Vector3.Lerp(start, end, alpha);
 
-            float rotationZ = Mathf.Sin(timeElapsedSecs * _walkBobFrequency) * _walkBobAmplitude;
+            float rotationZ = Mathf.Sin(timeElapsedSecs * _config.WalkBobFrequency) * _config.WalkBobAmplitude;
 
             float bobFade = Mathf.Clamp01((1f - alpha) / 0.3f);
             rotationZ *= bobFade;

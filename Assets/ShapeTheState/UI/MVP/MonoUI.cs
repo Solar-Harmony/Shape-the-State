@@ -14,7 +14,11 @@ public abstract class MonoUI : MonoBehaviour
 
     protected VisualElement Content { get; set; }
 
-    protected void Bind<T>(ref T elem, string id) where T : VisualElement => elem = Root.Q<T>(id);
+    protected void Bind<T>(ref T elem, string id) where T : VisualElement
+    {
+        elem = Root.Q<T>(id);
+        Debug.Assert(elem != null, $"{GetType().Name}: element '{id}' not found in UIDocument.");
+    }
 
     private void Start()
     {

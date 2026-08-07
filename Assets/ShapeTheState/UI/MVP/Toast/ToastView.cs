@@ -2,13 +2,13 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Zenject;
 
 namespace ShapeTheState.UI.Toast;
 
 public class ToastView : MonoUI<NotificationViewData>
 {
-    [SerializeField, Min(100)]
-    private int _durationMs = 2000;
+    [Inject] private ToastViewConfig _config;
 
     private CancellationTokenSource _autoHideCts;
     private Label _toast;
@@ -34,12 +34,16 @@ public class ToastView : MonoUI<NotificationViewData>
     protected override void HideImpl()
     {
         _autoHideCts?.Cancel();
+        _autoHideCts?.Dispose();
+        _autoHideCts = null;
     }
 
     private async UniTaskVoid AutoHideAsync(CancellationToken ct)
     {
-        await UniTask.Delay(_durationMs, cancellationToken: ct).SuppressCancellationThrow();
-        if (!ct.IsCancellationRequested)
-            Hide();
+        await UniTask.Delay(_config.DurationMs, cancellationToken: ct).SuppressCancellationThrow();
+        if (ct.IsCancellationRequested)
+            return;
+
+        Hide();
     }
 }

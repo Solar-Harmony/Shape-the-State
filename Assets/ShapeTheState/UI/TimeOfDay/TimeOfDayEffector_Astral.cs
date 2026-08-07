@@ -11,21 +11,7 @@ public class TimeOfDayEffector_Astral : TimeOfDayEffector
 {
     [SerializeField] private Transform _sun;
     [SerializeField] private Transform _moon;
-
-    [Header("Sun Y Positions")]
-    [SerializeField] private float _daySunY = 2.4f;
-    [SerializeField] private float _sunsetSunY;
-    [SerializeField] private float _twilightSunY;
-    [SerializeField] private float _nightSunY;
-
-    [Header("Moon Y Positions")]
-    [SerializeField] private float _dayMoonY = -0.981f;
-    [SerializeField] private float _sunsetMoonY;
-    [SerializeField] private float _twilightMoonY;
-    [SerializeField] private float _nightMoonY;
-
-    [Header("Wrap")]
-    [SerializeField] private float _wrapMargin = 500f;
+    [SerializeField] private TimeOfDayAstralPreset _preset;
 
     private float _wrapExitY;
     private float _wrapEntryY;
@@ -33,9 +19,18 @@ public class TimeOfDayEffector_Astral : TimeOfDayEffector
 
     protected override void Awake()
     {
-        float[] allY = { _daySunY, _dayMoonY, _sunsetSunY, _sunsetMoonY, _twilightSunY, _twilightMoonY, _nightSunY, _nightMoonY };
+        float[] allY = {
+            _preset != null ? _preset.DaySunY : 2.4f,
+            _preset != null ? _preset.DayMoonY : -0.981f,
+            _preset != null ? _preset.SunsetSunY : 0f,
+            _preset != null ? _preset.SunsetMoonY : 0f,
+            _preset != null ? _preset.TwilightSunY : 0f,
+            _preset != null ? _preset.TwilightMoonY : 0f,
+            _preset != null ? _preset.NightSunY : 0f,
+            _preset != null ? _preset.NightMoonY : 0f
+        };
         _wrapEntryY = Mathf.Min(allY);
-        _wrapExitY = Mathf.Max(allY) + _wrapMargin;
+        _wrapExitY = Mathf.Max(allY) + (_preset != null ? _preset.WrapMargin : 500f);
 
         base.Awake();
     }
@@ -50,10 +45,13 @@ public class TimeOfDayEffector_Astral : TimeOfDayEffector
 
     public void ResetToDayPosition()
     {
+        if (_preset == null)
+            return;
+
         if (_sun != null)
-            _sun.localPosition = new Vector3(_sun.localPosition.x, _daySunY, _sun.localPosition.z);
+            _sun.localPosition = new Vector3(_sun.localPosition.x, _preset.DaySunY, _sun.localPosition.z);
         if (_moon != null)
-            _moon.localPosition = new Vector3(_moon.localPosition.x, _dayMoonY, _moon.localPosition.z);
+            _moon.localPosition = new Vector3(_moon.localPosition.x, _preset.DayMoonY, _moon.localPosition.z);
     }
 
     protected override void OnPhaseChanged(TimeOfDayPhase phase)
@@ -153,21 +151,33 @@ public class TimeOfDayEffector_Astral : TimeOfDayEffector
         }
     }
 
-    private float GetSunY(TimeOfDayPhase phase) => phase switch
+    private float GetSunY(TimeOfDayPhase phase)
     {
-        TimeOfDayPhase.Day => _daySunY,
-        TimeOfDayPhase.Sunset => _sunsetSunY,
-        TimeOfDayPhase.Twilight => _twilightSunY,
-        TimeOfDayPhase.Night => _nightSunY,
-        _ => _daySunY
-    };
+        if (_preset == null)
+            return 0f;
 
-    private float GetMoonY(TimeOfDayPhase phase) => phase switch
+        return phase switch
+        {
+            TimeOfDayPhase.Day => _preset.DaySunY,
+            TimeOfDayPhase.Sunset => _preset.SunsetSunY,
+            TimeOfDayPhase.Twilight => _preset.TwilightSunY,
+            TimeOfDayPhase.Night => _preset.NightSunY,
+            _ => _preset.DaySunY
+        };
+    }
+
+    private float GetMoonY(TimeOfDayPhase phase)
     {
-        TimeOfDayPhase.Day => _dayMoonY,
-        TimeOfDayPhase.Sunset => _sunsetMoonY,
-        TimeOfDayPhase.Twilight => _twilightMoonY,
-        TimeOfDayPhase.Night => _nightMoonY,
-        _ => _dayMoonY
-    };
+        if (_preset == null)
+            return 0f;
+
+        return phase switch
+        {
+            TimeOfDayPhase.Day => _preset.DayMoonY,
+            TimeOfDayPhase.Sunset => _preset.SunsetMoonY,
+            TimeOfDayPhase.Twilight => _preset.TwilightMoonY,
+            TimeOfDayPhase.Night => _preset.NightMoonY,
+            _ => _preset.DayMoonY
+        };
+    }
 }

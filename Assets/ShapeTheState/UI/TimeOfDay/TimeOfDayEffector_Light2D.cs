@@ -11,15 +11,7 @@ namespace ShapeTheState.UI.Visuals;
 public class TimeOfDayEffector_Light2D : TimeOfDayEffector
 {
     [SerializeField] private Light2D _target;
-
-    [Header("Day uses the Light2D's edit-mode color & intensity")]
-    [Header("Phase Settings")]
-    [SerializeField] private Color _sunsetColor = new(1f, 0.5f, 0.2f);
-    [SerializeField] private float _sunsetIntensity = 0.7f;
-    [SerializeField] private Color _twilightColor = new(0.4f, 0.3f, 0.6f);
-    [SerializeField] private float _twilightIntensity = 0.5f;
-    [SerializeField] private Color _nightColor = new(0.1f, 0.1f, 0.3f);
-    [SerializeField] private float _nightIntensity = 0.2f;
+    [SerializeField] private TimeOfDayLight2DPreset _preset;
 
     private Color _dayColor;
     private float _dayIntensity;
@@ -62,12 +54,22 @@ public class TimeOfDayEffector_Light2D : TimeOfDayEffector
         _target.color = targetColor;
     }
 
-    private (Color color, float intensity) GetPhaseTarget(TimeOfDayPhase phase) => phase switch
+    private (Color color, float intensity) GetPhaseTarget(TimeOfDayPhase phase)
     {
-        TimeOfDayPhase.Day => (_dayColor, _dayIntensity),
-        TimeOfDayPhase.Sunset => (_sunsetColor, _sunsetIntensity),
-        TimeOfDayPhase.Twilight => (_twilightColor, _twilightIntensity),
-        TimeOfDayPhase.Night => (_nightColor, _nightIntensity),
-        _ => (_dayColor, _dayIntensity)
-    };
+        if (_preset == null)
+            return phase switch
+            {
+                TimeOfDayPhase.Day => (_dayColor, _dayIntensity),
+                _ => (Color.white, 1f)
+            };
+
+        return phase switch
+        {
+            TimeOfDayPhase.Day => (_dayColor, _dayIntensity),
+            TimeOfDayPhase.Sunset => (_preset.SunsetColor, _preset.SunsetIntensity),
+            TimeOfDayPhase.Twilight => (_preset.TwilightColor, _preset.TwilightIntensity),
+            TimeOfDayPhase.Night => (_preset.NightColor, _preset.NightIntensity),
+            _ => (_dayColor, _dayIntensity)
+        };
+    }
 }

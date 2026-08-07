@@ -13,10 +13,10 @@ public class KingdomViewModeService : MonoBehaviour
     [SerializeField] private GameObject _kingdomVisuals;
     [SerializeField] private SpriteRenderer[] _sprites;
     [SerializeField] private UIDocument[] _worldUI;
-    [SerializeField] private float _throneRoomScaleFactor = 10f;
-    [SerializeField] private float _kingdomScaleFactor = 1.1f;
-    [SerializeField] private float _transitionDuration = 0.5f;
-    
+
+    [Inject]
+    private KingdomViewModeServiceConfig _config;
+
     private bool _isInThroneRoom;
     private bool _isTransitioning;
 
@@ -61,7 +61,7 @@ public class KingdomViewModeService : MonoBehaviour
             return;
         
         _isInThroneRoom = false;
-        await TransitionAsync(_throneRoomScaleFactor, _kingdomScaleFactor, 1f, 0f);
+        await TransitionAsync(_config.ThroneRoomScaleFactor, _config.KingdomScaleFactor, 1f, 0f);
     }
 
     public async UniTask EnterThroneRoomAsync()
@@ -92,7 +92,7 @@ public class KingdomViewModeService : MonoBehaviour
         Vector3 kingdomStart = _kingdomVisuals.transform.localScale;
         Vector3 kingdomTarget = Vector3.one * kingdomScale;
 
-        await TweenUtils.TweenAsync(_transitionDuration, t =>
+        await TweenUtils.TweenAsync(_config.TransitionDuration, t =>
         {
             _throneRoom.transform.localScale = Vector3.Lerp(throneRoomStart, throneRoomTarget, t);
             _kingdomVisuals.transform.localScale = Vector3.Lerp(kingdomStart, kingdomTarget, t);

@@ -17,16 +17,9 @@ public class DialogueSequencePool(
     SequenceDayScheduler scheduleScheduler,
     SequenceRepeatCooldownScheduler sequenceRepeatCooldownScheduler,
     DialogueHistory history,
-    DialogueSequencePool.Config config
+    DialogueSequencePoolConfig config
 ) : IInitializable
 {
-    [Serializable, GameConfig]
-    public class Config
-    {
-        public int MinSequencesPerDay = 5;
-        public List<ScheduledSequence> ScheduledSequences = [];
-    }
-    
     public UniTask LoadTask { get; private set; }
     private IReadOnlyList<DialogueSequenceSO> _allSequences = [];
     private IReadOnlyList<DialogueSequenceSO> _conditionalSequences = [];

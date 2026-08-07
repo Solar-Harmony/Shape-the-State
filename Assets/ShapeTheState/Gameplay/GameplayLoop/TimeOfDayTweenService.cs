@@ -1,19 +1,14 @@
 using System;
 using System.Threading;
 using SolarHarmony.Config;
+using UnityEngine;
 using Zenject;
 
 namespace ShapeTheState.Gameplay.GameplayLoop;
 
-public class TimeOfDayTweenService(TimeOfDayTweenService.Config config) : IInitializable
+public class TimeOfDayTweenService(TimeOfDayTweenServiceConfig config) : IInitializable
 {
-    [Serializable, GameConfig]
-    public class Config
-    {
-        public float TransitionDuration = 1.5f;
-    }
-
-    public Config Settings => config;
+    public TimeOfDayTweenServiceConfig Settings => config;
 
     public void Initialize() { }
 

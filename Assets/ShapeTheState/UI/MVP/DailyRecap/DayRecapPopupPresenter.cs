@@ -21,12 +21,13 @@ public class DayRecapPopupPresenter(
     private static readonly LocalizedString TodayRundown = new("GeneralGameplay", "UI.DayRecap.TodayRundown");
 
     private readonly Dictionary<WorldAttributeSO, int> _dayStartSnapshot = new();
+    private bool _hidePending;
 
     public void Initialize()
     {
         dayNightCycle.OnDayStart += SnapshotAttributes;
         gameplayController.OnDayEnd += HandleDayEnd;
-        gameplayController.OnDayEndAcknowledged += view.Hide;
+        gameplayController.OnDayEndAcknowledged += HandleAcknowledged;
         InitializeSnapshotAsync().Forget();
     }
 
@@ -34,8 +35,10 @@ public class DayRecapPopupPresenter(
     {
         dayNightCycle.OnDayStart -= SnapshotAttributes;
         gameplayController.OnDayEnd -= HandleDayEnd;
-        gameplayController.OnDayEndAcknowledged -= view.Hide;
+        gameplayController.OnDayEndAcknowledged -= HandleAcknowledged;
     }
+
+    private void HandleAcknowledged() => _hidePending = true;
 
     private async UniTaskVoid InitializeSnapshotAsync()
     {
@@ -59,6 +62,8 @@ public class DayRecapPopupPresenter(
 
     private async UniTask ShowAsync(int day)
     {
+        _hidePending = false;
+
         string title = await DayTitle.GetLocalizedStringAsync(day);
 
         var deltas = new List<AspectDeltaViewData>();
@@ -76,6 +81,9 @@ public class DayRecapPopupPresenter(
         string summary = isEmpty
             ? await NothingHappened.GetLocalizedStringAsync()
             : await TodayRundown.GetLocalizedStringAsync();
+
+        if (_hidePending)
+            return;
 
         view.Show(new DayRecapViewData(title, summary, deltas, bonusLines));
     }

@@ -11,6 +11,7 @@ using ShapeTheState.Gameplay.Input;
 using ShapeTheState.Gameplay.Milestone;
 using ShapeTheState.Gameplay.World.Attributes;
 using SolarHarmony.Config;
+using UnityEngine;
 using Zenject;
 
 namespace ShapeTheState.Gameplay.GameplayLoop;
@@ -21,7 +22,7 @@ public class GameplayLoopController(
     PlayerChoiceInputController dialogueInput,
     DialoguePlayer dialogues,
     GameOutcomeManager outcome,
-    GameplayLoopController.Config config,
+    GameplayLoopControllerConfig config,
     DialogueSequencePool sequences,
     SpeakerMovement speakerMovement,
     WorldAttributesService attributesService,
@@ -33,13 +34,6 @@ public class GameplayLoopController(
 {
     public event Action<int> OnDayEnd;
     public event Action OnDayEndAcknowledged;
-
-    [Serializable, GameConfig]
-    public class Config
-    {
-        [BoxGroup("Debug")]
-        public bool DoSpeakerAnimation = true;
-    }
 
     public void Initialize()
     {

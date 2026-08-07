@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
 using ShapeTheState.Gameplay.GameplayLoop;
 using SolarHarmony.Config;
+using UnityEngine;
 
 namespace ShapeTheState.Gameplay.World.Attributes;
 
@@ -10,7 +11,7 @@ public class DailyAttributeBonusService(
     WorldAttributesService attributes,
     AttributeTrendService trends,
     DayNightCycleController dayCycle,
-    DailyAttributeBonusService.Config config
+    DailyAttributeBonusServiceConfig config
 )
 {
     public readonly struct BonusRecord
@@ -41,13 +42,6 @@ public class DailyAttributeBonusService(
             Delta = delta;
             Message = message;
         }
-    }
-
-    [Serializable, GameConfig]
-    public class Config
-    {
-        [ForceArtifice]
-        public List<BonusRule> Rules = new();
     }
 
     public IReadOnlyList<BonusResult> LastBonuses => _lastBonuses;

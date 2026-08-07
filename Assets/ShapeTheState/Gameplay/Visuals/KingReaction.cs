@@ -12,9 +12,9 @@ public class KingReaction : MonoBehaviour
     [SerializeField] private SpriteRenderer _spriteRenderer;
     [SerializeField] private Sprite _approveSprite;
     [SerializeField] private Sprite _disapproveSprite;
-    [SerializeField] private float _reactionDuration = 0.5f;
 
     [Inject] private DialoguePlayer _dialoguePlayer;
+    [Inject] private KingReactionConfig _config;
 
     private CancellationTokenSource _reactionCts;
 
@@ -45,7 +45,7 @@ public class KingReaction : MonoBehaviour
         var previousSprite = _spriteRenderer.sprite;
         _spriteRenderer.sprite = sprite;
 
-        await UniTask.Delay(TimeSpan.FromSeconds(_reactionDuration), cancellationToken: ct)
+        await UniTask.Delay(TimeSpan.FromSeconds(_config.ReactionDuration), cancellationToken: ct)
             .SuppressCancellationThrow();
 
         if (!ct.IsCancellationRequested)

@@ -21,7 +21,7 @@ public enum SkillCheckDifficulty
 }
 
 public class PlayerSkillsService(
-    PlayerSkillsService.Config config,
+    PlayerSkillsServiceConfig config,
     ISkillCheckPresenter presenter,
     IRandom rng,
     INotificationService toast
@@ -35,13 +35,6 @@ public class PlayerSkillsService(
     public event Action<PlayerSkill, float> OnSkillGain;
 
     public Task LoadTask => field ??= LoadAbilitiesAsync().AsTask();
-
-    [Serializable, GameConfig]
-    public class Config
-    {
-        [Range(1, 100)]
-        public int SuccessProficiencyGainBase = 5;
-    }
 
     private async UniTask LoadAbilitiesAsync()
     {
