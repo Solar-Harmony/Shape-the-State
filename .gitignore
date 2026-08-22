@@ -107,5 +107,9 @@ InitTestScene*.unity*
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
 
 .idea/
-.opencode/index/
+.opencode/
 /Assets/Plugins/Roslyn*
+.env
+.env.*
+!.env.example
+
