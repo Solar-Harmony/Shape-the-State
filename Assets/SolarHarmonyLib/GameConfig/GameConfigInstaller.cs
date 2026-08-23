@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using UnityEngine;
 using Zenject;
 
@@ -21,10 +22,14 @@ namespace SolarHarmony.Config
         {
             foreach (var config in Configs)
             {
-                if (config != null)
-                {
-                    Container.Bind(config.GetType()).FromInstance(config).IfNotBound();
-                }
+                if (config == null)
+                    continue;
+
+                var attribute = config.GetType().GetCustomAttribute<ServiceConfig>();
+                if (attribute?.EditorOnly == true)
+                    continue;
+
+                Container.Bind(config.GetType()).FromInstance(config).IfNotBound();
             }
         }
 

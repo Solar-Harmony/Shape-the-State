@@ -5,6 +5,7 @@ using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.GameplayLoop;
 using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
 using ShapeTheState.Gameplay.World.Conditions;
+using SolarHarmony.Config;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -291,7 +292,16 @@ public class DialogueOutlinerWindow : EditorWindow
 
     private static void CreateNewSequence()
     {
-        var folder = "Assets/_ShapeTheStateAssets/Dialogue/Sequences";
+        var config = LoadOutlinerConfig();
+        string relativeFolder = config != null ? config.SequencesFolder : null;
+        string folder = string.IsNullOrEmpty(relativeFolder) ? null : $"Assets/{relativeFolder}";
+
+        if (string.IsNullOrEmpty(folder) || !AssetDatabase.IsValidFolder(folder))
+        {
+            Debug.LogError($"[DialogueOutliner] Cannot create a new sequence: configured folder '{relativeFolder}' is missing or outside the project. Set a valid folder (relative to Assets) in the DialogueOutlinerConfig (Solar Harmony > Game Config).");
+            return;
+        }
+
         var path = AssetDatabase.GenerateUniqueAssetPath($"{folder}/NewSequence.asset");
         var seq = ScriptableObject.CreateInstance<DialogueSequenceSO>();
         AssetDatabase.CreateAsset(seq, path);
@@ -299,6 +309,19 @@ public class DialogueOutlinerWindow : EditorWindow
         Selection.activeObject = seq;
         EditorGUIUtility.PingObject(seq);
         GetWindow<DialogueOutlinerWindow>().BuildUI();
+    }
+
+    private static DialogueOutlinerConfig LoadOutlinerConfig()
+    {
+        foreach (var master in GameConfigSync.FindAllMasters())
+        {
+            foreach (var cfg in master.Configs)
+            {
+                if (cfg is DialogueOutlinerConfig outlinerConfig)
+                    return outlinerConfig;
+            }
+        }
+        return null;
     }
 
     // ── Status update ─────────────────────────────────────────────────

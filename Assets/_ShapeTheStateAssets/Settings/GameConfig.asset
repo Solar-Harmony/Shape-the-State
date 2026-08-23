@@ -26,4 +26,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d08d25b88e75d7041b54d0065b79f620, type: 2}
   - {fileID: 11400000, guid: c5d005d68e09b3348a529dd05ad65bc1, type: 2}
   - {fileID: 11400000, guid: 27f72315576662749905d5b2e00f29f7, type: 2}
+  - {fileID: 11400000, guid: 94c8afff8f36e104e93cfa758f95afcf, type: 2}
   _configsFolder: Assets/_ShapeTheStateAssets/Settings/Configs

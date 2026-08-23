@@ -5,14 +5,13 @@ namespace SolarHarmony.Config
     [AttributeUsage(AttributeTargets.Class)]
     public class ServiceConfig : Attribute
     {
-        /// <summary>
-        /// Optional grouping label shown as a filter badge in the GameConfig inspector.
-        /// </summary>
-        public string Category { get; }
+        public string Category { get; } 
+        public bool EditorOnly { get; }
 
-        public ServiceConfig(string category = null)
+        public ServiceConfig(string category = null, bool editorOnly = false)
         {
             Category = category;
+            EditorOnly = editorOnly;
         }
     }
 }
