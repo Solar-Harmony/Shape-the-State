@@ -2239,6 +2239,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0723faa6f3c54013b81a798f5070a5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShapeTheState.GameInstaller
+  _configRegistry: {fileID: 11400000, guid: eb607bff485144647b960ce7ff6db889, type: 2}
 --- !u!114 &1190794973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2251,8 +2252,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89715ad69b973a14899afa2c6730b30b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Zenject::Zenject.SceneContext
-  _scriptableObjectInstallers:
-  - {fileID: 11400000, guid: eb607bff485144647b960ce7ff6db889, type: 2}
+  _scriptableObjectInstallers: []
   _monoInstallers:
   - {fileID: 1190794972}
   _installerPrefabs: []
