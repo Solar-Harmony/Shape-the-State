@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ShapeTheState.Gameplay.Input;
 
-[ServiceConfig("View")]
+[RegisterConfig("View")]
 public class KingdomViewModeServiceConfig : ScriptableObject
 {
     public float ThroneRoomScaleFactor = 3f;

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ShapeTheState.Gameplay.Character;
 
-[ServiceConfig("Skills")]
+[RegisterConfig("Skills")]
 public class PlayerSkillsServiceConfig : ScriptableObject
 {
     [Range(1, 100)]

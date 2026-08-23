@@ -313,7 +313,7 @@ public class DialogueOutlinerWindow : EditorWindow
 
     private static DialogueOutlinerConfig LoadOutlinerConfig()
     {
-        foreach (var master in GameConfigSync.FindAllMasters())
+        foreach (var master in ConfigRegistrySync.FindAllMasters())
         {
             foreach (var cfg in master.Configs)
             {

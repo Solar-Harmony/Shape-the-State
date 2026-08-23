@@ -4,16 +4,16 @@ using UnityEngine;
 
 namespace SolarHarmony.Config.Editor
 {
-    public static class GameConfigMenuItems
+    public static class ConfigMenuItems
     {
-        [MenuItem("Solar Harmony/Game Config/Rebuild Config Assets")]
+        [MenuItem("Solar Harmony/Config Registry/Rebuild Config Assets")]
         public static void Rebuild()
         {
             int created = 0;
-            foreach (var master in GameConfigSync.FindAllMasters())
+            foreach (var master in ConfigRegistrySync.FindAllMasters())
             {
                 int before = master.Configs.Count;
-                GameConfigSync.EnsureSynced(master, createMissingAssets: true);
+                ConfigRegistrySync.EnsureSynced(master, createMissingAssets: true);
                 created += master.Configs.Count - before;
             }
 
@@ -21,14 +21,14 @@ namespace SolarHarmony.Config.Editor
             Debug.Log($"[GameConfigSync] Rebuild done. Registry references updated, {created} new reference(s).");
         }
 
-        [MenuItem("Solar Harmony/Game Config/Prune Orphaned Config Assets")]
+        [MenuItem("Solar Harmony/Config Registry/Prune Orphaned Config Assets")]
         public static void PruneOrphaned()
         {
-            var configTypes = TypeCache.GetTypesWithAttribute<ServiceConfig>()
+            var configTypes = TypeCache.GetTypesWithAttribute<RegisterConfig>()
                 .Where(t => typeof(ScriptableObject).IsAssignableFrom(t))
                 .ToList();
 
-            var orphanPaths = GameConfigSync.FindAllMasters()
+            var orphanPaths = ConfigRegistrySync.FindAllMasters()
                 .Select(m => m.ConfigsFolder)
                 .Distinct()
                 .SelectMany(folder => AssetDatabase.FindAssets("t:ScriptableObject", new[] { folder }))

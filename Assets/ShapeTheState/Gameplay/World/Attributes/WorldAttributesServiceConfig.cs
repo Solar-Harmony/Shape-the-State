@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ShapeTheState.Gameplay.World.Attributes;
 
-[ServiceConfig("Attributes")]
+[RegisterConfig("Attributes")]
 public class WorldAttributesServiceConfig : ScriptableObject
 {
     // Size of the circular buffer for the attribute history.

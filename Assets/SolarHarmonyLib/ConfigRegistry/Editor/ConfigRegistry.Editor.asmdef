@@ -1,5 +1,5 @@
 {
-    "name": "GameConfig.Editor",
+    "name": "ConfigRegistry.Editor",
     "references": [
         "GUID:56b18d6775f1452e867bbd51985a54ac",
         "GUID:5fd66a224615de3478ea1a23e7e87a2b",

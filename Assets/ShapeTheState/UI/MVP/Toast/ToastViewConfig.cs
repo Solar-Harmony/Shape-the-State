@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ShapeTheState.UI.Toast;
 
-[ServiceConfig("UI")]
+[RegisterConfig("UI")]
 public class ToastViewConfig : ScriptableObject
 {
     [Min(100)]

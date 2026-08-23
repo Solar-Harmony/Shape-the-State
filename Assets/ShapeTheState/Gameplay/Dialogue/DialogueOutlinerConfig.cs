@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace ShapeTheState.Gameplay.Dialogue;
 
-[ServiceConfig("Debug", editorOnly: true)]
+[RegisterConfig("Debug", editorOnly: true)]
 public class DialogueOutlinerConfig : ScriptableObject
 {
     [Tooltip("Folder (relative to Assets/) where new dialogue sequences are created. Must already exist.")]
@@ -15,7 +15,7 @@ public class DialogueOutlinerConfig : ScriptableObject
     {
 #if UNITY_EDITOR
         return !string.IsNullOrEmpty(SequencesFolder) &&
-               UnityEditor.AssetDatabase.IsValidFolder(SequencesFolder);
+               UnityEditor.AssetDatabase.IsValidFolder("Assets/" + SequencesFolder);
 #else
         return !string.IsNullOrEmpty(SequencesFolder);
 #endif

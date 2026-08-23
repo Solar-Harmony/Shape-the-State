@@ -23,9 +23,9 @@ namespace SolarHarmony.Config.Editor
             if (!anyScriptChanged)
                 return;
 
-            foreach (var master in GameConfigSync.FindAllMasters())
+            foreach (var master in ConfigRegistrySync.FindAllMasters())
             {
-                GameConfigSync.EnsureSynced(master, createMissingAssets: true);
+                ConfigRegistrySync.EnsureSynced(master, createMissingAssets: true);
             }
         }
     }

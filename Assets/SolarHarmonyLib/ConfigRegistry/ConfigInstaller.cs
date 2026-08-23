@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
@@ -7,7 +6,7 @@ using Zenject;
 namespace SolarHarmony.Config
 {
     [CreateAssetMenu(fileName = "GameConfig", menuName = "Solar Harmony/Game Config")]
-    public class GameConfigInstaller : ScriptableObjectInstaller<GameConfigInstaller>
+    public class ConfigInstaller : ScriptableObjectInstaller<ConfigInstaller>
     {
         [Tooltip("References to one ScriptableObject asset per [GameConfig] class. Auto-synced by GameConfigSync; do not edit manually.")]
         public List<ScriptableObject> Configs = new();
@@ -25,7 +24,7 @@ namespace SolarHarmony.Config
                 if (config == null)
                     continue;
 
-                var attribute = config.GetType().GetCustomAttribute<ServiceConfig>();
+                var attribute = config.GetType().GetCustomAttribute<RegisterConfig>();
                 if (attribute?.EditorOnly == true)
                     continue;
 
@@ -36,7 +35,7 @@ namespace SolarHarmony.Config
         private void OnValidate()
         {
 #if UNITY_EDITOR
-            GameConfigSync.EnsureSynced(this, createMissingAssets: false);
+            ConfigRegistrySync.EnsureSynced(this, createMissingAssets: false);
 #endif
         }
     }

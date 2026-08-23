@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace ShapeTheState.Gameplay.GameplayLoop;
 
-[ServiceConfig("Gameplay Loop")]
+[RegisterConfig("Gameplay Loop")]
 public class GameplayLoopControllerConfig : ScriptableObject
 {
     [BoxGroup("Debug")]

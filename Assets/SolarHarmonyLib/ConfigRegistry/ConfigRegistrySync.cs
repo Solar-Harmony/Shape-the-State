@@ -20,33 +20,34 @@ namespace SolarHarmony.Config
     /// AssetPostprocessor.OnPostprocessAllAssets (new .cs imported) + OnValidate on the
     /// master + explicit menu items, never from a domain-reload callback.
     /// </summary>
-    public static class GameConfigSync
+    public static class ConfigRegistrySync
     {
         public const string DefaultConfigsFolder = "Assets/_ShapeTheStateAssets/Settings/Configs";
 
         private static bool _isSyncing;
 
-        public static IEnumerable<GameConfigInstaller> FindAllMasters()
+        public static IEnumerable<ConfigInstaller> FindAllMasters()
         {
-            var guids = AssetDatabase.FindAssets("t:GameConfigInstaller");
+            var guids = AssetDatabase.FindAssets("t:ConfigInstaller");
             foreach (var guid in guids)
             {
-                var master = AssetDatabase.LoadAssetAtPath<GameConfigInstaller>(AssetDatabase.GUIDToAssetPath(guid));
+                var master = AssetDatabase.LoadAssetAtPath<ConfigInstaller>(AssetDatabase.GUIDToAssetPath(guid));
                 if (master != null)
                     yield return master;
             }
         }
+        
 
         /// <param name="createMissingAssets">
         /// true: create a ScriptableObject asset for every [GameConfig] type (post-import / menu).
         /// false: only repair the registry list against existing assets (safe from OnValidate).
         /// </param>
-        public static void EnsureSynced(GameConfigInstaller master, bool createMissingAssets)
+        public static void EnsureSynced(ConfigInstaller master, bool createMissingAssets)
         {
             if (_isSyncing || master == null)
                 return;
 
-            var configTypes = TypeCache.GetTypesWithAttribute<ServiceConfig>()
+            var configTypes = TypeCache.GetTypesWithAttribute<RegisterConfig>()
                 .Where(t => !t.IsAbstract && !t.IsGenericType && typeof(ScriptableObject).IsAssignableFrom(t))
                 .ToList();
 
@@ -68,7 +69,7 @@ namespace SolarHarmony.Config
                 for (int i = master.Configs.Count - 1; i >= 0; i--)
                 {
                     var config = master.Configs[i];
-                    if (config == null || !Attribute.IsDefined(config.GetType(), typeof(ServiceConfig)))
+                    if (config == null || !Attribute.IsDefined(config.GetType(), typeof(RegisterConfig)))
                     {
                         master.Configs.RemoveAt(i);
                         changed = true;
@@ -90,7 +91,7 @@ namespace SolarHarmony.Config
             }
         }
 
-        private static ScriptableObject FindOrCreateAsset(GameConfigInstaller master, Type type, bool createMissingAssets)
+        private static ScriptableObject FindOrCreateAsset(ConfigInstaller master, Type type, bool createMissingAssets)
         {
             string folder = master != null && !string.IsNullOrEmpty(master.ConfigsFolder)
                 ? master.ConfigsFolder

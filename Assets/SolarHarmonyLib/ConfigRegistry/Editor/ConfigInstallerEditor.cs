@@ -10,8 +10,8 @@ using UnityEngine.UIElements;
 
 namespace SolarHarmony.Config
 {
-    [CustomEditor(typeof(GameConfigInstaller))]
-    public class GameConfigInstallerEditor : UnityEditor.Editor
+    [CustomEditor(typeof(ConfigInstaller))]
+    public class ConfigInstallerEditor : UnityEditor.Editor
     {
         private const float BoxGap = 8f;
         private const float SidePadding = 20f;
@@ -127,7 +127,7 @@ namespace SolarHarmony.Config
 
         private string ConfigSignature()
         {
-            var configs = (target as GameConfigInstaller)?.Configs;
+            var configs = (target as ConfigInstaller)?.Configs;
             if (configs == null)
                 return "";
             return string.Join(",", configs.Select(c =>
@@ -318,7 +318,7 @@ namespace SolarHarmony.Config
             _configElements.Clear();
             _contentContainer?.Clear();
 
-            var configs = (target as GameConfigInstaller)?.Configs;
+            var configs = (target as ConfigInstaller)?.Configs;
             if (configs != null)
             {
                 foreach (var config in configs)
@@ -343,7 +343,7 @@ namespace SolarHarmony.Config
 
         private static string GetCategory(Type type)
         {
-            return type.GetCustomAttribute<ServiceConfig>()?.Category;
+            return type.GetCustomAttribute<RegisterConfig>()?.Category;
         }
 
         private static string DisplayName(Type type)

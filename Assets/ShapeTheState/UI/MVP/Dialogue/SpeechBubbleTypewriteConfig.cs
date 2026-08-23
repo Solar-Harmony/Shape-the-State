@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace ShapeTheState.UI.Dialogue;
 
-[ServiceConfig("Dialogue")]
+[RegisterConfig("Dialogue")]
 public class SpeechBubbleTypewriteConfig : ScriptableObject
 {
     [MeasureUnit("x")] [ArtificeToolkit.Attributes.Range(0.5f, 10f)]
