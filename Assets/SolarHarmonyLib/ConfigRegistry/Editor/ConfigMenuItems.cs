@@ -10,15 +10,15 @@ namespace SolarHarmony.Config.Editor
         public static void Rebuild()
         {
             int created = 0;
-            foreach (var master in ConfigRegistrySync.FindAllMasters())
+            foreach (var registry in ConfigRegistrySync.FindAllRegistries())
             {
-                int before = master.Configs.Count;
-                ConfigRegistrySync.EnsureSynced(master, createMissingAssets: true);
-                created += master.Configs.Count - before;
+                int before = registry.Configs.Count;
+                ConfigRegistrySync.EnsureSynced(registry, createMissingAssets: true);
+                created += registry.Configs.Count - before;
             }
 
             AssetDatabase.SaveAssets();
-            Debug.Log($"[GameConfigSync] Rebuild done. Registry references updated, {created} new reference(s).");
+            Debug.Log($"[ConfigRegistrySync] Rebuild done. Registry references updated, {created} new reference(s).");
         }
 
         [MenuItem("Solar Harmony/Config Registry/Prune Orphaned Config Assets")]
@@ -28,8 +28,8 @@ namespace SolarHarmony.Config.Editor
                 .Where(t => typeof(ScriptableObject).IsAssignableFrom(t))
                 .ToList();
 
-            var orphanPaths = ConfigRegistrySync.FindAllMasters()
-                .Select(m => m.ConfigsFolder)
+            var orphanPaths = ConfigRegistrySync.FindAllRegistries()
+                .Select(r => r.ConfigsFolder)
                 .Distinct()
                 .SelectMany(folder => AssetDatabase.FindAssets("t:ScriptableObject", new[] { folder }))
                 .Select(guid => AssetDatabase.GUIDToAssetPath(guid))
@@ -43,12 +43,12 @@ namespace SolarHarmony.Config.Editor
 
             if (orphanPaths.Count == 0)
             {
-                Debug.Log("[GameConfigSync] No orphaned config assets found.");
+                Debug.Log("[ConfigRegistrySync] No orphaned config assets found.");
                 return;
             }
 
             if (!EditorUtility.DisplayDialog("Prune orphaned config assets",
-                $"Delete {orphanPaths.Count} config asset(s) whose class no longer has [GameConfig]?\n\n" +
+                $"Delete {orphanPaths.Count} config asset(s) whose class no longer has [RegisterConfig]?\n\n" +
                 string.Join("\n", orphanPaths.Select(p => "  - " + p)),
                 "Delete", "Cancel"))
             {
@@ -61,7 +61,7 @@ namespace SolarHarmony.Config.Editor
             }
 
             AssetDatabase.SaveAssets();
-            Debug.Log($"[GameConfigSync] Deleted {orphanPaths.Count} orphaned config asset(s).");
+            Debug.Log($"[ConfigRegistrySync] Deleted {orphanPaths.Count} orphaned config asset(s).");
         }
     }
 }

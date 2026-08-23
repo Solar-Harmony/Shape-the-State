@@ -313,15 +313,7 @@ public class DialogueOutlinerWindow : EditorWindow
 
     private static DialogueOutlinerConfig LoadOutlinerConfig()
     {
-        foreach (var master in ConfigRegistrySync.FindAllMasters())
-        {
-            foreach (var cfg in master.Configs)
-            {
-                if (cfg is DialogueOutlinerConfig outlinerConfig)
-                    return outlinerConfig;
-            }
-        }
-        return null;
+        return ConfigRegistrySync.GetConfig<DialogueOutlinerConfig>();
     }
 
     // ── Status update ─────────────────────────────────────────────────

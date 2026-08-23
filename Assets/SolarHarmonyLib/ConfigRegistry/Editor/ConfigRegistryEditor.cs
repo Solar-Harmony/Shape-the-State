@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using ArtificeToolkit.Editor;
+using ShapeTheState.SizePolicy.Editor;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -10,11 +11,16 @@ using UnityEngine.UIElements;
 
 namespace SolarHarmony.Config
 {
-    [CustomEditor(typeof(ConfigInstaller))]
-    public class ConfigInstallerEditor : UnityEditor.Editor
+    [CustomEditor(typeof(ConfigRegistry))]
+    public class ConfigRegistryEditor : UnityEditor.Editor
     {
         private const float BoxGap = 8f;
         private const float SidePadding = 20f;
+
+        // Default size policy applied to config fields without an explicit [SizePolicy].
+        // Annotated fields override it per-field. Toggle/slider special cases still apply.
+        private const SizePolicy DefaultPolicy = SizePolicy.Maximum;
+        private const int DefaultSizeHint = 16;
 
         private static readonly Color BoxBackground = new(0.16f, 0.16f, 0.18f, 1f);
         private static readonly Color BoxBorder = new(0.29f, 0.29f, 0.32f, 1f);
@@ -29,7 +35,7 @@ namespace SolarHarmony.Config
         private string _lastSignature = "";
         private string _searchQuery = "";
         private string _activeCategory;
-        private readonly HashSet<VisualElement> _fixedFields = new();
+        private readonly HashSet<VisualElement> _styledFields = new();
 
         private class ConfigUIElement
         {
@@ -44,6 +50,9 @@ namespace SolarHarmony.Config
         {
             public VisualElement Container;
             public string Name;
+            public bool HasSizePolicy;
+            public SizePolicy? Policy;
+            public int SizeHint;
         }
 
         public override VisualElement CreateInspectorGUI()
@@ -108,7 +117,7 @@ namespace SolarHarmony.Config
             BuildConfigs();
             // Fix field layout once the tree is attached/laid out (PropertyField internals
             // are created lazily on bind, so they only exist after the first layout pass).
-            root.schedule.Execute(() => FixFieldLayouts()).ExecuteLater(0);
+            root.schedule.Execute(() => ApplyLayouts()).ExecuteLater(0);
 
             // Keep in sync when GameConfigSync adds/removes references without touching
             // this inspector.
@@ -127,7 +136,7 @@ namespace SolarHarmony.Config
 
         private string ConfigSignature()
         {
-            var configs = (target as ConfigInstaller)?.Configs;
+            var configs = (target as ConfigRegistry)?.Configs;
             if (configs == null)
                 return "";
             return string.Join(",", configs.Select(c =>
@@ -138,20 +147,73 @@ namespace SolarHarmony.Config
             }));
         }
 
-        // ---- Box content fix ----------------------------------------------------
+        // ---- Box content layout ------------------------------------------------
         //
-        // Unity's default base-field styles are tuned for full-width inspectors and
-        // misbehave in constrained boxes. Inline styles are applied deterministically
-        // here; dynamic fields created later (list rows) are picked up by the box
-        // geometry events. Nothing is styled from the periodic tick.
+        // Field sizing is driven by SizePolicy, not by sniffing Unity's USS classes:
+        //   - Annotated fields ([SizePolicy]) are styled by Artifice_CustomAttributeDrawer_SizePolicy.
+        //   - Un-annotated fields get a single configurable DefaultPolicy (applied here).
+        //   - Aligned fields are coordinated per box: all use the max SizeHint among their
+        //     aligned siblings.
+        //   - A policy-agnostic hygiene guard keeps every direct box child inside the column.
+        // Dynamic fields created later (list rows) are picked up by the box geometry events.
 
-        private void FixFieldLayouts()
+        private void ApplyLayouts()
         {
             foreach (var element in _configElements)
-                FixTree(element.Box);
+                ApplyLayouts(element);
         }
 
-        private void FixTree(VisualElement root)
+        private void ApplyLayouts(ConfigUIElement element)
+        {
+            // Box hygiene: direct children must not overflow the column.
+            foreach (var child in element.Box.Children())
+            {
+                child.style.flexShrink = 1;
+                child.style.maxWidth = Length.Percent(100);
+            }
+
+            ApplyAligned(element);
+            ApplyDefaultPolicy(element);
+        }
+
+        private void ApplyDefaultPolicy(ConfigUIElement element)
+        {
+            foreach (var prop in element.Properties)
+            {
+                if (prop.HasSizePolicy)
+                    continue;
+
+                ApplyToTree(prop.Container, field => SizePolicyStyles.Apply(
+                    field, DefaultPolicy, SizePolicyStyles.SizeHintToPx(DefaultSizeHint, field)));
+            }
+        }
+
+        private void ApplyAligned(ConfigUIElement element)
+        {
+            int maxHint = 0;
+            var aligned = new List<PropertyUIElement>();
+            foreach (var prop in element.Properties)
+            {
+                if (prop.Policy == SizePolicy.Aligned)
+                {
+                    aligned.Add(prop);
+                    if (prop.SizeHint > maxHint)
+                        maxHint = prop.SizeHint;
+                }
+            }
+
+            if (aligned.Count == 0 || maxHint <= 0)
+                return;
+
+            // No _styledFields guard here: the drawer applies the field's own (smaller) hint
+            // on bind, so Aligned must re-apply the shared max on every layout to stay the
+            // last writer.
+            int maxPx = SizePolicyStyles.SizeHintToPx(maxHint);
+            foreach (var prop in aligned)
+                ApplyToTree(prop.Container, field => SizePolicyStyles.Apply(field, SizePolicy.Aligned, maxPx), useGuard: false);
+        }
+
+        private void ApplyToTree(VisualElement root, Func<VisualElement, bool> apply, bool useGuard = true)
         {
             var stack = new Stack<VisualElement>();
             foreach (var child in root.Children())
@@ -161,154 +223,16 @@ namespace SolarHarmony.Config
             {
                 var element = stack.Pop();
 
-                // Artifice range drawer wraps Label + Slider + value field in a
-                // "main-container"; constrain it so the slider cannot overflow the box.
-                if (element.name == "RangeField" && !_fixedFields.Contains(element))
+                bool isField = element.name == "RangeField" || element.ClassListContains("unity-base-field");
+                if (isField && (!useGuard || !_styledFields.Contains(element)))
                 {
-                    element.style.flexShrink = 1;
-                    element.style.minWidth = 0;
-                    element.style.maxWidth = Length.Percent(100);
-                    _fixedFields.Add(element);
-                }
-
-                // Only touch fields that have not been styled yet. PropertyField internals
-                // are created lazily on bind, so a field may be visited before they exist;
-                // it is retried on the next geometry change until it can be styled.
-                if (element.ClassListContains("unity-base-field") && !_fixedFields.Contains(element))
-                {
-                    if (FixBaseField(element))
-                        _fixedFields.Add(element);
+                    if (apply(element) && useGuard)
+                        _styledFields.Add(element);
                 }
 
                 foreach (var child in element.Children())
                     stack.Push(child);
             }
-        }
-
-        private static bool FixBaseField(VisualElement field)
-        {
-            bool fixedSomething = false;
-            bool isToggle = field.ClassListContains("unity-toggle");
-
-            // The field row itself must fit its container (sliders have intrinsic widths
-            // that overflow narrow boxes otherwise).
-            field.style.flexShrink = 1;
-            field.style.minWidth = 0;
-            field.style.maxWidth = Length.Percent(100);
-
-            var input = DirectChildOfClass(field, "unity-base-field__input");
-            // Numeric text inputs (FloatField/IntegerField/...) expose an inner text
-            // element; sliders must be excluded (their nested value TextField trips the
-            // heuristic) so their track keeps filling the row.
-            bool isNumeric = input != null &&
-                !field.ClassListContains("unity-base-slider") &&
-                FirstOfClass(input, "unity-text-element--inner-input-field-component") != null;
-
-            var label = DirectChildOfClass(field, "unity-base-field__label");
-            if (label != null)
-            {
-                label.style.flexShrink = 1;
-                label.style.minWidth = 0;
-                label.style.textOverflow = TextOverflow.Ellipsis;
-                label.style.overflow = Overflow.Hidden;
-                label.style.whiteSpace = WhiteSpace.NoWrap;
-
-                if (isToggle)
-                {
-                    // Toggle keeps a natural-width label.
-                    label.style.flexGrow = 0;
-                    label.style.width = StyleKeyword.Null;
-                    label.style.maxWidth = StyleKeyword.Null;
-                }
-                else
-                {
-                    // Everything else: the label grows to fill the row so it stays
-                    // readable; only the control is sized.
-                    label.style.flexGrow = 1;
-                    label.style.flexBasis = 0;
-                    label.style.width = StyleKeyword.Null;
-                    label.style.maxWidth = StyleKeyword.Null;
-                }
-                fixedSomething = true;
-            }
-
-            if (input != null)
-            {
-                if (isToggle)
-                {
-                    // Toggle checkboxes must not stretch to fill the row.
-                    input.style.flexGrow = 0;
-                    input.style.flexShrink = 1;
-                    input.style.flexBasis = StyleKeyword.Null;
-                    input.style.maxWidth = StyleKeyword.Null;
-                }
-                else if (isNumeric)
-                {
-                    // Small, capped numeric input; the label keeps the rest of the row.
-                    // Fixed width also makes hover content-sizing unable to shift it.
-                    input.style.flexGrow = 0;
-                    input.style.flexShrink = 1;
-                    input.style.flexBasis = new Length(90, LengthUnit.Pixel);
-                    input.style.maxWidth = new Length(130, LengthUnit.Pixel);
-                    input.style.minWidth = 60;
-                }
-                else
-                {
-                    // Sliders / object fields: the control fills the remaining width.
-                    input.style.flexGrow = 1;
-                    input.style.flexShrink = 1;
-                    input.style.flexBasis = new Length(0, LengthUnit.Pixel);
-                    input.style.minWidth = 100;
-                }
-                fixedSomething = true;
-            }
-
-            // The internal <input>-like text element must not dictate the input's width
-            // (it defaults to content min-width, which Unity's hover state exposes).
-            var text = FirstOfClass(field, "unity-text-element--inner-input-field-component");
-            if (text != null)
-            {
-                text.style.flexGrow = 1;
-                text.style.flexShrink = 1;
-                text.style.flexBasis = new Length(0, LengthUnit.Pixel);
-                text.style.minWidth = 0;
-                text.style.overflow = Overflow.Hidden;
-                text.style.whiteSpace = WhiteSpace.NoWrap;
-                fixedSomething = true;
-            }
-
-            return fixedSomething;
-        }
-
-        private static VisualElement FirstOfClass(VisualElement root, string className)
-        {
-            if (root.ClassListContains(className))
-                return root;
-
-            var stack = new Stack<VisualElement>();
-            foreach (var child in root.Children())
-                stack.Push(child);
-
-            while (stack.Count > 0)
-            {
-                var element = stack.Pop();
-                if (element.ClassListContains(className))
-                    return element;
-                foreach (var child in element.Children())
-                    stack.Push(child);
-            }
-
-            return null;
-        }
-
-        private static VisualElement DirectChildOfClass(VisualElement root, string className)
-        {
-            foreach (var child in root.Children())
-            {
-                if (child.ClassListContains(className))
-                    return child;
-            }
-            return null;
         }
 
         // ---- Build --------------------------------------------------------------
@@ -317,8 +241,9 @@ namespace SolarHarmony.Config
         {
             _configElements.Clear();
             _contentContainer?.Clear();
+            _styledFields.Clear();
 
-            var configs = (target as ConfigInstaller)?.Configs;
+            var configs = (target as ConfigRegistry)?.Configs;
             if (configs != null)
             {
                 foreach (var config in configs)
@@ -391,7 +316,7 @@ namespace SolarHarmony.Config
 
             // Fix field layout whenever the box lays out (idempotent); PropertyField
             // internals are created lazily on bind, so they only exist after layout.
-            box.RegisterCallback<GeometryChangedEvent>(_ => FixTree(box));
+            box.RegisterCallback<GeometryChangedEvent>(_ => ApplyLayouts(element));
 
             var configSo = new SerializedObject(config);
             element.SerializedObject = configSo;
@@ -403,7 +328,10 @@ namespace SolarHarmony.Config
 
             while (it.NextVisible(false))
             {
-                var propContainer = _drawer.CreatePropertyGUI(it.Copy());
+                var prop = it.Copy();
+                var sizePolicy = prop.GetCustomAttributes().OfType<SizePolicyAttribute>().FirstOrDefault();
+
+                var propContainer = _drawer.CreatePropertyGUI(prop);
                 if (propContainer == null)
                     continue;
 
@@ -411,7 +339,10 @@ namespace SolarHarmony.Config
                 element.Properties.Add(new PropertyUIElement
                 {
                     Container = propContainer,
-                    Name = it.displayName.ToLower()
+                    Name = it.displayName.ToLower(),
+                    HasSizePolicy = sizePolicy != null,
+                    Policy = sizePolicy?.SizePolicy,
+                    SizeHint = sizePolicy?.SizeHint ?? 0
                 });
             }
         }

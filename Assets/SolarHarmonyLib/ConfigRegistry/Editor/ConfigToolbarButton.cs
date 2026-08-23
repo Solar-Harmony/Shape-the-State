@@ -14,20 +14,15 @@ namespace SolarHarmony.Config.Editor
         
         private static void OpenGameSettings()
         {
-            var guids = AssetDatabase.FindAssets("t:ConfigInstaller");
-            if (guids.Length > 0)
+            var registry = ConfigRegistrySync.FindRegistry();
+            if (registry != null)
             {
-                var path = AssetDatabase.GUIDToAssetPath(guids[0]);
-                var asset = AssetDatabase.LoadAssetAtPath<ConfigInstaller>(path);
-                if (asset != null)
-                {
-                    Selection.activeObject = asset;
-                    EditorGUIUtility.PingObject(asset);
-                }
+                Selection.activeObject = registry;
+                EditorGUIUtility.PingObject(registry);
             }
             else
             {
-                UnityEngine.Debug.LogWarning("No GameConfigInstaller asset found in the project.");
+                UnityEngine.Debug.LogWarning("No ConfigRegistry asset found in the project.");
             }
         }
     }

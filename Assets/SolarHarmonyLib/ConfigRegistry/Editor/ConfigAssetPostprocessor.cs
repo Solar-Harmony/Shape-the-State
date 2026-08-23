@@ -4,10 +4,10 @@ using UnityEditor;
 namespace SolarHarmony.Config.Editor
 {
     /// <summary>
-    /// Drives GameConfigSync when script files change (the reliable trigger with
+    /// Drives ConfigRegistrySync when script files change (the reliable trigger with
     /// Domain Reload OFF, since [DidReloadScripts] does not re-fire after compiles).
     /// </summary>
-    public class GameConfigAssetPostprocessor : AssetPostprocessor
+    public class ConfigAssetPostprocessor : AssetPostprocessor
     {
         private static void OnPostprocessAllAssets(
             string[] importedAssets,
@@ -23,9 +23,9 @@ namespace SolarHarmony.Config.Editor
             if (!anyScriptChanged)
                 return;
 
-            foreach (var master in ConfigRegistrySync.FindAllMasters())
+            foreach (var registry in ConfigRegistrySync.FindAllRegistries())
             {
-                ConfigRegistrySync.EnsureSynced(master, createMissingAssets: true);
+                ConfigRegistrySync.EnsureSynced(registry, createMissingAssets: true);
             }
         }
     }
