@@ -23,7 +23,6 @@ public class CrowdRendererEditor : UnityEditor.Editor
         serializedObject.Update();
 
         DrawSharedProperties();
-        DrawDependencyWarnings();
         DrawModuleList();
         serializedObject.ApplyModifiedProperties();
 
@@ -58,69 +57,58 @@ public class CrowdRendererEditor : UnityEditor.Editor
         EditorGUILayout.Space(8);
     }
 
-    private void DrawDependencyWarnings()
+    private void DrawDependencyWarning(CrowdModule module)
     {
-        if (_modulesProp.arraySize == 0)
-            return;
+        foreach (var depType in module.DependsOn)
+        {
+            string message = GetDependencyIssue(depType);
+            if (message != null)
+                EditorGUILayout.HelpBox(message, MessageType.Warning);
+        }
+    }
 
-        var presentTypes = new HashSet<Type>();
-        var moduleMap = new Dictionary<Type, CrowdModule>();
-        var enabledMap = new Dictionary<Type, bool>();
+    private string GetDependencyIssue(Type depType)
+    {
+        bool present = false;
+        bool enabled = false;
 
         for (int i = 0; i < _modulesProp.arraySize; i++)
         {
             var elem = _modulesProp.GetArrayElementAtIndex(i);
-            if (elem.managedReferenceValue is CrowdModule module)
-            {
-                presentTypes.Add(module.GetType());
-                moduleMap[module.GetType()] = module;
-                var ep = elem.FindPropertyRelative("Enabled");
-                enabledMap[module.GetType()] = ep != null && ep.boolValue;
-            }
-        }
-
-        var warnings = new List<string>();
-
-        foreach (var (type, module) in moduleMap)
-        {
-            foreach (var depType in module.DependsOn)
-            {
-                if (!presentTypes.Contains(depType))
-                {
-                    warnings.Add($"'{module.DisplayName}' requires '{depType.Name}' but it is not in the module list.");
-                }
-                else if (enabledMap.TryGetValue(depType, out var depEnabled) && !depEnabled && enabledMap[type])
-                {
-                    if (!HasEnabledInterchangeable(depType, moduleMap, enabledMap))
-                    {
-                        warnings.Add($"'{module.DisplayName}' requires '{depType.Name}' but it is disabled.");
-                    }
-                }
-            }
-        }
-
-        if (warnings.Count > 0)
-        {
-            EditorGUILayout.HelpBox(string.Join("\n", warnings), MessageType.Warning);
-            EditorGUILayout.Space(4);
-        }
-    }
-
-    private static bool HasEnabledInterchangeable(Type depType, Dictionary<Type, CrowdModule> moduleMap, Dictionary<Type, bool> enabledMap)
-    {
-        foreach (var (otherType, otherModule) in moduleMap)
-        {
-            if (!enabledMap.TryGetValue(otherType, out var otherEnabled) || !otherEnabled)
+            if (elem.managedReferenceValue is not CrowdModule p)
                 continue;
 
-            foreach (var interchangeableType in otherModule.InterchangeableWith)
+            if (p.GetType() != depType && Array.IndexOf(p.InterchangeableWith, depType) < 0)
+                continue;
+
+            present = true;
+            var ep = elem.FindPropertyRelative("Enabled");
+            if (ep != null && ep.boolValue)
             {
-                if (interchangeableType == depType)
-                    return true;
+                enabled = true;
+                break;
             }
         }
 
-        return false;
+        if (enabled)
+            return null;
+
+        string name = GetDependencyName(depType);
+        return present
+            ? $"This module depends on {name} which is disabled. It will have no effect."
+            : $"This module depends on {name} which is missing. It will have no effect.";
+    }
+
+    private string GetDependencyName(Type depType)
+    {
+        for (int i = 0; i < _modulesProp.arraySize; i++)
+        {
+            var elem = _modulesProp.GetArrayElementAtIndex(i);
+            if (elem.managedReferenceValue is CrowdModule p && p.GetType() == depType)
+                return p.DisplayName;
+        }
+
+        return ObjectNames.NicifyVariableName(depType.Name).Replace(" Config", "");
     }
 
     private void DrawModuleList()
@@ -190,6 +178,8 @@ public class CrowdRendererEditor : UnityEditor.Editor
                 $"Cannot disable — required by: {string.Join(", ", depNames)}",
                 EditorStyles.miniLabel);
         }
+
+        DrawDependencyWarning(module);
 
         if (enabledProp == null || enabledProp.boolValue)
         {

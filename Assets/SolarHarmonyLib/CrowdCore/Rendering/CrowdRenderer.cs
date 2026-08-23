@@ -39,6 +39,8 @@ public class ModularCrowdRenderer : MonoBehaviour
     private readonly Plane[] _frustumPlanes = new Plane[6];
     private Dictionary<CrowdModule, ICrowdModuleService> _serviceMap;
     private List<CrowdModule> _sortedModules;
+    private readonly HashSet<CrowdModule> _initializedModules = new();
+    private readonly Dictionary<CrowdModule, bool> _activeModules = new();
     private int _lastModuleHash;
     private Bounds _crowdBounds;
 
@@ -47,29 +49,6 @@ public class ModularCrowdRenderer : MonoBehaviour
     public IReadOnlyList<CrowdModule> Modules => _modules;
 
     public bool HasModule(CrowdModule m) => _modules.Contains(m);
-
-    private bool HasEnabledDependent(CrowdModule target)
-    {
-        foreach (var m in _modules)
-        {
-            if (m == target || !m.Enabled)
-                continue;
-
-            if (target.InterchangeableWith.Contains(m.GetType()))
-                return false;
-
-            foreach (var depType in m.DependsOn)
-            {
-                if (depType == target.GetType())
-                    return true;
-
-                if (target.InterchangeableWith.Contains(depType))
-                    return true;
-            }
-        }
-
-        return false;
-    }
 
     private void Awake()
     {
@@ -136,6 +115,7 @@ public class ModularCrowdRenderer : MonoBehaviour
         BuildServiceMap();
         ResolveInterchangeables();
         SortModulesTopologically();
+        ComputeActiveModules();
         InitializeModules();
         _lastModuleHash = ComputeModuleHash();
     }
@@ -263,16 +243,76 @@ public class ModularCrowdRenderer : MonoBehaviour
         }
     }
 
+    private void ComputeActiveModules()
+    {
+        var dead = new HashSet<CrowdModule>();
+        foreach (var m in _modules)
+        {
+            if (!m.Enabled)
+                dead.Add(m);
+        }
+
+        bool changed = true;
+        while (changed)
+        {
+            changed = false;
+
+            foreach (var m in _modules)
+            {
+                if (dead.Contains(m))
+                    continue;
+
+                foreach (var depType in m.DependsOn)
+                {
+                    if (FindLiveProvider(depType, dead) == null)
+                    {
+                        dead.Add(m);
+                        changed = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        _activeModules.Clear();
+        foreach (var m in _modules)
+            _activeModules[m] = !dead.Contains(m);
+    }
+
+    private CrowdModule FindLiveProvider(Type depType, HashSet<CrowdModule> dead)
+    {
+        foreach (var p in _modules)
+        {
+            if (!p.Enabled || dead.Contains(p))
+                continue;
+
+            if (p.GetType() == depType || p.InterchangeableWith.Contains(depType))
+                return p;
+        }
+
+        return null;
+    }
+
     private void InitializeModules()
     {
+        _initializedModules.Clear();
+
         foreach (var m in _sortedModules)
         {
+            if (!_activeModules[m])
+                continue;
+
             if (_serviceMap.TryGetValue(m, out var svc))
                 svc.OnInitialize(Context, m);
+
+            _initializedModules.Add(m);
         }
 
         foreach (var m in _sortedModules)
         {
+            if (!_activeModules[m])
+                continue;
+
             if (_serviceMap.TryGetValue(m, out var svc))
                 svc.OnValidate(Context, m);
         }
@@ -283,11 +323,13 @@ public class ModularCrowdRenderer : MonoBehaviour
         if (_sortedModules == null)
             return;
 
-        foreach (var m in _sortedModules)
+        foreach (var m in _initializedModules)
         {
             if (_serviceMap.TryGetValue(m, out var svc))
                 svc.OnDispose(Context, m);
         }
+
+        _initializedModules.Clear();
     }
 
     private int ComputeModuleHash()
@@ -325,6 +367,9 @@ public class ModularCrowdRenderer : MonoBehaviour
         {
             foreach (var m in _sortedModules ?? _modules)
             {
+                if (!_activeModules.TryGetValue(m, out bool active) || !active)
+                    continue;
+
                 if (_serviceMap != null && _serviceMap.TryGetValue(m, out var svc))
                     svc.OnValidate(Context, m);
             }
@@ -372,7 +417,7 @@ public class ModularCrowdRenderer : MonoBehaviour
 
         foreach (var m in _sortedModules)
         {
-            if (!m.Enabled && !HasEnabledDependent(m))
+            if (!_activeModules[m])
                 continue;
 
             if (_serviceMap.TryGetValue(m, out var svc))
@@ -386,7 +431,7 @@ public class ModularCrowdRenderer : MonoBehaviour
 
         foreach (var m in _sortedModules)
         {
-            if (!m.Enabled && !HasEnabledDependent(m))
+            if (!_activeModules[m])
                 continue;
 
             if (_serviceMap.TryGetValue(m, out var svc))
