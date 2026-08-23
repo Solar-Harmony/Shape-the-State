@@ -32,7 +32,7 @@ public class AutoPlayWindow : EditorWindow
     private Label _delayLabel;
     private VisualElement _controlsArea;
 
-    [MenuItem("Tools/Shape the State/Auto Play")]
+    [MenuItem("Shape the State/Auto Play")]
     private static void OpenWindow()
     {
         var wnd = GetWindow<AutoPlayWindow>();

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using ArtificeToolkit.Editor;
-using ShapeTheState.SizePolicy.Editor;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -19,7 +18,6 @@ namespace SolarHarmony.Config
 
         // Default size policy applied to config fields without an explicit [SizePolicy].
         // Annotated fields override it per-field. Toggle/slider special cases still apply.
-        private const SizePolicy DefaultPolicy = SizePolicy.Maximum;
         private const int DefaultSizeHint = 16;
 
         private static readonly Color BoxBackground = new(0.16f, 0.16f, 0.18f, 1f);
@@ -50,9 +48,6 @@ namespace SolarHarmony.Config
         {
             public VisualElement Container;
             public string Name;
-            public bool HasSizePolicy;
-            public SizePolicy? Policy;
-            public int SizeHint;
         }
 
         public override VisualElement CreateInspectorGUI()
@@ -115,9 +110,7 @@ namespace SolarHarmony.Config
             root.Add(_contentContainer);
 
             BuildConfigs();
-            // Fix field layout once the tree is attached/laid out (PropertyField internals
-            // are created lazily on bind, so they only exist after the first layout pass).
-            root.schedule.Execute(() => ApplyLayouts()).ExecuteLater(0);
+
 
             // Keep in sync when GameConfigSync adds/removes references without touching
             // this inspector.
@@ -146,96 +139,6 @@ namespace SolarHarmony.Config
                 return AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(c));
             }));
         }
-
-        // ---- Box content layout ------------------------------------------------
-        //
-        // Field sizing is driven by SizePolicy, not by sniffing Unity's USS classes:
-        //   - Annotated fields ([SizePolicy]) are styled by Artifice_CustomAttributeDrawer_SizePolicy.
-        //   - Un-annotated fields get a single configurable DefaultPolicy (applied here).
-        //   - Aligned fields are coordinated per box: all use the max SizeHint among their
-        //     aligned siblings.
-        //   - A policy-agnostic hygiene guard keeps every direct box child inside the column.
-        // Dynamic fields created later (list rows) are picked up by the box geometry events.
-
-        private void ApplyLayouts()
-        {
-            foreach (var element in _configElements)
-                ApplyLayouts(element);
-        }
-
-        private void ApplyLayouts(ConfigUIElement element)
-        {
-            // Box hygiene: direct children must not overflow the column.
-            foreach (var child in element.Box.Children())
-            {
-                child.style.flexShrink = 1;
-                child.style.maxWidth = Length.Percent(100);
-            }
-
-            ApplyAligned(element);
-            ApplyDefaultPolicy(element);
-        }
-
-        private void ApplyDefaultPolicy(ConfigUIElement element)
-        {
-            foreach (var prop in element.Properties)
-            {
-                if (prop.HasSizePolicy)
-                    continue;
-
-                ApplyToTree(prop.Container, field => SizePolicyStyles.Apply(
-                    field, DefaultPolicy, SizePolicyStyles.SizeHintToPx(DefaultSizeHint, field)));
-            }
-        }
-
-        private void ApplyAligned(ConfigUIElement element)
-        {
-            int maxHint = 0;
-            var aligned = new List<PropertyUIElement>();
-            foreach (var prop in element.Properties)
-            {
-                if (prop.Policy == SizePolicy.Aligned)
-                {
-                    aligned.Add(prop);
-                    if (prop.SizeHint > maxHint)
-                        maxHint = prop.SizeHint;
-                }
-            }
-
-            if (aligned.Count == 0 || maxHint <= 0)
-                return;
-
-            // No _styledFields guard here: the drawer applies the field's own (smaller) hint
-            // on bind, so Aligned must re-apply the shared max on every layout to stay the
-            // last writer.
-            int maxPx = SizePolicyStyles.SizeHintToPx(maxHint);
-            foreach (var prop in aligned)
-                ApplyToTree(prop.Container, field => SizePolicyStyles.Apply(field, SizePolicy.Aligned, maxPx), useGuard: false);
-        }
-
-        private void ApplyToTree(VisualElement root, Func<VisualElement, bool> apply, bool useGuard = true)
-        {
-            var stack = new Stack<VisualElement>();
-            foreach (var child in root.Children())
-                stack.Push(child);
-
-            while (stack.Count > 0)
-            {
-                var element = stack.Pop();
-
-                bool isField = element.name == "RangeField" || element.ClassListContains("unity-base-field");
-                if (isField && (!useGuard || !_styledFields.Contains(element)))
-                {
-                    if (apply(element) && useGuard)
-                        _styledFields.Add(element);
-                }
-
-                foreach (var child in element.Children())
-                    stack.Push(child);
-            }
-        }
-
-        // ---- Build --------------------------------------------------------------
 
         private void BuildConfigs()
         {
@@ -313,10 +216,7 @@ namespace SolarHarmony.Config
             });
 
             element.Box = box;
-
-            // Fix field layout whenever the box lays out (idempotent); PropertyField
-            // internals are created lazily on bind, so they only exist after layout.
-            box.RegisterCallback<GeometryChangedEvent>(_ => ApplyLayouts(element));
+            
 
             var configSo = new SerializedObject(config);
             element.SerializedObject = configSo;
@@ -329,7 +229,6 @@ namespace SolarHarmony.Config
             while (it.NextVisible(false))
             {
                 var prop = it.Copy();
-                var sizePolicy = prop.GetCustomAttributes().OfType<SizePolicyAttribute>().FirstOrDefault();
 
                 var propContainer = _drawer.CreatePropertyGUI(prop);
                 if (propContainer == null)
@@ -340,9 +239,6 @@ namespace SolarHarmony.Config
                 {
                     Container = propContainer,
                     Name = it.displayName.ToLower(),
-                    HasSizePolicy = sizePolicy != null,
-                    Policy = sizePolicy?.SizePolicy,
-                    SizeHint = sizePolicy?.SizeHint ?? 0
                 });
             }
         }
