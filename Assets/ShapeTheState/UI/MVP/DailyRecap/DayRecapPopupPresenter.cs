@@ -38,7 +38,11 @@ public class DayRecapPopupPresenter(
         gameplayController.OnDayEndAcknowledged -= HandleAcknowledged;
     }
 
-    private void HandleAcknowledged() => _hidePending = true;
+    private void HandleAcknowledged()
+    {
+        _hidePending = true;
+        view.Hide();
+    }
 
     private async UniTaskVoid InitializeSnapshotAsync()
     {
