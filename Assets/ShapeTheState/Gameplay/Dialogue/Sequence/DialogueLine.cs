@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
+using SolarHarmony.ArtificeToolkitExtensions;
 using CleanLocalizedStringInspector;
 using ShapeTheState.Gameplay.Dialogue.Localization;
 using ShapeTheState.Gameplay.World.Conditions;

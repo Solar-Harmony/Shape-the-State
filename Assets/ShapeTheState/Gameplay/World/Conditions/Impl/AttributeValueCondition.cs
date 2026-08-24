@@ -1,5 +1,6 @@
 using System;
 using ArtificeToolkit.Attributes;
+using SolarHarmony.ArtificeToolkitExtensions;
 using ShapeTheState.Gameplay.World.Attributes;
 using ShapeTheState.Utils.Maths;
 

@@ -1,5 +1,6 @@
 ﻿using System;
 using ArtificeToolkit.Attributes;
+using SolarHarmony.ArtificeToolkitExtensions;
 using ShapeTheState.Gameplay.Dialogue.Localization;
 using ShapeTheState.Gameplay.GameplayLoop;
 using UnityEngine.Localization;

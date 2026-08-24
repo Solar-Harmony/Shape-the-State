@@ -16,10 +16,6 @@ namespace SolarHarmony.Config
         private const float BoxGap = 8f;
         private const float SidePadding = 20f;
 
-        // Default size policy applied to config fields without an explicit [SizePolicy].
-        // Annotated fields override it per-field. Toggle/slider special cases still apply.
-        private const int DefaultSizeHint = 16;
-
         private static readonly Color BoxBackground = new(0.16f, 0.16f, 0.18f, 1f);
         private static readonly Color BoxBorder = new(0.29f, 0.29f, 0.32f, 1f);
         private static readonly Color ChipIdle = new(0.22f, 0.22f, 0.25f, 1f);
@@ -33,7 +29,6 @@ namespace SolarHarmony.Config
         private string _lastSignature = "";
         private string _searchQuery = "";
         private string _activeCategory;
-        private readonly HashSet<VisualElement> _styledFields = new();
 
         private class ConfigUIElement
         {
@@ -144,7 +139,6 @@ namespace SolarHarmony.Config
         {
             _configElements.Clear();
             _contentContainer?.Clear();
-            _styledFields.Clear();
 
             var configs = (target as ConfigRegistry)?.Configs;
             if (configs != null)
@@ -216,7 +210,6 @@ namespace SolarHarmony.Config
             });
 
             element.Box = box;
-            
 
             var configSo = new SerializedObject(config);
             element.SerializedObject = configSo;

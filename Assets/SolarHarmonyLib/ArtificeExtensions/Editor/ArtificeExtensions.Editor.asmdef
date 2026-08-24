@@ -1,0 +1,20 @@
+{
+    "name": "ArtificeExtensions.Editor",
+    "references": [
+        "GUID:229a50304fb847828dc71a0c4b9c94f7",
+        "GUID:5fd66a224615de3478ea1a23e7e87a2b",
+        "GUID:bb2b36e553b3dcb4f83b3babae58fa1a",
+        "UnityEditor.GraphView"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

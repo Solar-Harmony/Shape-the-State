@@ -1,6 +1,7 @@
 using System;
 using System.Text;
 using ArtificeToolkit.Attributes;
+using SolarHarmony.ArtificeToolkitExtensions;
 using BandoWare.GameplayTags;
 using ShapeTheState.Gameplay.Dialogue;
 

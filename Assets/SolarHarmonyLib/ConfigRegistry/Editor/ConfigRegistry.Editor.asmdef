@@ -3,9 +3,7 @@
     "references": [
         "GUID:56b18d6775f1452e867bbd51985a54ac",
         "GUID:5fd66a224615de3478ea1a23e7e87a2b",
-        "GUID:bb2b36e553b3dcb4f83b3babae58fa1a",
-        "GUID:af49cbff73354d81b052a2e85c737978",
-        "GUID:eda6f01a244c482a96f7c82c52546359"
+        "GUID:bb2b36e553b3dcb4f83b3babae58fa1a"
     ],
     "includePlatforms": [
         "Editor"

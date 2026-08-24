@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
+using SolarHarmony.ArtificeToolkitExtensions;
 using UnityEngine;
 
 namespace ShapeTheState.Gameplay.World.Conditions;

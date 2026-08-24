@@ -1,5 +1,6 @@
 ﻿using System;
 using ArtificeToolkit.Attributes;
+using SolarHarmony.ArtificeToolkitExtensions;
 using ShapeTheState.Gameplay.Milestone;
 
 namespace ShapeTheState.Gameplay.World.SideEffects.Impl;

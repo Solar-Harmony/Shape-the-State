@@ -17,9 +17,11 @@
     "GUID:c11d51af34e641deab67b681cb3137b4",
     "GUID:e8e68e27c43175b4a87a3a4e0bdbc5e0",
     "GUID:a6962e9c142b48beafb3b6bb067d5f5b",
-    "Unity.Localization.Editor",
-    "Unity.Localization"
-  ],
+        "Unity.Localization.Editor",
+        "Unity.Localization",
+        "GUID:3ff4ec6018f6c0f42972300fb1ba50e1",
+        "GUID:2c0c48f2e00acc24a8a318c0ad9dfec5"
+    ],
   "includePlatforms": [
     "Editor"
   ],
