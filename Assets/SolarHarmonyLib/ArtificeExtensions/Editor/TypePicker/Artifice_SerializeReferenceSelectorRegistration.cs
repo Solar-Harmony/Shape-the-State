@@ -9,6 +9,7 @@ using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+#if CUSTOM_ARTIFICE
 namespace SolarHarmony.ArtificeToolkitExtensions.Editor
 {
     /// <summary>
@@ -121,3 +122,4 @@ namespace SolarHarmony.ArtificeToolkitExtensions.Editor
         }
     }
 }
+#endif

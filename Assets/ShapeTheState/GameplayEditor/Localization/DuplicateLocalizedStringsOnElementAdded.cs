@@ -11,6 +11,7 @@ using UnityEngine.Localization.Tables;
 
 namespace ShapeTheState.GameplayEditor.Localization;
 
+#if CUSTOM_ARTIFICE
 /// <summary>
 /// When a new element is added to (or pasted onto) an array in an Artifice list, Unity clones the previous
 /// element's data, so every <see cref="LocalizedString"/> in the clone keeps the previous element's table-entry
@@ -119,3 +120,4 @@ internal static class DuplicateLocalizedStringsOnElementAdded
         return null;
     }
 }
+#endif
