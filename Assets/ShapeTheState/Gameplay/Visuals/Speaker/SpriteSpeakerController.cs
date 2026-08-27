@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Threading;
-using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.Visuals;
@@ -14,28 +13,34 @@ public class SpriteSpeakerController : MonoBehaviour
     [SerializeField] private SpriteRenderer _spriteRenderer;
     [SerializeField] private SpriteRenderer _reflectionRenderer;
     [SerializeField] private Transform _speechBubble;
+    [SerializeField] private Transform _visualRoot;
     [SerializeField] private ViewportEdgeAnchor _edgeAnchor;
 
     [Inject] private SpriteSpeakerControllerConfig _config;
-    [Inject] private ResponsiveViewportService _service;
 
     private SpeakerSO _speakerSO;
-    private Vector3 _spriteRestPosition;
-    private Quaternion _spriteRestRotation;
+    private Vector3 _visualRootRestPosition;
+    private Quaternion _visualRootRestRotation;
     private Vector3 _reflectionRestPosition;
     private Quaternion _reflectionRestRotation;
-    private CancellationTokenSource _floatCts;
     private Vector3 _bubbleRestPosition;
 
-    [BoxGroup("Floating")]
-    [SerializeField, MeasureUnit("s")]
+    private CancellationTokenSource _floatCts;
     private float _floatIntensity;
     private bool _floatFadingOut;
     private bool _isOnScreen;
+    private bool _isWalking;
 
-    private Vector3 _onScreenPosition;
-    private Vector3 _offScreenPosition;
-    private Bounds _currentBounds;
+    private void Awake()
+    {
+        _edgeAnchor ??= GetComponent<ViewportEdgeAnchor>();
+
+        _visualRootRestPosition = _visualRoot.localPosition;
+        _visualRootRestRotation = _visualRoot.localRotation;
+        _reflectionRestPosition = _reflectionRenderer.transform.localPosition;
+        _reflectionRestRotation = _reflectionRenderer.transform.localRotation;
+        _bubbleRestPosition = _speechBubble.localPosition;
+    }
 
     private void Update()
     {
@@ -43,15 +48,14 @@ public class SpriteSpeakerController : MonoBehaviour
             _speechBubble.localPosition = _bubbleRestPosition + _speakerSO.SpeechBubblePositionOffset;
     }
 
-    private void Awake()
+    private void LateUpdate()
     {
-        _edgeAnchor = GetComponent<ViewportEdgeAnchor>();
-        
-        _spriteRestPosition = _spriteRenderer.transform.localPosition;
-        _spriteRestRotation = _spriteRenderer.transform.localRotation;
-        _reflectionRestPosition = _reflectionRenderer.transform.localPosition;
-        _reflectionRestRotation = _reflectionRenderer.transform.localRotation;
-        _bubbleRestPosition = _speechBubble.localPosition;
+        if (_isOnScreen && !_isWalking)
+        {
+            Vector3 localPosition = transform.localPosition;
+            localPosition.x = ToLocal(_edgeAnchor.PositionOnStage).x;
+            transform.localPosition = localPosition;
+        }
     }
 
     private void OnDestroy()
@@ -64,41 +68,10 @@ public class SpriteSpeakerController : MonoBehaviour
         _speakerSO = speaker;
         _spriteRenderer.sprite = speaker.Avatar;
         _reflectionRenderer.sprite = speaker.Avatar;
-        _currentBounds = _service.ComputeActorBounds(gameObject);
         ApplySpriteScale(speaker.Avatar);
-        RecalculatePositions();
-    }
 
-    private void RecalculatePositions()
-    {
-        _edgeAnchor.AdditionalOffset = _speakerSO.PositionOffset;
-
-        Vector3 worldOn = _edgeAnchor.PositionOnStage;
-        Vector3 worldOff = _edgeAnchor.PositionOffStage;
-
-        _onScreenPosition = ToLocal(worldOn);
-        _offScreenPosition = ToLocal(worldOff);
-    }
-
-    private Vector3 ToLocal(Vector3 worldPosition)
-    {
-        return transform.parent != null ? transform.parent.InverseTransformPoint(worldPosition) : worldPosition;
-    }
-
-    private void ApplySpriteScale(Sprite sprite)
-    {
-        if (!sprite)
-            throw new ArgumentNullException(nameof(sprite));
-
-        if (_config.TargetHeightUnits <= 0f)
-            throw new ArgumentOutOfRangeException(nameof(_config.TargetHeightUnits));
-
-        float nativeHeight = sprite.bounds.size.y;
-        float scale = _config.TargetHeightUnits / nativeHeight;
-        _spriteRenderer.transform.localScale = new Vector3(scale, scale, 1f);
-
-        float reflectionScaleY = Mathf.Sign(_reflectionRenderer.transform.localScale.y) * scale;
-        _reflectionRenderer.transform.localScale = new Vector3(scale, reflectionScaleY, 1f);
+        _edgeAnchor.AdditionalOffset = speaker.PositionOffset;
+        _edgeAnchor.Recalculate();
     }
 
     public void SetMouthOpen(bool open)
@@ -113,16 +86,12 @@ public class SpriteSpeakerController : MonoBehaviour
 
     public async UniTask WalkOnScreen(CancellationToken ct = default)
     {
-        if (_edgeAnchor != null)
-            _edgeAnchor.SnapEnabled = false;
-
+        _isWalking = true;
         _spriteRenderer.flipX = false;
-        await WalkToPositionAsync(_offScreenPosition, _onScreenPosition, ct);
+        await WalkAsync(ToLocal(_edgeAnchor.PositionOffStage), ToLocal(_edgeAnchor.PositionOnStage), ct);
 
         _isOnScreen = true;
-
-        if (_edgeAnchor != null)
-            _edgeAnchor.SnapEnabled = true;
+        _isWalking = false;
 
         if (_speakerSO.FloatingConfig is { Enabled: true })
             StartFloating();
@@ -130,14 +99,57 @@ public class SpriteSpeakerController : MonoBehaviour
 
     public async UniTask WalkOffScreen(CancellationToken ct = default)
     {
+        _isWalking = true;
         await StopFloatingAsync();
         _isOnScreen = false;
         _spriteRenderer.flipX = true;
 
-        if (_edgeAnchor != null)
-            _edgeAnchor.SnapEnabled = false;
+        await WalkAsync(transform.localPosition, ToLocal(_edgeAnchor.PositionOffStage), ct);
+        _isWalking = false;
+    }
 
-        await WalkToPositionAsync(transform.localPosition, _offScreenPosition, ct);
+    private void ApplySpriteScale(Sprite sprite)
+    {
+        if (!sprite)
+            throw new ArgumentNullException(nameof(sprite));
+
+        if (_config.TargetHeightUnits <= 0f)
+            throw new ArgumentOutOfRangeException(nameof(_config.TargetHeightUnits));
+
+        float scale = _config.TargetHeightUnits / sprite.bounds.size.y;
+        _spriteRenderer.transform.localScale = new Vector3(scale, scale, 1f);
+        _reflectionRenderer.transform.localScale = new Vector3(scale, Mathf.Sign(_reflectionRenderer.transform.localScale.y) * scale, 1f);
+    }
+
+    private Vector3 ToLocal(Vector3 worldPosition)
+    {
+        return transform.parent != null ? transform.parent.InverseTransformPoint(worldPosition) : worldPosition;
+    }
+
+    private async UniTask WalkAsync(Vector3 start, Vector3 end, CancellationToken ct)
+    {
+        float elapsed = 0f;
+        float speedMultiplier = 1f;
+
+        while (elapsed < _config.MoveDurationSecs)
+        {
+            if (ct.IsCancellationRequested)
+                speedMultiplier = Mathf.Max(speedMultiplier, 8f);
+
+            elapsed += Time.deltaTime * speedMultiplier;
+
+            float alpha = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / _config.MoveDurationSecs));
+            float bob = Mathf.Sin(elapsed * _config.WalkBobFrequency) * _config.WalkBobAmplitude
+                * Mathf.Clamp01((1f - alpha) / 0.3f);
+
+            transform.localPosition = Vector3.Lerp(start, end, alpha);
+            _visualRoot.localRotation = _visualRootRestRotation * Quaternion.Euler(0f, 0f, bob);
+
+            await UniTask.Yield(PlayerLoopTiming.Update, this.GetCancellationTokenOnDestroy());
+        }
+
+        transform.localPosition = end;
+        _visualRoot.localRotation = _visualRootRestRotation;
     }
 
     private void StartFloating()
@@ -147,18 +159,6 @@ public class SpriteSpeakerController : MonoBehaviour
         _floatFadingOut = false;
         _floatCts = new CancellationTokenSource();
         FloatLoop(_floatCts.Token).Forget();
-    }
-
-    private void StopFloating()
-    {
-        if (_floatCts == null)
-            return;
-
-        _floatCts.Cancel();
-        _floatCts.Dispose();
-        _floatCts = null;
-
-        ResetSpriteTransform();
     }
 
     private async UniTask StopFloatingAsync()
@@ -174,18 +174,26 @@ public class SpriteSpeakerController : MonoBehaviour
         StopFloating();
     }
 
-    private void ResetSpriteTransform()
+    private void StopFloating()
     {
-        _spriteRenderer.transform.localPosition = _spriteRestPosition;
-        _spriteRenderer.transform.localRotation = _spriteRestRotation;
+        if (_floatCts == null)
+            return;
+
+        _floatCts.Cancel();
+        _floatCts.Dispose();
+        _floatCts = null;
+
+        _visualRoot.localPosition = _visualRootRestPosition;
+        _visualRoot.localRotation = _visualRootRestRotation;
         _reflectionRenderer.transform.localPosition = _reflectionRestPosition;
         _reflectionRenderer.transform.localRotation = _reflectionRestRotation;
     }
 
     private async UniTaskVoid FloatLoop(CancellationToken ct)
     {
-        var config = _speakerSO.FloatingConfig;
+        SpeakerFloatingConfig config = _speakerSO.FloatingConfig;
         float elapsed = 0f;
+
         while (!ct.IsCancellationRequested)
         {
             elapsed += Time.deltaTime;
@@ -196,52 +204,12 @@ public class SpriteSpeakerController : MonoBehaviour
             float yOffset = Mathf.Sin(elapsed * config.Frequency * Mathf.PI * 2f) * config.Amplitude * _floatIntensity;
             float sway = Mathf.Sin(elapsed * config.SwayFrequency * Mathf.PI * 2f) * config.SwayAngle * _floatIntensity;
 
-            Vector3 pos = _spriteRestPosition + new Vector3(0f, yOffset, 0f);
-            Quaternion rot = _spriteRestRotation * Quaternion.Euler(0f, 0f, sway);
-
-            _spriteRenderer.transform.localPosition = pos;
-            _spriteRenderer.transform.localRotation = rot;
-            _reflectionRenderer.transform.localPosition = _reflectionRestPosition + new Vector3(0f, -yOffset, 0f);
-            _reflectionRenderer.transform.localRotation = _reflectionRestRotation * Quaternion.Euler(0f, 0f, -sway);
+            _visualRoot.localPosition = _visualRootRestPosition + new Vector3(0f, yOffset, 0f);
+            _visualRoot.localRotation = _visualRootRestRotation * Quaternion.Euler(0f, 0f, sway);
+            _reflectionRenderer.transform.localPosition = _reflectionRestPosition + new Vector3(0f, -2f * yOffset, 0f);
+            _reflectionRenderer.transform.localRotation = _reflectionRestRotation * Quaternion.Euler(0f, 0f, -2f * sway);
 
             await UniTask.Yield(PlayerLoopTiming.Update, ct);
         }
-    }
-
-    private async UniTask WalkToPositionAsync(Vector2 start, Vector2 end, CancellationToken ct = default)
-    {
-        await WalkToPositionWithDurationAsync(start, end, _config.MoveDurationSecs, ct);
-    }
-
-    private async UniTask WalkToPositionWithDurationAsync(Vector2 start, Vector2 end, float duration, CancellationToken ct = default)
-    {
-        float timeElapsedSecs = 0.0f;
-        float speedMul = 1f;
-
-        while (timeElapsedSecs < duration)
-        {
-            if (ct.IsCancellationRequested)
-                speedMul = Mathf.Max(speedMul, 8f);
-
-            timeElapsedSecs += Time.deltaTime * speedMul;
-
-            float alpha = Mathf.Clamp01(timeElapsedSecs / duration);
-            alpha = Mathf.SmoothStep(0f, 1f, alpha);
-            Vector3 newPosition = Vector3.Lerp(start, end, alpha);
-
-            float rotationZ = Mathf.Sin(timeElapsedSecs * _config.WalkBobFrequency) * _config.WalkBobAmplitude;
-
-            float bobFade = Mathf.Clamp01((1f - alpha) / 0.3f);
-            rotationZ *= bobFade;
-
-            Quaternion newRotation = Quaternion.Euler(0f, 0f, rotationZ);
-
-            transform.localPosition = newPosition;
-            transform.localRotation = newRotation;
-            await UniTask.Yield(PlayerLoopTiming.Update, this.GetCancellationTokenOnDestroy());
-        }
-
-        transform.localPosition = end;
-        transform.localRotation = Quaternion.identity;
     }
 }

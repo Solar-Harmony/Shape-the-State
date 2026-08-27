@@ -1,69 +1,55 @@
-using System;
 using UnityEngine;
 using Zenject;
 
 namespace ShapeTheState.Gameplay.Visuals;
 
 /// <summary>
-/// Keeps an object anchored to an edge of the camera viewport even if it changes size. 
+/// Keeps two anchor transforms snapped to an edge of the camera viewport,
+/// providing the desired on- and off-stage positions for an object.
 /// </summary>
 public class ViewportEdgeAnchor : MonoBehaviour
 {
-    public enum Edge { Left, Right }
-
-    [SerializeField] private GameObject _obj;
-    [SerializeField] private Edge _edge;
+    [SerializeField] private Transform _onStageTarget;
+    [SerializeField] private Transform _offStageTarget;
+    [SerializeField] private Renderer _boundsSource;
+    [SerializeField] private ViewportEdge _edge;
     [SerializeField] private float _edgeOffset;
     [SerializeField] private float _offScreenMargin = 2f;
+
     [Inject] private Camera _camera;
+    [Inject] private ResponsiveViewportService _viewport;
 
-    public bool SnapEnabled { get; set; } = true;
-    public Vector3 AdditionalOffset { get; set; }
     public float PositionScale { get; set; } = 1f;
+    public Vector3 AdditionalOffset { get; set; }
 
-    public Vector3 PositionOnStage => CalculatePosition(true) + AdditionalOffset;
-    public Vector3 PositionOffStage => CalculatePosition(false);
+    public Vector3 PositionOnStage => _onStageTarget != null ? _onStageTarget.position : transform.position;
+    public Vector3 PositionOffStage => _offStageTarget != null ? _offStageTarget.position : transform.position;
 
-    private Vector3 CalculatePosition(bool onScreen)
+    private void LateUpdate() => Recalculate();
+
+    public void Recalculate()
     {
-        if (_obj == null)
-            throw new ArgumentNullException(nameof(_obj));
-
-        float scale = Mathf.Max(PositionScale, 0.001f);
-        Bounds bounds = _obj.;
-        float halfWidth = bounds.extents.x;
-        float localOffsetX = bounds.center.x - transform.position.x;
-
-        float halfFrustum = _camera.orthographicSize * _camera.aspect * scale;
-        float edgeX = _edge == Edge.Left
-            ? _camera.transform.position.x - halfFrustum
-            : _camera.transform.position.x + halfFrustum;
-
-        float offset = onScreen ? _edgeOffset : _offScreenMargin;
-
-        float x;
-        if (_edge == Edge.Left)
-        {
-            x = onScreen
-                ? edgeX + offset + halfWidth - localOffsetX
-                : edgeX - offset - halfWidth - localOffsetX;
-        }
-        else
-        {
-            x = onScreen
-                ? edgeX - offset - halfWidth - localOffsetX
-                : edgeX + offset + halfWidth - localOffsetX;
-        }
-
-        return new Vector3(x, transform.position.y, transform.position.z);
-    }
-
-    private void LateUpdate()
-    {
-        if (!SnapEnabled)
+        var renderer = _boundsSource != null ? _boundsSource : GetComponentInChildren<Renderer>();
+        if (renderer == null)
             return;
 
-        Vector3 target = PositionOnStage;
-        transform.position = new Vector3(target.x, transform.position.y, transform.position.z);
+        Bounds bounds = renderer.bounds;
+        if (renderer is SpriteRenderer spriteRenderer && spriteRenderer.sprite != null)
+        {
+            Vector3 size = bounds.size;
+            size.x = spriteRenderer.sprite.bounds.size.x * Mathf.Abs(spriteRenderer.transform.lossyScale.x);
+            bounds.size = size;
+        }
+
+        Vector3 anchor = transform.position;
+
+        if (_onStageTarget != null)
+            _onStageTarget.position = _viewport.ComputeEdgePosition(
+                _camera, _edge, bounds, anchor, _edgeOffset, _offScreenMargin, onStage: true, PositionScale)
+                + AdditionalOffset;
+
+        if (_offStageTarget != null)
+            _offStageTarget.position = _viewport.ComputeEdgePosition(
+                _camera, _edge, bounds, anchor, _edgeOffset, _offScreenMargin, onStage: false, PositionScale);
     }
 }

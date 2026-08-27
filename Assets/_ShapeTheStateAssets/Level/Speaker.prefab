@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2335479991988828342
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7977861821219818770}
+  m_Layer: 0
+  m_Name: Speaker On Stage Position
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7977861821219818770
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2335479991988828342}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -9.605216, y: 1.9992757, z: 0}
+  m_LocalScale: {x: 1.4487505, y: 1.4487505, z: 1.4487505}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4581187654898572685}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2899326591244363208
 GameObject:
   m_ObjectHideFlags: 0
@@ -26,11 +57,11 @@ Transform:
   m_GameObject: {fileID: 2899326591244363208}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.44911256, y: -8.156466, z: 0}
-  m_LocalScale: {x: 0.8030134, y: -0.8030134, z: 0.8030134}
+  m_LocalPosition: {x: 0.44911256, y: -8.1564665, z: 0}
+  m_LocalScale: {x: 0.8030135, y: -0.8030135, z: 0.8030135}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4581187654898572685}
+  m_Father: {fileID: 5922029954935253993}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3856053478628138984
 SpriteRenderer:
@@ -77,12 +108,12 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -2129750737
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -5660033425556319644, guid: 99ddb21da63ef514bbb584d165c52be5, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.2627451}
+  m_Color: {r: 0.88140154, g: 0.8687783, b: 0.7067842, a: 0.2627451}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -91,6 +122,37 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &4225301703619188073
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2272818328771620612}
+  m_Layer: 0
+  m_Name: Speaker Off Stage Position
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2272818328771620612
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4225301703619188073}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -9.605216, y: 1.9992757, z: 0}
+  m_LocalScale: {x: 1.4487505, y: 1.4487505, z: 1.4487505}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4581187654898572685}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5019458733162084431
 GameObject:
   m_ObjectHideFlags: 0
@@ -116,12 +178,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5019458733162084431}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.45, y: 0, z: 0}
-  m_LocalScale: {x: 0.80302, y: 0.80302, z: 0.80302}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.4500003, y: 0, z: 0}
+  m_LocalScale: {x: 0.80302006, y: 0.80302006, z: 0.80302006}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4581187654898572685}
+  m_Father: {fileID: 5922029954935253993}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7498163859709308854
 SpriteRenderer:
@@ -168,8 +230,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -2129750737
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -5660033425556319644, guid: 99ddb21da63ef514bbb584d165c52be5, type: 3}
@@ -192,6 +254,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4581187654898572685}
   - component: {fileID: 3158558181447168474}
+  - component: {fileID: 4807321704387056836}
   m_Layer: 0
   m_Name: Speaker
   m_TagString: Untagged
@@ -213,8 +276,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3715947376613952155}
-  - {fileID: 4414421786534336896}
-  - {fileID: 7366940094632402119}
+  - {fileID: 5922029954935253993}
+  - {fileID: 7977861821219818770}
+  - {fileID: 2272818328771620612}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3158558181447168474
@@ -231,13 +295,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Character.SpeakerMovement
   _spriteRenderer: {fileID: 7498163859709308854}
   _reflectionRenderer: {fileID: 3856053478628138984}
-  _onScreenPosition: {fileID: 0}
-  _offScreenPosition: {fileID: 0}
-  _moveDurationSecs: 1.5
-  _walkBobAmplitude: 3
-  _walkBobFrequency: 10
-  _targetHeightUnits: 8.5
-  _floatTransitionSecs: 0.5
+  _speechBubble: {fileID: 3715947376613952155}
+  _visualRoot: {fileID: 5922029954935253993}
+  _edgeAnchor: {fileID: 4807321704387056836}
+--- !u!114 &4807321704387056836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6255002855574180632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16345dc7aebcfd498b356dd7047c3ee9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Character.ThroneRoomEdgeSnapper
+  _onStageTarget: {fileID: 7977861821219818770}
+  _offStageTarget: {fileID: 2272818328771620612}
+  _boundsSource: {fileID: 7498163859709308854}
+  _edge: 1
+  _edgeOffset: 1
+  _offScreenMargin: 2
 --- !u!1 &6270577120723057921
 GameObject:
   m_ObjectHideFlags: 0
@@ -249,6 +327,7 @@ GameObject:
   - component: {fileID: 3715947376613952155}
   - component: {fileID: 28655040481387299}
   - component: {fileID: 4239817885290321012}
+  - component: {fileID: 720984008008805422}
   m_Layer: 0
   m_Name: Speech Popup
   m_TagString: Untagged
@@ -265,7 +344,7 @@ Transform:
   m_GameObject: {fileID: 6270577120723057921}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6.27, y: 5.87, z: 0}
+  m_LocalPosition: {x: 2.98, y: 5.05, z: 0}
   m_LocalScale: {x: 1.4487505, y: 1.4487505, z: 1.4487505}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -303,7 +382,53 @@ MonoBehaviour:
   m_Position: 0
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 715
-  m_WorldSpaceHeight: 247.2
+  m_WorldSpaceHeight: 260
   m_PivotReferenceSize: 0
-  m_Pivot: 0
+  m_Pivot: 8
   m_WorldSpaceCollider: {fileID: 0}
+--- !u!210 &720984008008805422
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6270577120723057921}
+  m_Enabled: 1
+  m_SortingLayerID: -2129750737
+  m_SortingLayer: 3
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
+--- !u!1 &6672991638663903209
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5922029954935253993}
+  m_Layer: 0
+  m_Name: Visual Root
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5922029954935253993
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6672991638663903209}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4414421786534336896}
+  - {fileID: 7366940094632402119}
+  m_Father: {fileID: 4581187654898572685}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
