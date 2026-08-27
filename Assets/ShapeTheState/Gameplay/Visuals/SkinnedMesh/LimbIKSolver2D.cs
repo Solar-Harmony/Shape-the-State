@@ -4,7 +4,7 @@ namespace ShapeTheState.Gameplay.Character;
 
 [DisallowMultipleComponent]
 [ExecuteAlways]
-public class LimbIK2D : MonoBehaviour
+public class LimbIKSolver2D : MonoBehaviour
 {
     [Tooltip("Proximal bone of the two-bone chain (thigh / upper arm).")]
     [SerializeField] private Transform _upperBone;
@@ -30,6 +30,13 @@ public class LimbIK2D : MonoBehaviour
 
     private void Awake()
     {
+        if (_upperBone == null || _lowerBone == null || _effector == null || _target == null)
+        {
+            Debug.LogError($"{name} requires all 3 bones and target to be set.");
+            enabled = false;
+            return;
+        }
+        
         CaptureGeometry();
         _defaultBendSide = DetectBendSide();
     }
@@ -43,22 +50,19 @@ public class LimbIK2D : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (_upperBone == null || _lowerBone == null || _effector == null || _target == null)
-            return;
         if (_upperLength <= 0f || _lowerLength <= 0f)
             CaptureGeometry();
+        
         if (_defaultBendSide == 0f)
             _defaultBendSide = DetectBendSide();
+        
         Solve();
     }
 
-    private bool CaptureGeometry()
+    private void CaptureGeometry()
     {
-        if (_upperBone == null || _lowerBone == null || _effector == null)
-            return false;
         _upperLength = Vector3.Distance(_upperBone.position, _lowerBone.position);
         _lowerLength = Vector3.Distance(_lowerBone.position, _effector.position);
-        return _upperLength > 0f && _lowerLength > 0f;
     }
 
     private float DetectBendSide()
@@ -88,8 +92,10 @@ public class LimbIK2D : MonoBehaviour
     {
         if (_upperBone == null || _lowerBone == null || _effector == null || _target == null)
             return;
+        
         if (_upperLength <= 0f || _lowerLength <= 0f)
             CaptureGeometry();
+        
         if (_defaultBendSide == 0f)
             _defaultBendSide = DetectBendSide();
 

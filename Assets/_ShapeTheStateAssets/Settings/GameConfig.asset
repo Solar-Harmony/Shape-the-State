@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::ShapeTheState.Config.GameConfigInstaller
   Configs:
-  - {fileID: 11400000, guid: dac1d2224875e98448c3068cc506937d, type: 2}
-  - {fileID: 11400000, guid: 9cea08c69d288a14abd4328be20ea133, type: 2}
-  - {fileID: 11400000, guid: efb6e27a599bd5b409ff60ddbc428917, type: 2}
-  - {fileID: 11400000, guid: b093c7c915c2d164890bdfb6ba68ab49, type: 2}
-  - {fileID: 11400000, guid: 20ca15d398f73b645a420db0aedb33f3, type: 2}
-  - {fileID: 11400000, guid: 30ce11da7274f0c4d91732b88981c4fa, type: 2}
-  - {fileID: 11400000, guid: 1de4d68475fada84d9fae32cc83700fd, type: 2}
-  - {fileID: 11400000, guid: 6392ebe1ecdff5348807cd94ec4524f4, type: 2}
   - {fileID: 11400000, guid: 43e71fdbbe3d95043a34b0670e2458d5, type: 2}
   - {fileID: 11400000, guid: af0439b54c7c1c944a1db5294fd2f22f, type: 2}
+  - {fileID: 11400000, guid: dac1d2224875e98448c3068cc506937d, type: 2}
   - {fileID: 11400000, guid: d08d25b88e75d7041b54d0065b79f620, type: 2}
-  - {fileID: 11400000, guid: c5d005d68e09b3348a529dd05ad65bc1, type: 2}
+  - {fileID: 11400000, guid: b093c7c915c2d164890bdfb6ba68ab49, type: 2}
   - {fileID: 11400000, guid: 27f72315576662749905d5b2e00f29f7, type: 2}
+  - {fileID: 11400000, guid: 30ce11da7274f0c4d91732b88981c4fa, type: 2}
+  - {fileID: 11400000, guid: efb6e27a599bd5b409ff60ddbc428917, type: 2}
+  - {fileID: 11400000, guid: 20ca15d398f73b645a420db0aedb33f3, type: 2}
+  - {fileID: 11400000, guid: 1de4d68475fada84d9fae32cc83700fd, type: 2}
+  - {fileID: 11400000, guid: 9cea08c69d288a14abd4328be20ea133, type: 2}
   - {fileID: 11400000, guid: 94c8afff8f36e104e93cfa758f95afcf, type: 2}
+  - {fileID: 11400000, guid: c5d005d68e09b3348a529dd05ad65bc1, type: 2}
+  - {fileID: 11400000, guid: 6392ebe1ecdff5348807cd94ec4524f4, type: 2}
   _configsFolder: Assets/_ShapeTheStateAssets/Settings/Configs

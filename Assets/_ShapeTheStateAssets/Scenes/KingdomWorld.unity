@@ -462,7 +462,7 @@ Transform:
   m_GameObject: {fileID: 384549270}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.3, y: 0, z: 0}
+  m_LocalPosition: {x: -0.3, y: 2.4, z: 0}
   m_LocalScale: {x: 0.1911381, y: 0.1911381, z: 0.1911381}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -3239,7 +3239,7 @@ Transform:
   m_GameObject: {fileID: 1613033322}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.3, y: 0, z: 0}
+  m_LocalPosition: {x: -0.3, y: -0.981, z: 0}
   m_LocalScale: {x: 0.1650726, y: 0.1650726, z: 0.1650726}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -3382,7 +3382,7 @@ MonoBehaviour:
       type: {class: CrowdSpawnModuleConfig, ns: ShapeTheState.Gameplay.World.Crowd, asm: Gameplay}
       data:
         Enabled: 1
-        PopulationAttribute: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
+        PopulationAttribute: {fileID: 0}
         PopulationPerSprite: 1
         FallbackCount: 200
         TopBias: 2
@@ -3392,7 +3392,7 @@ MonoBehaviour:
       type: {class: PortalCullingModuleConfig, ns: ShapeTheState.Gameplay.World.Crowd, asm: Gameplay}
       data:
         Enabled: 0
-        PortalSpline: {fileID: 321243057}
+        PortalSpline: {fileID: 0}
         SampleCount: 32
     - rid: 9013098808358732066
       type: {class: DepthScaleModuleConfig, ns: ShapeTheState.Gameplay.World.Crowd, asm: Gameplay}

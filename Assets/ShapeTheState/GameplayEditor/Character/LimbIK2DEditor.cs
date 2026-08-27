@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace ShapeTheState.GameplayEditor.Character;
 
-[CustomEditor(typeof(LimbIK2D))]
+[CustomEditor(typeof(LimbIKSolver2D))]
 public class LimbIK2DEditor : Editor
 {
     public override void OnInspectorGUI()
@@ -19,7 +19,7 @@ public class LimbIK2DEditor : Editor
         serializedObject.ApplyModifiedProperties();
     }
 
-    internal static void DrawSolver(LimbIK2D solver, bool primary)
+    internal static void DrawSolver(LimbIKSolver2D solver, bool primary)
     {
         var so = new SerializedObject(solver);
         var upper = so.FindProperty("_upperBone").objectReferenceValue as Transform;
@@ -67,7 +67,7 @@ internal static class LimbIK2DSceneGui
 
     private static void OnSceneGUI(SceneView view)
     {
-        var solvers = Object.FindObjectsByType<LimbIK2D>(FindObjectsSortMode.None);
+        var solvers = Object.FindObjectsByType<LimbIKSolver2D>(FindObjectsSortMode.None);
         if (solvers.Length == 0)
             return;
 

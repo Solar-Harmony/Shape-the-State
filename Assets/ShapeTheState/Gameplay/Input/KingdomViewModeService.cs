@@ -2,6 +2,7 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
 using ShapeTheState.Gameplay.Character;
+using ShapeTheState.Gameplay.Visuals;
 using ShapeTheState.Utils;
 using Zenject;
 
@@ -23,7 +24,7 @@ public class KingdomViewModeService : MonoBehaviour
     private float[] _spriteOriginalAlphas;
     
     [Inject]
-    private ThroneRoomEdgeSnapper[] _edgeSnappers;
+    private ViewportEdgeAnchor[] _edgeSnappers;
 
     private void Start()
     {

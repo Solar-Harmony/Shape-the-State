@@ -3,19 +3,21 @@ using System.Threading;
 using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
+using ShapeTheState.Gameplay.Visuals;
 using UnityEngine;
 using Zenject;
 
 namespace ShapeTheState.Gameplay.Character;
 
-public class SpeakerMovement : MonoBehaviour
+public class SpriteSpeakerController : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer _spriteRenderer;
     [SerializeField] private SpriteRenderer _reflectionRenderer;
     [SerializeField] private Transform _speechBubble;
-    [SerializeField] private ThroneRoomEdgeSnapper _edgeSnapper;
+    [SerializeField] private ViewportEdgeAnchor _edgeAnchor;
 
-    [Inject] private SpeakerMovementConfig _config;
+    [Inject] private SpriteSpeakerControllerConfig _config;
+    [Inject] private ResponsiveViewportService _service;
 
     private SpeakerSO _speakerSO;
     private Vector3 _spriteRestPosition;
@@ -30,11 +32,10 @@ public class SpeakerMovement : MonoBehaviour
     private float _floatIntensity;
     private bool _floatFadingOut;
     private bool _isOnScreen;
-    private float _spriteOriginalAlpha;
-    private float _reflectionOriginalAlpha;
 
     private Vector3 _onScreenPosition;
     private Vector3 _offScreenPosition;
+    private Bounds _currentBounds;
 
     private void Update()
     {
@@ -44,19 +45,13 @@ public class SpeakerMovement : MonoBehaviour
 
     private void Awake()
     {
-        if (_edgeSnapper == null)
-            _edgeSnapper = GetComponent<ThroneRoomEdgeSnapper>();
-
-        if (_edgeSnapper != null)
-            _edgeSnapper.SnapEnabled = false;
-
+        _edgeAnchor = GetComponent<ViewportEdgeAnchor>();
+        
         _spriteRestPosition = _spriteRenderer.transform.localPosition;
         _spriteRestRotation = _spriteRenderer.transform.localRotation;
         _reflectionRestPosition = _reflectionRenderer.transform.localPosition;
         _reflectionRestRotation = _reflectionRenderer.transform.localRotation;
         _bubbleRestPosition = _speechBubble.localPosition;
-        _spriteOriginalAlpha = _spriteRenderer.color.a;
-        _reflectionOriginalAlpha = _reflectionRenderer.color.a;
     }
 
     private void OnDestroy()
@@ -64,26 +59,22 @@ public class SpeakerMovement : MonoBehaviour
         StopFloating();
     }
 
-    public bool IsOnScreen => _isOnScreen;
-
-    public Vector3 SpeechBubblePositionOffset => _speakerSO?.SpeechBubblePositionOffset ?? Vector3.zero;
-
     public void UpdateSpeakerVisuals(SpeakerSO speaker)
     {
         _speakerSO = speaker;
         _spriteRenderer.sprite = speaker.Avatar;
         _reflectionRenderer.sprite = speaker.Avatar;
+        _currentBounds = _service.ComputeActorBounds(gameObject);
         ApplySpriteScale(speaker.Avatar);
         RecalculatePositions();
     }
 
     private void RecalculatePositions()
     {
-        if (_edgeSnapper != null)
-            _edgeSnapper.AdditionalOffset = _speakerSO.PositionOffset;
+        _edgeAnchor.AdditionalOffset = _speakerSO.PositionOffset;
 
-        Vector3 worldOn = _edgeSnapper != null ? _edgeSnapper.ThroneRoomPosition : transform.position;
-        Vector3 worldOff = _edgeSnapper != null ? _edgeSnapper.HiddenPosition : transform.position;
+        Vector3 worldOn = _edgeAnchor.PositionOnStage;
+        Vector3 worldOff = _edgeAnchor.PositionOffStage;
 
         _onScreenPosition = ToLocal(worldOn);
         _offScreenPosition = ToLocal(worldOff);
@@ -120,29 +111,18 @@ public class SpeakerMovement : MonoBehaviour
         _reflectionRenderer.sprite = target;
     }
 
-    public void SetOpacity(float alpha)
-    {
-        Color c = _spriteRenderer.color;
-        c.a = _spriteOriginalAlpha * alpha;
-        _spriteRenderer.color = c;
-
-        c = _reflectionRenderer.color;
-        c.a = _reflectionOriginalAlpha * alpha;
-        _reflectionRenderer.color = c;
-    }
-
     public async UniTask WalkOnScreen(CancellationToken ct = default)
     {
-        if (_edgeSnapper != null)
-            _edgeSnapper.SnapEnabled = false;
+        if (_edgeAnchor != null)
+            _edgeAnchor.SnapEnabled = false;
 
         _spriteRenderer.flipX = false;
         await WalkToPositionAsync(_offScreenPosition, _onScreenPosition, ct);
 
         _isOnScreen = true;
 
-        if (_edgeSnapper != null)
-            _edgeSnapper.SnapEnabled = true;
+        if (_edgeAnchor != null)
+            _edgeAnchor.SnapEnabled = true;
 
         if (_speakerSO.FloatingConfig is { Enabled: true })
             StartFloating();
@@ -154,8 +134,8 @@ public class SpeakerMovement : MonoBehaviour
         _isOnScreen = false;
         _spriteRenderer.flipX = true;
 
-        if (_edgeSnapper != null)
-            _edgeSnapper.SnapEnabled = false;
+        if (_edgeAnchor != null)
+            _edgeAnchor.SnapEnabled = false;
 
         await WalkToPositionAsync(transform.localPosition, _offScreenPosition, ct);
     }

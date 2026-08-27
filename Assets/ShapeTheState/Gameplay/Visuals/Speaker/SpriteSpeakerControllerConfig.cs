@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ShapeTheState.Gameplay.Character;
 
 [RegisterConfig("Visuals")]
-public class SpeakerMovementConfig : ScriptableObject
+public class SpriteSpeakerControllerConfig : ScriptableObject
 {
     public float MoveDurationSecs = 2.5f;
     public float WalkBobAmplitude = 3f;

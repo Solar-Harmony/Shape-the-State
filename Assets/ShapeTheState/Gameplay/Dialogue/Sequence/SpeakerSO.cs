@@ -17,6 +17,9 @@ public class SpeakerSO : ScriptableObject
     public Sprite AvatarSpeak;
     public Vector3 PositionOffset;
     public Vector3 SpeechBubblePositionOffset;
+
+    public bool UseSkinnedMesh = false;
+    public GameObject SkinnedMeshPrefab;
     
     [BoxGroup("Floating")]
     public SpeakerFloatingConfig FloatingConfig;

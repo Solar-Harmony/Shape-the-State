@@ -24,7 +24,7 @@ public class GameplayLoopController(
     GameOutcomeManager outcome,
     GameplayLoopControllerConfig config,
     DialogueSequencePool sequences,
-    SpeakerMovement speakerMovement,
+    SpriteSpeakerController speakerMovement,
     WorldAttributesService attributesService,
     DailyAttributeBonusService dailyBonus,
     SequenceDayScheduler scheduler,

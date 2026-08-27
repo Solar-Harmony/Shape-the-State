@@ -9,7 +9,7 @@ namespace ShapeTheState.UI.Dialogue;
 public class DialogueUIPresenter(
     SpeechBubbleView speechBubble,
     IView<string[]> playerChoices,
-    SpeakerMovement speakerMovement
+    SpriteSpeakerController speakerMovement
 ) : IDialoguePresenter, IPresenter
 {
     private static readonly LocalizedString EnterToSkip = new("GeneralGameplay", "UI.SpeechBubble.EnterToSkip");

@@ -10,6 +10,7 @@ using ShapeTheState.Gameplay.GameplayLoop;
 using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
 using ShapeTheState.Gameplay.Input;
 using ShapeTheState.Gameplay.Milestone;
+using ShapeTheState.Gameplay.Visuals;
 using ShapeTheState.Gameplay.World;
 using ShapeTheState.Gameplay.World.Attributes;
 using ShapeTheState.Gameplay.World.Conditions;
@@ -28,8 +29,8 @@ public class GameplayInstaller : Installer<GameplayInstaller>
     // ReSharper disable Unity.PerformanceAnalysis
     public override void InstallBindings()
     {
-        Container.Bind<SpeakerMovement>().FromComponentInHierarchy().AsSingle().NonLazy();
-        Container.Bind<ThroneRoomEdgeSnapper>().FromComponentsInHierarchy().AsCached();
+        Container.Bind<SpriteSpeakerController>().FromComponentInHierarchy().AsSingle().NonLazy();
+        Container.Bind<ViewportEdgeAnchor>().FromComponentsInHierarchy().AsCached();
         Container.Bind<Camera>().FromComponentInHierarchy().AsSingle();
              
         Container.BindInitializableExecutionOrder<DialogueSequencePool>(50);
