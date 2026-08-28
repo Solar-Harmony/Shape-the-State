@@ -18,6 +18,10 @@ To reference types from another assembly, update the `.asmdef` GUID references. 
 - `GameplayInstaller.Install()` — all gameplay services
 - `UIInstaller.Install()` — `SpeechBubble` + `PlayerChoices`
 
+## Error Handling
+- A null reference on a **required** serialized field or injected dependency is a programming error (the designer misconfigured the scene/prefab), not a precondition or a runtime player input. **Fail loudly** — throw `InvalidOperationException` (or dereference so it NREs) with a clear message. Never silently swallow it with a `!= null` guard or an early `return`.
+- Only fields that are genuinely **optional by design** may be null-checked (e.g. `SpeakerSO.AvatarSpeak` — no talk sprite — or `ViewportEdgeAnchor._offStageTarget` — an object that never leaves the stage). If a field is optional, say so explicitly and fall back deliberately; don't use the same null-check to mask a missing required reference.
+
 ## GameConfig System
 - Classes marked `[RegisterConfig]` (in `SolarHarmony.Config`) are **auto-discovered** via `TypeCache` and bound into the container as singletons.
 - A config **must be a `ScriptableObject`**, the **only class in its own file**, named after the class (file = class name). Unity binds SO assets by script meta-GUID, so renames/moves of the class + file are safe. Do NOT nest config classes or put them as secondary classes in another file — `MonoScript` resolution fails and assets get `m_Script: {fileID: 0}`.

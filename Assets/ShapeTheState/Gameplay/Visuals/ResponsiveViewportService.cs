@@ -14,6 +14,8 @@ public enum ViewportEdge
 /// </summary>
 public class ResponsiveViewportService
 {
+    private const float MinPositionScale = 0.001f;
+
     public Vector3 ComputeEdgePosition(
         Camera camera,
         ViewportEdge edge,
@@ -24,30 +26,14 @@ public class ResponsiveViewportService
         bool onStage,
         float positionScale = 1f)
     {
-        float halfFrustum = camera.orthographicSize * camera.aspect * Mathf.Max(positionScale, 0.001f);
-        float edgeX = edge == ViewportEdge.Left
-            ? camera.transform.position.x - halfFrustum
-            : camera.transform.position.x + halfFrustum;
+        float side = edge == ViewportEdge.Left ? -1f : 1f;
+        float edgeX = camera.transform.position.x
+            + side * camera.orthographicSize * camera.aspect * Mathf.Max(positionScale, MinPositionScale);
 
-        float halfWidth = bounds.extents.x;
-        float localOffsetX = bounds.center.x - anchorPosition.x;
-        float offset = onStage ? edgeOffset : offScreenMargin;
+        float clearance = bounds.extents.x + (onStage ? edgeOffset : offScreenMargin);
+        float sign = onStage ? -side : side;
 
-        float x;
-        if (edge == ViewportEdge.Left)
-        {
-            x = onStage
-                ? edgeX + offset + halfWidth
-                : edgeX - offset - halfWidth;
-        }
-        else
-        {
-            x = onStage
-                ? edgeX - offset - halfWidth
-                : edgeX + offset + halfWidth;
-        }
-        
-        x -= localOffsetX;
+        float x = edgeX + sign * clearance - (bounds.center.x - anchorPosition.x);
         
         return new Vector3(x, anchorPosition.y, anchorPosition.z);
     }

@@ -66,8 +66,7 @@ public class SpriteSpeakerController : MonoBehaviour
     public void UpdateSpeakerVisuals(SpeakerSO speaker)
     {
         _speakerSO = speaker;
-        _spriteRenderer.sprite = speaker.Avatar;
-        _reflectionRenderer.sprite = speaker.Avatar;
+        SetSprite(speaker.Avatar);
         ApplySpriteScale(speaker.Avatar);
 
         _edgeAnchor.AdditionalOffset = speaker.PositionOffset;
@@ -76,12 +75,19 @@ public class SpriteSpeakerController : MonoBehaviour
 
     public void SetMouthOpen(bool open)
     {
-        if (!_speakerSO?.AvatarSpeak)
+        if (_speakerSO == null)
+            throw new InvalidOperationException($"{name}: SetMouthOpen called before UpdateSpeakerVisuals.");
+
+        if (_speakerSO.AvatarSpeak == null)
             return;
 
-        Sprite target = open ? _speakerSO.AvatarSpeak : _speakerSO.Avatar;
-        _spriteRenderer.sprite = target;
-        _reflectionRenderer.sprite = target;
+        SetSprite(open ? _speakerSO.AvatarSpeak : _speakerSO.Avatar);
+    }
+
+    private void SetSprite(Sprite sprite)
+    {
+        _spriteRenderer.sprite = sprite;
+        _reflectionRenderer.sprite = sprite;
     }
 
     public async UniTask WalkOnScreen(CancellationToken ct = default)
@@ -129,14 +135,15 @@ public class SpriteSpeakerController : MonoBehaviour
     private async UniTask WalkAsync(Vector3 start, Vector3 end, CancellationToken ct)
     {
         float elapsed = 0f;
-        float speedMultiplier = 1f;
+        float speed = 1f;
+        CancellationToken destroyToken = this.GetCancellationTokenOnDestroy();
 
         while (elapsed < _config.MoveDurationSecs)
         {
             if (ct.IsCancellationRequested)
-                speedMultiplier = Mathf.Max(speedMultiplier, 8f);
+                speed = 8f;
 
-            elapsed += Time.deltaTime * speedMultiplier;
+            elapsed += Time.deltaTime * speed;
 
             float alpha = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / _config.MoveDurationSecs));
             float bob = Mathf.Sin(elapsed * _config.WalkBobFrequency) * _config.WalkBobAmplitude
@@ -145,7 +152,7 @@ public class SpriteSpeakerController : MonoBehaviour
             transform.localPosition = Vector3.Lerp(start, end, alpha);
             _visualRoot.localRotation = _visualRootRestRotation * Quaternion.Euler(0f, 0f, bob);
 
-            await UniTask.Yield(PlayerLoopTiming.Update, this.GetCancellationTokenOnDestroy());
+            await UniTask.Yield(PlayerLoopTiming.Update, destroyToken);
         }
 
         transform.localPosition = end;
@@ -167,10 +174,7 @@ public class SpriteSpeakerController : MonoBehaviour
             return;
 
         _floatFadingOut = true;
-
-        while (_floatCts != null && _floatIntensity > 0f)
-            await UniTask.Yield(PlayerLoopTiming.Update);
-
+        await UniTask.WaitUntil(() => _floatCts == null || _floatIntensity <= 0f, PlayerLoopTiming.Update);
         StopFloating();
     }
 
