@@ -11,15 +11,19 @@ public class SpeakerSO : ScriptableObject
 {
     [LocalizedTable("Dialogues")]
     public LocalizedString Name;
-        
-    [Required]
+    
+    [BoxGroupBegin("Visuals")]
+    public bool UseSkinnedMesh = false;
+    [EnableIf("!UseSkinnedMesh")]
     public Sprite Avatar;
+    [EnableIf("!UseSkinnedMesh")]
     public Sprite AvatarSpeak;
+    [EnableIf("UseSkinnedMesh")]
+    public GameObject SkinnedMeshPrefab;
+    
+    [ArtificeToolkit.Attributes.Space(8)]
     public Vector3 PositionOffset;
     public Vector3 SpeechBubblePositionOffset;
-
-    public bool UseSkinnedMesh = false;
-    public GameObject SkinnedMeshPrefab;
     
     [BoxGroup("Floating")]
     public SpeakerFloatingConfig FloatingConfig;

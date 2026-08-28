@@ -33,7 +33,7 @@ public class SpeechBubbleView : MonoUI
         _main.AddToClassList("hidden");
     }
 
-    public async UniTask ShowMessageAsync(DialogueLineViewData data, CancellationToken skipAnimationToken, Action<bool> onMouthOpen)
+    public async UniTask ShowMessageAsync(DialogueLineViewData data, CancellationToken skipAnimationToken)
     {
         bool wasActive = !_main.ClassListContains("hidden");
 
@@ -47,7 +47,7 @@ public class SpeechBubbleView : MonoUI
             await UniTask.Delay(_config.TransitionDuration, cancellationToken: skipAnimationToken).SuppressCancellationThrow();
         }
 
-        await TypewriteAsync(data.Message, _messageLabel, skipAnimationToken, onMouthOpen);
+        await TypewriteAsync(data.Message, _messageLabel, skipAnimationToken, (b => { }));
         _continuePrompt.text = data.Choices.Length > 0 ? data.WaitingPrompt : data.ContinuePrompt;
     }
 

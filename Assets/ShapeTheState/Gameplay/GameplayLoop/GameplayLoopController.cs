@@ -83,7 +83,7 @@ public class GameplayLoopController(
 
     private async UniTask PlayDialogueSequence(DialogueSequenceSO sequence)
     {
-        speakerMovement.UpdateSpeakerVisuals(sequence.SpeakerSO);
+        speakerMovement.RecreateSpeakerVisuals(sequence.SpeakerSO);
 
         if (config.DoSpeakerAnimation)
         {

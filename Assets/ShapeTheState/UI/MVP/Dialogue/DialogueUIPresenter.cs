@@ -34,7 +34,7 @@ public class DialogueUIPresenter(
             await EnterToContinue.GetLocalizedStringAsync());
 
         playerChoices.Show(choices);
-        await speechBubble.ShowMessageAsync(viewData, skipAnimationToken, speakerMovement.SetMouthOpen);
+        await speechBubble.ShowMessageAsync(viewData, skipAnimationToken);
     }
 
     public async UniTask UpdateChoices(LocalizedString[] choices)
