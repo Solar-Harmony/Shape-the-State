@@ -11101,6 +11101,10 @@ PrefabInstance:
       propertyPath: _showGizmos
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6796624001234871245, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: _yPositionBase
+      value: -4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

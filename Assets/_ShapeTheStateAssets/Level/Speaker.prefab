@@ -48,6 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.SpeakerPuppetController
   _visualRoot: {fileID: 5922029954935253993}
   _yPositionBase: -1.3
+  _showGizmos: 0
 --- !u!1 &6270577120723057921
 GameObject:
   m_ObjectHideFlags: 0

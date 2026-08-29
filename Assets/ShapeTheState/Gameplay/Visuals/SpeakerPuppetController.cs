@@ -17,8 +17,8 @@ public class SpeakerPuppetController : MonoBehaviour
     [SerializeField] private bool _showGizmos;
     [Inject] private SpriteSpeakerControllerConfig _config;
 
-    private float _xPositionOnStage;
-    private float _xPositionOffStage;
+    private Vector2 _positionOnStage;
+    private Vector2 _positionOffStage;
     private SpeakerSO _currentSpeaker;
     private ISpeakerVisuals _currentVisuals;
     private Bounds _currentPuppetBounds;
@@ -35,8 +35,12 @@ public class SpeakerPuppetController : MonoBehaviour
         _currentPuppetBounds = ComputePuppetBounds(_visualRoot);
         
         _cameraBounds = ComputeCameraBounds();
-        _xPositionOnStage = _cameraBounds.center.x + _cameraBounds.extents.x - _currentPuppetBounds.extents.x;
-        _xPositionOffStage = _cameraBounds.center.x + _cameraBounds.extents.x + _currentPuppetBounds.extents.x;
+        float xPositionOnStage = _cameraBounds.center.x + _cameraBounds.extents.x - _currentPuppetBounds.extents.x;
+        float xPositionOffStage = _cameraBounds.center.x + _cameraBounds.extents.x + _currentPuppetBounds.extents.x;
+        float yPosition = _yPositionBase + _currentPuppetBounds.extents.y;
+
+        _positionOnStage = new Vector3(xPositionOnStage, yPosition, 0f);
+        _positionOffStage = new Vector3(xPositionOffStage, yPosition, 0f);
     }
 
     private void OnDrawGizmos()
@@ -47,24 +51,20 @@ public class SpeakerPuppetController : MonoBehaviour
             Gizmos.DrawWireSphere(_visualRoot.position, 0.25f);
             Gizmos.DrawWireCube(_visualRoot.position, _currentPuppetBounds.size);
             Gizmos.color = Color.blueViolet;
-            Gizmos.DrawWireSphere(new Vector3(_xPositionOnStage, _yPositionBase, 0f), 0.2f);
+            Gizmos.DrawWireSphere(_positionOnStage, 0.2f);
             Gizmos.color = Color.crimson;
-            Gizmos.DrawWireSphere(new Vector3(_xPositionOffStage, _yPositionBase, 0f), 0.2f);
+            Gizmos.DrawWireSphere(_positionOffStage, 0.2f);
         }
     }
 
     public async UniTask WalkOnScreenAsync(CancellationToken ct = default)
     {
-        var start = new Vector2(_xPositionOffStage, _yPositionBase);
-        var destination = new Vector2(_xPositionOnStage, _yPositionBase);
-        await WalkAsync(start, destination, ct);
+        await WalkAsync(_positionOffStage, _positionOnStage, ct);
     }
 
     public async UniTask WalkOffScreenAsync(CancellationToken ct = default)
     {
-        var start = new Vector2(_xPositionOnStage, _yPositionBase);
-        var destination = new Vector2(_xPositionOffStage, _yPositionBase);
-        await WalkAsync(start, destination, ct, flip: true);
+        await WalkAsync(_positionOnStage, _positionOffStage, ct, flip: true);
     }
 
     private async UniTask WalkAsync(Vector2 start, Vector2 end, CancellationToken ct, bool flip = false)
