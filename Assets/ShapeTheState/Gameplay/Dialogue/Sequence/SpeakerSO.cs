@@ -12,18 +12,35 @@ public class SpeakerSO : ScriptableObject
     [LocalizedTable("Dialogues")]
     public LocalizedString Name;
     
-    [BoxGroupBegin("Visuals")]
+    [BoxGroup("Visuals")]
     public bool UseSkinnedMesh = false;
-    [EnableIf("!UseSkinnedMesh")]
+    
+    [BoxGroup("Visuals")] [EnableIf(nameof(UseSkinnedMesh), false)]
     public Sprite Avatar;
-    [EnableIf("!UseSkinnedMesh")]
+    
+    [BoxGroup("Visuals")] [EnableIf(nameof(UseSkinnedMesh), false)]
     public Sprite AvatarSpeak;
-    [EnableIf("UseSkinnedMesh")]
+    
+    [BoxGroup("Visuals")] [EnableIf(nameof(UseSkinnedMesh))]
     public GameObject SkinnedMeshPrefab;
     
-    [ArtificeToolkit.Attributes.Space(8)]
+    [BoxGroup("Visuals")] [EnableIf(nameof(UseSkinnedMesh))]
+    public AnimationClip SkinnedMeshAnimation;
+    
+    [BoxGroup("Visuals")] [EnableIf(nameof(UseSkinnedMesh))]
+    public AnimationClip SkinnedMeshIdleAnimation;
+    
+    [BoxGroup("Transform")] 
     public Vector3 PositionOffset;
+    
+    [BoxGroup("Transform")] 
     public Vector3 SpeechBubblePositionOffset;
+    
+    [BoxGroup("Transform")]
+    public bool OverrideHeightRatio = false;
+    
+    [BoxGroup("Transform")] [EnableIf(nameof(OverrideHeightRatio))] [ArtificeToolkit.Attributes.Range(0, 1)]
+    public float DesiredHeightRatio = 0.5f;
     
     [BoxGroup("Floating")]
     public SpeakerFloatingConfig FloatingConfig;

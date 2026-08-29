@@ -30,13 +30,26 @@ public class ViewportEdgeAnchor : MonoBehaviour
 
     private void Awake()
     {
-        _renderer = _boundsSource != null ? _boundsSource : GetComponentInChildren<Renderer>();
+        _renderer = _boundsSource != null ? _boundsSource : FindBoundsSource();
         if (_renderer == null)
             throw new InvalidOperationException(
-                $"{name}: ViewportEdgeAnchor needs a Renderer for its bounds (assign _boundsSource, or add a Renderer to this object or a child).");
+                $"{name}: ViewportEdgeAnchor needs a non-UI Renderer for its bounds (assign _boundsSource, or add a Renderer to this object or a child).");
 
         if (_onStageTarget == null)
             throw new InvalidOperationException($"{name}: ViewportEdgeAnchor._onStageTarget is not assigned.");
+    }
+
+    private Renderer FindBoundsSource()
+    {
+        foreach (Renderer candidate in GetComponentsInChildren<Renderer>())
+        {
+            if (candidate is UnityEngine.UIElements.UIRenderer)
+                continue;
+
+            return candidate;
+        }
+
+        return null;
     }
 
     private void LateUpdate() => Recalculate();

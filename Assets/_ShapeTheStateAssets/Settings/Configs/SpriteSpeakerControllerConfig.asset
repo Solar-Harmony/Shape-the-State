@@ -15,5 +15,5 @@ MonoBehaviour:
   MoveDurationSecs: 2.5
   WalkBobAmplitude: 3
   WalkBobFrequency: 10
-  TargetHeightUnits: 10
+  DefaultHeightRatio: 0.6
   FloatTransitionSecs: 0.5

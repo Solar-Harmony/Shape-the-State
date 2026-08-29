@@ -12,19 +12,21 @@ namespace ShapeTheState.Gameplay.Character;
 
 public class SpriteSpeakerController : MonoBehaviour
 {
+    private const float BubbleHeadHeightFactor = 0.38f;
+
     [SerializeField] private Transform _speechBubble;
     [SerializeField] private Transform _visualRoot;
     private ISpeakerVisual _visualContent;
     [SerializeField] private ViewportEdgeAnchor _edgeAnchor;
 
     [Inject] private SpriteSpeakerControllerConfig _config;
+    [Inject] private Camera _camera;
 
     private SpeakerSO _speakerSO;
     private Vector3 _visualRootRestPosition;
     private Quaternion _visualRootRestRotation;
-    private Vector3 _reflectionRestPosition;
-    private Quaternion _reflectionRestRotation;
-    private Vector3 _bubbleRestPosition;
+
+    private Renderer _bubbleRenderer;
 
     private CancellationTokenSource _floatCts;
     private float _floatIntensity;
@@ -38,13 +40,13 @@ public class SpriteSpeakerController : MonoBehaviour
 
         _visualRootRestPosition = _visualRoot.localPosition;
         _visualRootRestRotation = _visualRoot.localRotation;
-        _bubbleRestPosition = _speechBubble.localPosition;
     }
 
-    private void Update()
+    private void OnDrawGizmos()
     {
-        if (_isOnScreen)
-            _speechBubble.localPosition = _bubbleRestPosition + _speakerSO.SpeechBubblePositionOffset;
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(_edgeAnchor.PositionOnStage, 0.2f);
+        Gizmos.DrawWireSphere(_edgeAnchor.PositionOffStage, 0.2f);
     }
 
     private void LateUpdate()
@@ -54,7 +56,29 @@ public class SpriteSpeakerController : MonoBehaviour
             Vector3 localPosition = transform.localPosition;
             localPosition.x = ToLocal(_edgeAnchor.PositionOnStage).x;
             transform.localPosition = localPosition;
+            PositionBubbleOverHead();
         }
+    }
+
+    private void PositionBubbleOverHead()
+    {
+        if (_bubbleRenderer == null)
+            _bubbleRenderer = _speechBubble.GetComponent<Renderer>();
+
+        if (_bubbleRenderer == null)
+            return;
+
+        Vector3 panelCenterOffset = _bubbleRenderer.bounds.size.sqrMagnitude > 0f
+            ? _bubbleRenderer.bounds.center - _speechBubble.position
+            : Vector3.zero;
+
+        Bounds character = ComputeBounds(_visualRoot.gameObject);
+        Vector3 head = new Vector3(
+            character.center.x,
+            character.center.y + character.size.y * BubbleHeadHeightFactor,
+            character.center.z);
+
+        _speechBubble.position = head + _speakerSO.SpeechBubblePositionOffset - panelCenterOffset;
     }
 
     private void OnDestroy()
@@ -66,23 +90,27 @@ public class SpriteSpeakerController : MonoBehaviour
     {
         _speakerSO = speaker;
 
-        _visualContent?.Destroy();
-        _visualContent = new SpriteSpeaker();
+        _visualContent?.Dispose();
+        _visualContent = speaker.UseSkinnedMesh ? new SkinnedMeshSpeaker() : new SpriteSpeaker();
         _visualContent.Create(_visualRoot, speaker);
         ApplyYScale();
 
         _edgeAnchor.AdditionalOffset = speaker.PositionOffset;
         _edgeAnchor.Recalculate();
+        PositionBubbleOverHead();
     }
 
     public async UniTask WalkOnScreen(CancellationToken ct = default)
     {
         _isWalking = true;
+        _visualContent?.OnWalkStart();
         _visualRoot.localScale = _visualRoot.localScale with { x = Mathf.Abs(_visualRoot.localScale.y) };
+        _edgeAnchor.Recalculate();
         await WalkAsync(ToLocal(_edgeAnchor.PositionOffStage), ToLocal(_edgeAnchor.PositionOnStage), ct);
 
         _isOnScreen = true;
         _isWalking = false;
+        _visualContent?.OnWalkEnd();
 
         if (_speakerSO.FloatingConfig is { Enabled: true })
             StartFloating();
@@ -91,22 +119,31 @@ public class SpriteSpeakerController : MonoBehaviour
     public async UniTask WalkOffScreen(CancellationToken ct = default)
     {
         _isWalking = true;
+        _visualContent?.OnWalkStart();
         await StopFloatingAsync();
         _isOnScreen = false;
         _visualRoot.localScale = _visualRoot.localScale with { x = -Mathf.Abs(_visualRoot.localScale.y) };
+        _edgeAnchor.Recalculate();
 
         await WalkAsync(transform.localPosition, ToLocal(_edgeAnchor.PositionOffStage), ct);
         _isWalking = false;
+        _visualContent?.OnWalkEnd();
     }
 
     private void ApplyYScale()
     {
-        if (_config.TargetHeightUnits <= 0f)
-            throw new ArgumentOutOfRangeException(nameof(_config.TargetHeightUnits));
+        float ratio = _speakerSO.OverrideHeightRatio ? _speakerSO.DesiredHeightRatio : _config.DefaultHeightRatio;
+        if (ratio <= 0f)
+            throw new ArgumentOutOfRangeException(nameof(ratio), ratio, $"{name}: height ratio must be greater than 0.");
 
-        float scale = _config.TargetHeightUnits / ComputeBounds(_visualRoot.gameObject).size.y;
-        _visualRoot.transform.localScale = new Vector3(scale, scale, 1f);
-        _visualRoot.transform.localScale = new Vector3(scale, Mathf.Sign(_visualRoot.transform.localScale.y) * scale, 1f);
+        float targetHeight = _camera.orthographicSize * 2f * ratio;
+        float currentHeight = ComputeBounds(_visualRoot.gameObject).size.y;
+        if (currentHeight <= 0f)
+            throw new InvalidOperationException($"{name}: no valid renderer bounds found under {_visualRoot.name}.");
+
+        float multiplier = targetHeight / currentHeight;
+        Vector3 scale = _visualRoot.localScale;
+        _visualRoot.localScale = new Vector3(scale.x * multiplier, scale.y * multiplier, 1f);
     }
 
     private static Bounds ComputeBounds(GameObject obj)
@@ -200,7 +237,9 @@ public class SpriteSpeakerController : MonoBehaviour
             float sway = Mathf.Sin(elapsed * config.SwayFrequency * Mathf.PI * 2f) * config.SwayAngle * _floatIntensity;
 
             _visualRoot.localPosition = _visualRootRestPosition + new Vector3(0f, yOffset, 0f);
-            _visualRoot.localRotation = _visualRootRestRotation * Quaternion.Euler(0f, 0f, sway);
+
+            if (!_speakerSO.UseSkinnedMesh)
+                _visualRoot.localRotation = _visualRootRestRotation * Quaternion.Euler(0f, 0f, sway);
             
             await UniTask.Yield(PlayerLoopTiming.Update, ct);
         }

@@ -1,10 +1,12 @@
-﻿using ShapeTheState.Gameplay.Dialogue.Sequence;
+﻿using System;
+using ShapeTheState.Gameplay.Dialogue.Sequence;
 using UnityEngine;
 
 namespace ShapeTheState.Gameplay.Visuals.Speaker;
 
-public interface ISpeakerVisual
+public interface ISpeakerVisual : IDisposable
 {
     void Create(Transform parent, SpeakerSO speaker);
-    void Destroy();
+    void OnWalkStart();
+    void OnWalkEnd();
 }
