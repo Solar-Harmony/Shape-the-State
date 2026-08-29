@@ -29,10 +29,8 @@ public class GameplayInstaller : Installer<GameplayInstaller>
     // ReSharper disable Unity.PerformanceAnalysis
     public override void InstallBindings()
     {
-        Container.Bind<SpriteSpeakerController>().FromComponentInHierarchy().AsSingle().NonLazy();
-        Container.Bind<ViewportEdgeAnchor>().FromComponentsInHierarchy().AsCached();
+        Container.Bind<SpeakerPuppetController>().FromComponentInHierarchy().AsSingle().NonLazy();
         Container.Bind<Camera>().FromComponentInHierarchy().AsSingle();
-        Container.Bind<ResponsiveViewportService>().AsSingle();
              
         Container.BindInitializableExecutionOrder<DialogueSequencePool>(50);
         Container.BindInterfacesAndSelfTo<DialogueSequencePool>().AsSingle();

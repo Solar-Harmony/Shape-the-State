@@ -9,8 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4581187654898572685}
-  - component: {fileID: 3158558181447168474}
-  - component: {fileID: 4807321704387056836}
+  - component: {fileID: 6796624001234871245}
   m_Layer: 0
   m_Name: Speaker
   m_TagString: Untagged
@@ -35,7 +34,7 @@ Transform:
   - {fileID: 5922029954935253993}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3158558181447168474
+--- !u!114 &6796624001234871245
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -44,30 +43,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 6255002855574180632}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2fdbaad826b74abe9127d9d9f5c3e4f8, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b6561b96413409dabd8fe695de75e4f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Character.SpeakerMovement
-  _speechBubble: {fileID: 3715947376613952155}
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.SpeakerPuppetController
   _visualRoot: {fileID: 5922029954935253993}
-  _edgeAnchor: {fileID: 4807321704387056836}
---- !u!114 &4807321704387056836
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6255002855574180632}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16345dc7aebcfd498b356dd7047c3ee9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Character.ThroneRoomEdgeSnapper
-  _onStageTarget: {fileID: 0}
-  _offStageTarget: {fileID: 0}
-  _boundsSource: {fileID: 5055622496667757762}
-  _edge: 1
-  _edgeOffset: 1
-  _offScreenMargin: 2
+  _yPositionBase: -1.3
 --- !u!1 &6270577120723057921
 GameObject:
   m_ObjectHideFlags: 0

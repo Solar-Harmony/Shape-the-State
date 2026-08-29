@@ -1,6 +1,5 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Gameplay.Dialogue;
 using UnityEngine.Localization;
 
@@ -8,8 +7,7 @@ namespace ShapeTheState.UI.Dialogue;
 
 public class DialogueUIPresenter(
     SpeechBubbleView speechBubble,
-    IView<string[]> playerChoices,
-    SpriteSpeakerController speakerMovement
+    IView<string[]> playerChoices
 ) : IDialoguePresenter, IPresenter
 {
     private static readonly LocalizedString EnterToSkip = new("GeneralGameplay", "UI.SpeechBubble.EnterToSkip");

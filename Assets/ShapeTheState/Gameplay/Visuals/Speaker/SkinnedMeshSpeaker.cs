@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace ShapeTheState.Gameplay.Visuals.Speaker;
 
-public class SkinnedMeshSpeaker : ISpeakerVisual
+public class SkinnedMeshSpeaker : ISpeakerVisuals
 {
     private GameObject _instance;
     private List<GameObject> _hiddenSprites;
@@ -13,7 +13,7 @@ public class SkinnedMeshSpeaker : ISpeakerVisual
     private AnimationClip _idleClip;
     private AnimationClip _movementClip;
 
-    public void Create(Transform parent, SpeakerSO speaker)
+    public void Initialize(Transform parent, SpeakerSO speaker)
     {
         if (speaker.SkinnedMeshPrefab == null)
             throw new InvalidOperationException($"{speaker.name}: UseSkinnedMesh is on but SkinnedMeshPrefab is not assigned.");
@@ -51,7 +51,7 @@ public class SkinnedMeshSpeaker : ISpeakerVisual
         PlayClip(_idleClip);
     }
 
-    public void OnWalkStart()
+    public void OnWalkStart(bool flip)
     {
         PlayClip(_movementClip);
     }

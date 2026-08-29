@@ -1,17 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.Character;
 using ShapeTheState.Gameplay.Dialogue;
 using ShapeTheState.Gameplay.Dialogue.Sequence;
 using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
 using ShapeTheState.Gameplay.Input;
 using ShapeTheState.Gameplay.Milestone;
+using ShapeTheState.Gameplay.Visuals;
 using ShapeTheState.Gameplay.World.Attributes;
-using SolarHarmony.Config;
-using UnityEngine;
 using Zenject;
 
 namespace ShapeTheState.Gameplay.GameplayLoop;
@@ -24,7 +21,7 @@ public class GameplayLoopController(
     GameOutcomeManager outcome,
     GameplayLoopControllerConfig config,
     DialogueSequencePool sequences,
-    SpriteSpeakerController speakerMovement,
+    SpeakerPuppetController speakerMovement,
     WorldAttributesService attributesService,
     DailyAttributeBonusService dailyBonus,
     SequenceDayScheduler scheduler,
@@ -89,7 +86,7 @@ public class GameplayLoopController(
         {
             using var walkCts = new CancellationTokenSource();
             dialogueInput.WaitForConfirmAndCancelAsync(walkCts).Forget();
-            await speakerMovement.WalkOnScreen(walkCts.Token);
+            await speakerMovement.WalkOnScreenAsync(walkCts.Token);
             walkCts.Cancel();
         }
 
@@ -99,7 +96,7 @@ public class GameplayLoopController(
         {
             using var animationCts = new CancellationTokenSource();
             dialogueInput.WaitForConfirmAndCancelAsync(animationCts).Forget();
-            await speakerMovement.WalkOffScreen(animationCts.Token);
+            await speakerMovement.WalkOffScreenAsync(animationCts.Token);
             animationCts.Cancel();
         }
     }

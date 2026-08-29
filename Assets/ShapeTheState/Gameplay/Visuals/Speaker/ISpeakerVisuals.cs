@@ -4,9 +4,9 @@ using UnityEngine;
 
 namespace ShapeTheState.Gameplay.Visuals.Speaker;
 
-public interface ISpeakerVisual : IDisposable
+public interface ISpeakerVisuals : IDisposable
 {
-    void Create(Transform parent, SpeakerSO speaker);
-    void OnWalkStart();
+    void Initialize(Transform parent, SpeakerSO speaker);
+    void OnWalkStart(bool flip);
     void OnWalkEnd();
 }

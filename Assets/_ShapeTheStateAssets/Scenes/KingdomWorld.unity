@@ -552,7 +552,7 @@ Transform:
   m_GameObject: {fileID: 384549270}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.3, y: 1.2178056, z: 0}
+  m_LocalPosition: {x: -0.3, y: 2.4, z: 0}
   m_LocalScale: {x: 0.1911381, y: 0.1911381, z: 0.1911381}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -731,8 +731,6 @@ Transform:
   m_Children:
   - {fileID: 2024549678}
   - {fileID: 647203712}
-  - {fileID: 1524294340}
-  - {fileID: 1446253285}
   - {fileID: 273226405}
   - {fileID: 1305001759}
   - {fileID: 321243058}
@@ -1729,7 +1727,6 @@ GameObject:
   - component: {fileID: 647203711}
   - component: {fileID: 647203713}
   - component: {fileID: 647203714}
-  - component: {fileID: 647203715}
   m_Layer: 0
   m_Name: Player Throne
   m_TagString: Untagged
@@ -1865,24 +1862,6 @@ MonoBehaviour:
   _spriteRenderer: {fileID: 647203711}
   _approveSprite: {fileID: -6530685509351412046, guid: 41e0506eead0b8049ac821e2a264a2f7, type: 3}
   _disapproveSprite: {fileID: -507044319504463758, guid: 15da227857a01db47909869e5613fbc7, type: 3}
---- !u!114 &647203715
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 647203710}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16345dc7aebcfd498b356dd7047c3ee9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Character.ThroneRoomEdgeSnapper
-  _onStageTarget: {fileID: 647203712}
-  _offStageTarget: {fileID: 0}
-  _boundsSource: {fileID: 0}
-  _edge: 0
-  _edgeOffset: -0.5
-  _offScreenMargin: 2
 --- !u!1 &672879921
 GameObject:
   m_ObjectHideFlags: 0
@@ -3086,37 +3065,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 262850702}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1446253284
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1446253285}
-  m_Layer: 0
-  m_Name: Speaker Off Stage Position
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1446253285
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1446253284}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.93, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 428478791}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1450104918
 GameObject:
   m_ObjectHideFlags: 0
@@ -3200,37 +3148,6 @@ SortingGroup:
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
---- !u!1 &1524294339
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1524294340}
-  m_Layer: 0
-  m_Name: Speaker On Stage Position
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1524294340
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1524294339}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.49, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 428478791}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1531465535 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4239817885290321012, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
@@ -3523,7 +3440,7 @@ Transform:
   m_GameObject: {fileID: 1613033322}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.3, y: -0.9887454, z: 0}
+  m_LocalPosition: {x: -0.3, y: -0.981, z: 0}
   m_LocalScale: {x: 0.1650726, y: 0.1650726, z: 0.1650726}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -11124,17 +11041,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 428478791}
     m_Modifications:
-    - target: {fileID: 539434341608816669, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
-      propertyPath: m_FlipY
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3679731828526337734, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -9.97
-      objectReference: {fileID: 0}
     - target: {fileID: 4581187654898572685, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 13.16
+      value: 4.01
       objectReference: {fileID: 0}
     - target: {fileID: 4581187654898572685, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_LocalPosition.y
@@ -11172,21 +11081,28 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4807321704387056836, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
-      propertyPath: _onStageTarget
-      value: 
-      objectReference: {fileID: 1524294340}
-    - target: {fileID: 4807321704387056836, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
-      propertyPath: _offStageTarget
-      value: 
-      objectReference: {fileID: 1446253285}
+    - target: {fileID: 5697601077523103618, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5922029954935253993, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.778649
+      objectReference: {fileID: 0}
+    - target: {fileID: 5922029954935253993, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1159001
+      objectReference: {fileID: 0}
     - target: {fileID: 6255002855574180632, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_Name
       value: Speaker
       objectReference: {fileID: 0}
+    - target: {fileID: 6796624001234871245, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: _showGizmos
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 4036470146227346715, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6270577120723057921, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}

@@ -16,7 +16,7 @@ public class SpriteSpeakerController : MonoBehaviour
 
     [SerializeField] private Transform _speechBubble;
     [SerializeField] private Transform _visualRoot;
-    private ISpeakerVisual _visualContent;
+    private ISpeakerVisuals _visualContent;
     [SerializeField] private ViewportEdgeAnchor _edgeAnchor;
 
     [Inject] private SpriteSpeakerControllerConfig _config;
@@ -92,7 +92,7 @@ public class SpriteSpeakerController : MonoBehaviour
 
         _visualContent?.Dispose();
         _visualContent = speaker.UseSkinnedMesh ? new SkinnedMeshSpeaker() : new SpriteSpeaker();
-        _visualContent.Create(_visualRoot, speaker);
+        _visualContent.Initialize(_visualRoot, speaker);
         ApplyYScale();
 
         _edgeAnchor.AdditionalOffset = speaker.PositionOffset;
@@ -103,7 +103,6 @@ public class SpriteSpeakerController : MonoBehaviour
     public async UniTask WalkOnScreen(CancellationToken ct = default)
     {
         _isWalking = true;
-        _visualContent?.OnWalkStart();
         _visualRoot.localScale = _visualRoot.localScale with { x = Mathf.Abs(_visualRoot.localScale.y) };
         _edgeAnchor.Recalculate();
         await WalkAsync(ToLocal(_edgeAnchor.PositionOffStage), ToLocal(_edgeAnchor.PositionOnStage), ct);
@@ -119,7 +118,6 @@ public class SpriteSpeakerController : MonoBehaviour
     public async UniTask WalkOffScreen(CancellationToken ct = default)
     {
         _isWalking = true;
-        _visualContent?.OnWalkStart();
         await StopFloatingAsync();
         _isOnScreen = false;
         _visualRoot.localScale = _visualRoot.localScale with { x = -Mathf.Abs(_visualRoot.localScale.y) };
