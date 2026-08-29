@@ -166,14 +166,14 @@ public class SpriteSpeakerController : MonoBehaviour
         float speed = 1f;
         CancellationToken destroyToken = this.GetCancellationTokenOnDestroy();
 
-        while (elapsed < _config.MoveDurationSecs)
+        while (elapsed < _config.WalkDurationSecs)
         {
             if (ct.IsCancellationRequested)
                 speed = 8f;
 
             elapsed += Time.deltaTime * speed;
 
-            float alpha = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / _config.MoveDurationSecs));
+            float alpha = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / _config.WalkDurationSecs));
             float bob = Mathf.Sin(elapsed * _config.WalkBobFrequency) * _config.WalkBobAmplitude
                 * Mathf.Clamp01((1f - alpha) / 0.3f);
 

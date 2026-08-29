@@ -72,16 +72,16 @@ public class SpeakerPuppetController : MonoBehaviour
         _currentVisuals.OnWalkStart(flip);
         
         float t = 0.0f;
-        while (t < _config.MoveDurationSecs)
+        while (t < _config.WalkDurationSecs)
         {
-            t += Time.deltaTime;
+            float timeScale = ct.IsCancellationRequested ? _config.WalkAnimSkipSpeedMultiplier : 1.0f;
+            t += Time.deltaTime * timeScale;
             
-            float a = t / _config.MoveDurationSecs;
+            float a = t / _config.WalkDurationSecs;
             Vector2 pos = Vector2.Lerp(start, end, a);
             _visualRoot.position = pos;
             
-            // TODO: Should this be on late update? Is Yield() the right function?
-            await UniTask.Yield(PlayerLoopTiming.Update, ct);
+            await UniTask.Yield(PlayerLoopTiming.Update, this.GetCancellationTokenOnDestroy());
         }
         
         _currentVisuals.OnWalkEnd();
