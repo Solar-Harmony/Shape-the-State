@@ -23,9 +23,6 @@ public class KingdomViewModeService : MonoBehaviour
 
     private float[] _spriteOriginalAlphas;
     
-    [Inject]
-    private ViewportEdgeAnchor[] _edgeSnappers;
-
     private void Start()
     {
         _spriteOriginalAlphas = new float[_sprites.Length];
@@ -106,8 +103,8 @@ public class KingdomViewModeService : MonoBehaviour
 
     private void SetPositionScale(float scale)
     {
-        foreach (var snapper in _edgeSnappers)
-            snapper.PositionScale = scale;
+        // foreach (var snapper in _edgeSnappers)
+        //     snapper.PositionScale = scale;
     }
 
     private void ApplyFade(float alpha)
