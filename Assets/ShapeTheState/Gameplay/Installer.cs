@@ -32,6 +32,8 @@ public class GameplayInstaller : Installer<GameplayInstaller>
         Container.Bind<SpeakerPuppetController>().FromComponentInHierarchy().AsSingle().NonLazy();
         Container.Bind<SpeakerPuppetHoverService>().AsSingle();
         Container.Bind<ViewportAnchorService>().AsSingle();
+        Container.Bind<UIDocumentBoundsProvider>().AsSingle();
+        Container.Bind<RenderBoundsProvider>().AsSingle();
         Container.Bind<Camera>().FromComponentInHierarchy().AsSingle();
              
         Container.BindInitializableExecutionOrder<DialogueSequencePool>(50);

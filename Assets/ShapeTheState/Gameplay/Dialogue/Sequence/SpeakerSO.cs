@@ -18,9 +18,6 @@ public class SpeakerSO : ScriptableObject
     [BoxGroup("Visuals")] [EnableIf(nameof(UseSkinnedMesh), false)]
     public Sprite Avatar;
     
-    [BoxGroup("Visuals")] [EnableIf(nameof(UseSkinnedMesh), false)]
-    public Sprite AvatarSpeak;
-    
     [BoxGroup("Visuals")] [EnableIf(nameof(UseSkinnedMesh))]
     public GameObject SkinnedMeshPrefab;
     
@@ -31,10 +28,10 @@ public class SpeakerSO : ScriptableObject
     public AnimationClip SkinnedMeshIdleAnimation;
     
     [BoxGroup("Transform")] 
-    public Vector3 PositionOffset;
+    public Vector2 PositionOffset;
     
     [BoxGroup("Transform")] 
-    public Vector3 SpeechBubblePositionOffset;
+    public Vector2 SpeechBubblePositionOffset;
     
     [BoxGroup("Transform")]
     public bool OverrideHeight = false;

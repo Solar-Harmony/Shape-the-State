@@ -3159,6 +3159,11 @@ MonoBehaviour:
   m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+--- !u!4 &1531465536 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3715947376613952155, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+  m_PrefabInstance: {fileID: 6359524053446674955}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1578806029
 GameObject:
   m_ObjectHideFlags: 0
@@ -11041,13 +11046,37 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 428478791}
     m_Modifications:
+    - target: {fileID: 4239817885290321012, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_Pivot
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4239817885290321012, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_WorldSpaceWidth
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 4239817885290321012, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: m_WorldSpaceHeight
+      value: 225
+      objectReference: {fileID: 0}
+    - target: {fileID: 4369826241040250912, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: _speechBubble
+      value: 
+      objectReference: {fileID: 1531465536}
+    - target: {fileID: 4369826241040250912, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: _boundsProvider
+      value: 6862558527444484230
+      objectReference: {fileID: 0}
+    - target: {fileID: 4369826241040250912, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
+      propertyPath: 'managedReferences[6862558527444484230]'
+      value: Gameplay ShapeTheState.Gameplay.Visuals.RenderBoundsProvider
+      objectReference: {fileID: 0}
     - target: {fileID: 4581187654898572685, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.01
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4581187654898572685, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.38
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4581187654898572685, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_LocalPosition.z

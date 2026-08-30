@@ -2,8 +2,8 @@
     <Style src="project://database/Assets/_ShapeTheStateAssets/UI/Dialogue/SpeechBubble.uss?fileID=7433441132597879392&amp;guid=775916a342ec4c95926a91b8ce8623c9&amp;type=3#SpeechBubble"/>
     <engine:VisualElement name="main" class="main">
         <engine:VisualElement name="scrollView" class="scrollView">
-            <engine:Label text="Speaker Name" name="speaker" class="speaker"/>
-            <engine:Label text="The quick brown fox jumps over the lazy dog." name="message" class="message"/>
+            <engine:Label text="Lord Ning Ye XVI of Constantinople" name="speaker" class="speaker"/>
+            <engine:Label text="My liege, this is a very long message that means absolutely nothing we are charlie kirk we carry the flame. Words, words, words, brevity is the soul of wit." name="message" class="message" style="font-size: 20px;"/>
             <engine:Label text="Press Enter" name="continuePrompt" class="continue-prompt" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 4px; margin-bottom: 0; margin-left: 0;"/>
         </engine:VisualElement>
     </engine:VisualElement>

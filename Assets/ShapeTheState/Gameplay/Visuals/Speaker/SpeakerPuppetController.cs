@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay.Character;
@@ -13,33 +12,51 @@ namespace ShapeTheState.Gameplay.Visuals;
 public class SpeakerPuppetController : MonoBehaviour
 {
     [SerializeField] private Transform _visualRoot;
-    [SerializeField] private float _yPositionBase;
+    [SerializeField] private Transform _speechBubble;
     [SerializeField] private bool _showGizmos;
+    
     [Inject] private SpriteSpeakerControllerConfig _config;
     [Inject] private SpeakerPuppetHoverService _hover;
     [Inject] private ViewportAnchorService _viewportService;
     [Inject] private Camera _camera;
+    [Inject] private UIDocumentBoundsProvider _uiBoundsProvider;
+    [Inject] private RenderBoundsProvider _renderBoundsProvider;
 
     private Vector2 _positionOnStage;
     private Vector2 _positionOffStage;
     private SpeakerSO _currentSpeaker;
     private ISpeakerVisuals _currentVisuals;
-    private Bounds _currentPuppetBounds;
     private Bounds _cameraBounds;
+    private Bounds _currentPuppetBounds;
+    private Bounds _speechBubbleBounds;
     private bool _isWalking = false;
     private bool _isOnStage = false;
 
+    private void Start()
+    {
+        _speechBubbleBounds = _uiBoundsProvider.ComputeBounds(_speechBubble);
+    }
+
     private void LateUpdate()
     {
-        ComputePuppetPositions(out _positionOnStage, out _positionOffStage);
+        ComputePuppetPositions(ref _positionOnStage, ref _positionOffStage);
 
         if (_isOnStage && !_isWalking)
         {
             _visualRoot.position = _positionOnStage + _hover.PositionOffset;
             _visualRoot.localRotation = _hover.RotationOffset;
         }
+    
+        RepositionSpeechBubble();
     }
 
+    private void RepositionSpeechBubble()
+    {
+        Vector2 offset = _config.BaseRestPositionOffset + new Vector2(0.0f, _speechBubbleBounds.extents.y + _currentPuppetBounds.size.y);
+        _speechBubble.position = _viewportService.ComputeAnchorPosition(_camera, _speechBubbleBounds.extents, offset, AnchorSide.Right, AnchorPlacement.Inside);
+    }
+
+#if UNITY_EDITOR
     private void OnDrawGizmos()
     {
         if (_showGizmos)
@@ -53,6 +70,7 @@ public class SpeakerPuppetController : MonoBehaviour
             Gizmos.DrawWireSphere(_positionOffStage, 0.2f);
         }
     }
+#endif
 
     public void RecreateSpeakerVisuals(SpeakerSO speaker)
     {
@@ -66,10 +84,10 @@ public class SpeakerPuppetController : MonoBehaviour
         _currentVisuals = speaker.UseSkinnedMesh ? new SkinnedMeshSpeaker() : new SpriteSpeaker();
         _currentVisuals.Initialize(_visualRoot, speaker);
         
-        _currentPuppetBounds = ComputePuppetBounds(_visualRoot);
+        _currentPuppetBounds = _renderBoundsProvider.ComputeBounds(_visualRoot);
         _currentPuppetBounds = ApplyDesiredPuppetHeight(_currentPuppetBounds);
         
-        ComputePuppetPositions(out _positionOnStage, out _positionOffStage);
+        ComputePuppetPositions(ref _positionOnStage, ref _positionOffStage);
     }
 
     public async UniTask WalkOnScreenAsync(CancellationToken ct = default)
@@ -125,23 +143,14 @@ public class SpeakerPuppetController : MonoBehaviour
         return bounds with { size = bounds.size * heightScale };
     }
     
-    private static Bounds ComputePuppetBounds(Transform obj)
+    private void ComputePuppetPositions(ref Vector2 positionOnStage, ref Vector2 positionOffStage)
     {
-        return obj
-            .GetComponentsInChildren<Renderer>()
-            .Select(c => c.bounds)
-            .Aggregate((b1, b2) =>
-            {
-                b1.Encapsulate(b2);
-                return b1;
-            });
-    }
-    
-    private void ComputePuppetPositions(out Vector2 positionOnStage, out Vector2 positionOffStage)
-    {
-        Vector2 offset = new Vector2(0f, _yPositionBase);
-        positionOnStage = _viewportService.ComputeAnchorPosition(_camera, _currentPuppetBounds.extents, offset, AnchorPlacement.Inside);
-        positionOffStage = _viewportService.ComputeAnchorPosition(_camera, _currentPuppetBounds.extents, offset, AnchorPlacement.Outside);
+        if (_currentSpeaker == null)
+            return;
+        
+        Vector2 offset = _config.BaseRestPositionOffset + _currentSpeaker.PositionOffset;
+        positionOnStage = _viewportService.ComputeAnchorPosition(_camera, _currentPuppetBounds.extents, offset, AnchorSide.Right, AnchorPlacement.Inside);
+        positionOffStage = _viewportService.ComputeAnchorPosition(_camera, _currentPuppetBounds.extents, offset, AnchorSide.Right, AnchorPlacement.Outside);
     }
     
     private void OnDestroy()

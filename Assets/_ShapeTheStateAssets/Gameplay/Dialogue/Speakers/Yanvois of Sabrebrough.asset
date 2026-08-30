@@ -31,12 +31,13 @@ MonoBehaviour:
   SpeechBubblePositionOffset: {x: 0, y: 0, z: 0}
   OverrideHeight: 0
   HeightMeters: 0.5
-  FloatingConfig:
+  HoverConfig:
     Enabled: 0
     Amplitude: 0.2
     Frequency: 1.2
     SwayAngle: 2
     SwayFrequency: 0.6
+    SettleDurationSecs: 0.5
   references:
     version: 2
     RefIds: []

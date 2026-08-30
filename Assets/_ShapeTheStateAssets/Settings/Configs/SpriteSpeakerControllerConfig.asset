@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfb09608721a35b46b12eb5646a755f2, type: 3}
   m_Name: SpriteSpeakerControllerConfig
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Character.SpeakerMovementConfig
+  MetersPerUnit: 3.5
+  DefaultHeightMeters: 1.5
+  BaseRestPositionOffset: {x: -0.5, y: -4}
+  WalkDurationSecs: 2
+  WalkAnimSkipSpeedMultiplier: 8
   WalkBobAmplitude: 3
   WalkBobFrequency: 10
   WalkBobSettleFraction: 0.3
-  FloatTransitionSecs: 0.5
-  MetersPerUnit: 3.5
-  DefaultHeightMeters: 1.5
-  WalkDurationSecs: 2
-  WalkAnimSkipSpeedMultiplier: 8
