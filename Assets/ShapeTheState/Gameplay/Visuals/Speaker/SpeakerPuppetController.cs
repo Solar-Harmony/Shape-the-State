@@ -17,6 +17,8 @@ public class SpeakerPuppetController : MonoBehaviour
     [SerializeField] private bool _showGizmos;
     [Inject] private SpriteSpeakerControllerConfig _config;
     [Inject] private SpeakerPuppetHoverService _hover;
+    [Inject] private ViewportAnchorService _viewportService;
+    [Inject] private Camera _camera;
 
     private Vector2 _positionOnStage;
     private Vector2 _positionOffStage;
@@ -24,18 +26,11 @@ public class SpeakerPuppetController : MonoBehaviour
     private ISpeakerVisuals _currentVisuals;
     private Bounds _currentPuppetBounds;
     private Bounds _cameraBounds;
-    private Camera _camera;
     private bool _isWalking = false;
     private bool _isOnStage = false;
 
-    private void Awake()
-    {
-        _camera = Camera.main;
-    }
-
     private void LateUpdate()
     {
-        _cameraBounds = ComputeCameraBounds();
         ComputePuppetPositions(out _positionOnStage, out _positionOffStage);
 
         if (_isOnStage && !_isWalking)
@@ -73,7 +68,6 @@ public class SpeakerPuppetController : MonoBehaviour
         
         _currentPuppetBounds = ComputePuppetBounds(_visualRoot);
         _currentPuppetBounds = ApplyDesiredPuppetHeight(_currentPuppetBounds);
-        _cameraBounds = ComputeCameraBounds();
         
         ComputePuppetPositions(out _positionOnStage, out _positionOffStage);
     }
@@ -142,24 +136,12 @@ public class SpeakerPuppetController : MonoBehaviour
                 return b1;
             });
     }
-
-    private Bounds ComputeCameraBounds()
-    {
-        float height = _camera.orthographicSize * 2f;
-        float width = height * _camera.aspect;
-        Vector3 center = _camera.transform.position;
-        
-        return new Bounds(center, new Vector3(width, height, 0f));
-    }
     
     private void ComputePuppetPositions(out Vector2 positionOnStage, out Vector2 positionOffStage)
     {
-        float xPositionOnStage = _cameraBounds.center.x + _cameraBounds.extents.x - _currentPuppetBounds.extents.x;
-        float xPositionOffStage = _cameraBounds.center.x + _cameraBounds.extents.x + _currentPuppetBounds.extents.x;
-        float yPosition = _yPositionBase + _currentPuppetBounds.extents.y;
-
-        positionOnStage = new Vector2(xPositionOnStage, yPosition);
-        positionOffStage = new Vector2(xPositionOffStage, yPosition);
+        Vector2 offset = new Vector2(0f, _yPositionBase);
+        positionOnStage = _viewportService.ComputeAnchorPosition(_camera, _currentPuppetBounds.extents, offset, AnchorPlacement.Inside);
+        positionOffStage = _viewportService.ComputeAnchorPosition(_camera, _currentPuppetBounds.extents, offset, AnchorPlacement.Outside);
     }
     
     private void OnDestroy()
