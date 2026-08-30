@@ -14,7 +14,7 @@ public class ViewportAnchorService
         float xCameraCenter = camera.transform.position.x;
         float sign = (int)placement * (int)side;
         
-        float xPosition = xCameraCenter + xCameraExtent + sign * offset.x - sign * extents.x;
+        float xPosition = xCameraCenter + (float)side * xCameraExtent + sign * offset.x - sign * extents.x;
         float yPosition = offset.y + extents.y;
 
         return new Vector2(xPosition, yPosition);
