@@ -10,7 +10,6 @@ using Zenject;
 
 namespace ShapeTheState.Gameplay.Visuals;
 
-[ExecuteAlways]
 public class SpeakerPuppetController : MonoBehaviour
 {
     [SerializeField] private Transform _visualRoot;
@@ -24,7 +23,26 @@ public class SpeakerPuppetController : MonoBehaviour
     private ISpeakerVisuals _currentVisuals;
     private Bounds _currentPuppetBounds;
     private Bounds _cameraBounds;
-    
+    private Camera _camera;
+    private bool _isWalking = false;
+    private bool _isOnStage = false;
+
+    private void Awake()
+    {
+        _camera = Camera.main;
+    }
+
+    private void LateUpdate()
+    {
+        _cameraBounds = ComputeCameraBounds();
+        ComputePuppetPositions(out _positionOnStage, out _positionOffStage);
+
+        if (_isOnStage && !_isWalking)
+        {
+            _visualRoot.position = _positionOnStage;
+        }
+    }
+
     private void OnDrawGizmos()
     {
         if (_showGizmos)
@@ -60,16 +78,17 @@ public class SpeakerPuppetController : MonoBehaviour
 
     public async UniTask WalkOnScreenAsync(CancellationToken ct = default)
     {
-        await WalkAsync(_positionOffStage, _positionOnStage, ct);
+        await WalkAsync(_positionOffStage, () => _positionOnStage, ct);
     }
 
     public async UniTask WalkOffScreenAsync(CancellationToken ct = default)
     {
-        await WalkAsync(_positionOnStage, _positionOffStage, ct, flip: true);
+        await WalkAsync(_positionOnStage, () => _positionOffStage, ct, flip: true);
     }
 
-    private async UniTask WalkAsync(Vector2 start, Vector2 end, CancellationToken ct, bool flip = false)
+    private async UniTask WalkAsync(Vector2 start, Func<Vector2> end, CancellationToken ct, bool flip = false)
     {
+        _isWalking = true;
         _currentVisuals.OnWalkStart(flip);
         
         float t = 0.0f;
@@ -79,13 +98,14 @@ public class SpeakerPuppetController : MonoBehaviour
             t += Time.deltaTime * timeScale;
             
             float a = t / _config.WalkDurationSecs;
-            Vector2 pos = Vector2.Lerp(start, end, a);
-            _visualRoot.position = pos;
+            _visualRoot.position = Vector2.Lerp(start, end(), a);
             
             await UniTask.Yield(PlayerLoopTiming.Update, this.GetCancellationTokenOnDestroy());
         }
         
         _currentVisuals.OnWalkEnd();
+        _isOnStage = !flip;
+        _isWalking = false;
     }
 
     private Bounds ApplyDesiredPuppetHeight(Bounds bounds)
@@ -112,12 +132,11 @@ public class SpeakerPuppetController : MonoBehaviour
             });
     }
 
-    private static Bounds ComputeCameraBounds()
+    private Bounds ComputeCameraBounds()
     {
-        Camera cam = Camera.main!;
-        float height = cam.orthographicSize * 2f;
-        float width = height * cam.aspect;
-        Vector3 center = cam.transform.position;
+        float height = _camera.orthographicSize * 2f;
+        float width = height * _camera.aspect;
+        Vector3 center = _camera.transform.position;
         
         return new Bounds(center, new Vector3(width, height, 0f));
     }
