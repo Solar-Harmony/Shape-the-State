@@ -16,6 +16,7 @@ public class SpeakerPuppetController : MonoBehaviour
     [SerializeField] private float _yPositionBase;
     [SerializeField] private bool _showGizmos;
     [Inject] private SpriteSpeakerControllerConfig _config;
+    [Inject] private SpeakerPuppetHoverService _hover;
 
     private Vector2 _positionOnStage;
     private Vector2 _positionOffStage;
@@ -39,7 +40,8 @@ public class SpeakerPuppetController : MonoBehaviour
 
         if (_isOnStage && !_isWalking)
         {
-            _visualRoot.position = _positionOnStage;
+            _visualRoot.position = _positionOnStage + _hover.PositionOffset;
+            _visualRoot.localRotation = _hover.RotationOffset;
         }
     }
 
@@ -62,9 +64,9 @@ public class SpeakerPuppetController : MonoBehaviour
         _currentSpeaker = speaker;
         
         _currentVisuals?.Dispose();
-        _visualRoot.localScale = Vector3.one;
-        _visualRoot.localPosition = Vector3.zero;
+        _visualRoot.position = Vector3.zero;
         _visualRoot.localRotation = Quaternion.identity;
+        _visualRoot.localScale = Vector3.one;
         
         _currentVisuals = speaker.UseSkinnedMesh ? new SkinnedMeshSpeaker() : new SpriteSpeaker();
         _currentVisuals.Initialize(_visualRoot, speaker);
@@ -79,10 +81,12 @@ public class SpeakerPuppetController : MonoBehaviour
     public async UniTask WalkOnScreenAsync(CancellationToken ct = default)
     {
         await WalkAsync(_positionOffStage, () => _positionOnStage, ct);
+        _hover.Start(_currentSpeaker.HoverConfig);
     }
 
     public async UniTask WalkOffScreenAsync(CancellationToken ct = default)
     {
+        await _hover.SettleAsync();
         await WalkAsync(_positionOnStage, () => _positionOffStage, ct, flip: true);
     }
 
@@ -97,8 +101,15 @@ public class SpeakerPuppetController : MonoBehaviour
             float timeScale = ct.IsCancellationRequested ? _config.WalkAnimSkipSpeedMultiplier : 1.0f;
             t += Time.deltaTime * timeScale;
             
-            float a = t / _config.WalkDurationSecs;
-            _visualRoot.position = Vector2.Lerp(start, end(), a);
+            float a = Mathf.SmoothStep(0.0f, 1.0f, t / _config.WalkDurationSecs);
+            _visualRoot.position = Vector2.Lerp(start, end(), a) + _hover.PositionOffset;
+            _visualRoot.localRotation = _hover.RotationOffset;
+                
+            if (!_currentSpeaker.UseSkinnedMesh)
+            {
+                float bob = Mathf.Sin(t * _config.WalkBobFrequency) * _config.WalkBobAmplitude * Mathf.Clamp01((1f - a) / 0.3f);
+                _visualRoot.localRotation *= Quaternion.Euler(0f, 0f, bob);
+            }
             
             await UniTask.Yield(PlayerLoopTiming.Update, this.GetCancellationTokenOnDestroy());
         }
@@ -149,5 +160,11 @@ public class SpeakerPuppetController : MonoBehaviour
 
         positionOnStage = new Vector2(xPositionOnStage, yPosition);
         positionOffStage = new Vector2(xPositionOffStage, yPosition);
+    }
+    
+    private void OnDestroy()
+    {
+        _currentVisuals?.Dispose();
+        _hover.Cancel();
     }
 }

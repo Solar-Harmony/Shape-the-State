@@ -43,5 +43,5 @@ public class SpeakerSO : ScriptableObject
     public float HeightMeters = 0.5f;
     
     [BoxGroup("Floating")]
-    public SpeakerFloatingConfig FloatingConfig;
+    public SpeakerHoverConfig HoverConfig;
 }

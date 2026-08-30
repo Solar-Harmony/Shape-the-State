@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4581187654898572685}
-  - component: {fileID: 6796624001234871245}
   m_Layer: 0
   m_Name: Speaker
   m_TagString: Untagged
@@ -27,28 +26,13 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 6.037212, y: -1.6495794, z: 0}
-  m_LocalScale: {x: 0.69025004, y: 0.69025004, z: 0.69025004}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3715947376613952155}
   - {fileID: 5922029954935253993}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6796624001234871245
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6255002855574180632}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b6561b96413409dabd8fe695de75e4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.SpeakerPuppetController
-  _visualRoot: {fileID: 5922029954935253993}
-  _yPositionBase: -1.3
-  _showGizmos: 0
 --- !u!1 &6270577120723057921
 GameObject:
   m_ObjectHideFlags: 0
@@ -77,8 +61,8 @@ Transform:
   m_GameObject: {fileID: 6270577120723057921}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.98, y: 5.05, z: 0}
-  m_LocalScale: {x: 1.4487505, y: 1.4487505, z: 1.4487505}
+  m_LocalPosition: {x: 3.09, y: 3.25, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4581187654898572685}
@@ -114,7 +98,7 @@ MonoBehaviour:
   m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
-  m_WorldSpaceWidth: 715
+  m_WorldSpaceWidth: 678.4
   m_WorldSpaceHeight: 260
   m_PivotReferenceSize: 0
   m_Pivot: 8
@@ -141,6 +125,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5922029954935253993}
+  - component: {fileID: 4369826241040250912}
   m_Layer: 0
   m_Name: Visual Root
   m_TagString: Untagged
@@ -157,13 +142,28 @@ Transform:
   m_GameObject: {fileID: 6672991638663903209}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 3.778649, y: 0.1159001, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5697601077523103618}
   m_Father: {fileID: 4581187654898572685}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4369826241040250912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6672991638663903209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b6561b96413409dabd8fe695de75e4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.SpeakerPuppetController
+  _visualRoot: {fileID: 5922029954935253993}
+  _yPositionBase: -4
+  _showGizmos: 1
 --- !u!1 &8287639391450162396
 GameObject:
   m_ObjectHideFlags: 0
@@ -190,7 +190,7 @@ Transform:
   m_GameObject: {fileID: 8287639391450162396}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.4500003, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

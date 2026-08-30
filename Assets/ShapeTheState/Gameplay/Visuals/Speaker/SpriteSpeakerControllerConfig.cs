@@ -9,10 +9,8 @@ public class SpriteSpeakerControllerConfig : ScriptableObject
 {
     public float WalkBobAmplitude = 3f;
     public float WalkBobFrequency = 10f;
-    [ArtificeToolkit.Attributes.Range(0, 1)]
-    public float DefaultHeightRatio = 0.5f;
-    public float FloatTransitionSecs = 0.5f;
-
+    public float WalkBobSettleFraction = 0.3f;
+    
     [MeasureUnit("m")]
     public float MetersPerUnit = 1.0f;
     

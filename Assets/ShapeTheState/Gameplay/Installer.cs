@@ -30,6 +30,7 @@ public class GameplayInstaller : Installer<GameplayInstaller>
     public override void InstallBindings()
     {
         Container.Bind<SpeakerPuppetController>().FromComponentInHierarchy().AsSingle().NonLazy();
+        Container.Bind<SpeakerPuppetHoverService>().AsSingle();
         Container.Bind<Camera>().FromComponentInHierarchy().AsSingle();
              
         Container.BindInitializableExecutionOrder<DialogueSequencePool>(50);

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Character.SpeakerMovementConfig
   WalkBobAmplitude: 3
   WalkBobFrequency: 10
-  DefaultHeightRatio: 0.6
+  WalkBobSettleFraction: 0.3
   FloatTransitionSecs: 0.5
   MetersPerUnit: 3.5
   DefaultHeightMeters: 1.5
-  WalkDurationSecs: 2.5
+  WalkDurationSecs: 2
   WalkAnimSkipSpeedMultiplier: 8

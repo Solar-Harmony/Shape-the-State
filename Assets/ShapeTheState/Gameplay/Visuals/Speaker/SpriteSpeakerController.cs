@@ -10,6 +10,7 @@ using Zenject;
 
 namespace ShapeTheState.Gameplay.Character;
 
+[Obsolete("Fuck you")]
 public class SpriteSpeakerController : MonoBehaviour
 {
     private const float BubbleHeadHeightFactor = 0.38f;
@@ -111,7 +112,7 @@ public class SpriteSpeakerController : MonoBehaviour
         _isWalking = false;
         _visualContent?.OnWalkEnd();
 
-        if (_speakerSO.FloatingConfig is { Enabled: true })
+        if (_speakerSO.HoverConfig is { Enabled: true })
             StartFloating();
     }
 
@@ -130,18 +131,18 @@ public class SpriteSpeakerController : MonoBehaviour
 
     private void ApplyYScale()
     {
-        float ratio = _speakerSO.OverrideHeight ? _speakerSO.HeightMeters : _config.DefaultHeightRatio;
-        if (ratio <= 0f)
-            throw new ArgumentOutOfRangeException(nameof(ratio), ratio, $"{name}: height ratio must be greater than 0.");
+        // float ratio = _speakerSO.OverrideHeight ? _speakerSO.HeightMeters : _config.DefaultHeightRatio;
+        // if (ratio <= 0f)
+        //     throw new ArgumentOutOfRangeException(nameof(ratio), ratio, $"{name}: height ratio must be greater than 0.");
 
-        float targetHeight = _camera.orthographicSize * 2f * ratio;
+        // float targetHeight = _camera.orthographicSize * 2f * ratio;
         float currentHeight = ComputeBounds(_visualRoot.gameObject).size.y;
         if (currentHeight <= 0f)
             throw new InvalidOperationException($"{name}: no valid renderer bounds found under {_visualRoot.name}.");
 
-        float multiplier = targetHeight / currentHeight;
-        Vector3 scale = _visualRoot.localScale;
-        _visualRoot.localScale = new Vector3(scale.x * multiplier, scale.y * multiplier, 1f);
+        // float multiplier = targetHeight / currentHeight;
+        // Vector3 scale = _visualRoot.localScale;
+        // _visualRoot.localScale = new Vector3(scale.x * multiplier, scale.y * multiplier, 1f);
     }
 
     private static Bounds ComputeBounds(GameObject obj)
@@ -221,7 +222,7 @@ public class SpriteSpeakerController : MonoBehaviour
 
     private async UniTaskVoid FloatLoop(CancellationToken ct)
     {
-        SpeakerFloatingConfig config = _speakerSO.FloatingConfig;
+        SpeakerHoverConfig config = _speakerSO.HoverConfig;
         float elapsed = 0f;
 
         while (!ct.IsCancellationRequested)
@@ -229,7 +230,7 @@ public class SpriteSpeakerController : MonoBehaviour
             elapsed += Time.deltaTime;
 
             float target = _floatFadingOut ? 0f : 1f;
-            _floatIntensity = Mathf.MoveTowards(_floatIntensity, target, Time.deltaTime / _config.FloatTransitionSecs);
+            // _floatIntensity = Mathf.MoveTowards(_floatIntensity, target, Time.deltaTime / _config.FloatTransitionSecs);
 
             float yOffset = Mathf.Sin(elapsed * config.Frequency * Mathf.PI * 2f) * config.Amplitude * _floatIntensity;
             float sway = Mathf.Sin(elapsed * config.SwayFrequency * Mathf.PI * 2f) * config.SwayAngle * _floatIntensity;

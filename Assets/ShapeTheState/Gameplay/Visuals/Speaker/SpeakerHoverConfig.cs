@@ -4,7 +4,7 @@ using ArtificeToolkit.Attributes;
 namespace ShapeTheState.Gameplay.Dialogue.Sequence;
 
 [Serializable]
-public class SpeakerFloatingConfig
+public class SpeakerHoverConfig
 {
     public bool Enabled;
     
@@ -17,4 +17,6 @@ public class SpeakerFloatingConfig
     public float SwayAngle = 2f;
     
     public float SwayFrequency = 0.6f;
+    
+    public float SettleDurationSecs = 0.5f;
 }
