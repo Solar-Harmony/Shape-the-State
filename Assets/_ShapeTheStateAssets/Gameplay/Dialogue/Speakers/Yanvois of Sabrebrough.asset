@@ -21,14 +21,13 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  UseSkinnedMesh: 0
+  UseSkinnedMesh: 1
   Avatar: {fileID: -5660033425556319644, guid: 99ddb21da63ef514bbb584d165c52be5, type: 3}
-  AvatarSpeak: {fileID: 0}
-  SkinnedMeshPrefab: {fileID: -8653719598885068355, guid: 98b342d2723034b4881816feab9eb032, type: 3}
+  SkinnedMeshPrefab: {fileID: 6440564347021122952, guid: 20b416142a9fc3a479f6519ca0fba6c3, type: 3}
   SkinnedMeshAnimation: {fileID: 7400000, guid: a64a3d6cf8ac8684fa7dd18105f0ca9b, type: 2}
   SkinnedMeshIdleAnimation: {fileID: 7400000, guid: 3eb29a91804c55344b8a3d216c2f3144, type: 2}
-  PositionOffset: {x: 0, y: 0, z: 0}
-  SpeechBubblePositionOffset: {x: 0, y: 0, z: 0}
+  PositionOffset: {x: 0, y: 0}
+  SpeechBubblePositionOffset: {x: 0, y: 0}
   OverrideHeight: 0
   HeightMeters: 0.5
   HoverConfig:
