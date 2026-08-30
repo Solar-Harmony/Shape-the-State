@@ -130,7 +130,7 @@ public class SpriteSpeakerController : MonoBehaviour
 
     private void ApplyYScale()
     {
-        float ratio = _speakerSO.OverrideHeightRatio ? _speakerSO.DesiredHeightRatio : _config.DefaultHeightRatio;
+        float ratio = _speakerSO.OverrideHeight ? _speakerSO.HeightMeters : _config.DefaultHeightRatio;
         if (ratio <= 0f)
             throw new ArgumentOutOfRangeException(nameof(ratio), ratio, $"{name}: height ratio must be greater than 0.");
 

@@ -37,10 +37,10 @@ public class SpeakerSO : ScriptableObject
     public Vector3 SpeechBubblePositionOffset;
     
     [BoxGroup("Transform")]
-    public bool OverrideHeightRatio = false;
+    public bool OverrideHeight = false;
     
-    [BoxGroup("Transform")] [EnableIf(nameof(OverrideHeightRatio))] [ArtificeToolkit.Attributes.Range(0, 1)]
-    public float DesiredHeightRatio = 0.5f;
+    [BoxGroup("Transform")] [EnableIf(nameof(OverrideHeight))] [MeasureUnit("m")]
+    public float HeightMeters = 0.5f;
     
     [BoxGroup("Floating")]
     public SpeakerFloatingConfig FloatingConfig;
