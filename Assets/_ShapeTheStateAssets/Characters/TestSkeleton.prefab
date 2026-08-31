@@ -145,11 +145,11 @@ MonoBehaviour:
   - {fileID: 7346782010290323457}
   - {fileID: 2183634609187912230}
   - {fileID: 6114288742758092439}
-  _stiffness: 90
-  _damping: 0.72
-  _wagSpeed: 3.2
-  _wagAmplitude: 10
-  _followAmount: 0.55
+  _stiffness: 156.9
+  _damping: 0.909
+  _wagSpeed: 0.44
+  _wagAmplitude: 11.66
+  _followAmount: 0.16
   _momentum: 0.02
 --- !u!4 &2183634609187912230 stripped
 Transform:
@@ -178,11 +178,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e258db099446ead409aef83ab7e16a45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.BoneJiggle
-  _stiffness: 90
-  _damping: 0.7
-  _bounceStrength: 6
+  _stiffness: 131.1
+  _damping: 0.838
+  _bounceStrength: 8.73
   _sagDirection: 1
-  _sagDegrees: 0
+  _sagDegrees: 0.54
 --- !u!4 &6114288742758092439 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -5846830262879027537, guid: 98b342d2723034b4881816feab9eb032, type: 3}
@@ -220,11 +220,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e258db099446ead409aef83ab7e16a45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.BoneJiggle
-  _stiffness: 90
-  _damping: 0.7
-  _bounceStrength: 6
+  _stiffness: 131.1
+  _damping: 0.838
+  _bounceStrength: 8.73
   _sagDirection: 1
-  _sagDegrees: 0
+  _sagDegrees: 0.17
 --- !u!4 &8873144552617553497 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -9141728794914759071, guid: 98b342d2723034b4881816feab9eb032, type: 3}
