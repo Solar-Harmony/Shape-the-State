@@ -50,10 +50,9 @@ public class SkinnedMeshSpeaker : ISpeakerVisuals
         _instance = UnityEngine.Object.Instantiate(speaker.SkinnedMeshPrefab, parent);
 
         Transform animatorRoot = ResolveAnimatorRoot(_instance.transform);
-        foreach (var existing in _instance.GetComponentsInChildren<Animator>(true))
-            UnityEngine.Object.Destroy(existing);
-
-        _animator = animatorRoot.gameObject.AddComponent<Animator>();
+        _animator = animatorRoot.GetComponent<Animator>();
+        if (_animator == null)
+            _animator = animatorRoot.gameObject.AddComponent<Animator>();
 
         var renderers = _instance.GetComponentsInChildren<SpriteRenderer>();
         foreach (var renderer in renderers)
@@ -154,7 +153,9 @@ public class SkinnedMeshSpeaker : ISpeakerVisuals
 
     public void OnWalkStart(bool flip)
     {
-        _instance.transform.localScale = _instance.transform.localScale with { x = flip ? -1f : 1f };
+        Vector3 scale = _instance.transform.localScale;
+        scale.x = flip ? -Mathf.Abs(scale.x) : Mathf.Abs(scale.x);
+        _instance.transform.localScale = scale;
         CrossfadeTo(MovementPort);
     }
 
