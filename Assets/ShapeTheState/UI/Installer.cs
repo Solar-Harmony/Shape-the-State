@@ -5,7 +5,7 @@ using Zenject;
 
 namespace ShapeTheState.UI
 {
-    public class UIInstaller : Installer<UIInstaller>
+    public class UIInstaller : MonoInstaller
     {
         public override void InstallBindings()
         {

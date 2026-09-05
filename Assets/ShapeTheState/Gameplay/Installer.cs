@@ -24,7 +24,7 @@ using Object = UnityEngine.Object;
 namespace ShapeTheState.Gameplay;
 
 
-public class GameplayInstaller : Installer<GameplayInstaller>
+public class GameplayInstaller : MonoInstaller
 {
     // ReSharper disable Unity.PerformanceAnalysis
     public override void InstallBindings()

@@ -1,23 +1,18 @@
 ﻿using System;
 using System.Reflection;
-using ShapeTheState.Gameplay;
-using ShapeTheState.UI;
 using SolarHarmony.Config;
 using UnityEngine;
 using Zenject;
 
 namespace ShapeTheState
 {
-    public class GameInstaller : MonoInstaller
+    public class ConfigInstaller : MonoInstaller
     {
         [SerializeField] private ConfigRegistry _configRegistry;
 
         public override void InstallBindings()
         {
             InstallConfigs();
-
-            GameplayInstaller.Install(Container);
-            UIInstaller.Install(Container);
         }
 
         private void InstallConfigs()
