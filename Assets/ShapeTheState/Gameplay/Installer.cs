@@ -56,7 +56,6 @@ public class GameplayInstaller : MonoInstaller
         
         Container.Bind<MilestoneService>().AsSingle();
         
-        Container.BindInterfacesAndSelfTo<InputRouter>().FromNewComponentOnRoot().AsSingle();
         Container.BindInterfacesAndSelfTo<PlayerChoiceInputController>().AsSingle();
         Container.Bind<KingdomViewModeService>().FromComponentInHierarchy().AsSingle().NonLazy();
         Container.BindInterfacesAndSelfTo<KingdomViewModeController>().AsSingle().NonLazy();
