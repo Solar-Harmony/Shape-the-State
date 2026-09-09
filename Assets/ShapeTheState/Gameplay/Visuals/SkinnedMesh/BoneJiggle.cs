@@ -58,6 +58,7 @@ public class BoneJiggle : MonoBehaviour
         float target = _restAngle + _sagDegrees;
 
         _velocity += (target - _currentAngle) * _stiffness * dt;
+        _velocity += _sagDirection * (-acceleration.x) * _bounceStrength * dt;
         _velocity += _sagDirection * (-acceleration.y) * _bounceStrength * dt;
         _velocity *= Mathf.Clamp01(1f - (1f - _damping) * dt * 60f);
 
