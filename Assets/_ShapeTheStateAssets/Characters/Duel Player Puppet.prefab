@@ -124,7 +124,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!1001 &8791505782275534904
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -191,6 +191,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1304546995241801354, guid: 98b342d2723034b4881816feab9eb032, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4994232117242684517}
+    - targetCorrespondingSourceObject: {fileID: 1139591424620564708, guid: 98b342d2723034b4881816feab9eb032, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6923705395831817118}
+    - targetCorrespondingSourceObject: {fileID: -6818116806501850951, guid: 98b342d2723034b4881816feab9eb032, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8425122454811545922}
+    - targetCorrespondingSourceObject: {fileID: -4900534663271877446, guid: 98b342d2723034b4881816feab9eb032, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1638195748074724894}
     - targetCorrespondingSourceObject: {fileID: 655909337172769023, guid: 98b342d2723034b4881816feab9eb032, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7593037991761940887}
@@ -200,6 +209,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7987238863488180544, guid: 98b342d2723034b4881816feab9eb032, type: 3}
       insertIndex: -1
       addedObject: {fileID: 977238511865987818}
+    - targetCorrespondingSourceObject: {fileID: 5066667261718419564, guid: 98b342d2723034b4881816feab9eb032, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4475150993141988269}
   m_SourcePrefab: {fileID: 4843985084834002234, guid: 98b342d2723034b4881816feab9eb032, type: 3}
 --- !u!1 &1502491986869555576 stripped
 GameObject:
@@ -241,6 +253,52 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -4480201978798537273, guid: 98b342d2723034b4881816feab9eb032, type: 3}
   m_PrefabInstance: {fileID: 8791505782275534904}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4346493616005359700 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5066667261718419564, guid: 98b342d2723034b4881816feab9eb032, type: 3}
+  m_PrefabInstance: {fileID: 8791505782275534904}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4475150993141988269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4346493616005359700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e258db099446ead409aef83ab7e16a45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.BoneJiggle
+  _stiffness: 90
+  _damping: 0.913
+  _bounceStrength: 15
+  _sagDirection: -1
+  _sagDegrees: -15
+  _parent: {fileID: 3898751342206208411}
+--- !u!1 &4754814248308409474 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -4900534663271877446, guid: 98b342d2723034b4881816feab9eb032, type: 3}
+  m_PrefabInstance: {fileID: 8791505782275534904}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1638195748074724894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4754814248308409474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e258db099446ead409aef83ab7e16a45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.BoneJiggle
+  _stiffness: 150
+  _damping: 0.8
+  _bounceStrength: 2
+  _sagDirection: 50
+  _sagDegrees: 0
+  _parent: {fileID: 3898751342206208411}
 --- !u!1 &5706377529342875282 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5390646245560441174, guid: 98b342d2723034b4881816feab9eb032, type: 3}
@@ -259,7 +317,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.BoneJiggle
   _stiffness: 131.1
-  _damping: 0.838
+  _damping: 0.93
   _bounceStrength: 8.73
   _sagDirection: 1
   _sagDegrees: 0.54
@@ -269,6 +327,29 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -5846830262879027537, guid: 98b342d2723034b4881816feab9eb032, type: 3}
   m_PrefabInstance: {fileID: 8791505782275534904}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6584435341187698817 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6818116806501850951, guid: 98b342d2723034b4881816feab9eb032, type: 3}
+  m_PrefabInstance: {fileID: 8791505782275534904}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8425122454811545922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6584435341187698817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e258db099446ead409aef83ab7e16a45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.BoneJiggle
+  _stiffness: 150
+  _damping: 0.8
+  _bounceStrength: 2
+  _sagDirection: 50
+  _sagDegrees: 0
+  _parent: {fileID: 3898751342206208411}
 --- !u!4 &7346782010290323457 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -6920712398264946631, guid: 98b342d2723034b4881816feab9eb032, type: 3}
@@ -464,10 +545,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.BoneJiggle
   _stiffness: 131.1
-  _damping: 0.838
+  _damping: 0.93
   _bounceStrength: 8.73
   _sagDirection: 1
   _sagDegrees: 0.17
+  _parent: {fileID: 3898751342206208411}
+--- !u!1 &8489592822029377756 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1139591424620564708, guid: 98b342d2723034b4881816feab9eb032, type: 3}
+  m_PrefabInstance: {fileID: 8791505782275534904}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6923705395831817118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8489592822029377756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e258db099446ead409aef83ab7e16a45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.BoneJiggle
+  _stiffness: 90
+  _damping: 0.848
+  _bounceStrength: 6
+  _sagDirection: -1
+  _sagDegrees: 0
   _parent: {fileID: 3898751342206208411}
 --- !u!4 &8873144552617553497 stripped
 Transform:
