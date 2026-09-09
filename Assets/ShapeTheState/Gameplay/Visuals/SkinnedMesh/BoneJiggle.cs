@@ -6,21 +6,28 @@ namespace ShapeTheState.Gameplay.Visuals;
 public class BoneJiggle : MonoBehaviour
 {
     [Tooltip("Spring stiffness pulling the bone toward its rest pose.")]
-    [SerializeField] private float _stiffness = 90f;
+    [SerializeField] 
+    private float _stiffness = 90f;
 
     [Tooltip("Higher = less overshoot. Values around 0.7 keep a soft, readable bounce.")]
-    [SerializeField, Range(0f, 0.98f)] private float _damping = 0.7f;
+    [SerializeField, Range(0f, 0.98f)] 
+    private float _damping = 0.7f;
 
     [Tooltip("How strongly vertical acceleration of the parent bone pushes this one (bounce).")]
-    [SerializeField] private float _bounceStrength = 6f;
+    [SerializeField] 
+    private float _bounceStrength = 6f;
 
     [Tooltip("+1 or -1: which local Z direction gravity sags this bone.")]
-    [SerializeField] private float _sagDirection = 1f;
+    [SerializeField] 
+    private float _sagDirection = 1f;
 
     [Tooltip("Permanent droop in degrees, added to the rest pose (e.g. a heavy belly).")]
-    [SerializeField] private float _sagDegrees = 0f;
+    [SerializeField] 
+    private float _sagDegrees = 0f;
 
+    [SerializeField] 
     private Transform _parent;
+    
     private float _restAngle;
     private float _currentAngle;
     private float _velocity;
@@ -30,18 +37,13 @@ public class BoneJiggle : MonoBehaviour
 
     private void Start()
     {
-        _parent = transform.parent;
         _restAngle = transform.localRotation.eulerAngles.z;
         _currentAngle = _restAngle;
-        if (_parent != null)
-            _lastParentPosition = _parent.position;
+        _lastParentPosition = _parent.position;
     }
 
     private void LateUpdate()
     {
-        if (_parent == null)
-            return;
-
         float dt = Time.deltaTime;
         if (dt <= 0f)
             return;

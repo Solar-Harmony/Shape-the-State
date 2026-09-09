@@ -11,8 +11,6 @@ GameObject:
   - component: {fileID: 973572705467717005}
   - component: {fileID: 8546192293188603110}
   - component: {fileID: 4779693646835913498}
-  - component: {fileID: 3646662097409662933}
-  - component: {fileID: 1432062681770780345}
   m_Layer: 0
   m_Name: Duel Player Puppet
   m_TagString: Untagged
@@ -50,11 +48,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gameplay::ShapeTheState.Duels.DuelCharacterController
   _rigidbody: {fileID: 8100612147671141839}
   _animationController: {fileID: 4779693646835913498}
-  _puppetRig: {fileID: 3646662097409662933}
-  _groundCheckDistance: 0.15
-  _groundMask:
-    serializedVersion: 2
-    m_Bits: 1
 --- !u!114 &4779693646835913498
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72,41 +65,6 @@ MonoBehaviour:
   _jumpClip: {fileID: 0}
   _crouchClip: {fileID: 0}
   _crossfadeTime: 0.25
---- !u!114 &3646662097409662933
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6440564347021122952}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ebb51eb81629cba48b0840e08e312f37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Duels::ShapeTheState.Duels.DuelPuppetRig
-  _rigRoot: {fileID: 7867337641459878374}
-  _mainBody: {fileID: 8100612147671141839}
-  _spineMass: 1.4
-  _limbMass: 0.5
-  _linearDamping: 0.15
-  _angularDamping: 0.1
-  _colliderWidthRatio: 0.22
---- !u!114 &1432062681770780345
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6440564347021122952}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 474b146c4057eb84db25be37f156b8a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Duels::ShapeTheState.Duels.DuelPuppetIK
-  _rigRoot: {fileID: 7867337641459878374}
-  _puppetRig: {fileID: 3646662097409662933}
-  _defaultWeight: 0
-  _bendBack: 0
 --- !u!1 &6977244270848597338
 GameObject:
   m_ObjectHideFlags: 0
@@ -305,6 +263,7 @@ MonoBehaviour:
   _bounceStrength: 8.73
   _sagDirection: 1
   _sagDegrees: 0.54
+  _parent: {fileID: 3898751342206208411}
 --- !u!4 &6114288742758092439 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -5846830262879027537, guid: 98b342d2723034b4881816feab9eb032, type: 3}
@@ -509,6 +468,7 @@ MonoBehaviour:
   _bounceStrength: 8.73
   _sagDirection: 1
   _sagDegrees: 0.17
+  _parent: {fileID: 3898751342206208411}
 --- !u!4 &8873144552617553497 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -9141728794914759071, guid: 98b342d2723034b4881816feab9eb032, type: 3}
