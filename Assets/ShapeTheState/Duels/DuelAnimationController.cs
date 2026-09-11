@@ -135,7 +135,8 @@ public class DuelAnimationController : MonoBehaviour
         if (_frozen)
             return;
         _frozen = true;
-        _graph.Stop();
+        if (_graph.IsValid())
+            _graph.Stop();
     }
 
     public void Unfreeze()
@@ -143,7 +144,8 @@ public class DuelAnimationController : MonoBehaviour
         if (!_frozen)
             return;
         _frozen = false;
-        _graph.Play();
+        if (_graph.IsValid())
+            _graph.Play();
     }
 
     private void BlendTowards(DuelAnimState state, float t)

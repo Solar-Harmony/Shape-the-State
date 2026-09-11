@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 973572705467717005}
   - component: {fileID: 8546192293188603110}
   - component: {fileID: 4779693646835913498}
+  - component: {fileID: 2808239879737770686}
   m_Layer: 0
   m_Name: Duel Player Puppet
   m_TagString: Untagged
@@ -65,6 +66,21 @@ MonoBehaviour:
   _jumpClip: {fileID: 0}
   _crouchClip: {fileID: 0}
   _crossfadeTime: 0.25
+--- !u!114 &2808239879737770686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6440564347021122952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37f50560407598741a83b3a5270cd000, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Duels::ShapeTheState.Duels.DuelRagdoll
+  _animationController: {fileID: 4779693646835913498}
+  _characterController: {fileID: 8546192293188603110}
+  _rootBody: {fileID: 8100612147671141839}
 --- !u!1 &6977244270848597338
 GameObject:
   m_ObjectHideFlags: 0
