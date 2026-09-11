@@ -470,6 +470,14 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: -0.0066757705
       objectReference: {fileID: 0}
+    - target: {fileID: 4779693646835913498, guid: 0835549652de9284e8a2436d545403b9, type: 3}
+      propertyPath: _jumpClip
+      value: 
+      objectReference: {fileID: 7400000, guid: 4c039818136238f4fb0268e626b2d546, type: 2}
+    - target: {fileID: 4779693646835913498, guid: 0835549652de9284e8a2436d545403b9, type: 3}
+      propertyPath: _crouchClip
+      value: 
+      objectReference: {fileID: 7400000, guid: 4c039818136238f4fb0268e626b2d546, type: 2}
     - target: {fileID: 5922264774970102377, guid: 0835549652de9284e8a2436d545403b9, type: 3}
       propertyPath: m_Size.x
       value: 2.3796644

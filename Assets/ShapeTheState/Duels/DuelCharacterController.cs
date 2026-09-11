@@ -44,14 +44,21 @@ public class DuelCharacterController : MonoBehaviour
             _rigidbody.linearVelocityY = _config.JumpForce;
         }
 
-        UpdateAnimation(directionX, jumpPressed);
+        bool crouchHeld = _input.Actions.Combat.Crouch.IsPressed();
+        UpdateAnimation(directionX, jumpPressed, crouchHeld);
     }
 
-    private void UpdateAnimation(float directionX, bool jumpPressed)
+    private void UpdateAnimation(float directionX, bool jumpPressed, bool crouchHeld)
     {
         if (jumpPressed)
         {
             _animationController.SetState(DuelAnimState.Jump);
+            return;
+        }
+
+        if (crouchHeld)
+        {
+            _animationController.SetState(DuelAnimState.Crouch);
             return;
         }
 
