@@ -23,6 +23,8 @@ public class DuelRagdoll : MonoBehaviour
     private readonly List<Bone> _bones = new();
     private readonly List<MonoBehaviour> _boneDrivers = new();
     private bool _isRagdoll;
+    private float _rootMass;
+    private RigidbodyConstraints2D _rootConstraints;
 
     public bool IsRagdoll => _isRagdoll;
 
@@ -45,7 +47,13 @@ public class DuelRagdoll : MonoBehaviour
             throw new System.InvalidOperationException($"{name}: DuelRagdoll requires the Physics Root Rigidbody2D.");
 
         foreach (var collider in GetComponentsInChildren<CapsuleCollider2D>(true))
-            _bones.Add(new Bone { Transform = collider.transform, Collider = collider });
+        {
+            _bones.Add(new Bone
+            {
+                Transform = collider.transform,
+                Collider = collider
+            });
+        }
 
         foreach (var driver in GetComponentsInChildren<BoneJiggle>(true))
             _boneDrivers.Add(driver);
@@ -93,30 +101,33 @@ public class DuelRagdoll : MonoBehaviour
         _animationController.Freeze();
         _characterController.enabled = false;
 
-        // Rest pose is still intact here, so decide self-collision now: hinged and already
-        // overlapping pairs stay disabled, everything else may collide.
+        // Ragdoll parts never self-collide: the sprite parallax layers must stay free to overlap,
+        // and colliding limbs would brace the body upright instead of letting it go limp.
         for (int i = 0; i < _bones.Count; i++)
         {
             for (int j = i + 1; j < _bones.Count; j++)
-            {
-                bool hinged = _bones[i].ParentIndex == j || _bones[j].ParentIndex == i;
-                bool overlapping = _bones[i].Collider.Distance(_bones[j].Collider).isOverlapped;
-                Physics2D.IgnoreCollision(_bones[i].Collider, _bones[j].Collider, hinged || overlapping);
-            }
+                Physics2D.IgnoreCollision(_bones[i].Collider, _bones[j].Collider, true);
         }
 
         var velocity = _rootBody.linearVelocity;
+        _rootMass = _rootBody.mass;
+        _rootConstraints = _rootBody.constraints;
+        _rootBody.mass = MassFor("pelvis");
+
+        // A limp body balanced on straight legs would just fold into a bridge on its own limbs.
+        // Let the trunk rotate and give it a small topple kick so it actually falls over.
+        _rootBody.constraints = RigidbodyConstraints2D.None;
+        _rootBody.angularVelocity += (Random.value < 0.5f ? -1f : 1f) * Random.Range(60f, 120f);
         float angularVelocity = _rootBody.angularVelocity;
 
         for (int i = 0; i < _bones.Count; i++)
         {
             var bone = _bones[i];
-            var size = bone.Collider.bounds.size;
 
             var body = bone.Collider.gameObject.AddComponent<Rigidbody2D>();
             body.bodyType = RigidbodyType2D.Dynamic;
             body.gravityScale = 1f;
-            body.mass = Mathf.Clamp(size.x * size.y * 0.5f, 0.2f, 5f);
+            body.mass = MassFor(bone.Transform.name);
             body.interpolation = RigidbodyInterpolation2D.Interpolate;
             body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
             body.linearVelocity = velocity;
@@ -136,12 +147,7 @@ public class DuelRagdoll : MonoBehaviour
             joint.connectedAnchor = connectedBody.transform.InverseTransformPoint(bone.Transform.position);
             joint.enableCollision = false;
             joint.useLimits = true;
-
-            var limits = joint.limits;
-            float range = LimitRange(bone.Transform.name);
-            limits.min = -range;
-            limits.max = range;
-            joint.limits = limits;
+            joint.limits = LimitsFor(bone);
 
             bone.Joint = joint;
         }
@@ -173,8 +179,91 @@ public class DuelRagdoll : MonoBehaviour
         for (int i = 0; i < _boneDrivers.Count; i++)
             _boneDrivers[i].enabled = true;
 
+        _rootBody.mass = _rootMass;
+        _rootBody.constraints = _rootConstraints;
         _characterController.enabled = true;
         _animationController.Unfreeze();
+    }
+
+    /// <summary>Elbows and knees only bend toward the body; everything else gets a symmetric range.</summary>
+    private JointAngleLimits2D LimitsFor(Bone bone)
+    {
+        string name = bone.Transform.name;
+
+        float flexion, hyperextension;
+        if (name.StartsWith("forearm"))
+        {
+            flexion = 110f;
+            hyperextension = 5f;
+        }
+        else if (name.StartsWith("calf"))
+        {
+            flexion = 105f;
+            hyperextension = 5f;
+        }
+        else
+        {
+            float range = SymmetricRange(name);
+            return new JointAngleLimits2D { min = -range, max = range };
+        }
+
+        Vector2 bonePosition = bone.Transform.position;
+        Vector2 tip = bone.Transform.childCount > 0
+            ? (Vector2)(bone.Transform.GetChild(0).position - bone.Transform.position)
+            : (Vector2)bone.Transform.right;
+        Vector2 toParent = bone.ParentIndex >= 0
+            ? (Vector2)(_bones[bone.ParentIndex].Transform.position - bone.Transform.position)
+            : Vector2.up;
+
+        // HingeJoint2D.jointAngle is negative when the child rotates counter-clockwise, so a
+        // counter-clockwise cross (flexion) maps to the negative side of the limit range.
+        float cross = tip.x * toParent.y - tip.y * toParent.x;
+        return cross >= 0f
+            ? new JointAngleLimits2D { min = -flexion, max = hyperextension }
+            : new JointAngleLimits2D { min = -hyperextension, max = flexion };
+    }
+
+    private static float SymmetricRange(string boneName)
+    {
+        if (boneName == "pelvis" || boneName.StartsWith("spine")) return 12f;
+        if (boneName == "neck") return 15f;
+        if (boneName == "head") return 20f;
+        if (boneName.StartsWith("upperarm")) return 80f;
+        if (boneName.StartsWith("hand")) return 45f;
+        if (boneName.StartsWith("thigh")) return 95f;
+        if (boneName.StartsWith("pastern")) return 40f;
+        if (boneName.StartsWith("toes")) return 35f;
+        if (boneName.StartsWith("tail")) return 25f;
+        if (boneName.StartsWith("ear")) return 40f;
+        return 20f;
+    }
+
+    /// <summary>Body-part masses: a heavy trunk and head with light, tapering extremities.</summary>
+    private static float MassFor(string boneName)
+    {
+        if (boneName == "pelvis") return 5f;
+        if (boneName == "spine3") return 3.5f;
+        if (boneName == "spine2" || boneName == "spine1") return 3f;
+        if (boneName == "neck") return 1.2f;
+        if (boneName == "head") return 4f;
+        if (boneName == "belly") return 2f;
+        if (boneName == "butt") return 1.5f;
+        if (boneName == "breasts") return 0.8f;
+        if (boneName.StartsWith("ear")) return 0.15f;
+        if (boneName.StartsWith("upperarm")) return 1.2f;
+        if (boneName.StartsWith("forearm")) return 0.8f;
+        if (boneName.StartsWith("hand")) return 0.3f;
+        if (boneName.StartsWith("thigh")) return 2.5f;
+        if (boneName.StartsWith("calf")) return 1.5f;
+        if (boneName.StartsWith("pastern")) return 0.5f;
+        if (boneName.StartsWith("toes")) return 0.3f;
+        if (boneName.StartsWith("tail"))
+        {
+            int segment = 1;
+            int.TryParse(boneName.Substring("tail".Length), out segment);
+            return Mathf.Max(0.25f, 0.7f - (segment - 1) * 0.1f);
+        }
+        return 0.5f;
     }
 
     private int IndexOf(Transform transform)
@@ -183,21 +272,5 @@ public class DuelRagdoll : MonoBehaviour
             if (_bones[i].Transform == transform)
                 return i;
         return -1;
-    }
-
-    private static float LimitRange(string boneName)
-    {
-        if (boneName.StartsWith("upperarm")) return 100f;
-        if (boneName.StartsWith("forearm")) return 90f;
-        if (boneName.StartsWith("hand")) return 60f;
-        if (boneName.StartsWith("thigh")) return 80f;
-        if (boneName.StartsWith("calf")) return 90f;
-        if (boneName.StartsWith("pastern")) return 55f;
-        if (boneName.StartsWith("toes")) return 45f;
-        if (boneName.StartsWith("tail")) return 40f;
-        if (boneName.StartsWith("ear")) return 50f;
-        if (boneName == "head") return 35f;
-        if (boneName == "neck") return 30f;
-        return 30f;
     }
 }
