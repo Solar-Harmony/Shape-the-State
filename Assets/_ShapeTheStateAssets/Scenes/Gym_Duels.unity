@@ -311,18 +311,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 973572705467717005, guid: 0835549652de9284e8a2436d545403b9, type: 3}
-      propertyPath: m_LocalScale.x
-      value: -0.3131
-      objectReference: {fileID: 0}
-    - target: {fileID: 973572705467717005, guid: 0835549652de9284e8a2436d545403b9, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.3131
-      objectReference: {fileID: 0}
-    - target: {fileID: 973572705467717005, guid: 0835549652de9284e8a2436d545403b9, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.3131
-      objectReference: {fileID: 0}
-    - target: {fileID: 973572705467717005, guid: 0835549652de9284e8a2436d545403b9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.3938
       objectReference: {fileID: 0}
@@ -362,9 +350,57 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1088896802217179887, guid: 0835549652de9284e8a2436d545403b9, type: 3}
+      propertyPath: m_Size.x
+      value: 1.9141314
+      objectReference: {fileID: 0}
+    - target: {fileID: 1088896802217179887, guid: 0835549652de9284e8a2436d545403b9, type: 3}
+      propertyPath: m_Size.y
+      value: 0.9290769
+      objectReference: {fileID: 0}
+    - target: {fileID: 1088896802217179887, guid: 0835549652de9284e8a2436d545403b9, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.10739239
+      objectReference: {fileID: 0}
+    - target: {fileID: 1088896802217179887, guid: 0835549652de9284e8a2436d545403b9, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.03621858
+      objectReference: {fileID: 0}
+    - target: {fileID: 1346092939342039697, guid: 0835549652de9284e8a2436d545403b9, type: 3}
+      propertyPath: m_Size.x
+      value: 4.261826
+      objectReference: {fileID: 0}
+    - target: {fileID: 1346092939342039697, guid: 0835549652de9284e8a2436d545403b9, type: 3}
+      propertyPath: m_Size.y
+      value: 4.2335076
+      objectReference: {fileID: 0}
+    - target: {fileID: 1346092939342039697, guid: 0835549652de9284e8a2436d545403b9, type: 3}
+      propertyPath: m_Offset.x
+      value: 1.334472
+      objectReference: {fileID: 0}
+    - target: {fileID: 1346092939342039697, guid: 0835549652de9284e8a2436d545403b9, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.6308764
+      objectReference: {fileID: 0}
     - target: {fileID: 6440564347021122952, guid: 0835549652de9284e8a2436d545403b9, type: 3}
       propertyPath: m_Name
       value: Duel Player Puppet
+      objectReference: {fileID: 0}
+    - target: {fileID: 7697161107358685496, guid: 0835549652de9284e8a2436d545403b9, type: 3}
+      propertyPath: m_Size.x
+      value: 2.165461
+      objectReference: {fileID: 0}
+    - target: {fileID: 7697161107358685496, guid: 0835549652de9284e8a2436d545403b9, type: 3}
+      propertyPath: m_Size.y
+      value: 0.9516175
+      objectReference: {fileID: 0}
+    - target: {fileID: 7697161107358685496, guid: 0835549652de9284e8a2436d545403b9, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.14485943
+      objectReference: {fileID: 0}
+    - target: {fileID: 7697161107358685496, guid: 0835549652de9284e8a2436d545403b9, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.19625041
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
