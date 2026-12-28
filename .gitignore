@@ -51,6 +51,7 @@ ExportedObj/
 *.csproj
 *.unityproj
 *.sln
+*.slnx
 *.suo
 *.tmp
 *.user
@@ -120,4 +121,9 @@ tasks.yaml
 # embedded only for local development - not committed, not submodules)
 /Packages/com.abzorba.artificetoolkit/
 /Packages/unity-clean-localized-string-inspector/
+
+# Unity MSBuild compilation generated files
+*.Analyzers.gen.props
+/global.json
+/NuGet.config
 
