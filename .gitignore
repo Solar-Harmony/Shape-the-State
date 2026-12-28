@@ -113,3 +113,11 @@ InitTestScene*.unity*
 .env.*
 !.env.example
 
+# Fanout task file (carried into worktrees; must not be version-controlled)
+tasks.yaml
+
+# Local development clones of GitHub packages (consumed via Package Manager URL,
+# embedded only for local development - not committed, not submodules)
+/Packages/com.abzorba.artificetoolkit/
+/Packages/unity-clean-localized-string-inspector/
+
