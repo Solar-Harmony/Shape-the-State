@@ -22,7 +22,8 @@ public class ViewportAnchor : MonoBehaviour
     private void LateUpdate()
     {
         Vector2 extents = _boundsProvider.ComputeBounds(_target).extents;
-        _target.position = _viewportService.ComputeAnchorPosition(_camera, extents, _offset, _side, _placement);
+        Vector2 position = _viewportService.ComputeAnchorPosition(_camera, extents, _offset, _side, _placement);
+        _target.position = new Vector3(position.x, position.y, _target.position.z);
     }
 
 #if UNITY_EDITOR

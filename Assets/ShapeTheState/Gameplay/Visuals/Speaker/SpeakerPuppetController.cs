@@ -43,7 +43,7 @@ public class SpeakerPuppetController : MonoBehaviour
 
         if (_isOnStage && !_isWalking)
         {
-            _visualRoot.position = _positionOnStage + _hover.PositionOffset;
+            SetVisualPosition(_positionOnStage + _hover.PositionOffset);
             _visualRoot.localRotation = _hover.RotationOffset;
         }
     
@@ -77,7 +77,7 @@ public class SpeakerPuppetController : MonoBehaviour
         _currentSpeaker = speaker;
         
         _currentVisuals?.Dispose();
-        _visualRoot.position = Vector3.zero;
+        _visualRoot.position = new Vector3(0f, 0f, _visualRoot.position.z);
         _visualRoot.localRotation = Quaternion.identity;
         _visualRoot.localScale = Vector3.one;
         
@@ -114,7 +114,7 @@ public class SpeakerPuppetController : MonoBehaviour
             t += Time.deltaTime * timeScale;
             
             float a = Mathf.SmoothStep(0.0f, 1.0f, t / _config.WalkDurationSecs);
-            _visualRoot.position = Vector2.Lerp(start, end(), a) + _hover.PositionOffset;
+            SetVisualPosition(Vector2.Lerp(start, end(), a) + _hover.PositionOffset);
             _visualRoot.localRotation = _hover.RotationOffset;
                 
             float bob = Mathf.Sin(t * _config.WalkBobFrequency) * _config.WalkBobAmplitude * Mathf.Clamp01((1f - a) / 0.3f);
@@ -126,6 +126,11 @@ public class SpeakerPuppetController : MonoBehaviour
         _currentVisuals.OnWalkEnd();
         _isOnStage = !flip;
         _isWalking = false;
+    }
+
+    private void SetVisualPosition(Vector2 position)
+    {
+        _visualRoot.position = new Vector3(position.x, position.y, _visualRoot.position.z);
     }
 
     private Bounds ApplyDesiredPuppetHeight(Bounds bounds)
