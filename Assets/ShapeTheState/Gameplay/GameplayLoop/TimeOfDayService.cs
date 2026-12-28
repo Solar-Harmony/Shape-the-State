@@ -49,13 +49,16 @@ public class TimeOfDayService(TimeOfDayTweenService tweenService) : IInitializab
         OnPhaseChanged?.Invoke(TimeOfDayPhase.Day);
     }
 
+    private static readonly TimeOfDayPhase[] FromDay = [TimeOfDayPhase.Sunset, TimeOfDayPhase.Twilight, TimeOfDayPhase.Night];
+    private static readonly TimeOfDayPhase[] FromSunset = [TimeOfDayPhase.Twilight, TimeOfDayPhase.Night];
+    private static readonly TimeOfDayPhase[] FromTwilight = [TimeOfDayPhase.Night];
+    
     private static TimeOfDayPhase[] GetPhasesToDay(TimeOfDayPhase current) => current switch
     {
-        TimeOfDayPhase.Day => new[] { TimeOfDayPhase.Sunset, TimeOfDayPhase.Twilight, TimeOfDayPhase.Night },
-        TimeOfDayPhase.Sunset => new[] { TimeOfDayPhase.Twilight, TimeOfDayPhase.Night },
-        TimeOfDayPhase.Twilight => new[] { TimeOfDayPhase.Night },
-        TimeOfDayPhase.Night => Array.Empty<TimeOfDayPhase>(),
-        _ => Array.Empty<TimeOfDayPhase>()
+        TimeOfDayPhase.Day => FromDay,
+        TimeOfDayPhase.Sunset => FromSunset,
+        TimeOfDayPhase.Twilight => FromTwilight,
+        _ => []
     };
 
     private void CancelAndRenewCts()
