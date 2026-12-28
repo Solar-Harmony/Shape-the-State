@@ -49,6 +49,13 @@
       "dependencies": {},
       "hash": "5efe0855410091a105721c0095d3af32759b1516"
     },
+    "com.solarharmony.neozenject": {
+      "version": "https://github.com/Solar-Harmony/NeoZenject.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "0a7d5cb6aef0fad23a0052b4a2ac43c6c2614304"
+    },
     "com.starasgames.unity-clean-localized-string-inspector": {
       "version": "file:unity-clean-localized-string-inspector",
       "depth": 0,

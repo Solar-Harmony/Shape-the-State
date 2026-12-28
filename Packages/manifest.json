@@ -5,6 +5,7 @@
     "com.coplaydev.unity-mcp": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#v10.1.0",
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
     "com.kandreyc.unity-csharp-patch": "https://github.com/kandreyc/unity-csharp-patch.git#v1.6.0",
+    "com.solarharmony.neozenject": "https://github.com/Solar-Harmony/NeoZenject.git",
     "com.starasgames.unity-clean-localized-string-inspector": "https://github.com/Solar-Harmony/unity-clean-localized-string-inspector.git#upm",
     "com.unity.2d.animation": "18.0.1",
     "com.unity.2d.aseprite": "8.0.1",
