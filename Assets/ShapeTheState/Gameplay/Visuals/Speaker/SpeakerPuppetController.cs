@@ -81,7 +81,7 @@ public class SpeakerPuppetController : MonoBehaviour
         _visualRoot.localRotation = Quaternion.identity;
         _visualRoot.localScale = Vector3.one;
         
-        _currentVisuals = speaker.UseSkinnedMesh ? new SkinnedMeshSpeaker() : new SpriteSpeaker();
+        _currentVisuals = new SpriteSpeaker();
         _currentVisuals.Initialize(_visualRoot, speaker);
         
         _currentPuppetBounds = _renderBoundsProvider.ComputeBounds(_visualRoot);
@@ -117,11 +117,8 @@ public class SpeakerPuppetController : MonoBehaviour
             _visualRoot.position = Vector2.Lerp(start, end(), a) + _hover.PositionOffset;
             _visualRoot.localRotation = _hover.RotationOffset;
                 
-            if (!_currentSpeaker.UseSkinnedMesh)
-            {
-                float bob = Mathf.Sin(t * _config.WalkBobFrequency) * _config.WalkBobAmplitude * Mathf.Clamp01((1f - a) / 0.3f);
-                _visualRoot.localRotation *= Quaternion.Euler(0f, 0f, bob);
-            }
+            float bob = Mathf.Sin(t * _config.WalkBobFrequency) * _config.WalkBobAmplitude * Mathf.Clamp01((1f - a) / 0.3f);
+            _visualRoot.localRotation *= Quaternion.Euler(0f, 0f, bob);
             
             await UniTask.Yield(PlayerLoopTiming.Update, this.GetCancellationTokenOnDestroy());
         }

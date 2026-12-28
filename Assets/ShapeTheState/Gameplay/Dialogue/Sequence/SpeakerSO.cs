@@ -13,19 +13,7 @@ public class SpeakerSO : ScriptableObject
     public LocalizedString Name;
     
     [BoxGroup("Visuals")]
-    public bool UseSkinnedMesh = false;
-    
-    [BoxGroup("Visuals")] [EnableIf(nameof(UseSkinnedMesh), false)]
     public Sprite Avatar;
-    
-    [BoxGroup("Visuals")] [EnableIf(nameof(UseSkinnedMesh))]
-    public GameObject SkinnedMeshPrefab;
-    
-    [BoxGroup("Visuals")] [EnableIf(nameof(UseSkinnedMesh))]
-    public AnimationClip SkinnedMeshAnimation;
-    
-    [BoxGroup("Visuals")] [EnableIf(nameof(UseSkinnedMesh))]
-    public AnimationClip SkinnedMeshIdleAnimation;
     
     [BoxGroup("Transform")] 
     public Vector2 PositionOffset;
