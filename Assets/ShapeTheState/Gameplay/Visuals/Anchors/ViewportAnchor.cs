@@ -21,6 +21,9 @@ public class ViewportAnchor : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (!_viewportService.IsAnchoringEnabled)
+            return;
+
         Vector2 extents = _boundsProvider.ComputeBounds(_target).extents;
         Vector2 position = _viewportService.ComputeAnchorPosition(_camera, extents, _offset, _side, _placement);
         _target.position = new Vector3(position.x, position.y, _target.position.z);

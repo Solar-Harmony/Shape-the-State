@@ -18,6 +18,9 @@ public class KingdomViewModeService : MonoBehaviour
     [Inject]
     private KingdomViewModeServiceConfig _config;
 
+    [Inject]
+    private ViewportAnchorService _viewportAnchors;
+
     private bool _isInThroneRoom;
     private bool _isTransitioning;
 
@@ -84,6 +87,7 @@ public class KingdomViewModeService : MonoBehaviour
     private async UniTask TransitionAsync(float throneRoomScale, float kingdomScale, float startAlpha, float targetAlpha)
     {
         _isTransitioning = true;
+        _viewportAnchors.SetAnchoringEnabled(false);
 
         Vector3 throneRoomStart = _throneRoom.transform.localScale;
         Vector3 throneRoomTarget = Vector3.one * throneRoomScale;
@@ -99,6 +103,7 @@ public class KingdomViewModeService : MonoBehaviour
         }, this.GetCancellationTokenOnDestroy());
 
         _isTransitioning = false;
+        _viewportAnchors.SetAnchoringEnabled(_isInThroneRoom);
     }
 
     private void SetPositionScale(float scale)

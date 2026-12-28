@@ -10695,14 +10695,6 @@ PrefabInstance:
       propertyPath: _speechBubble
       value: 
       objectReference: {fileID: 1531465536}
-    - target: {fileID: 4369826241040250912, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
-      propertyPath: _boundsProvider
-      value: 6862558527444484230
-      objectReference: {fileID: 0}
-    - target: {fileID: 4369826241040250912, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
-      propertyPath: 'managedReferences[6862558527444484230]'
-      value: Gameplay ShapeTheState.Gameplay.Visuals.RenderBoundsProvider
-      objectReference: {fileID: 0}
     - target: {fileID: 4581187654898572685, guid: 07c9aeca7016b7842ac43e1b996d2b29, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

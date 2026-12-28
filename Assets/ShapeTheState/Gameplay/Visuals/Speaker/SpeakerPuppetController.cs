@@ -39,6 +39,9 @@ public class SpeakerPuppetController : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (!_viewportService.IsAnchoringEnabled)
+            return;
+
         ComputePuppetPositions(ref _positionOnStage, ref _positionOffStage);
 
         if (_isOnStage && !_isWalking)
