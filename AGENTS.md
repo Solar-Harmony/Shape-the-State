@@ -8,7 +8,7 @@
 ## Framework & Toolchain
 - **Unity 7000.0.0b2** (Unity 7 Beta, **CoreCLR** scripting backend), **URP 17.7.0** (2D Renderer), **C# 14**, **nullable disabled**
 - **New Input System only** (`com.unity.inputsystem` 7.0.0; `activeInputHandler: 1`). Legacy Input Manager / `UnityEngine.Input` is deprecated and disabled.
-- **NeoZenject** for all DI — Solar Harmony fork of Extenject/Zenject 9.2.0, consumed as UPM Git package `com.solarharmony.neozenject` (`https://github.com/Solar-Harmony/NeoZenject.git`). Namespace remains `Zenject`. Local clone: `F:/Projects/Gamedev/Unity/NeoZenject` (outside this repo). Do not use Unity's native DI. The old `Assets/Plugins/Zenject/` folder no longer exists.
+- **Extenject** for all DI - `Solar-Harmony/Extenject` fork of upstream `Mathijs-Bakker/Extenject` consumed as UPM Git package `com.svermeulen.extenject` (`https://github.com/Solar-Harmony/Extenject.git?path=UnityProject/Assets/Plugins/Zenject/Source`). Namespace remains `Zenject`. Do not use Unity's native DI. The old `Assets/Plugins/Zenject/` folder no longer exists.
 - **UI Toolkit** for UI (UXML/USS in `_ShapeTheStateAssets/UI/`), not uGUI Canvas
 - **ArtificeToolkit** for custom inspectors (`[Required]`, `[BoxGroup]`, `[InlineProperty]`, etc.)
 - **Unity MCP** for scene manipulation, asset operations, and console reading is available (never for compiling — see above)
@@ -61,7 +61,7 @@ Separate scene `MonoInstaller`s:
 - **Never use Unity MCP/pipeline to compile, recompile, or build** — validate edits with Rider MCP linting instead (see Compilation & Code Checks).
 
 ## Commands
-- **Test framework:** `com.unity.test-framework` 1.9.0 (standard UTF/NUnit). Existing test asmdef: `Assets/SolarHarmonyLib/SerializedCommands/Tests/SerializedCommands.Tests.asmdef`. If adding tests, create a test `.asmdef` (`UNITY_INCLUDE_TESTS`, references `UnityEngine.TestRunner` / `UnityEditor.TestRunner`). NeoZenject upstream tests/fixtures use standard UTF/NUnit with `ZenjectUnitTestFixture` / `ZenjectIntegrationTestFixture`.
+- **Test framework:** `com.unity.test-framework` 1.9.0 (standard UTF/NUnit). Existing test asmdef: `Assets/SolarHarmonyLib/SerializedCommands/Tests/SerializedCommands.Tests.asmdef`. If adding tests, create a test `.asmdef` (`UNITY_INCLUDE_TESTS`, references `UnityEngine.TestRunner` / `UnityEditor.TestRunner`). Upstream Extenject tests/fixtures use standard UTF/NUnit with `ZenjectUnitTestFixture` / `ZenjectIntegrationTestFixture`.
 - **No CI/CD** configured
 - **No lint/format config** (no `.editorconfig`; rely on Rider MCP linting)
 - **Build scene:** `_ShapeTheStateAssets/Scenes/KingdomWorld.unity`

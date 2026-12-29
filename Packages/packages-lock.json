@@ -49,13 +49,6 @@
       "dependencies": {},
       "hash": "5efe0855410091a105721c0095d3af32759b1516"
     },
-    "com.solarharmony.neozenject": {
-      "version": "https://github.com/Solar-Harmony/NeoZenject.git",
-      "depth": 0,
-      "source": "git",
-      "dependencies": {},
-      "hash": "9ebe2f3cd70381cc260f380fc2b0be00bb856975"
-    },
     "com.starasgames.unity-clean-localized-string-inspector": {
       "version": "file:unity-clean-localized-string-inspector",
       "depth": 0,
@@ -63,6 +56,13 @@
       "dependencies": {
         "com.unity.localization": "1.5.9"
       }
+    },
+    "com.svermeulen.extenject": {
+      "version": "https://github.com/Solar-Harmony/Extenject.git?path=UnityProject/Assets/Plugins/Zenject/Source",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "fb2cd4c5e2a145765552af925be36f70cbee9a09"
     },
     "com.unity.2d.animation": {
       "version": "18.0.1",
