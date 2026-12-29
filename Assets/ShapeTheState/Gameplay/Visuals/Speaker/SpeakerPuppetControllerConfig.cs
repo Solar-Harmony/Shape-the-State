@@ -13,10 +13,11 @@ public class SpriteSpeakerControllerConfig : ScriptableObject
     
     public Vector2 BaseRestPositionOffset;
     
+    [ArtificeToolkit.Attributes.Space(8)]
+    
     public float WalkDurationSecs = 2.5f;
     [Min(1), MeasureUnit("x")] 
     public float WalkAnimSkipSpeedMultiplier = 8.0f;
     public float WalkBobAmplitude = 3f;
     public float WalkBobFrequency = 10f;
-    public float WalkBobSettleFraction = 0.3f;
 }
