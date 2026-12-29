@@ -118,6 +118,12 @@ public class SpeakerPuppetController : MonoBehaviour
         float t = 0.0f;
         while (t < _config.WalkDurationSecs)
         {
+            if (!_viewportService.IsAnchoringEnabled)
+            {
+                await UniTask.Yield(PlayerLoopTiming.Update, this.GetCancellationTokenOnDestroy());
+                continue;
+            }
+
             float timeScale = ct.IsCancellationRequested ? _config.WalkAnimSkipSpeedMultiplier : 1.0f;
             t += Time.deltaTime * timeScale;
             
