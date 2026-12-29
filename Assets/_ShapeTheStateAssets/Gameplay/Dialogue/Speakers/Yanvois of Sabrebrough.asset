@@ -24,8 +24,8 @@ MonoBehaviour:
   Avatar: {fileID: -5660033425556319644, guid: 99ddb21da63ef514bbb584d165c52be5, type: 3}
   PositionOffset: {x: 0, y: 0}
   SpeechBubblePositionOffset: {x: 0, y: 0}
-  OverrideHeight: 0
-  HeightMeters: 0.5
+  OverrideHeight: 1
+  HeightMeters: 1.3
   HoverConfig:
     Enabled: 0
     Amplitude: 0.2
