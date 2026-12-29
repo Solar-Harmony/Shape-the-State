@@ -57,6 +57,11 @@ public class SpeakerPuppetController : MonoBehaviour
     {
         Vector2 offset = _config.BaseRestPositionOffset + new Vector2(0.0f, _speechBubbleBounds.extents.y + _currentPuppetBounds.size.y);
         _speechBubble.position = _viewportService.ComputeAnchorPosition(_camera, _speechBubbleBounds.extents, offset, AnchorSide.Right, AnchorPlacement.Inside);
+
+        if (_currentSpeaker != null)
+        {
+            _speechBubble.position += (Vector3)_currentSpeaker.SpeechBubblePositionOffset;
+        }
     }
 
 #if UNITY_EDITOR

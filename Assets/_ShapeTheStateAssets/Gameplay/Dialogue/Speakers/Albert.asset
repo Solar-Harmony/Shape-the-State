@@ -23,7 +23,7 @@ MonoBehaviour:
     m_LocalVariables: []
   Avatar: {fileID: 7806903185615573512, guid: 26f31b16afa10b243b11b1b8e74d0996, type: 3}
   PositionOffset: {x: 0, y: 1.75}
-  SpeechBubblePositionOffset: {x: 0, y: 0}
+  SpeechBubblePositionOffset: {x: -2.75, y: 0.5}
   OverrideHeight: 0
   HeightMeters: 0.5
   HoverConfig:
