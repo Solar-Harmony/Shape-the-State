@@ -1,4 +1,5 @@
 using ArtificeToolkit.Attributes;
+using SolarHarmony.ArtificeToolkitExtensions;
 using SolarHarmony.Config;
 using UnityEngine;
 
@@ -13,8 +14,7 @@ public class SpriteSpeakerControllerConfig : ScriptableObject
     
     public Vector2 BaseRestPositionOffset;
     
-    [ArtificeToolkit.Attributes.Space(8)]
-    
+    [HorizontalLine]
     public float WalkDurationSecs = 2.5f;
     [Min(1), MeasureUnit("x")] 
     public float WalkAnimSkipSpeedMultiplier = 8.0f;
