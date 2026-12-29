@@ -54,7 +54,7 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "0a7d5cb6aef0fad23a0052b4a2ac43c6c2614304"
+      "hash": "9ebe2f3cd70381cc260f380fc2b0be00bb856975"
     },
     "com.starasgames.unity-clean-localized-string-inspector": {
       "version": "file:unity-clean-localized-string-inspector",
