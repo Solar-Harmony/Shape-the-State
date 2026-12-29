@@ -72,12 +72,12 @@ public class DialogueOutlinerWindow : EditorWindow
     public static void ShowWindow()
     {
         var wnd = GetWindow<DialogueOutlinerWindow>();
-        wnd.titleContent = new GUIContent("Dialogue Outliner", EditorGUIUtility.IconContent("d_UnityEditor.HierarchyWindow").image);
+        wnd.titleContent = new GUIContent("Dialogue Outliner", EditorGUIUtility.IconContent("d_UnityEditor.SceneHierarchyWindow").image);
     }
 
     private void OnEnable()
     {
-        titleContent = new GUIContent("Dialogue Outliner", EditorGUIUtility.IconContent("d_UnityEditor.HierarchyWindow").image);
+        titleContent = new GUIContent("Dialogue Outliner", EditorGUIUtility.IconContent("d_UnityEditor.SceneHierarchyWindow").image);
         EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
         EditorApplication.update += OnEditorUpdate;
         Undo.undoRedoPerformed += UpdateStatuses;
