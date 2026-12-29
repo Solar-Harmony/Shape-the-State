@@ -596,7 +596,7 @@ PlayerSettings:
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
-    Standalone: CUSTOM_ARTIFICE
+    Standalone: CUSTOM_ARTIFICE;ZENJECT_DISABLE_DEFAULT_UI_ELEMENTS_INJECTION
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:
