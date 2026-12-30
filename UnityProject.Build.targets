@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Assembly-CSharp.gen' Or '$(MSBuildProjectName)' == 'Assembly-CSharp-Editor.gen'">
+    <NoWarn>$(NoWarn);2008</NoWarn>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Assembly-CSharp-Editor.gen'">
+    <Compile Remove="Editor/**/*.cs;SelectionHistory/Editor/**/*.cs;SolarHarmonyLib/ArtificeExtensions/Editor/**/*.cs;SolarHarmonyLib/ConfigRegistry/Editor/**/*.cs;SolarHarmonyLib/CrowdCore/Editor/**/*.cs" />
+  </ItemGroup>
+</Project>

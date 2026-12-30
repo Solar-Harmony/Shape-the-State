@@ -1,0 +1,15 @@
+﻿<Project Sdk="Unity.EntryPoint.Sdk">
+    <PropertyGroup>
+        <SolutionGenerationPackages>Local</SolutionGenerationPackages>
+    </PropertyGroup>
+    <Target Name="ExcludeEditorOnlyProjectsFromPlayerBuilds" BeforeTargets="Restore;CollectPackageReferences;CheckForTwoSameNamedCsprojs;GenerateUnitySolution;_GenerateUnitySolutionDependencyCache;ResolveProjectReferences" Condition="'$(IsEditorTarget)' == 'false'">
+        <ItemGroup>
+            <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'sc.utilities.selectionhistory.editor'))" />
+            <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'GameplayEditor'))" />
+            <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'ArtificeExtensions.Editor'))" />
+            <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'ConfigRegistry.Editor'))" />
+            <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'CrowdCore.Editor'))" />
+            <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'SerializedCommands.Tests'))" />
+        </ItemGroup>
+    </Target>
+</Project>

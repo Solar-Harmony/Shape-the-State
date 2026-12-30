@@ -1,0 +1,72 @@
+<Project Sdk="Unity.Sdk">
+  <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+    <EnableUnityEngineReferences>true</EnableUnityEngineReferences>
+    <AssemblyName>CrowdCore</AssemblyName>
+    <RootNamespace></RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>14</LangVersion>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="**/*.cs" Exclude="Editor/**;**/.*" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(DesignTimeBuild)' == 'true'">
+    <None Include="**/*.uxml" Exclude="Editor/**" />
+    <None Include="**/*.uss" Exclude="Editor/**" />
+    <None Include="**/*.shader" Exclude="Editor/**" />
+    <None Include="**/*.compute" Exclude="Editor/**" />
+    <None Include="**/*.cginc" Exclude="Editor/**" />
+    <None Include="**/*.hlsl" Exclude="Editor/**" />
+    <None Include="**/*.glslinc" Exclude="Editor/**" />
+    <None Include="**/*.template" Exclude="Editor/**" />
+    <None Include="**/*.raytrace" Exclude="Editor/**" />
+    <None Include="**/*.urtshader" Exclude="Editor/**" />
+    <None Include="**/*.txt" Exclude="Editor/**" />
+    <None Include="**/*.xml" Exclude="Editor/**" />
+    <None Include="**/*.fnt" Exclude="Editor/**" />
+    <None Include="**/*.cd" Exclude="Editor/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <UpmProjectReference Include="Unity.Splines.gen.csproj" />
+    <UpmProjectReference Include="Unity.Mathematics.gen.csproj" />
+    <UpmProjectReference Include="Unity.Collections.gen.csproj" />
+    <UpmProjectReference Include="Zenject.gen.csproj" />
+    <UpmProjectReference Include="Unity.Burst.gen.csproj" />
+    <UpmProjectReference Include="abzorba.artificetoolkit.runtime.gen.csproj" />
+    <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
+    <UpmProjectReference Include="UnityEditor.UI.gen.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeAnalysis.dll" />
+    <Reference Include="Zenject-usage.dll" />
+    <Reference Include="TextMateSharpPlastic.dll" />
+    <Reference Include="TextMateSharpPlastic.Grammars.dll" />
+    <Reference Include="Unity.Collections.LowLevel.ILSupport.dll" />
+    <Reference Include="ProjectAuditorRules.DiagnosticsInspector.dll" />
+    <Reference Include="UnityPipeline.System.Runtime.CompilerServices.Unsafe.dll" />
+    <Reference Include="Unity.Plastic.Antlr3.Runtime.dll" />
+    <Reference Include="System.Collections.Immutable.dll" />
+    <Reference Include="unityplastic.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp.dll" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe.dll" />
+    <Reference Include="System.Reflection.Metadata.dll" />
+    <Reference Include="OnigwrapPlastic.dll" />
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis.CSharp.dll" />
+    <Reference Include="nunit.framework.dll" />
+    <Reference Include="Unity.Plastic.Newtonsoft.Json.dll" />
+    <Reference Include="Zenject.ReflectionBaking.Mono.Cecil.Pdb.dll" />
+    <Reference Include="log4netPlastic.dll" />
+    <Reference Include="Zenject.ReflectionBaking.Mono.Cecil.Rocks.dll" />
+    <Reference Include="Domain_Reload_Analyzer.dll" />
+    <Reference Include="IsExternalInit.System.Runtime.CompilerServices.dll" />
+    <Reference Include="UnityPipeline.System.Reflection.Metadata.dll" />
+    <Reference Include="UnityPipeline.System.Collections.Immutable.dll" />
+    <Reference Include="Zenject.ReflectionBaking.Mono.Cecil.Mdb.dll" />
+    <Reference Include="Newtonsoft.Json.dll" />
+    <Reference Include="Mono.Cecil.dll" />
+    <Reference Include="Zenject.ReflectionBaking.Mono.Cecil.dll" />
+    <Reference Include="UnityPipeline.Microsoft.CodeAnalysis.dll" />
+  </ItemGroup>
+</Project>

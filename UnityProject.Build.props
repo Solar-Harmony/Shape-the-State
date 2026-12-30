@@ -1,0 +1,8 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Assembly-CSharp.gen'">
+    <AdditionalFiles Include="$(SolutionDir)Library/PackageCache/com.unity.project-auditor-rules@*/RoslynAnalyzers/*.additionalfile" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Gameplay' Or '$(MSBuildProjectName)' == 'GameplayEditor' Or '$(MSBuildProjectName)' == 'UI' Or '$(MSBuildProjectName)' == 'SerializedCommands' Or '$(MSBuildProjectName)' == 'SerializedCommands.Tests'">
+    <Analyzer Include="$(SolutionDir)Library/PackageCache/com.bandoware.gameplaytags@*/Runtime/SourceGenerator/GameplayTagsSourceGenerator.dll" />
+  </ItemGroup>
+</Project>

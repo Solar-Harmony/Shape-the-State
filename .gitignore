@@ -49,6 +49,9 @@
 ExportedObj/
 .consulo/
 *.csproj
+!/Main.EntryPoint.csproj
+!Assets/**/*.csproj
+Assets/**/*.gen.csproj
 *.unityproj
 *.sln
 *.slnx

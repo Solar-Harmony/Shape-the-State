@@ -16,7 +16,7 @@
 ## Assembly Boundaries
 Multiple game assemblies; each defines hard reference boundaries.
 
-To reference types from another assembly, update the `.asmdef` GUID references. All `autoReferenced: true`.
+Each assembly is a manually authored `.csproj` under `Assets/` (`Unity.Sdk`, or `Unity.Test.Sdk` for editor/test assemblies). Reference another game assembly with a relative `<ProjectReference>`; reference Unity packages with `<UpmProjectReference>` (`*.gen.csproj`). Platform-restricted assemblies declare `UnityPlatformInclude`/`UnityPlatformExclude` and are excluded from player builds in `Main.EntryPoint.csproj`. The generated root `Assets/Assembly-CSharp.gen.csproj` gets its game assembly reference from `UnityProject.Build.props`.
 
 ## DI Wiring
 Separate scene `MonoInstaller`s:
@@ -61,7 +61,7 @@ Separate scene `MonoInstaller`s:
 - **Never use Unity MCP/pipeline to compile, recompile, or build** — validate edits with Rider MCP linting instead (see Compilation & Code Checks).
 
 ## Commands
-- **Test framework:** `com.unity.test-framework` 1.9.0 (standard UTF/NUnit). Existing test asmdef: `Assets/SolarHarmonyLib/SerializedCommands/Tests/SerializedCommands.Tests.asmdef`. If adding tests, create a test `.asmdef` (`UNITY_INCLUDE_TESTS`, references `UnityEngine.TestRunner` / `UnityEditor.TestRunner`). Upstream Extenject tests/fixtures use standard UTF/NUnit with `ZenjectUnitTestFixture` / `ZenjectIntegrationTestFixture`.
+- **Test framework:** `com.unity.test-framework` 1.9.0 (standard UTF/NUnit). Existing test project: `Assets/SolarHarmonyLib/SerializedCommands/Tests/SerializedCommands.Tests.csproj`. If adding tests, create a manually authored test `.csproj` (`Unity.Test.Sdk`, `IsUnityTestAssembly=true`, `UnityPlatformInclude=Editor`, referencing `UnityEngine.TestRunner.gen.csproj` / `UnityEditor.TestRunner.gen.csproj`; add it to the editor-only exclusions in `Main.EntryPoint.csproj`). Upstream Extenject tests/fixtures use standard UTF/NUnit with `ZenjectUnitTestFixture` / `ZenjectIntegrationTestFixture`.
 - **No CI/CD** configured
 - **No lint/format config** (no `.editorconfig`; rely on Rider MCP linting)
 - **Build scene:** `_ShapeTheStateAssets/Scenes/KingdomWorld.unity`
