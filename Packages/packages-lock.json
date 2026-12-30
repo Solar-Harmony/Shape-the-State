@@ -10,13 +10,12 @@
       }
     },
     "com.bandoware.gameplaytags": {
-      "version": "https://github.com/Solar-Harmony/GameplayTags.git",
+      "version": "file:com.bandoware.gameplaytags",
       "depth": 0,
-      "source": "git",
+      "source": "embedded",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.0.2"
-      },
-      "hash": "a3cc75e5dc3f08ba9bb0c8ea5038ac036cf47b38"
+      }
     },
     "com.coplaydev.unity-mcp": {
       "version": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#v10.1.0",

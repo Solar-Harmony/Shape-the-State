@@ -123,6 +123,7 @@ tasks.yaml
 # Local development clones of GitHub packages (consumed via Package Manager URL,
 # embedded only for local development - not committed, not submodules)
 /Packages/com.abzorba.artificetoolkit/
+/Packages/com.bandoware.gameplaytags/
 /Packages/unity-clean-localized-string-inspector/
 
 # Unity MSBuild compilation generated files
