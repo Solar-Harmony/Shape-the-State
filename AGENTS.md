@@ -16,7 +16,7 @@
 ## Assembly Boundaries
 Multiple game assemblies; each defines hard reference boundaries.
 
-Each assembly is a manually authored `.csproj` under `Assets/` (`Unity.Sdk`, or `Unity.Test.Sdk` for editor/test assemblies). Reference another game assembly with a relative `<ProjectReference>`; reference Unity packages with `<UpmProjectReference>` (`*.gen.csproj`). Platform-restricted assemblies declare `UnityPlatformInclude`/`UnityPlatformExclude` and are excluded from player builds in `Main.EntryPoint.csproj`. The generated root `Assets/Assembly-CSharp.gen.csproj` gets its game assembly reference from `UnityProject.Build.props`.
+Each assembly is a manually authored `.csproj` under `Assets/` (`Unity.Sdk`, or `Unity.Test.Sdk` only for test assemblies). Reference another game assembly with a relative `<ProjectReference>`; reference Unity packages with `<UpmProjectReference>` (`*.gen.csproj`). Editor-only assemblies declare `<UnityPlatformInclude>Editor</UnityPlatformInclude>` — Unity's generated `*.comp.targets` exclude them from player builds automatically. Keep editor-only project folders out of folders named `Editor` (the generated `Assembly-CSharp-Editor.gen.csproj` globs those); use `EditorOnly/`. Shared properties, analyzer references and design-time asset globs live in `UnityProject.Build.props`; rely on the SDK's default compile globs (add `<Compile Remove>` only for nested subproject folders) and do not add the converter's `<Reference>` plugin blocks.
 
 ## DI Wiring
 Separate scene `MonoInstaller`s:
@@ -61,9 +61,9 @@ Separate scene `MonoInstaller`s:
 - **Never use Unity MCP/pipeline to compile, recompile, or build** — validate edits with Rider MCP linting instead (see Compilation & Code Checks).
 
 ## Commands
-- **Test framework:** `com.unity.test-framework` 1.9.0 (standard UTF/NUnit). Existing test project: `Assets/SolarHarmonyLib/SerializedCommands/Tests/SerializedCommands.Tests.csproj`. If adding tests, create a manually authored test `.csproj` (`Unity.Test.Sdk`, `IsUnityTestAssembly=true`, `UnityPlatformInclude=Editor`, referencing `UnityEngine.TestRunner.gen.csproj` / `UnityEditor.TestRunner.gen.csproj`; add it to the editor-only exclusions in `Main.EntryPoint.csproj`). Upstream Extenject tests/fixtures use standard UTF/NUnit with `ZenjectUnitTestFixture` / `ZenjectIntegrationTestFixture`.
+- **Test framework:** `com.unity.test-framework` 1.9.0 (standard UTF/NUnit). Existing test project: `Assets/SolarHarmonyLib/SerializedCommands/Tests/SerializedCommands.Tests.csproj`. If adding tests, create a manually authored test `.csproj` (`Unity.Test.Sdk`, `IsUnityTestAssembly=true`, `UnityPlatformInclude=Editor`, referencing `UnityEngine.TestRunner.gen.csproj` / `UnityEditor.TestRunner.gen.csproj`); player/editor exclusion is automatic from `UnityPlatformInclude`. Upstream Extenject tests/fixtures use standard UTF/NUnit with `ZenjectUnitTestFixture` / `ZenjectIntegrationTestFixture`.
 - **No CI/CD** configured
-- **No lint/format config** (no `.editorconfig`; rely on Rider MCP linting)
+- **No lint/format config** except a minimal `.editorconfig` disabling Rider's folder/namespace-matching warning (`CheckNamespace`); rely on Rider MCP linting
 - **Build scene:** `_ShapeTheStateAssets/Scenes/KingdomWorld.unity`
 
 ## Editor Tooling

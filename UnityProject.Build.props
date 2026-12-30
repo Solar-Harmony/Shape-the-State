@@ -1,8 +1,17 @@
 <Project>
-  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Assembly-CSharp.gen'">
+  <PropertyGroup>
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>14</LangVersion>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Assembly-CSharp.gen' And '$(MSBuildProjectName)' != 'Assembly-CSharp-Editor.gen'">
     <AdditionalFiles Include="$(SolutionDir)Library/PackageCache/com.unity.project-auditor-rules@*/RoslynAnalyzers/*.additionalfile" />
   </ItemGroup>
-  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Gameplay' Or '$(MSBuildProjectName)' == 'GameplayEditor' Or '$(MSBuildProjectName)' == 'UI' Or '$(MSBuildProjectName)' == 'SerializedCommands' Or '$(MSBuildProjectName)' == 'SerializedCommands.Tests'">
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Gameplay'">
     <Analyzer Include="$(SolutionDir)Library/PackageCache/com.bandoware.gameplaytags@*/Runtime/SourceGenerator/GameplayTagsSourceGenerator.dll" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(DesignTimeBuild)' == 'true'">
+    <None Include="**/*.uxml;**/*.uss;**/*.shader;**/*.compute;**/*.cginc;**/*.hlsl;**/*.glslinc;**/*.template;**/*.raytrace;**/*.urtshader;**/*.txt;**/*.xml;**/*.fnt;**/*.cd" />
   </ItemGroup>
 </Project>

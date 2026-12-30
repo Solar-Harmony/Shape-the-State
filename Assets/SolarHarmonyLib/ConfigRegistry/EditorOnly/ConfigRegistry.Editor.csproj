@@ -1,0 +1,13 @@
+<Project Sdk="Unity.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SolarHarmony.Config.Editor</RootNamespace>
+    <UnityPlatformInclude>Editor</UnityPlatformInclude>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ConfigRegistry.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <UpmProjectReference Include="abzorba.artificetoolkit.editor.gen.csproj" />
+    <UpmProjectReference Include="abzorba.artificetoolkit.runtime.gen.csproj" />
+  </ItemGroup>
+</Project>

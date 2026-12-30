@@ -1,0 +1,5 @@
+<Project Sdk="Unity.Sdk">
+  <PropertyGroup>
+    <UnityPlatformInclude>Editor</UnityPlatformInclude>
+  </PropertyGroup>
+</Project>

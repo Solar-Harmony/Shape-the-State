@@ -1,0 +1,13 @@
+<Project Sdk="Unity.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SolarHarmony.Crowd2D.Editor</RootNamespace>
+    <UnityPlatformInclude>Editor</UnityPlatformInclude>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CrowdCore.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <UpmProjectReference Include="Unity.Splines.gen.csproj" />
+    <UpmProjectReference Include="Unity.Mathematics.gen.csproj" />
+  </ItemGroup>
+</Project>

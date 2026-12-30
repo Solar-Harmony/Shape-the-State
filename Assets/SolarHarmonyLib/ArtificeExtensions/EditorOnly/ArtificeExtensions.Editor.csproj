@@ -1,0 +1,14 @@
+<Project Sdk="Unity.Sdk">
+  <PropertyGroup>
+    <RootNamespace>SolarHarmony.ArtificeToolkitExtensions.Editor</RootNamespace>
+    <UnityPlatformInclude>Editor</UnityPlatformInclude>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ArtificeExtensions.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <UpmProjectReference Include="abzorba.artificetoolkit.editor.gen.csproj" />
+    <UpmProjectReference Include="abzorba.artificetoolkit.runtime.gen.csproj" />
+    <UpmProjectReference Include="UnityEditor.GraphView.gen.csproj" />
+  </ItemGroup>
+</Project>
