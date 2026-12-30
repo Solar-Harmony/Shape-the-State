@@ -5,12 +5,10 @@ using CleanLocalizedStringInspector;
 using SolarHarmony.ArtificeToolkitExtensions;
 using UnityEngine;
 using UnityEngine.Localization;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace ShapeTheState.Gameplay;
 
 [Serializable]
-[MovedFrom(false, "ShapeTheState.Gameplay.Dialogue.Sequence")]
 public class DialogueLine
 {
     [LocalizedTable("Dialogues")] [CleanLocalizedString(lineCount: 3)]

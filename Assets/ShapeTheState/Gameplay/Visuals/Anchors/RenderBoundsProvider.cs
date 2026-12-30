@@ -1,12 +1,10 @@
-﻿using System;
+using System;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace ShapeTheState.Gameplay;
 
 [Serializable]
-[MovedFrom(false, "ShapeTheState.Gameplay.Visuals")]
 public class RenderBoundsProvider : IBoundsProvider
 {
     public Bounds ComputeBounds(Transform obj)

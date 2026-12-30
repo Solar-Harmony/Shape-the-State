@@ -1,14 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
 using SolarHarmony.ArtificeToolkitExtensions;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace ShapeTheState.Gameplay;
 
 [Serializable]
-[MovedFrom(false, "ShapeTheState.Gameplay.Dialogue.Sequence")]
 public class DialogueOutcome
 {
     [MinValue(1)]

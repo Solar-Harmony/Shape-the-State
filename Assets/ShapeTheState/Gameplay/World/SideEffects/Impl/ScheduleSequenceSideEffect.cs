@@ -1,12 +1,10 @@
-﻿using System;
+using System;
 using ArtificeToolkit.Attributes;
 using SolarHarmony.ArtificeToolkitExtensions;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace ShapeTheState.Gameplay;
 
 [Serializable] [TypePickerName("Schedule a dialogue sequence")]
-[MovedFrom(false, "ShapeTheState.Gameplay.World.SideEffects.Impl")]
 public sealed class ScheduleSequenceEffectSpec : ISideEffectDefinition
 {
     [Required]

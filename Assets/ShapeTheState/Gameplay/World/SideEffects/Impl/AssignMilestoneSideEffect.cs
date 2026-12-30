@@ -1,11 +1,9 @@
-﻿using System;
+using System;
 using SolarHarmony.ArtificeToolkitExtensions;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace ShapeTheState.Gameplay;
 
 [Serializable] [TypePickerName("Assign a player milestone")]
-[MovedFrom(false, "ShapeTheState.Gameplay.World.SideEffects.Impl")]
 public sealed class AssignMilestoneEffectSpec : ISideEffectDefinition
 {
     public MilestoneSpec Milestone;

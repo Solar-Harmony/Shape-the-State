@@ -1,13 +1,11 @@
-﻿using System;
+using System;
 using SolarHarmony.Crowd2D;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 using Zenject;
 
 namespace ShapeTheState.Gameplay;
 
 [Serializable]
-[MovedFrom(false, "ShapeTheState.Gameplay.World.Crowd")]
 public class RoadRenderingModuleConfig : CrowdModule
 {
     public Material RoadMaterial;

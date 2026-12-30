@@ -1,13 +1,11 @@
-﻿using System;
+using System;
 using SolarHarmony.Crowd2D;
 using Unity.Jobs;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace ShapeTheState.Gameplay;
 
 [Serializable]
-[MovedFrom(false, "ShapeTheState.Gameplay.World.Crowd")]
 public class CrowdSimulationModuleConfig : CrowdModule
 {
     [Min(0f)] public float MinSpeed = 0.1f;

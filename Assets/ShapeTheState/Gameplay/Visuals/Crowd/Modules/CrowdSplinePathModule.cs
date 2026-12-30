@@ -1,15 +1,13 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using SolarHarmony.Crowd2D;
 using Unity.Jobs;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 using UnityEngine.Splines;
 
 namespace ShapeTheState.Gameplay;
 
 [Serializable]
-[MovedFrom(false, "ShapeTheState.Gameplay.World.Crowd")]
 public class CrowdSplinePathModuleConfig : CrowdModule
 {
     public SplineContainer NetworkSplines;

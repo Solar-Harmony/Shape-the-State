@@ -1,13 +1,11 @@
-﻿using System;
+using System;
 using ArtificeToolkit.Attributes;
 using BandoWare.GameplayTags;
 using SolarHarmony.ArtificeToolkitExtensions;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace ShapeTheState.Gameplay;
 
 [Serializable] [TypePickerName("Set a gameplay tag")]
-[MovedFrom(false, "ShapeTheState.Gameplay.World.SideEffects.Impl")]
 public sealed class SetTagEffectSpec : ISideEffectDefinition
 {
     [ValidateInput(nameof(IsValid), "Provide a valid tag.")]

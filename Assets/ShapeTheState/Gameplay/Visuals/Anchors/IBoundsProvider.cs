@@ -1,9 +1,7 @@
-﻿using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
+using UnityEngine;
 
 namespace ShapeTheState.Gameplay;
 
-[MovedFrom(false, "ShapeTheState.Gameplay.Visuals")]
 public interface IBoundsProvider
 {
     Bounds ComputeBounds(Transform obj);

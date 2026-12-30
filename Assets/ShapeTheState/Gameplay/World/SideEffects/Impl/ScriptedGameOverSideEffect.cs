@@ -1,12 +1,10 @@
-﻿using System;
+using System;
 using SolarHarmony.ArtificeToolkitExtensions;
 using UnityEngine.Localization;
-using UnityEngine.Scripting.APIUpdating;
 
 namespace ShapeTheState.Gameplay;
 
 [Serializable] [TypePickerName("Trigger game over")]
-[MovedFrom(false, "ShapeTheState.Gameplay.World.SideEffects.Impl")]
 public sealed class ScriptedGameOverSideEffectSpec : ISideEffectDefinition
 {
     public GameOutcome Outcome = GameOutcome.Defeat;
