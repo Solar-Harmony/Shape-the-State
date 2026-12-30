@@ -1,25 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using SolarHarmony.Crowd2D;
 using SolarHarmony.CQS;
-using ShapeTheState.Gameplay.Character;
-using ShapeTheState.Gameplay.Dialogue;
-using ShapeTheState.Gameplay.GameplayLoop;
-using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
 using ShapeTheState.Gameplay.Input;
-using ShapeTheState.Gameplay.Milestone;
-using ShapeTheState.Gameplay.Visuals;
-using ShapeTheState.Gameplay.World;
-using ShapeTheState.Gameplay.World.Attributes;
-using ShapeTheState.Gameplay.World.Conditions;
-using ShapeTheState.Gameplay.World.Crowd;
-using ShapeTheState.Gameplay.World.SideEffects;
-using ShapeTheState.Utils.Maths;
+using ShapeTheState.Utils;
 using UnityEngine;
 using Zenject;
-using Object = UnityEngine.Object;
 
 namespace ShapeTheState.Gameplay;
 

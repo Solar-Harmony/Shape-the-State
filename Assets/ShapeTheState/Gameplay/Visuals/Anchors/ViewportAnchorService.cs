@@ -1,7 +1,6 @@
-﻿using System.Linq;
-using UnityEngine;
+﻿using UnityEngine;
 
-namespace ShapeTheState.Gameplay.Visuals;
+namespace ShapeTheState.Gameplay;
 
 public enum AnchorSide { Left = -1, Right = 1 }
 public enum AnchorPlacement { Inside = 1, Outside = -1 }

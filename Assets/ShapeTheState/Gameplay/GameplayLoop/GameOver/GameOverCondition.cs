@@ -1,10 +1,8 @@
 ﻿using System;
-using ShapeTheState.Gameplay.Dialogue.Localization;
-using ShapeTheState.Gameplay.World.Attributes;
-using ShapeTheState.Utils.Maths;
+using ShapeTheState.Utils;
 using UnityEngine.Localization;
 
-namespace ShapeTheState.Gameplay.GameplayLoop;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
 public class GameOverCondition

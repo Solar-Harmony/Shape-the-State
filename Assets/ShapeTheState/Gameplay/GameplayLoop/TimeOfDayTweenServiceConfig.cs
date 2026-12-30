@@ -1,7 +1,7 @@
 using SolarHarmony.Config;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.GameplayLoop;
+namespace ShapeTheState.Gameplay;
 
 [RegisterConfig("Time of Day")]
 public class TimeOfDayTweenServiceConfig : ScriptableObject

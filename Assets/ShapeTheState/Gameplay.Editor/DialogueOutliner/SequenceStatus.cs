@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace ShapeTheState.GameplayEditor.DialogueOutliner;
+namespace ShapeTheState.Gameplay.Editor;
 
 public sealed class SequenceStatus(OutlinerStatus type, string text, Color color, int? day = null, bool hasConditionDetails = false)
 {

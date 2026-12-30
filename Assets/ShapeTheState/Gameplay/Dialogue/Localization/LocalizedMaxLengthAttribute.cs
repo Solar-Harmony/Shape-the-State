@@ -1,6 +1,6 @@
 using ArtificeToolkit.Attributes;
 
-namespace ShapeTheState.Gameplay.Dialogue.Localization;
+namespace ShapeTheState.Gameplay;
 
 /// <summary>
 /// Validates that the source (English) text of a

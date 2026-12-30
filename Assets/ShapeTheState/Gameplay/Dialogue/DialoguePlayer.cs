@@ -3,16 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.Character;
-using ShapeTheState.Gameplay.Dialogue.Sequence;
-using ShapeTheState.Gameplay.Input;
-using ShapeTheState.Gameplay.World.Conditions;
-using ShapeTheState.Gameplay.World.SideEffects;
 using UnityEngine;
 using UnityEngine.Localization;
-using UnityEngine.Localization.Tables;
 
-namespace ShapeTheState.Gameplay.Dialogue;
+namespace ShapeTheState.Gameplay;
 
 public class DialoguePlayer(
     PlayerChoiceInputController dialogueInput,

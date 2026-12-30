@@ -1,6 +1,6 @@
 <Project Sdk="Unity.Sdk">
   <PropertyGroup>
-    <RootNamespace>ShapeTheState.GameplayEditor</RootNamespace>
+    <RootNamespace>ShapeTheState.Gameplay.Editor</RootNamespace>
     <UnityPlatformInclude>Editor</UnityPlatformInclude>
   </PropertyGroup>
   <ItemGroup>

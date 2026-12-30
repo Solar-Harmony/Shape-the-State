@@ -1,11 +1,11 @@
 using System;
 using System.Threading;
-using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
+using ShapeTheState.Gameplay.Input;
 using UnityEngine.InputSystem;
 using Zenject;
 
-namespace ShapeTheState.Gameplay.Input;
+namespace ShapeTheState.Gameplay;
 
 public class PlayerChoiceInputController(InputRouter input) : IInitializable, IDisposable
 {

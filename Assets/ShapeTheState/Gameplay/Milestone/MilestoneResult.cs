@@ -1,9 +1,8 @@
 ﻿using System;
 using ArtificeToolkit.Attributes;
-using ShapeTheState.Gameplay.World.Attributes;
-using ShapeTheState.Utils.Maths;
+using ShapeTheState.Utils;
 
-namespace ShapeTheState.Gameplay.Milestone;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
 public class MilestoneResult

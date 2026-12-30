@@ -1,7 +1,7 @@
 using SolarHarmony.Config;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.Input;
+namespace ShapeTheState.Gameplay;
 
 [RegisterConfig("View")]
 public class KingdomViewModeServiceConfig : ScriptableObject

@@ -1,12 +1,12 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.GameplayLoop;
+using ShapeTheState.Gameplay;
 using ShapeTheState.Utils;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-namespace ShapeTheState.UI.Visuals;
+namespace ShapeTheState.UI;
 
 [AddComponentMenu("Time of Day Influence (Color Grading)")]
 public class TimeOfDayEffector_ColorGrading : TimeOfDayEffector

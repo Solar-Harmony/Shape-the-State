@@ -1,10 +1,4 @@
-using ShapeTheState.Gameplay.Dialogue;
-using ShapeTheState.Gameplay.Dialogue.Sequence;
-using ShapeTheState.Gameplay.GameplayLoop;
-using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
-using ShapeTheState.Gameplay.World.Conditions;
-
-namespace ShapeTheState.GameplayEditor.DialogueOutliner;
+namespace ShapeTheState.Gameplay.Editor;
 
 internal static class StatusComputer
 {

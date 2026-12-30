@@ -1,10 +1,10 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.GameplayLoop;
+using ShapeTheState.Gameplay;
 using ShapeTheState.Utils;
 using UnityEngine;
 
-namespace ShapeTheState.UI.Visuals;
+namespace ShapeTheState.UI;
 
 [AddComponentMenu("Time of Day Influence (Astral)")]
 public class TimeOfDayEffector_Astral : TimeOfDayEffector

@@ -2,7 +2,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using ShapeTheState.Gameplay;
 
-namespace ShapeTheState.UI.Toast;
+namespace ShapeTheState.UI;
 
 public class ToastPresenter(IView<NotificationViewData> view) : INotificationService, IPresenter
 {

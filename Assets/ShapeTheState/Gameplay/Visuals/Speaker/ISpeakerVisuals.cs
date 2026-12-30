@@ -1,8 +1,7 @@
 ﻿using System;
-using ShapeTheState.Gameplay.Dialogue.Sequence;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.Visuals.Speaker;
+namespace ShapeTheState.Gameplay;
 
 public interface ISpeakerVisuals : IDisposable
 {

@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c060a318e74f40dd8646acca39740bba, type: 3}
   m_Name: Lil timmy
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.SpeakerSO
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.SpeakerSO
   Name:
     m_TableReference:
       m_TableCollectionName: Dialogues

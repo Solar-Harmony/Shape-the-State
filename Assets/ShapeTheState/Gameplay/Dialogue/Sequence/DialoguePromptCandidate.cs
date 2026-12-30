@@ -1,11 +1,9 @@
 using System;
 using ArtificeToolkit.Attributes;
 using CleanLocalizedStringInspector;
-using ShapeTheState.Gameplay.Dialogue.Localization;
-using ShapeTheState.Gameplay.World.Conditions;
 using UnityEngine.Localization;
 
-namespace ShapeTheState.Gameplay.Dialogue.Sequence;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
 public class DialoguePromptCandidate

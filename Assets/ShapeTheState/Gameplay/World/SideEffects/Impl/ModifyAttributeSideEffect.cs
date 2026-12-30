@@ -1,14 +1,13 @@
 ﻿using System;
 using ArtificeToolkit.Attributes;
+using ShapeTheState.Utils;
 using SolarHarmony.ArtificeToolkitExtensions;
-using ShapeTheState.Gameplay.World.Attributes;
-using ShapeTheState.Utils.Maths;
-using UnityEngine;
-using UnityEngine.Serialization;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace ShapeTheState.Gameplay.World.SideEffects.Impl;
+namespace ShapeTheState.Gameplay;
  
 [Serializable] [TypePickerName("Modify an attribute")]
+[MovedFrom(false, "ShapeTheState.Gameplay.World.SideEffects.Impl")]
 public sealed class ModifyAttributeSideEffectSpec : ISideEffectDefinition
 {
     [Required]

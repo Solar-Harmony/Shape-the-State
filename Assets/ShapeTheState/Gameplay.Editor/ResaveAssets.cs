@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
+namespace ShapeTheState.Gameplay.Editor;
+
 public static class ResaveAssets
 {
     [MenuItem("Assets/Resave", false, 1000)]

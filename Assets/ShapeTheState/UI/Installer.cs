@@ -1,6 +1,4 @@
 using System.Linq;
-using ShapeTheState.UI.Dialogue;
-using ShapeTheState.UI.World;
 using Zenject;
 
 namespace ShapeTheState.UI

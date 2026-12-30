@@ -569,7 +569,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9526ab3f832e39944be51297e156483b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Dialogue.SkillCheckView
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.SkillCheckView
   _ui: {fileID: 397750164}
 --- !u!114 &397750164
 MonoBehaviour:
@@ -1350,7 +1350,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9aaa44a3284aa3e46998bc4006faf4e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.TimeOfDayEffector_Light2D
   _target: {fileID: 567153509}
   _preset: {fileID: 11400000, guid: 7ccea62b2404a954ab2d12868062adae, type: 2}
 --- !u!1 &619394800
@@ -1469,7 +1469,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9aaa44a3284aa3e46998bc4006faf4e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.TimeOfDayEffector_Light2D
   _target: {fileID: 619394801}
   _preset: {fileID: 11400000, guid: 7ef1bb7998105d141957b20264034727, type: 2}
 --- !u!1 &631330865
@@ -1741,7 +1741,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 685bb94139c1bd341ab6fbb19d06694a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Character.KingReaction
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.KingReaction
   _spriteRenderer: {fileID: 647203711}
   _approveSprite: {fileID: -6530685509351412046, guid: 41e0506eead0b8049ac821e2a264a2f7, type: 3}
   _disapproveSprite: {fileID: -507044319504463758, guid: 15da227857a01db47909869e5613fbc7, type: 3}
@@ -1756,7 +1756,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d445874094df48f29a512e517f987d7d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.ViewportAnchor
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.ViewportAnchor
   _target: {fileID: 647203712}
   _offset: {x: 1.5, y: -4}
   _side: -1
@@ -1768,7 +1768,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 6862558538093822037
-      type: {class: RenderBoundsProvider, ns: ShapeTheState.Gameplay.Visuals, asm: Gameplay}
+      type: {class: RenderBoundsProvider, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data: 
 --- !u!1 &765636650
 GameObject:
@@ -1815,7 +1815,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9aaa44a3284aa3e46998bc4006faf4e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.TimeOfDayEffector_Light2D
   _target: {fileID: 765636653}
   _preset: {fileID: 11400000, guid: 064ecd402840fb44b91ae67fccf3aaa1, type: 2}
 --- !u!114 &765636653
@@ -2132,7 +2132,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9aaa44a3284aa3e46998bc4006faf4e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.TimeOfDayEffector_Light2D
   _target: {fileID: 958545876}
   _preset: {fileID: 11400000, guid: 4d4631f6f9066ef4ebb9f5d6e94c19bd, type: 2}
 --- !u!1 &988504103
@@ -2369,7 +2369,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db8905e3aaee6454d9da79bb732ea2fc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Astral
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.TimeOfDayEffector_Astral
   _sun: {fileID: 384549271}
   _moon: {fileID: 1613033323}
   _preset: {fileID: 11400000, guid: 134d91a17a829bb42bc97b429bb1d476, type: 2}
@@ -2527,7 +2527,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9aaa44a3284aa3e46998bc4006faf4e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.TimeOfDayEffector_Light2D
   _target: {fileID: 1319066715}
   _preset: {fileID: 11400000, guid: 064ecd402840fb44b91ae67fccf3aaa1, type: 2}
 --- !u!114 &1319066715
@@ -2751,7 +2751,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9aaa44a3284aa3e46998bc4006faf4e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.TimeOfDayEffector_Light2D
   _target: {fileID: 1394548482}
   _preset: {fileID: 11400000, guid: 448ee8edad416a34eb2940a2c0edcb2a, type: 2}
 --- !u!1 &1406621814
@@ -2898,7 +2898,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9aaa44a3284aa3e46998bc4006faf4e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.TimeOfDayEffector_Light2D
   _target: {fileID: 1406621815}
   _preset: {fileID: 11400000, guid: 4d4631f6f9066ef4ebb9f5d6e94c19bd, type: 2}
 --- !u!1 &1419069267
@@ -3086,7 +3086,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2c86118efee0d1874bbfeee63ea49bd1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Dialogue.PlayerChoices
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.PlayerChoices
   _ui: {fileID: 1450104919}
 --- !u!210 &1450104922
 SortingGroup:
@@ -3261,7 +3261,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9aaa44a3284aa3e46998bc4006faf4e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.TimeOfDayEffector_Light2D
   _target: {fileID: 1578806031}
   _preset: {fileID: 11400000, guid: 069eb7c97e7a7ca4695fd728d9229156, type: 2}
 --- !u!1 &1613033322
@@ -3431,7 +3431,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 9013098808358732062
-      type: {class: CrowdSpawnModuleConfig, ns: ShapeTheState.Gameplay.World.Crowd, asm: Gameplay}
+      type: {class: CrowdSpawnModuleConfig, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data:
         Enabled: 1
         PopulationAttribute: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
@@ -3441,19 +3441,19 @@ MonoBehaviour:
         FadeInDuration: 0.5
         FadeOutDuration: 1
     - rid: 9013098808358732065
-      type: {class: PortalCullingModuleConfig, ns: ShapeTheState.Gameplay.World.Crowd, asm: Gameplay}
+      type: {class: PortalCullingModuleConfig, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data:
         Enabled: 1
         PortalSpline: {fileID: 321243057}
         SampleCount: 32
     - rid: 9013098808358732066
-      type: {class: DepthScaleModuleConfig, ns: ShapeTheState.Gameplay.World.Crowd, asm: Gameplay}
+      type: {class: DepthScaleModuleConfig, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data:
         Enabled: 1
         ScaleAtBottom: 0.75
         ScaleAtTop: 0.02
     - rid: 9013098808358732067
-      type: {class: NightGlowModuleConfig, ns: ShapeTheState.Gameplay.World.Crowd, asm: Gameplay}
+      type: {class: NightGlowModuleConfig, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data:
         Enabled: 1
         GlowColor: {r: 0.88235295, g: 0.5803922, b: 0.1764706, a: 0.44705883}
@@ -3462,14 +3462,14 @@ MonoBehaviour:
         GlowOffset: {x: -0.17, y: 0.18}
         TransitionDuration: 2
     - rid: 9013098808358732073
-      type: {class: ShadowImpostorModuleConfig, ns: ShapeTheState.Gameplay.World.Crowd, asm: Gameplay}
+      type: {class: ShadowImpostorModuleConfig, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data:
         Enabled: 1
         ShadowColor: {r: 0, g: 0, b: 0, a: 0.52}
         ShadowSize: {x: 1.2, y: 0.15}
         ShadowOffset: {x: -0.12, y: -0.37}
     - rid: 9013098817889239131
-      type: {class: CrowdSplinePathModuleConfig, ns: ShapeTheState.Gameplay.World.Crowd, asm: Gameplay}
+      type: {class: CrowdSplinePathModuleConfig, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data:
         Enabled: 1
         NetworkSplines: {fileID: 1698135160}
@@ -3491,7 +3491,7 @@ MonoBehaviour:
         MinLifespan: 10
         MaxLifespan: 30
     - rid: 9013098855759609937
-      type: {class: RoadRenderingModuleConfig, ns: ShapeTheState.Gameplay.World.Crowd, asm: Gameplay}
+      type: {class: RoadRenderingModuleConfig, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data:
         Enabled: 1
         RoadMaterial: {fileID: 2100000, guid: 82c7553f630c77b4fb29306223d0192a, type: 2}
@@ -6433,7 +6433,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9aaa44a3284aa3e46998bc4006faf4e4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayEffector_Light2D
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.TimeOfDayEffector_Light2D
   _target: {fileID: 1722144455}
   _preset: {fileID: 11400000, guid: 069eb7c97e7a7ca4695fd728d9229156, type: 2}
 --- !u!114 &1722144455
@@ -9180,7 +9180,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5ce1154984b187d4292ba3a39fd8bd17, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Input.KingdomViewModeService
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.KingdomViewModeService
   _throneRoom: {fileID: 428478790}
   _kingdomVisuals: {fileID: 452478093}
   _sprites:

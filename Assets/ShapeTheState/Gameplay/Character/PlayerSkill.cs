@@ -1,7 +1,4 @@
-﻿using ShapeTheState.Gameplay.Dialogue.Sequence;
-using UnityEngine;
-
-namespace ShapeTheState.Gameplay.Character;
+﻿namespace ShapeTheState.Gameplay;
 
 public class PlayerSkill(SkillSO config)
 {

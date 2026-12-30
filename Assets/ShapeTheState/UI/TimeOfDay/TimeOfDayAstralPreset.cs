@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace ShapeTheState.UI.Visuals;
+namespace ShapeTheState.UI;
 
 [CreateAssetMenu(fileName = "TimeOfDayAstralPreset", menuName = "Solar Harmony/Time of Day/Astral Preset")]
 public class TimeOfDayAstralPreset : ScriptableObject

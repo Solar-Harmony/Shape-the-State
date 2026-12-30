@@ -3,12 +3,11 @@ using System.Collections.Generic;
 using System.Reflection;
 using ArtificeToolkit.Editor;
 using ArtificeToolkit.Editor.Resources;
-using ShapeTheState.Gameplay.Dialogue.Localization;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Localization;
 
-namespace ShapeTheState.GameplayEditor.Localization;
+namespace ShapeTheState.Gameplay.Editor;
 
 /// <summary>
 /// Artifice validator module that systematically validates every <see cref="LocalizedString"/>

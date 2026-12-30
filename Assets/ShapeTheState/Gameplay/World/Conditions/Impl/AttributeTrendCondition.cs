@@ -1,10 +1,11 @@
 using System;
 using ArtificeToolkit.Attributes;
-using ShapeTheState.Gameplay.World.Attributes;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace ShapeTheState.Gameplay.World.Conditions.Impl;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
+[MovedFrom(false, "ShapeTheState.Gameplay.World.Conditions.Impl")]
 public sealed class AttributeTrendConditionSpec : IWorldConditionSpec
 {
     [Required] [HideLabel] [HorizontalGroup]

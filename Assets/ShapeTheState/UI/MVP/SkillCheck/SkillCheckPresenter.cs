@@ -1,10 +1,9 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.Character;
-using ShapeTheState.Gameplay.Input;
+using ShapeTheState.Gameplay;
 using UnityEngine;
 
-namespace ShapeTheState.UI.Dialogue;
+namespace ShapeTheState.UI;
 
 public class SkillCheckPresenter(
     IView<SkillCheckViewData> view,

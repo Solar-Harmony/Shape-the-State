@@ -1,13 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using ArtificeToolkit.Editor;
 using ArtificeToolkit.Editor.Resources;
-using ShapeTheState.Gameplay.Dialogue.Sequence;
 using UnityEditor;
 using UnityEngine;
 
-namespace ShapeTheState.GameplayEditor.Dialogue;
+namespace ShapeTheState.Gameplay.Editor;
 
 public class Artifice_ValidatorModule_GatedChoiceFallback : Artifice_ValidatorModule
 {

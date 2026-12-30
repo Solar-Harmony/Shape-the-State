@@ -11,5 +11,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 09d41b4dca61e624a8f4ce34ffacf872, type: 3}
   m_Name: DialogueOutlinerConfig
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.DialogueOutlinerConfig
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.DialogueOutlinerConfig
   SequencesFolder: _ShapeTheStateAssets/Gameplay/Dialogue/Sequences

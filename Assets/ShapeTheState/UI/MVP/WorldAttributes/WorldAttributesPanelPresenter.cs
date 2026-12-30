@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.World.Attributes;
+using ShapeTheState.Gameplay;
 using Zenject;
 
-namespace ShapeTheState.UI.World;
+namespace ShapeTheState.UI;
 
 public class WorldAttributesPanelPresenter(WorldAttributesService service, WorldAttributesPanelView view)
     : IInitializable, IDisposable, IPresenter

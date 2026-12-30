@@ -1,10 +1,9 @@
 using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
 using SolarHarmony.ArtificeToolkitExtensions;
-using ShapeTheState.Gameplay.World.Conditions;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.Dialogue.Sequence;
+namespace ShapeTheState.Gameplay;
 
 /// <summary>
 /// Represents a single interaction with a NPC. The lines are spoken in order,

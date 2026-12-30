@@ -11,5 +11,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6c16738188372a04eb45d718860abddf, type: 3}
   m_Name: GameplayLoopControllerConfig
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.GameplayLoop.GameplayLoopControllerConfig
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.GameplayLoopControllerConfig
   DoSpeakerAnimation: 1

@@ -2,15 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.Dialogue.Sequence;
-using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
-using ShapeTheState.Gameplay.World.Conditions;
-using SolarHarmony.Config;
+using ShapeTheState.Utils;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using Zenject;
 
-namespace ShapeTheState.Gameplay.Dialogue;
+namespace ShapeTheState.Gameplay;
 
 public class DialogueSequencePool(
     WorldConditionsService conditions,

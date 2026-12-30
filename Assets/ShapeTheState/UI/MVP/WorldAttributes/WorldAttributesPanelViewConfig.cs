@@ -2,7 +2,7 @@ using ArtificeToolkit.Attributes;
 using SolarHarmony.Config;
 using UnityEngine;
 
-namespace ShapeTheState.UI.World;
+namespace ShapeTheState.UI;
 
 [RegisterConfig("UI")]
 public class WorldAttributesPanelViewConfig : ScriptableObject

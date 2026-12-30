@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
   m_Name: Madam_1
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.DialogueSequenceSO
   SpeakerSO: {fileID: 11400000, guid: 85a2530148acfc349aeead7de45e875e, type: 2}
   Repeatable: 1
   MinDaysBeforeRepeat: 12
@@ -94,19 +94,19 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 2898975805842653437
-      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data:
         Attribute: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
         Operator: 1
         Value: 5
     - rid: 2898975805842653438
-      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data:
         Attribute: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
         Operator: 1
         Value: -3
     - rid: 2898975805842653439
-      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data:
         Prompt:
           m_TableReference:
@@ -124,13 +124,13 @@ MonoBehaviour:
         SideEffects: []
         Choices: []
     - rid: 2898975805842653440
-      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay.World.SideEffects.Impl, asm: Gameplay}
+      type: {class: ModifyAttributeSideEffectSpec, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data:
         Attribute: {fileID: 11400000, guid: 64cac51af363f7143aa3d90cebef469e, type: 2}
         Operator: 1
         Value: -10
     - rid: 2898975805842653441
-      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data:
         Prompt:
           m_TableReference:

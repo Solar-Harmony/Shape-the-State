@@ -2,7 +2,7 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine.Localization;
 
-namespace ShapeTheState.Gameplay.Dialogue;
+namespace ShapeTheState.Gameplay;
 
 public interface IDialoguePresenter
 {

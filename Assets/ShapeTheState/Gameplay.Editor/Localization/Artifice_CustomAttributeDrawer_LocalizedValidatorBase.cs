@@ -2,7 +2,7 @@ using ArtificeToolkit.Editor.Artifice_CustomAttributeDrawers.CustomAttributeDraw
 using UnityEditor;
 using UnityEngine.UIElements;
 
-namespace ShapeTheState.GameplayEditor.Localization;
+namespace ShapeTheState.Gameplay.Editor;
 
 /// <summary>
 /// Base for LocalizedString-related inline validator drawers. The default Artifice validator

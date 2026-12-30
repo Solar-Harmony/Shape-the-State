@@ -1,13 +1,11 @@
 using System;
 using System.Threading;
-using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
-using SolarHarmony.Config;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Zenject;
 
-namespace ShapeTheState.UI.Dialogue;
+namespace ShapeTheState.UI;
 
 public class SpeechBubbleView : MonoUI
 {

@@ -1,7 +1,7 @@
 using SolarHarmony.Config;
 using UnityEngine;
 
-namespace ShapeTheState.UI.Toast;
+namespace ShapeTheState.UI;
 
 [RegisterConfig("UI")]
 public class ToastViewConfig : ScriptableObject

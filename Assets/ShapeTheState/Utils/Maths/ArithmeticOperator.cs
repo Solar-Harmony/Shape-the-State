@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace ShapeTheState.Utils.Maths;
+namespace ShapeTheState.Utils;
 
 [Serializable]
 public enum ArithmeticOperator

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace ShapeTheState.Gameplay.World.Attributes;
+namespace ShapeTheState.Gameplay;
 
 public class AttributeTrendService(
     WorldAttributesService attributes

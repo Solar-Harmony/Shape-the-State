@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace ShapeTheState.Utils.Maths;
+namespace ShapeTheState.Utils;
 
 public class SerializedComparator
 {

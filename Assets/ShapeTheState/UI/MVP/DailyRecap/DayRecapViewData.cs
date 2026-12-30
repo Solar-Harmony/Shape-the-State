@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace ShapeTheState.UI.World;
+namespace ShapeTheState.UI;
 
 public record AspectDeltaViewData(Texture2D Icon, string Name, int Delta);
 

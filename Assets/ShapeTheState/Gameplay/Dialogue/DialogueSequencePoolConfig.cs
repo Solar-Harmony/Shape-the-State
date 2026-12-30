@@ -1,9 +1,8 @@
 using System.Collections.Generic;
-using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
 using SolarHarmony.Config;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.Dialogue;
+namespace ShapeTheState.Gameplay;
 
 [RegisterConfig("Dialogue")]
 public class DialogueSequencePoolConfig : ScriptableObject

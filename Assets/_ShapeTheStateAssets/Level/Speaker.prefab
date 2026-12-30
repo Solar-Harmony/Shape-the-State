@@ -160,7 +160,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2b6561b96413409dabd8fe695de75e4f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Visuals.SpeakerPuppetController
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.SpeakerPuppetController
   _visualRoot: {fileID: 5922029954935253993}
   _showGizmos: 1
 --- !u!1 &8287639391450162396

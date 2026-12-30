@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
 using SolarHarmony.ArtificeToolkitExtensions;
-using BandoWare.GameplayTags;
-using ShapeTheState.Gameplay.World.SideEffects;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace ShapeTheState.Gameplay.Dialogue.Sequence;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
+[MovedFrom(false, "ShapeTheState.Gameplay.Dialogue.Sequence")]
 public class DialogueOutcome
 {
     [MinValue(1)]

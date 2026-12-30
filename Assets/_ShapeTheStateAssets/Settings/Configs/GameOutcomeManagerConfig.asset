@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 958fb582e8383af46aaa81f066e3a808, type: 3}
   m_Name: GameOutcomeManagerConfig
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.GameplayLoop.GameOutcomeManagerConfig
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.GameOutcomeManagerConfig
   GameOverConditions: []
   references:
     version: 2

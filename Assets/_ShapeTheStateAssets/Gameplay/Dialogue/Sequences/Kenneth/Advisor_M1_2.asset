@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
   m_Name: Advisor_M1_2
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.DialogueSequenceSO
   SpeakerSO: {fileID: 11400000, guid: ce941d19292e1c8489cc94ca04d60301, type: 2}
   Repeatable: 0
   MinDaysBeforeRepeat: 0
@@ -41,14 +41,14 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 2898975805842653494
-      type: {class: SequencePlayCountConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
+      type: {class: SequencePlayCountConditionSpec, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data:
         Sequence: {fileID: 11400000, guid: c0f04186c737c0442842e1c9509f28a9, type: 2}
         Operator: 0
         Value: 1
         DaysSincePlayed: 0
     - rid: 2898975805842653495
-      type: {class: AttributeValueConditionSpec, ns: ShapeTheState.Gameplay.World.Conditions.Impl, asm: Gameplay}
+      type: {class: AttributeValueConditionSpec, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data:
         Aspect: {fileID: 11400000, guid: 1d543c107c4e8714f8f37edda72f807a, type: 2}
         Operator: 0

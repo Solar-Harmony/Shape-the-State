@@ -2,7 +2,7 @@ using ArtificeToolkit.Attributes;
 using SolarHarmony.Config;
 using UnityEngine;
 
-namespace ShapeTheState.UI.Dialogue;
+namespace ShapeTheState.UI;
 
 [RegisterConfig("Dialogue")]
 public class SpeechBubbleTypewriteConfig : ScriptableObject

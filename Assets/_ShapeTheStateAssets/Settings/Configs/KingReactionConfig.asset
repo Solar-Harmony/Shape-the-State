@@ -11,5 +11,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4dbaa09e41c0dba4292812ba7763f2eb, type: 3}
   m_Name: KingReactionConfig
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Character.KingReactionConfig
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.KingReactionConfig
   ReactionDuration: 0.5

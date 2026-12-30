@@ -1,11 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using ShapeTheState.Gameplay.GameplayLoop;
-using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
-using ShapeTheState.Gameplay.World.Attributes;
-using ShapeTheState.Utils.Maths;
+using ShapeTheState.Utils;
 
-namespace ShapeTheState.Gameplay.Milestone;
+namespace ShapeTheState.Gameplay;
 
 public record Milestone(MilestoneSpec Spec, int StartValue, int RequiredValue);
 public class MilestoneScheduler(DayNightCycleController calendar) : Scheduler<Milestone>(calendar);

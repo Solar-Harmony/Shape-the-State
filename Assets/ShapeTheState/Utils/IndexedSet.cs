@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.Dialogue;
+namespace ShapeTheState.Utils;
 
 /// <summary>
 /// A collection optimised for O(1) removal and random access, at the cost of more memory usage.

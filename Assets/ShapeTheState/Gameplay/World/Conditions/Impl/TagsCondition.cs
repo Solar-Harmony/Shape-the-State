@@ -1,13 +1,14 @@
 using System;
 using System.Text;
 using ArtificeToolkit.Attributes;
-using SolarHarmony.ArtificeToolkitExtensions;
 using BandoWare.GameplayTags;
-using ShapeTheState.Gameplay.Dialogue;
+using SolarHarmony.ArtificeToolkitExtensions;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace ShapeTheState.Gameplay.World.Conditions.Impl;
+namespace ShapeTheState.Gameplay;
 
 [Serializable] [TypePickerName("Check for tags presence")]
+[MovedFrom(false, "ShapeTheState.Gameplay.World.Conditions.Impl")]
 public sealed class TagsConditionSpec : IWorldConditionSpec
 {
     [ValidateInput(nameof(IsValid), "Need at least one tag to include or exclude!")]

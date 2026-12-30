@@ -1,12 +1,10 @@
 using Cysharp.Threading.Tasks;
+using ShapeTheState.Utils;
 using UnityEngine;
 using UnityEngine.UIElements;
-using ShapeTheState.Gameplay.Character;
-using ShapeTheState.Gameplay.Visuals;
-using ShapeTheState.Utils;
 using Zenject;
 
-namespace ShapeTheState.Gameplay.Input;
+namespace ShapeTheState.Gameplay;
 
 public class KingdomViewModeService : MonoBehaviour
 {

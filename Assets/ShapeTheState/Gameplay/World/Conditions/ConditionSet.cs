@@ -4,7 +4,7 @@ using ArtificeToolkit.Attributes;
 using SolarHarmony.ArtificeToolkitExtensions;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.World.Conditions;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
 public class ConditionSet

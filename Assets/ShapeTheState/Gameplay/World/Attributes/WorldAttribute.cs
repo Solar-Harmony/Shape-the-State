@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace ShapeTheState.Gameplay.World.Attributes;
+namespace ShapeTheState.Gameplay;
 
 public class WorldAttribute(WorldAttributeSO config, int historySize)
 {

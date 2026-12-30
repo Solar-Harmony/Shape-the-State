@@ -1,14 +1,15 @@
 ﻿using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using SolarHarmony.Crowd2D;
-using ShapeTheState.Gameplay.GameplayLoop;
 using ShapeTheState.Utils;
+using SolarHarmony.Crowd2D;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace ShapeTheState.Gameplay.World.Crowd;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
+[MovedFrom(false, "ShapeTheState.Gameplay.World.Crowd")]
 public class NightGlowModuleConfig : CrowdModule
 {
     public Color GlowColor = new(0.88f, 0.58f, 0.17f, 0.45f);

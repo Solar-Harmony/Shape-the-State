@@ -1,8 +1,6 @@
 using System.Collections.Generic;
-using ShapeTheState.Gameplay.Dialogue.Sequence;
-using ShapeTheState.Gameplay.GameplayLoop;
 
-namespace ShapeTheState.Gameplay.Dialogue;
+namespace ShapeTheState.Gameplay;
 
 public record DialogueHistoryEntry(int PlayCount, int LastPlayedDay);
 

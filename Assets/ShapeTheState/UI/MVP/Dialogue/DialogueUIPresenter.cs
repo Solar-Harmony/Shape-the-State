@@ -1,9 +1,9 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.Dialogue;
+using ShapeTheState.Gameplay;
 using UnityEngine.Localization;
 
-namespace ShapeTheState.UI.Dialogue;
+namespace ShapeTheState.UI;
 
 public class DialogueUIPresenter(
     SpeechBubbleView speechBubble,

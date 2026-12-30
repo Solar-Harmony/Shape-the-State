@@ -2,7 +2,7 @@
 using ArtificeToolkit.Attributes;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.World.Attributes;
+namespace ShapeTheState.Gameplay;
 
 [CreateAssetMenu(menuName = "Shape the State/Kingdom/Aspect")]
 public class WorldAttributeSO : ScriptableObject, IEquatable<WorldAttributeSO>

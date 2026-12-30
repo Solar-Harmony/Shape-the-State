@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
   m_Name: TEST_SkillCheck
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.DialogueSequenceSO
   SpeakerSO: {fileID: 11400000, guid: 01229ad8487218e45b7a7b63a851ca61, type: 2}
   Repeatable: 1
   MinDaysBeforeRepeat: 0
@@ -94,7 +94,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 6862557930106650715
-      type: {class: DialogueLine, ns: ShapeTheState.Gameplay.Dialogue.Sequence, asm: Gameplay}
+      type: {class: DialogueLine, ns: ShapeTheState.Gameplay, asm: Gameplay}
       data:
         Prompt:
           m_TableReference:

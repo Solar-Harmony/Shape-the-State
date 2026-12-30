@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace ShapeTheState.UI.World;
+namespace ShapeTheState.UI;
 
 public class GameOutcomePopupView : MonoUI<GameOutcomeViewData>
 {

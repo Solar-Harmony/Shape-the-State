@@ -2,11 +2,13 @@
 using SolarHarmony.Crowd2D;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 using UnityEngine.Splines;
 
-namespace ShapeTheState.Gameplay.World.Crowd;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
+[MovedFrom(false, "ShapeTheState.Gameplay.World.Crowd")]
 public class PortalCullingModuleConfig : CrowdModule
 {
     public SplineContainer PortalSpline;

@@ -1,8 +1,7 @@
 ﻿using System;
 using ArtificeToolkit.Attributes;
-using ShapeTheState.Gameplay.Dialogue.Sequence;
 
-namespace ShapeTheState.Gameplay.GameplayLoop.Scheduler;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
 public class ScheduledSequence

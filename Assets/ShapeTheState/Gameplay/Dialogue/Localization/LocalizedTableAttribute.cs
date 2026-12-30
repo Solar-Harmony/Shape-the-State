@@ -1,7 +1,7 @@
 using System;
 using ArtificeToolkit.Attributes;
 
-namespace ShapeTheState.Gameplay.Dialogue.Localization;
+namespace ShapeTheState.Gameplay;
 
 /// <summary>
 /// Marks a <see cref="UnityEngine.Localization.LocalizedString"/> field as required to

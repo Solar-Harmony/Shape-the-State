@@ -2,7 +2,7 @@
 using UnityEngine;
 using Zenject;
 
-namespace ShapeTheState.Gameplay.Visuals;
+namespace ShapeTheState.Gameplay;
 
 /// <summary>
 /// Horizontally anchors an object to a side of the camera viewport.

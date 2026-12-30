@@ -1,7 +1,7 @@
 ﻿using System;
 using ArtificeToolkit.Attributes;
 
-namespace ShapeTheState.Gameplay.Dialogue.Sequence;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
 public class SpeakerHoverConfig

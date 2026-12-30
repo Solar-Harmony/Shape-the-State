@@ -1,4 +1,4 @@
-namespace ShapeTheState.UI.Dialogue;
+namespace ShapeTheState.UI;
 
 public record DialogueLineViewData(
     string SpeakerName,

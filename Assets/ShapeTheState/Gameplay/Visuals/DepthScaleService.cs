@@ -2,7 +2,7 @@
 using UnityEngine;
 using Zenject;
 
-namespace ShapeTheState.Gameplay.World;
+namespace ShapeTheState.Gameplay;
 
 public class DepthScaleService : IDepthScaleService
 {

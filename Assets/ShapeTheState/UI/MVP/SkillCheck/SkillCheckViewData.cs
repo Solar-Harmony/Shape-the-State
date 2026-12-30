@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace ShapeTheState.UI.Dialogue;
+namespace ShapeTheState.UI;
 
 public record SkillCheckOptionViewData(Sprite Icon, string Name);
 

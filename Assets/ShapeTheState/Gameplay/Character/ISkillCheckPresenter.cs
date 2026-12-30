@@ -2,7 +2,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine.Localization;
 
-namespace ShapeTheState.Gameplay.Character;
+namespace ShapeTheState.Gameplay;
 
 public record SkillCheckOptionData(SkillSO Skill, LocalizedString Name);
 

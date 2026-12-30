@@ -1,4 +1,4 @@
-namespace ShapeTheState.GameplayEditor.DialogueOutliner;
+namespace ShapeTheState.Gameplay.Editor;
 
 public enum OutlinerStatus
 {

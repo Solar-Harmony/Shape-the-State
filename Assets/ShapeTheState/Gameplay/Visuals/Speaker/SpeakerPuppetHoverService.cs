@@ -1,9 +1,8 @@
 ﻿using System.Threading;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.Dialogue.Sequence;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.Visuals;
+namespace ShapeTheState.Gameplay;
 
 public class SpeakerPuppetHoverService
 {

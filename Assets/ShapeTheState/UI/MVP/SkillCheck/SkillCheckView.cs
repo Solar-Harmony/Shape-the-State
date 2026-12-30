@@ -1,7 +1,7 @@
 using System;
 using UnityEngine.UIElements;
 
-namespace ShapeTheState.UI.Dialogue;
+namespace ShapeTheState.UI;
 
 public class SkillCheckView : MonoUI<SkillCheckViewData>
 {

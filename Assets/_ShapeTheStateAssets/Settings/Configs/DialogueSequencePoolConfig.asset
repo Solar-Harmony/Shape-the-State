@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 60b271e07fa1fd142baa4e2e8ad0cbeb, type: 3}
   m_Name: DialogueSequencePoolConfig
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.DialogueSequencePoolConfig
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.DialogueSequencePoolConfig
   MinSequencesPerDay: 5
   ScheduledSequences:
   - Sequence: {fileID: 11400000, guid: 1456d1981de18b74ca231c989d33dbc4, type: 2}

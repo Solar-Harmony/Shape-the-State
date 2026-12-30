@@ -11,5 +11,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc003ebe9512be346a4573e666ef6b91, type: 3}
   m_Name: WorldAttributesPanelViewConfig
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.World.WorldAttributesPanelViewConfig
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.WorldAttributesPanelViewConfig
   UpdateAnimDuration: 200

@@ -2,16 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.Dialogue;
-using ShapeTheState.Gameplay.Dialogue.Sequence;
-using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
-using ShapeTheState.Gameplay.Input;
-using ShapeTheState.Gameplay.Milestone;
-using ShapeTheState.Gameplay.Visuals;
-using ShapeTheState.Gameplay.World.Attributes;
 using Zenject;
 
-namespace ShapeTheState.Gameplay.GameplayLoop;
+namespace ShapeTheState.Gameplay;
 
 public class GameplayLoopController(
     DayNightCycleController dayNightCycle,

@@ -4,13 +4,11 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.Dialogue.Sequence;
-using SolarHarmony.Config;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Localization;
 
-namespace ShapeTheState.Gameplay.Character;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
 public enum SkillCheckDifficulty

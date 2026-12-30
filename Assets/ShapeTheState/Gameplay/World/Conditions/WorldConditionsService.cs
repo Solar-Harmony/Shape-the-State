@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using SolarHarmony.CQS;
 
-namespace ShapeTheState.Gameplay.World.Conditions;
+namespace ShapeTheState.Gameplay;
 
 public class WorldConditionsService(List<IQuery> handlers) : QueryExecutor<IWorldConditionSpec, bool>(handlers)
 {

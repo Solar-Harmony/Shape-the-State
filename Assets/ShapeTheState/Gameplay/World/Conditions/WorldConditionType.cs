@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace ShapeTheState.Gameplay.World.Conditions;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
 public enum WorldConditionType

@@ -11,5 +11,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 722c9b18b2dd73b468162bfed0adf588, type: 3}
   m_Name: TimeOfDayTweenServiceConfig
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.GameplayLoop.TimeOfDayTweenServiceConfig
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.TimeOfDayTweenServiceConfig
   TransitionDuration: 1.5

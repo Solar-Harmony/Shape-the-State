@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using SolarHarmony.CQS;
 
-namespace ShapeTheState.Gameplay.World.SideEffects;
+namespace ShapeTheState.Gameplay;
 
 public class WorldSideEffectsService(List<ICommand> handlers) : CommandExecutor<ISideEffectDefinition>(handlers)
 {

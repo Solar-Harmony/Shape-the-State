@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 722a1ab85b39409c8e0e9b6a0f84ba1a, type: 3}
   m_Name: Generic_MontyPython
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Dialogue.Sequence.DialogueSequenceSO
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.DialogueSequenceSO
   SpeakerSO: {fileID: 11400000, guid: 49e5c615d982b5547905a7c217276919, type: 2}
   Repeatable: 1
   MinDaysBeforeRepeat: 0

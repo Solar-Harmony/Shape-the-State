@@ -1,7 +1,6 @@
 ﻿using System;
-using UnityEngine;
 
-namespace ShapeTheState.Utils.Maths;
+namespace ShapeTheState.Utils;
 
 public class SerializedArithmeticService
 {

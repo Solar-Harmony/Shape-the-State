@@ -1,10 +1,9 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using UnityEngine;
 using UnityEngine.UIElements;
 using Zenject;
 
-namespace ShapeTheState.UI.Toast;
+namespace ShapeTheState.UI;
 
 public class ToastView : MonoUI<NotificationViewData>
 {

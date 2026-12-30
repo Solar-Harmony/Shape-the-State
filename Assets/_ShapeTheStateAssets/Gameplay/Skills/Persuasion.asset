@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c55ee263e5c242bea2be455b2d16f0cc, type: 3}
   m_Name: Persuasion
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Character.SkillSO
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.SkillSO
   Name:
     m_TableReference:
       m_TableCollectionName: GUID:9f3d61bfce46bb7489e4092d590b406a

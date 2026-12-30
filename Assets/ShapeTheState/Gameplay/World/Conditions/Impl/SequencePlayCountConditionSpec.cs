@@ -1,14 +1,13 @@
 using System;
 using ArtificeToolkit.Attributes;
+using ShapeTheState.Utils;
 using SolarHarmony.ArtificeToolkitExtensions;
-using ShapeTheState.Gameplay.Dialogue;
-using ShapeTheState.Gameplay.Dialogue.Sequence;
-using ShapeTheState.Gameplay.GameplayLoop;
-using ShapeTheState.Utils.Maths;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace ShapeTheState.Gameplay.World.Conditions.Impl;
+namespace ShapeTheState.Gameplay;
 
 [Serializable] [TypePickerName("Compare dialogue play count")]
+[MovedFrom(false, "ShapeTheState.Gameplay.World.Conditions.Impl")]
 public sealed class SequencePlayCountConditionSpec : IWorldConditionSpec
 {
     [Required]

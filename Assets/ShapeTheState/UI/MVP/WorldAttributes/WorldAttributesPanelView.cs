@@ -1,11 +1,10 @@
 ﻿using System.Collections.Generic;
-using ArtificeToolkit.Attributes;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Zenject;
 
-namespace ShapeTheState.UI.World;
+namespace ShapeTheState.UI;
 
 public class WorldAttributesPanelView : MonoUI
 {

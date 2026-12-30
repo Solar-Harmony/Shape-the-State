@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace ShapeTheState.UI.Visuals;
+namespace ShapeTheState.UI;
 
 [CreateAssetMenu(fileName = "TimeOfDayLight2DPreset", menuName = "Solar Harmony/Time of Day/Light 2D Preset")]
 public class TimeOfDayLight2DPreset : ScriptableObject

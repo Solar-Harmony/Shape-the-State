@@ -1,13 +1,10 @@
 ﻿using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.Character;
-using ShapeTheState.Gameplay.Dialogue.Sequence;
-using ShapeTheState.Gameplay.Visuals.Speaker;
 using UnityEngine;
 using Zenject;
 
-namespace ShapeTheState.Gameplay.Visuals;
+namespace ShapeTheState.Gameplay;
 
 public class SpeakerPuppetController : MonoBehaviour
 {

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ShapeTheState.Utils;
 
-namespace ShapeTheState.Gameplay.GameplayLoop.Scheduler;
+namespace ShapeTheState.Gameplay;
 
 /// <summary>
 /// Schedules something to happen on a specific day.

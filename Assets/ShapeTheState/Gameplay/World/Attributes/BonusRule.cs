@@ -1,9 +1,8 @@
 using System;
 using ArtificeToolkit.Attributes;
-using ShapeTheState.Gameplay.Dialogue.Localization;
 using UnityEngine.Localization;
 
-namespace ShapeTheState.Gameplay.World.Attributes;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
 public class BonusRule

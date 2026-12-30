@@ -1,6 +1,6 @@
 ﻿using BandoWare.GameplayTags;
 
-namespace ShapeTheState.Gameplay.World;
+namespace ShapeTheState.Gameplay;
 
 public class WorldTagsService
 {

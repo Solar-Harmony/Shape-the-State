@@ -11,5 +11,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 16b53349fdf874b47af8f68ccb125cf9, type: 3}
   m_Name: PlayerSkillsServiceConfig
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.Character.PlayerSkillsServiceConfig
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.PlayerSkillsServiceConfig
   SuccessProficiencyGainBase: 5

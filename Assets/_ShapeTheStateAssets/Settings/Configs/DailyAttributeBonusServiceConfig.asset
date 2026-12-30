@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 56156b0f0fc6e5047aae0f7892d6bde6, type: 3}
   m_Name: DailyAttributeBonusServiceConfig
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.World.Attributes.DailyAttributeBonusServiceConfig
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.DailyAttributeBonusServiceConfig
   Rules: []
   references:
     version: 2

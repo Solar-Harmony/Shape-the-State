@@ -1,13 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using ArtificeToolkit.Attributes;
-using CleanLocalizedStringInspector;
-using ShapeTheState.Gameplay.Character;
-using ShapeTheState.Gameplay.Dialogue.Localization;
 using UnityEngine;
-using UnityEngine.Localization;
 
-namespace ShapeTheState.Gameplay.Dialogue.Sequence;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
 public enum DialogueSkillCheckFailBehavior

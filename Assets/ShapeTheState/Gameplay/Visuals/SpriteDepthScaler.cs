@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using Zenject;
 
-namespace ShapeTheState.Gameplay.World;
+namespace ShapeTheState.Gameplay;
 
 [RequireComponent(typeof(SpriteRenderer))]
 public class SpriteDepthScaler : MonoBehaviour

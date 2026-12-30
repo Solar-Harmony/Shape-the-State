@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d20d0e5ab4ac2694894ab25fba6f31fb, type: 3}
   m_Name: SpeechBubbleTypewriteConfig
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Dialogue.SpeechBubbleTypewriteConfig
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.SpeechBubbleTypewriteConfig
   PauseLengthMultiplier: 1
   TransitionDuration: 250
   DefaultPauseMs: 20

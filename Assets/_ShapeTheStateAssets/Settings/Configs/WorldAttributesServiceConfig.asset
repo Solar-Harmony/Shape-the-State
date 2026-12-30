@@ -11,5 +11,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f80e2957a6d762428e3976a66743a9b, type: 3}
   m_Name: WorldAttributesServiceConfig
-  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.World.Attributes.WorldAttributesServiceConfig
+  m_EditorClassIdentifier: Gameplay::ShapeTheState.Gameplay.WorldAttributesServiceConfig
   HistorySize: 7

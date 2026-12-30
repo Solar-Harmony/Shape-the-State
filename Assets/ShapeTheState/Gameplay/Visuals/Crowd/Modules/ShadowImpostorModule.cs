@@ -1,10 +1,12 @@
 ﻿using System;
 using SolarHarmony.Crowd2D;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace ShapeTheState.Gameplay.World.Crowd;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
+[MovedFrom(false, "ShapeTheState.Gameplay.World.Crowd")]
 public class ShadowImpostorModuleConfig : CrowdModule
 {
     public Color ShadowColor = new(0f, 0f, 0f, 0.52f);

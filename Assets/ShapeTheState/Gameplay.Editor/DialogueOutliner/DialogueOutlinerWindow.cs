@@ -1,18 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
-using ShapeTheState.Gameplay.Dialogue;
-using ShapeTheState.Gameplay.Dialogue.Sequence;
-using ShapeTheState.Gameplay.GameplayLoop;
-using ShapeTheState.Gameplay.GameplayLoop.Scheduler;
-using ShapeTheState.Gameplay.World.Conditions;
 using SolarHarmony.Config;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
-using UnityEditor.UIElements;
 using Zenject;
 
-namespace ShapeTheState.GameplayEditor.DialogueOutliner;
+namespace ShapeTheState.Gameplay.Editor;
 
 public class DialogueOutlinerWindow : EditorWindow
 {
@@ -153,7 +148,7 @@ public class DialogueOutlinerWindow : EditorWindow
 
         rootVisualElement.RegisterCallback<KeyDownEvent>(OnGlobalKeyDown);
 
-        var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/ShapeTheState/GameplayEditor/DialogueOutliner/DialogueOutliner.uss");
+        var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/ShapeTheState/Gameplay.Editor/DialogueOutliner/DialogueOutliner.uss");
         Debug.Assert(styleSheet);
         rootVisualElement.styleSheets.Add(styleSheet);
 

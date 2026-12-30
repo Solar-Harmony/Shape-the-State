@@ -1,11 +1,10 @@
 using System.Linq;
+using ArtificeToolkit.Editor;
 using UnityEditor;
 using UnityEditor.Localization;
 using UnityEngine.Localization;
-using UnityEngine.Localization.Tables;
-using ArtificeToolkit.Editor;
 
-namespace ShapeTheState.GameplayEditor.Localization;
+namespace ShapeTheState.Gameplay.Editor;
 
 /// <summary>
 /// Shared logic for validating <see cref="LocalizedString"/> fields: resolves the actual

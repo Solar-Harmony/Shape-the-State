@@ -1,3 +1,3 @@
-namespace ShapeTheState.UI.Toast;
+namespace ShapeTheState.UI;
 
 public record NotificationViewData(string Message);

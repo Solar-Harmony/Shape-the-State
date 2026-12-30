@@ -1,12 +1,10 @@
-using System;
 using System.Collections.Generic;
-using ShapeTheState.Gameplay.Input;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Zenject;
 
-namespace ShapeTheState.GameplayEditor.AutoPlay;
+namespace ShapeTheState.Gameplay.Editor;
 
 public class AutoPlayWindow : EditorWindow
 {

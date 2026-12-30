@@ -3,7 +3,7 @@ using ArtificeToolkit.Attributes;
 using SolarHarmony.Config;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.GameplayLoop;
+namespace ShapeTheState.Gameplay;
 
 [RegisterConfig("Gameplay Loop")]
 public class GameOutcomeManagerConfig : ScriptableObject

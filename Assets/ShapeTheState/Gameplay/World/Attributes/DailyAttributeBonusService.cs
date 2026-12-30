@@ -1,11 +1,7 @@
 using System;
 using System.Collections.Generic;
-using ArtificeToolkit.Attributes;
-using ShapeTheState.Gameplay.GameplayLoop;
-using SolarHarmony.Config;
-using UnityEngine;
 
-namespace ShapeTheState.Gameplay.World.Attributes;
+namespace ShapeTheState.Gameplay;
 
 public class DailyAttributeBonusService(
     WorldAttributesService attributes,

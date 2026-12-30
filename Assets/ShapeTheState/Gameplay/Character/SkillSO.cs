@@ -4,7 +4,7 @@ using CleanLocalizedStringInspector;
 using UnityEngine;
 using UnityEngine.Localization;
 
-namespace ShapeTheState.Gameplay.Character;
+namespace ShapeTheState.Gameplay;
 
 [CreateAssetMenu(menuName = "Shape the State/Dialogue/Skill Check")]
 public class SkillSO : ScriptableObject

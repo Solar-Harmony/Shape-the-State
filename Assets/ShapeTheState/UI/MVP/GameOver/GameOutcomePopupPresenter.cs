@@ -1,10 +1,10 @@
 using System;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.GameplayLoop;
+using ShapeTheState.Gameplay;
 using UnityEngine.Localization;
 using Zenject;
 
-namespace ShapeTheState.UI.World;
+namespace ShapeTheState.UI;
 
 public class GameOutcomePopupPresenter(
     GameOutcomeManager gameOutcomeManager,

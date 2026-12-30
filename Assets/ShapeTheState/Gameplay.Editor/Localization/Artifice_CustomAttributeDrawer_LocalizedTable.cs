@@ -1,11 +1,9 @@
 using ArtificeToolkit.Editor.Artifice_CustomAttributeDrawers;
-using ArtificeToolkit.Editor.Artifice_CustomAttributeDrawers.CustomAttributeDrawer_Validators;
 using ArtificeToolkit.Editor.Resources;
-using ShapeTheState.Gameplay.Dialogue.Localization;
 using UnityEditor;
 using UnityEngine;
 
-namespace ShapeTheState.GameplayEditor.Localization;
+namespace ShapeTheState.Gameplay.Editor;
 
 /// <summary>
 /// Inline inspector InfoBox for <see cref="LocalizedTableAttribute"/> fields. Delegates to the

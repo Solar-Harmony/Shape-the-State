@@ -1,11 +1,11 @@
 ﻿using System;
 using SolarHarmony.Crowd2D;
-using ShapeTheState.Gameplay.World.Attributes;
 using Unity.Collections;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 using Random = UnityEngine.Random;
 
-namespace ShapeTheState.Gameplay.World.Crowd;
+namespace ShapeTheState.Gameplay;
 
 public class SpawnModuleData : IDisposable
 {
@@ -27,6 +27,7 @@ public class SpawnModuleData : IDisposable
 }
 
 [Serializable]
+[MovedFrom(false, "ShapeTheState.Gameplay.World.Crowd")]
 public class CrowdSpawnModuleConfig : CrowdModule
 {
     public WorldAttributeSO PopulationAttribute;

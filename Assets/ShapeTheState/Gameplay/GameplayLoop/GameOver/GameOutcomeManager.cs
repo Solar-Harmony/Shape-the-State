@@ -1,13 +1,10 @@
 using System;
 using System.Collections.Generic;
-using ArtificeToolkit.Attributes;
-using ShapeTheState.Gameplay.World.Attributes;
-using ShapeTheState.Utils.Maths;
-using SolarHarmony.Config;
+using ShapeTheState.Utils;
 using UnityEngine;
 using Zenject;
 
-namespace ShapeTheState.Gameplay.GameplayLoop;
+namespace ShapeTheState.Gameplay;
 
 public class GameOutcomeManager(
     WorldAttributesService attributes,

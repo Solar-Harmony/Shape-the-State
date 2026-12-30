@@ -1,11 +1,10 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.Dialogue;
 using UnityEngine;
 using Zenject;
 
-namespace ShapeTheState.Gameplay.Character;
+namespace ShapeTheState.Gameplay;
 
 public class KingReaction : MonoBehaviour
 {

@@ -1,12 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
-using SolarHarmony.Config;
-using UnityEngine;
 using UnityEngine.AddressableAssets;
 using Zenject;
 
-namespace ShapeTheState.Gameplay.World.Attributes;
+namespace ShapeTheState.Gameplay;
 
 public class WorldAttributesService(
     WorldAttributesServiceConfig config

@@ -1,10 +1,7 @@
-using System;
 using System.Threading;
-using SolarHarmony.Config;
-using UnityEngine;
 using Zenject;
 
-namespace ShapeTheState.Gameplay.GameplayLoop;
+namespace ShapeTheState.Gameplay;
 
 public class TimeOfDayTweenService(TimeOfDayTweenServiceConfig config) : IInitializable
 {

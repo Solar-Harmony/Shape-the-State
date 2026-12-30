@@ -1,12 +1,13 @@
 using System;
 using ArtificeToolkit.Attributes;
+using ShapeTheState.Utils;
 using SolarHarmony.ArtificeToolkitExtensions;
-using ShapeTheState.Gameplay.World.Attributes;
-using ShapeTheState.Utils.Maths;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace ShapeTheState.Gameplay.World.Conditions.Impl;
+namespace ShapeTheState.Gameplay;
 
 [Serializable] [TypePickerName("Compare attribute value")]
+[MovedFrom(false, "ShapeTheState.Gameplay.World.Conditions.Impl")]
 public sealed class AttributeValueConditionSpec : IWorldConditionSpec
 {
     [Required]

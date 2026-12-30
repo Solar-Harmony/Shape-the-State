@@ -4,7 +4,7 @@ using SolarHarmony.Config;
 using UnityEngine;
 using Zenject;
 
-namespace ShapeTheState
+namespace ShapeTheState.Gameplay
 {
     public class ConfigInstaller : MonoInstaller
     {

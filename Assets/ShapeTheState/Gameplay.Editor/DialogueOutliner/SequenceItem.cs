@@ -1,6 +1,4 @@
-using ShapeTheState.Gameplay.Dialogue.Sequence;
-
-namespace ShapeTheState.GameplayEditor.DialogueOutliner;
+namespace ShapeTheState.Gameplay.Editor;
 
 internal sealed class SequenceItem
 {

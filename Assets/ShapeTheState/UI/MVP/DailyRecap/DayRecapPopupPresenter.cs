@@ -1,12 +1,11 @@
 using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.GameplayLoop;
-using ShapeTheState.Gameplay.World.Attributes;
+using ShapeTheState.Gameplay;
 using UnityEngine.Localization;
 using Zenject;
 
-namespace ShapeTheState.UI.World;
+namespace ShapeTheState.UI;
 
 public class DayRecapPopupPresenter(
     DayNightCycleController dayNightCycle,

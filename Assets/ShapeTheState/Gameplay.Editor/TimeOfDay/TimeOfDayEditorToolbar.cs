@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.GameplayLoop;
 using UnityEditor;
 using UnityEditor.Overlays;
 using UnityEditor.Toolbars;
@@ -9,7 +8,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using Zenject;
 
-namespace ShapeTheState.UI.Editor;
+namespace ShapeTheState.Gameplay.Editor;
 
 public static class TimeOfDayEditorToolbar
 {

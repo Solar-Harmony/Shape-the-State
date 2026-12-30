@@ -11,5 +11,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 362c68706c59b534ebc346ce698ad2eb, type: 3}
   m_Name: ToastViewConfig
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Toast.ToastViewConfig
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.ToastViewConfig
   DurationMs: 2000

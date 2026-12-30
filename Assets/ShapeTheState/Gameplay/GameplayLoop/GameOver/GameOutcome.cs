@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace ShapeTheState.Gameplay.GameplayLoop;
+namespace ShapeTheState.Gameplay;
 
 [Serializable]
 public enum GameOutcome

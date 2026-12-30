@@ -1,11 +1,11 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using ShapeTheState.Gameplay.GameplayLoop;
+using ShapeTheState.Gameplay;
 using ShapeTheState.Utils;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-namespace ShapeTheState.UI.Visuals;
+namespace ShapeTheState.UI;
 
 [AddComponentMenu("Time of Day Influence (Light 2D)")]
 public class TimeOfDayEffector_Light2D : TimeOfDayEffector

@@ -1,11 +1,11 @@
 ﻿using UnityEngine;
+using UnityEngine.InputSystem;
 
-namespace ShapeTheState.Gameplay.Input;
+namespace ShapeTheState.Gameplay;
 
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
-using UnityEngine.InputSystem;
 
 #if UNITY_EDITOR
 [InitializeOnLoad]

@@ -1,8 +1,8 @@
-using ShapeTheState.Gameplay.GameplayLoop;
+using ShapeTheState.Gameplay;
 using UnityEngine;
 using Zenject;
 
-namespace ShapeTheState.UI.Visuals;
+namespace ShapeTheState.UI;
 
 public abstract class TimeOfDayEffector : MonoBehaviour
 {

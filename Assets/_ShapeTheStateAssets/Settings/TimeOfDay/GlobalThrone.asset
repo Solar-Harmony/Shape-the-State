@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cd2c1d45f69a49c4fa16058300f4300b, type: 3}
   m_Name: GlobalThrone
-  m_EditorClassIdentifier: UI::ShapeTheState.UI.Visuals.TimeOfDayLight2DPreset
+  m_EditorClassIdentifier: UI::ShapeTheState.UI.TimeOfDayLight2DPreset
   SunsetColor: {r: 1, g: 1, b: 1, a: 1}
   SunsetIntensity: 0.15
   TwilightColor: {r: 1, g: 1, b: 1, a: 1}

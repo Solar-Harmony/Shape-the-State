@@ -1,9 +1,10 @@
 using System;
+using ShapeTheState.Gameplay.Input;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Zenject;
 
-namespace ShapeTheState.Gameplay.Input;
+namespace ShapeTheState.Gameplay;
 
 public class KingdomViewModeController : IInitializable, IDisposable
 {

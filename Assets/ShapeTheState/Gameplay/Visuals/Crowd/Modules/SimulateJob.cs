@@ -4,7 +4,7 @@ using Unity.Jobs;
 using Unity.Mathematics;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.World.Crowd;
+namespace ShapeTheState.Gameplay;
 
 [BurstCompile]
 public struct SimulateJob : IJob

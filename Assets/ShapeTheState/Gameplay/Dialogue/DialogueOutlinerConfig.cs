@@ -2,7 +2,7 @@ using ArtificeToolkit.Attributes;
 using SolarHarmony.Config;
 using UnityEngine;
 
-namespace ShapeTheState.Gameplay.Dialogue;
+namespace ShapeTheState.Gameplay;
 
 [RegisterConfig("Debug", editorOnly: true)]
 public class DialogueOutlinerConfig : ScriptableObject
